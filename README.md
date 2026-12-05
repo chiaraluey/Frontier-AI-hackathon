@@ -5,12 +5,13 @@ A deterministic benchmark for physics in AI-designed parts. A model designs for 
 ## Run locally
 
 ```sh
-python -m pip install numpy scipy matplotlib pytest
+python -m pip install numpy scipy matplotlib pytest playwright
 python -m pytest tests/test_physical.py tests/test_physical_suite.py -q
 python physical/make_reference.py
 python -m physical.make_suite
 python physical/make_page.py
-python -m http.server 8765 -d app
+python app/export_static.py --out site
+python -m http.server 8765 -d site
 ```
 
 Open http://localhost:8765 for the physics suite. The previous dashboard benchmark is archived on the [static-site branch](https://github.com/chiaraluey/Frontier-AI-hackathon/tree/devin/1796498041-static-site).

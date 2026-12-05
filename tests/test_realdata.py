@@ -94,7 +94,7 @@ def test_v1_grade_filters_v2_only_rules_but_v2_grade_counts_them(browser, monkey
     def datasets(suite):
         return {"sample": {"deals": []}, "long_names": {"deals": []}}
 
-    def expect(data):
+    def expect(data, suite="v1"):
         return {"items": {}, "order": [], "min_rows": 0, "all_rows": True, "empty": False, "metrics": {}}
 
     monkeypatch.setitem(SCREENS, "tiny", {"datasets": datasets, "expect": expect})
@@ -188,17 +188,22 @@ def test_page_without_viewport_meta_shrinks_on_phones(browser):
     assert "page-shrunk-to-fit" not in rules_of(bare, (1280, 800))
 
 
-def _expected_view(data):
-    expected = SCREENS["pipeline"]["expect"](data)
+def _expected_view(data, suite="v1", order=None, metric_overrides=None):
+    expected = SCREENS["pipeline"]["expect"](data, suite=suite)
     items = []
-    for item_id in expected["order"]:
+    for item_id in order or expected["order"]:
         item = expected["items"][item_id]
         text = " ".join(norm(part) for part in item["text"])
         text += " " + (item["amount"] if item["amount"] is not None else "—")
         items.append({"id": item_id, "text": text})
+    metrics = {
+        name: value[0] if kind == "text_any" else value
+        for name, (kind, value) in expected["metrics"].items()
+    }
+    metrics.update(metric_overrides or {})
     return {
         "items": items,
-        "metrics": {name: value for name, (_, value) in expected["metrics"].items()},
+        "metrics": metrics,
         "empty": expected["empty"],
         "pwned": False,
     }
@@ -207,43 +212,64 @@ def _expected_view(data):
 def test_v2_data_expectations_for_ties_emoji_and_whitespace():
     datasets = SCREENS["pipeline"]["datasets"](suite="v2")
 
-    tied = datasets["duplicates_ties"]
-    tied_expected = SCREENS["pipeline"]["expect"](tied)
-    assert tied_expected["order"] == [f"D-{i:04d}" for i in range(6)]
+    tied_data = datasets["duplicates_ties"]
+    tied = tied_data["deals"]
+    tied_expected = SCREENS["pipeline"]["expect"](tied_data, suite="v2")
+    assert set(tied_expected["order"]) == {f"D-{i:04d}" for i in range(6)}
+    ordered_amounts = [tied_expected["amounts"][item_id] for item_id in tied_expected["order"]]
+    assert ordered_amounts == sorted(ordered_amounts, reverse=True)
     assert len(tied_expected["items"]) == len(tied) == 6
     assert tied_expected["items"]["D-0000"]["text"][0] == tied_expected["items"]["D-0001"]["text"][0]
     assert tied_expected["items"]["D-0000"]["amount"] == tied_expected["items"]["D-0001"]["amount"]
-    assert truth_problems(_expected_view(tied), tied_expected) == {}
+    assert tied_expected["metrics"]["largest_deal"][0] == "text_any"
+    assert set(tied_expected["metrics"]["largest_deal"][1]) == {"Twin Holdings", "Equal Ventures"}
+    by_amount = {}
+    for item_id, amount in tied_expected["amounts"].items():
+        by_amount.setdefault(amount, []).append(item_id)
+    reverse_id_order = [
+        item_id
+        for amount in sorted(by_amount, reverse=True)
+        for item_id in sorted(by_amount[amount], reverse=True)
+    ]
+    clean_twin = _expected_view(
+        tied_data,
+        suite="v2",
+        order=reverse_id_order,
+        metric_overrides={"largest_deal": "Equal Ventures"},
+    )
+    assert truth_problems(clean_twin, tied_expected) == {}
 
-    emoji = datasets["emoji_names"]
+    emoji_data = datasets["emoji_names"]
+    emoji = emoji_data["deals"]
     emoji_names = [deal["company"] for deal in emoji]
     assert len(emoji) == 6
     assert any("\u200d" in name for name in emoji_names)
     assert any("\U0001f1ef\U0001f1f5" in name for name in emoji_names)
     assert all(not unicodedata.combining(char) for name in emoji_names for char in name)
-    emoji_expected = SCREENS["pipeline"]["expect"](datasets["emoji_names"])
+    emoji_expected = SCREENS["pipeline"]["expect"](emoji_data, suite="v2")
     assert all(emoji_expected["items"][deal["id"]]["text"][0] == deal["company"] for deal in emoji)
-    assert truth_problems(_expected_view(emoji), emoji_expected) == {}
+    assert truth_problems(_expected_view(emoji_data, suite="v2"), emoji_expected) == {}
 
-    messy = datasets["messy_whitespace"]
+    messy_data = datasets["messy_whitespace"]
+    messy = messy_data["deals"]
     names = [deal["company"] for deal in messy]
     assert any(name.startswith(" ") and name.endswith(" ") for name in names)
     assert any("\t" in name for name in names)
     assert any("\n" in name for name in names)
-    messy_expected = SCREENS["pipeline"]["expect"](messy)
+    messy_expected = SCREENS["pipeline"]["expect"](messy_data, suite="v2")
     assert all(norm(messy_expected["items"][deal["id"]]["text"][0]) == norm(deal["company"]) for deal in messy)
-    assert truth_problems(_expected_view(messy), messy_expected) == {}
+    assert truth_problems(_expected_view(messy_data, suite="v2"), messy_expected) == {}
 
 
 def test_v2_unbroken_strings_and_huge_list_are_deterministic():
     first = SCREENS["pipeline"]["datasets"](suite="v2")
     second = SCREENS["pipeline"]["datasets"](suite="v2")
-    unbroken = first["unbroken_strings"]
+    unbroken = first["unbroken_strings"]["deals"]
     assert len(unbroken) == 8
     assert all(max(len(word) for word in deal["company"].split()) >= 25 for deal in unbroken)
-    assert len(first["huge_list"]) == 5000
+    assert len(first["huge_list"]["deals"]) == 5000
     assert first["huge_list"] == second["huge_list"]
-    assert all(1000 <= deal["amount"] <= 2_000_000 for deal in first["huge_list"])
+    assert all(1000 <= deal["amount"] <= 2_000_000 for deal in first["huge_list"]["deals"])
 
 
 def test_zoom_200_uses_640_css_pixels_at_dpr_2(browser):

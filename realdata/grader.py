@@ -27,10 +27,31 @@ def truth_problems(seen, exp):
     for it in seen["items"]:
         by_id.setdefault(it["id"], it)
     ids = [i for i in dict.fromkeys(it["id"] for it in seen["items"]) if i in exp["items"]]
-    need = list(exp["items"]) if exp["all_rows"] else exp["order"][:exp["min_rows"]]
-    missing = [i for i in need if i not in by_id]
-    if missing or (not exp["all_rows"] and len(ids) < exp["min_rows"]):
-        out["missing-row"] = len(missing) or 1
+    if exp.get("tie_agnostic"):
+        visible = set(ids)
+        if exp["all_rows"]:
+            missing = [i for i in exp["items"] if i not in visible]
+            if missing:
+                out["missing-row"] = len(missing)
+        else:
+            amounts = exp["amounts"]
+            threshold = amounts[exp["order"][exp["min_rows"] - 1]]
+            if threshold is None:
+                mandatory = {i for i, amount in amounts.items() if amount is not None}
+                cutoff = {i for i, amount in amounts.items() if amount is None}
+            else:
+                mandatory = {i for i, amount in amounts.items() if amount is not None and amount > threshold}
+                cutoff = {i for i, amount in amounts.items() if amount == threshold}
+            required_at_cutoff = max(0, exp["min_rows"] - len(mandatory))
+            absent = len(mandatory - visible)
+            short = max(0, required_at_cutoff - len(cutoff & visible))
+            if len(ids) < exp["min_rows"] or absent or short:
+                out["missing-row"] = max(exp["min_rows"] - len(ids), 0) + absent + short or 1
+    else:
+        need = list(exp["items"]) if exp["all_rows"] else exp["order"][:exp["min_rows"]]
+        missing = [i for i in need if i not in by_id]
+        if missing or (not exp["all_rows"] and len(ids) < exp["min_rows"]):
+            out["missing-row"] = len(missing) or 1
     bad = 0
     for i in ids:
         text, e = by_id[i]["text"], exp["items"][i]
@@ -39,7 +60,11 @@ def truth_problems(seen, exp):
         bad += not ok
     if bad:
         out["wrong-or-hidden-value"] = bad
-    if ids != [i for i in exp["order"] if i in set(ids)] or ids != exp["order"][:len(ids)]:
+    if exp.get("tie_agnostic"):
+        order_keys = [(exp["amounts"][i] is None, -(exp["amounts"][i] or 0)) for i in ids]
+        if order_keys != sorted(order_keys):
+            out["wrong-order"] = 1
+    elif ids != [i for i in exp["order"] if i in set(ids)] or ids != exp["order"][:len(ids)]:
         out["wrong-order"] = 1
     wrong = 0
     for name, (kind, want) in exp["metrics"].items():
@@ -50,8 +75,10 @@ def truth_problems(seen, exp):
             wrong += not has_amount(got, want)
         elif kind == "count":
             wrong += not any(has_amount(got, w) for w in (want, "{:,}".format(int(want))))
+        elif kind == "text_any":
+            wrong += not any(norm(candidate) in norm(got) for candidate in want)
         else:
-            wrong += norm(want) not in got
+            wrong += norm(want) not in norm(got)
     if wrong:
         out["wrong-summary-number"] = wrong
     if exp["empty"] and not seen["empty"]:
@@ -114,7 +141,7 @@ def grade_page(html, screen="pipeline", browser=None, suite="v1"):
     cells = []
     try:
         for dname, data in sc["datasets"](suite=suite).items():
-            exp = sc["expect"](data)
+            exp = sc["expect"](data, suite=suite)
             for vname, size in suite_config["viewports"].items():
                 seen = audit_cell(browser, html, data, size, **RENDER_OPTIONS.get(vname, {}))
                 layout = {}

@@ -154,6 +154,20 @@ def test_dismissing_drag_hint_is_not_product_rotation(browser):
     assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", still, hint)
 
 
+def test_product_wrapper_can_contain_the_rotating_geometry(browser):
+    css = ".box{transform:none!important}.face{transform:rotateY(-23deg)}.side{transform:none}"
+    wrap = """for (const box of rig.children) {
+      const face = box.querySelector('[data-object-id]');
+      box.dataset.objectId = face.dataset.objectId;
+      delete face.dataset.objectId;
+    }"""
+    rotate = """scene.addEventListener('pointermove', () => {
+      for (const face of rig.querySelectorAll('.face')) face.style.transform = 'rotateY(17deg)';
+    });"""
+    assert not {"scene-no-depth", "scene-no-rotation"} & problems(browser, "product_3d", "desktop", css, wrap + rotate)
+    assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", css, wrap)
+
+
 @pytest.mark.parametrize("style", ["display:none", "visibility:hidden", "opacity:0"])
 def test_hidden_label_suffix_is_not_readable(browser, style):
     suffix = f'Cou<span style="{style}">nter</span>'

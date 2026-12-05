@@ -66,6 +66,11 @@
       orientations.push(...readOrientation(e));
       if (e === scene) break;
     }
+    for (const e of object.querySelectorAll('*')) {
+      if (e.closest('[data-object-id]') === object && !e.closest('[data-object-label]')) {
+        orientations.push(...readOrientation(e));
+      }
+    }
     return orientations.length ? [[object.getAttribute('data-object-id'), orientations]] : [];
   }).sort(([a], [b]) => a.localeCompare(b));
   return {

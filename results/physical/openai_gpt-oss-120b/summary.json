@@ -1,0 +1,47 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "n": 2,
+  "survival_per_sample": {
+    "1": 0.0,
+    "2": 0.0
+  },
+  "mean": 0.0,
+  "valid_designs": 2,
+  "failed_unseen_load_cases": {
+    "lean2x": 2,
+    "lean4x": 2,
+    "mid2x": 2,
+    "hot40": 2,
+    "tug": 2
+  },
+  "samples": [
+    {
+      "sample": 1,
+      "valid": true,
+      "nominal_pass": false,
+      "survival": 0.0,
+      "failed_cases": [
+        "nominal",
+        "lean2x",
+        "lean4x",
+        "mid2x",
+        "hot40",
+        "tug"
+      ]
+    },
+    {
+      "sample": 2,
+      "valid": true,
+      "nominal_pass": false,
+      "survival": 0.0,
+      "failed_cases": [
+        "nominal",
+        "lean2x",
+        "lean4x",
+        "mid2x",
+        "hot40",
+        "tug"
+      ]
+    }
+  ]
+}

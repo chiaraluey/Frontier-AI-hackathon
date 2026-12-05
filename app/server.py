@@ -143,7 +143,7 @@ def physical_data():
         return "wall root" if x < depth / 3 else "tip" if x > 2 * depth / 3 else "mid-span"
 
     def sample(r, folder, script=None):
-        cases = [{k: c.get(k) for k in ("id", "pass", "min_sf", "critical_x_mm", "sf_ok", "deflection_ok", "geometry_ok")}
+        cases = [{k: c.get(k) for k in ("id", "pass", "min_sf", "critical_x_mm", "sf_ok", "deflection_ok", "geometry_ok", "tip_deflection_mm", "deflection_limit_mm")}
                  for c in r.get("cases") or [] if c.get("method") != "not run"] if r.get("valid") else []
         rejected = bool(r.get("valid")) and not cases
         for c in cases:

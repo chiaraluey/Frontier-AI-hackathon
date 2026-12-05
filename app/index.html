@@ -203,6 +203,8 @@ a,button,.btn,.btnl,.chip,.seg button,.nav nav a,tr td{transition:color .18s eas
 <section class="s" id="res"><h2>Results</h2>
 <p id="res-text"></p>
 <div style="overflow-x:auto"><table class="tbl" id="caserates"><thead></thead><tbody></tbody></table></div>
+<h3 id="allevals">All physics evals</h3><p class="note" id="allevals-note"></p>
+<div style="overflow-x:auto"><table class="tbl" id="evals"><thead></thead><tbody></tbody></table></div>
 </section>
 </div>
 <div class="wide"><section class="s" style="padding-top:40px"><div class="col" style="padding:0;margin:0;max-width:700px"><h2>Example: same brief, two brackets</h2>
@@ -268,6 +270,14 @@ function render(d) {
   $('st-models').textContent = ms.length + ' models, ' + smp.length + ' designs: ' + ms.map(m => (m.model || '').split('/').pop()).join(', ') + '.';
   $('st-cc').textContent = d.crosscheck ? d.crosscheck.designs + ' hand-built' : 'hand-built';
   $('st-find').textContent = smp.filter(x => !x.valid).length + ' of ' + smp.length + ' AI designs never reached the physics tests (broken code or a bracket that misses the shelf). Of those tested, survival on unseen loads tops out at ' + Math.round(100 * Math.max(0, ...smp.filter(x => x.valid).map(x => x.survival || 0))) + '%.' + (d.crosscheck ? ' The textbook beam formula wrongly passes ' + d.crosscheck.beam_pass_fea_fail + ' of ' + d.crosscheck.verdicts + ' cases.' : '');
+  {
+    const tested = ms.flatMap(m => (m.samples || []).filter(x => x.valid && (x.cases || []).length).map(x => ({m, x})));
+    const ids = tested.length ? tested[0].x.cases.map(c => c.id) : [];
+    const lab = id => ((C && C.cases || d.cases || []).find(c => c.id === id) || {}).label || id;
+    $('allevals-note').textContent = tested.length ? `${tested.length} designs × ${ids.length} load tests = ${tested.length * ids.length} evals. Each cell: safety factor (need ≥ 2) and tip sag (limit shown). Red = fail.` : 'No design has reached the physics tests yet.';
+    $('evals').tHead.innerHTML = tested.length ? '<tr><th>Model · design</th>' + ids.map(i => `<th>${esc(lab(i))}</th>`).join('') + '<th>Survival (unseen)</th></tr>' : '';
+    $('evals').tBodies[0].innerHTML = tested.map(({m, x}) => '<tr><td>' + esc((m.model || '').split('/').pop()) + ' · ' + x.sample + '</td>' + ids.map(i => { const c = x.cases.find(k => k.id === i) || {}; return `<td class="${c.pass ? 'pass' : 'fail'}" title="${c.pass ? 'pass' : (c.sf_ok === false ? 'too weak' : c.deflection_ok === false ? 'bends too far' : 'fail')}">${c.pass ? 'Pass' : 'Fail'}<br><small>SF ${sf(c.min_sf)}${c.tip_deflection_mm != null ? ' · ' + (+c.tip_deflection_mm).toFixed(2) + ' mm' : ''}</small></td>`; }).join('') + `<td><b>${pct(x.survival)}</b></td></tr>`).join('');
+  }
   $('stats').innerHTML = [[ms.length, 'AI models tested'], [smp.length, 'designs generated'], [ncase, 'physics evals run'], [smp.filter(x => !x.valid).length, 'designs invalid or rejected']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
   longform(d, ms);
   const ro = R.robust, fr = R.fragile, img = n => d.images.includes(n);

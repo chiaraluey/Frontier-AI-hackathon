@@ -63,6 +63,43 @@ def test_static_export_removes_stale_api_assets(tmp_path):
     assert not stale.exists()
 
 
+def test_static_export_excludes_pasted_designs(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    results = tmp_path / "results"
+    shutil.copytree(fixture, results)
+    pasted_id = "pipeline_pasted_fixture"
+    pasted = results / pasted_id
+    pasted.mkdir()
+    source = next(fixture.glob("*/round_0.json")).parent
+    shutil.copy(source / "round_0.json", pasted / "round_0.json")
+    shutil.copy(source / "round_0.html", pasted / "round_0.html")
+    output = tmp_path / "site"
+
+    export_static(results, output)
+
+    designs = json.loads((output / "api" / "meta.json").read_text())["designs"]
+    assert pasted_id not in {design["id"] for design in designs}
+    assert not (output / "api" / "result" / pasted_id).exists()
+    assert not (output / "api" / "page" / pasted_id).exists()
+
+
+def test_static_export_writes_sandbox_header(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+
+    assert json.loads((output / "vercel.json").read_text()) == {
+        "headers": [{
+            "source": "/api/page/(.*)",
+            "headers": [{
+                "key": "Content-Security-Policy",
+                "value": "sandbox allow-scripts",
+            }],
+        }],
+    }
+
+
 def _write_summary(root, directory, model, condition, rounds, complete=None):
     path = root / directory
     path.mkdir(parents=True)

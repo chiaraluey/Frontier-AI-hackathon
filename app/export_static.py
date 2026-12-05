@@ -46,6 +46,7 @@ def export_static(results_dir=None, output_dir=None):
         (output / "index.html").write_text(index)
 
         metadata = server.metadata()
+        metadata["designs"] = [design for design in metadata["designs"] if design["kind"] != "pasted"]
         _write_json(asset_path(output, "meta", [], "json"), metadata)
         _write_json(asset_path(output, "leaderboard", [], "json"), server.leaderboard(server.RESULTS))
         for design in metadata["designs"]:
@@ -63,6 +64,15 @@ def export_static(results_dir=None, output_dir=None):
                     path = asset_path(output, "page", [design_id, round_number, dataset], "html")
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text(page)
+        (output / "vercel.json").write_text(json.dumps({
+            "headers": [{
+                "source": "/api/page/(.*)",
+                "headers": [{
+                    "key": "Content-Security-Policy",
+                    "value": "sandbox allow-scripts",
+                }],
+            }],
+        }))
     finally:
         server.RESULTS = original_results
     return output

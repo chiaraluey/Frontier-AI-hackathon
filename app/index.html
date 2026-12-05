@@ -88,7 +88,7 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 @media (max-width:860px){.wrap{margin:0;border:0}.nav{padding:12px 16px}.nav nav a:not([href="#results"]):not([href="viewer.html"]):not([href="validity.html"]){display:none}.frame{border-radius:0;border-left:0;border-right:0}.tbl,.chart,.lbwrap{overflow-x:auto;max-width:100%}.panel>div{overflow-x:auto}.panel table{min-width:640px}.col table{display:block;overflow-x:auto}.col{padding:0 16px}.pair,.verdict,.cards,.steps{grid-template-columns:1fr}.shot+.shot,.verdict>div+div,.cards>div+div,.steps>div+div{border-left:0;border-top:1px solid var(--rule)}h1{font-size:44px}.nav nav{gap:14px}footer{padding:24px}}
 </style></head><body>
 <div class="nav"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</a>
-<nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="viewer.html">Viewer</a><a href="validity.html">Validity</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
+<nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="viewer.html">Viewer</a><a href="validity.html">Validity</a><a href="#suite-v2">Suite v2</a><a href="#valkyrie">Valkyrie</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
 <div class="frame">
 <div class="crumbs"><span>&lt;&gt; Design × Revenue</span><span>Margin v0.1</span></div>
 <div class="wrap">
@@ -117,8 +117,9 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 </div>
 
 <div class="panel">
-  <div class="phead"><div><span class="t">Open-weight models on Modal</span><span class="s">Best of 8 tries, picked by the checker</span></div><span class="mono">H100 · vLLM</span></div>
+  <div class="phead"><div><span class="t">Open-model leaderboard</span><span class="s">Best of 8 tries, picked by the checker</span></div><span class="mono" id="noss">H100 · vLLM</span></div>
   <div style="overflow-x:auto"><table id="oss"><thead><tr><th>Model</th><th>Valid pages</th><th>One try</th><th>Mean of 8</th><th>Checker's pick</th><th>Best of 8</th><th>Pick vs one try</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" id="oss-note" style="padding:10px 16px;margin:0"></p>
 </div>
 
 <div class="col">
@@ -126,6 +127,17 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <p>Design generators are judged on screenshots of the page they were asked to make, filled with the tidy sample data the brief came with. Real clients don't have tidy data. Their CRM export has 90-character legal entity names, Chinese and Arabic names, a $12-billion deal next to a missing amount, an empty pipeline on day one and 1,400 deals by year two.</p>
 <p>A dashboard that looks finished on the sample can quietly drop its Amount column, sort deals wrong or print a total that doesn't match the data. These failures cost revenue, and screenshot or preference evals can't see them, because those evals never show the page anything other than the sample.</p>
 <p>Margin measures that gap. A model plays the designer at a fictional studio, Tally &amp; Rule. It designs a client's sales-pipeline dashboard from an 8-deal sample. Margin then loads the client's real data into the exact same page and renders it on a laptop, a tablet and a phone. A deterministic browser checker measures what broke and whether every number on screen is still true. The model then gets client tickets and edits its own page, round after round.</p>
+</section>
+
+<section class="s" id="arena"><h2>Design Arena vs Margin</h2>
+<p><a href="https://www.designarena.ai/leaderboard">Design Arena</a> ranks models by human pairwise votes (Elo) on how a design looks with the prompt's own content. Margin asks a different question: does the design still work when the real data arrives?</p>
+<table class="tbl"><thead><tr><th></th><th>Design Arena</th><th>Margin</th></tr></thead><tbody>
+<tr><td><b>Judge</b></td><td>Human votes</td><td>Deterministic browser checker: reproducible, zero voters</td></tr>
+<tr><td><b>Data</b></td><td>The prompt's own content</td><td>Injected real customer data the model never saw</td></tr>
+<tr><td><b>Measures</b></td><td>Looks</td><td>Survival: geometry, WCAG, truth of the numbers</td></tr>
+<tr><td><b>Over time</b></td><td>One shot</td><td>Recursive edits, scored on held-out situations</td></tr>
+<tr><td><b>Use</b></td><td>A ranking</td><td>A ranking and a reward signal for best-of-N and training</td></tr>
+</tbody></table>
 </section>
 
 <section class="s"><h2>Results</h2>
@@ -141,6 +153,7 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
   <div class="shot"><div class="tag"><span style="color:var(--red)">● Real customer names</span><span>768 px</span></div><img src="assets/example_long_names.png" alt="The same dashboard with real long company names: Amount and Close date pushed off the right edge"><div class="callout"><span>Amount + Close date clipped here</span></div></div>
 </div>
 <div class="verdict"><div><b>Expected</b>Every deal's amount and close date readable</div><div><b>Measured</b>Amount, Close date and $90,000 clipped outside the table (<span class="formula">text-cut-off</span>)</div><div class="f"><b>Verdict</b>No deal value visible on real data. Fail.</div></div>
+<div class="verdict" style="grid-template-columns:1fr;border-top:1px solid var(--rule);margin-top:14px"><div class="f"><b>Pretty but wrong</b>On the sample, GPT-5.2's dashboard looks finished. On real data, the same page loses its Amount column. A judge who only sees the sample can't catch this; Margin's checker can.</div></div>
 <p class="note" style="margin-top:10px">Browse every design, data situation, screen and edit round in the <a href="viewer.html">viewer</a>.</p>
 </section>
 </div>
@@ -152,6 +165,41 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <p class="note">Held-out survival: share of the 12 held-out views (4 situations × 3 screens) with no measured problem; the load-sensitive too-slow rule is excluded. This is selection (best-of-N), the first step of rejection-sampling fine-tuning; no weights were updated.</p>
 </section>
 
+<section class="s" id="suite-v2"><h2>Test suite v2</h2>
+<p>Suite v2 keeps the 8 v1 situations and 3 screens and adds 5 held-out situations, 3 render conditions and 2 accessibility rules. That is 13 real-data situations × 6 render conditions = 78 views; held-out survival covers the 9 held-out situations (54 views). The model never sees any of the new situations.</p>
+<h3>New held-out situations</h3>
+<table class="tbl"><thead><tr><th>Situation</th><th>What changes</th></tr></thead><tbody>
+<tr><td>Unbroken strings</td><td>8 real GLEIF names that contain a word of 25+ characters with no break point</td></tr>
+<tr><td>Emoji names</td><td>6 names with emoji, joined emoji and flags, e.g. “Zoë's 👩‍💻 Labs GmbH”</td></tr>
+<tr><td>Duplicates and ties</td><td>Two deals with the same name; three tied at $50,000 and two at $40,000</td></tr>
+<tr><td>Huge list</td><td>5,000 deals</td></tr>
+<tr><td>Messy whitespace</td><td>Leading, trailing and doubled spaces, a tab and a newline inside names</td></tr>
+</tbody></table>
+<h3>New render conditions</h3>
+<table class="tbl"><thead><tr><th>Condition</th><th>How it renders</th></tr></thead><tbody>
+<tr><td>Small phone</td><td><span class="formula">320 × 568</span> CSS px, mobile</td></tr>
+<tr><td>Zoom 200%</td><td><span class="formula">640 × 400</span> CSS px at device pixel ratio 2: a 1280 × 800 laptop at 200% zoom</td></tr>
+<tr><td>Text spacing</td><td><span class="formula">768 × 1024</span> with WCAG 1.4.12 overrides: line-height 1.5, letter-spacing 0.12em, word-spacing 0.16em, paragraph spacing 2em</td></tr>
+</tbody></table>
+<h3>New rules (v2 only)</h3>
+<table class="tbl"><thead><tr><th>Rule</th><th>Fails when</th></tr></thead><tbody>
+<tr><td>Tap target too small<br><span class="note">WCAG 2.5.8</span></td><td>viewport <span class="formula">W &lt; 1024</span> and a visible button, link (not inline in text), input, select or <span class="formula">[role=button]</span> has <span class="formula">w &lt; 24px ∨ h &lt; 24px</span></td></tr>
+<tr><td>Missing accessible name<br><span class="note">WCAG 4.1.2</span></td><td>a visible button, <span class="formula">[role=button]</span>, input or select has no aria-label, title, aria-labelledby text, placeholder, text content or label</td></tr>
+</tbody></table>
+<h3>v2 survival per model</h3>
+<div style="overflow-x:auto"><table class="tbl" id="v2"><thead><tr><th>Model</th><th>Feedback</th><th>Runs</th><th>v1 survival</th><th>v2 first design</th><th>v2 after feedback</th><th>v2 held-out</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="v2-note"></p>
+</section>
+
+<section class="s" id="valkyrie"><h2>Run it on Valkyrie</h2>
+<p>Margin is published as a Valkyrie (Vals AI) dataset, <span class="formula">margin/pipeline</span>: 13 tasks, one per hidden data situation. The reward is the share of clean views. The agent <span class="formula">margin-designer</span> plays the designer.</p>
+<pre>valk run start --agent margin-designer --dataset margin/pipeline \
+  --provider modal --model MODEL \
+  -k base_url URL -s OPENAI_API_KEY SECRET</pre>
+<div style="overflow-x:auto"><table class="tbl" id="valk"><thead><tr><th>Rank</th><th>Model</th><th>Score</th><th>Cost / Test</th><th>Tokens / Test</th><th>Duration / Test</th></tr></thead><tbody></tbody></table></div>
+<div class="tbl chart" id="valk-chart" hidden><svg id="valk-svg" role="img" aria-label="Valkyrie score versus cost per test"></svg></div>
+</section>
+
 <section class="s"><h2>Does the grader work?</h2>
 <p>A benchmark is only as good as its grader. Every number below is computed from the repo's own test runs and saved artifacts.</p>
 </div>
@@ -159,6 +207,8 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <div class="col"><p class="note">Full report with every planted defect, hand label and re-graded cell: <a href="validity.html">validity report</a>.</p></section>
 
 <section class="s" id="method"><h2>Methodology</h2>
+<h3>Where Margin sits</h3>
+<p>Contra's <a href="https://contralabs.com/research/human-creativity-benchmark">Human Creativity Benchmark</a> separates <em>convergence</em>, checkable best practices experts agree on (usability, legibility, layout, correctness), from <em>divergence</em>, which is taste. Margin measures the convergent axis, deterministically and on realistic data. It does not score taste.</p>
 <h3>Pipeline</h3></div>
 <div class="wide"><div class="steps">
   <div><b>01</b>Brief + 8-deal sample data</div><div><b>02</b>Model writes one HTML page</div><div><b>03</b>Real data injected into <span class="formula">window.__DATA__</span></div><div><b>04</b>Rendered at 1280, 768 and 375 px in Chromium</div><div><b>05</b>Geometry + truth checks</div><div><b>06</b>Client tickets → model edits → re-grade</div></div></div>
@@ -277,6 +327,46 @@ function bestofn(list) {
     <div class="strip">${(r.heldout_by_sample || []).map((v, i) => `<span class="${i + 1 === r.checker_pick ? 'pk' : ''}"><i style="height:${v * 100}%"></i><em>${pct(v)}</em></span>`).join('')}</div>`).join('') || '<p class="note">Runs in progress.</p>';
 }
 
+function oss(list) {
+  $('noss').textContent = `Models (${list.length})`;
+  const ns = [...new Set(list.map(r => r.n))];
+  $('oss-note').textContent = list.length ? `Pilot: each model is one run of n=${ns.join('/')} samples. Held-out survival over 12 held-out views.` : '';
+}
+
+function v2(d) {
+  const tb = $('v2').tBodies[0];
+  if (!d || !d.models || !d.models.length) {
+    tb.innerHTML = '<tr><td colspan="7" class="note">Regrade running. This table fills in when results/v2/summary.json exists.</td></tr>';
+  } else {
+    tb.innerHTML = d.models.slice().sort((a, b) => (b.v2_final_survival ?? -1) - (a.v2_final_survival ?? -1)).map(r => `<tr><td><span class="lab">${esc(lab(r.model))}</span><b>${esc(name(r.model))}</b></td><td>${esc(COND[r.condition] || r.condition)}</td><td class="num">${r.n_runs}</td><td class="num">${pct(r.v1_final_survival)}</td><td class="num">${pct(r.v2_first_survival)}</td><td><span class="score">${pct(r.v2_final_survival)}</span></td><td class="num">${pct(r.v2_final_heldout)}</td></tr>`).join('');
+  }
+  $('v2-note').textContent = d && !d.complete ? `Regrade in progress: ${d.count} saved designs graded so far.` : d ? `Survival over 78 views; held-out over 54. ${d.count} saved designs re-graded.` : '';
+  if (!S && (!d || !d.complete)) setTimeout(() => get('/v2.json').then(v2).catch(() => {}), 60000);
+}
+
+function valkyrie(list) {
+  const has = v => typeof v === 'number' && isFinite(v);
+  const fmt = (v, f) => has(v) ? f(v) : '—';
+  const rows = list.slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+  $('valk').tBodies[0].innerHTML = rows.length ? rows.map((r, i) => `<tr><td class="rk">${i + 1}</td><td><span class="lab">${esc([r.model.includes('/') ? lab(r.model) : '', r.run_id ? 'RUN ' + String(r.run_id).slice(0, 8) : ''].filter(Boolean).join(' · ').toUpperCase())}</span><b>${esc(name(r.model))}</b></td><td><span class="score">${pct(r.score)}</span><span class="pm">${has(r.tasks_finished) && has(r.tasks_total) ? `${r.tasks_finished}/${r.tasks_total} tasks` : ''}</span></td>
+    <td class="num">${fmt(r.cost_per_test_usd, v => '$' + (v < 1 ? v.toFixed(3) : v.toFixed(2)))}</td><td class="num">${fmt(r.tokens_per_test, v => Math.round(v).toLocaleString('en-US'))}</td><td class="num">${fmt(r.duration_per_test_s, v => v.toFixed(1) + ' s')}</td></tr>`).join('')
+    : '<tr><td colspan="6" class="note">No runs recorded yet.</td></tr>';
+  const pts = rows.filter(r => has(r.cost_per_test_usd) && r.cost_per_test_usd > 0 && has(r.score));
+  if (pts.length < 2) return;
+  const W = 700, H = 300, L = 52, R = 20, T = 16, B = 44, lc = pts.map(r => Math.log10(r.cost_per_test_usd));
+  let lo = Math.floor(Math.min(...lc)), hi = Math.ceil(Math.max(...lc)); if (hi === lo) hi = lo + 1;
+  const x = c => L + (Math.log10(c) - lo) / (hi - lo) * (W - L - R), y = v => H - B - v * (H - T - B);
+  const mono = 'font-family="IBM Plex Mono,monospace" font-size="12" fill="#6b6e75"';
+  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  for (let t = 0; t <= 1.0001; t += .25) g += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#e3e0d6" stroke-dasharray="${t ? '3 3' : ''}"/><text x="${L - 10}" y="${y(t) + 4}" text-anchor="end" ${mono}>${t * 100}%</text>`;
+  for (let e = lo; e <= hi; e++) { const c = 10 ** e; g += `<line x1="${x(c)}" x2="${x(c)}" y1="${T}" y2="${H - B}" stroke="#e3e0d6" stroke-dasharray="${e > lo ? '3 3' : ''}"/><text x="${x(c)}" y="${H - B + 20}" text-anchor="middle" ${mono}>$${c >= 1 ? c : c.toFixed(-e)}</text>`; }
+  g += `<text x="${W - R}" y="${H - 4}" text-anchor="end" ${mono}>COST / TEST (LOG) →</text>`;
+  pts.forEach(r => { const cx = x(r.cost_per_test_usd), cy = y(r.score), right = cx > W - 220;
+    g += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="#17191e"/><text x="${cx + (right ? -12 : 12)}" y="${cy + 4}" text-anchor="${right ? 'end' : 'start'}" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#17191e">${esc(name(r.model))} · ${pct(r.score)}</text>`; });
+  $('valk-svg').outerHTML = g + '</svg>';
+  $('valk-chart').hidden = false;
+}
+
 function validity(v) {
   const P = v.planted.rows, caught = P.filter(r => r.broken_page_flags.includes(r.rule)).length;
   const fa = P.reduce((n, r) => n + (r.clean_desktop_flags.length > 0) + (r.clean_phone_flags.length > 0), 0);
@@ -290,10 +380,13 @@ function validity(v) {
     + card(`${same}/${cells.length}`, 'Identical on re-grade', `${v.retest.length} saved model designs graded twice, one browser at a time.`);
 }
 
-Promise.allSettled([get(S ? '/api/leaderboard.json' : '/api/leaderboard'), get('/bestofn.json'), get('/validity.json')]).then(([lb, bn, va]) => {
+Promise.allSettled([get(S ? '/api/leaderboard.json' : '/api/leaderboard'), get('/bestofn.json'), get('/validity.json'), get('/v2.json'), get('/valkyrie.json')]).then(([lb, bn, va, vt, vk]) => {
   const rows = lb.status === 'fulfilled' ? lb.value.filter(r => r.first_design_survival && r.final_survival).sort((a, b) => b.final_survival.mean - a.final_survival.mean) : [];
   dumbbell(rows); leaderboard(rows); words(rows);
-  bestofn(bn.status === 'fulfilled' ? bn.value : []);
+  const bl = (bn.status === 'fulfilled' ? bn.value : []).slice().sort((a, b) => b.checker_pick_heldout - a.checker_pick_heldout);
+  bestofn(bl); oss(bl);
+  v2(vt.status === 'fulfilled' ? vt.value : null);
+  valkyrie(vk.status === 'fulfilled' ? vk.value : []);
   if (va.status === 'fulfilled') validity(va.value); else $('cards').innerHTML = '<div><p>Validity data unavailable.</p></div>';
 });
 </script>

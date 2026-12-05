@@ -1,9 +1,9 @@
-import runpy, os
+import json, os, runpy, urllib.request
 import numpy as np
 import pytest
 from physical import fem
 from physical.checker import evaluate, section_props, cut, BRIEF, CASES
-from bracket_eval import grade_script, run_sandboxed
+from bracket_eval import ask, grade_script, run_sandboxed, sample_output_dir
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -173,8 +173,39 @@ def test_runner_sandbox(tmp_path):
     r = grade_script(src, str(tmp_path), "robust-test")
     assert r["survival"] == 1.0
     assert (tmp_path / "part.stl").exists() and (tmp_path / "part.png").exists()
-    bad = grade_script("raise SystemExit(3)", str(tmp_path / "bad"), "bad")
+    bad = grade_script("raise SystemExit(3)", str(tmp_path / "bad"), "bad", sample=3, temperature=1.0)
     assert not bad["valid"]
+    assert bad["sample"] == 3 and bad["temperature"] == 1.0
+
+
+def test_ask_forwards_temperature(monkeypatch):
+    captured = {}
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b'{"choices":[{"message":{"content":"script"}}]}'
+
+    class Opener:
+        def open(self, request, timeout):
+            captured["body"] = json.loads(request.data)
+            return Response()
+
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *handlers: Opener())
+    assert ask("model", "https://example.test/v1", "key", temperature=1.0) == "script"
+    assert captured["body"]["temperature"] == 1.0
+
+
+def test_sample_output_dirs_are_independent():
+    first = sample_output_dir("Qwen/Qwen3-Coder-30B-A3B-Instruct", 1)
+    second = sample_output_dir("Qwen/Qwen3-Coder-30B-A3B-Instruct", 2)
+    assert first != second
+    assert first.endswith("Qwen_Qwen3-Coder-30B-A3B-Instruct/sample_1")
 
 
 def test_runner_timeout():

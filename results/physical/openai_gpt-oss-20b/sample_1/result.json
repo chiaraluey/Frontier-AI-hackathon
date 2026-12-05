@@ -1,0 +1,178 @@
+{
+ "valid": true,
+ "errors": [],
+ "cases": [
+  {
+   "id": "nominal",
+   "label": "Nominal: 5 kg at tip",
+   "seen": true,
+   "method": "fem",
+   "min_sf": 16.31,
+   "peak_vm_mpa": 3.066,
+   "beam_sf": 15.33,
+   "beam_deflection_mm": 0.83,
+   "critical_x_mm": 0.5,
+   "tip_deflection_mm": 0.841,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": true,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": true
+  },
+  {
+   "id": "lean2x",
+   "label": "2x load at tip (someone leans)",
+   "seen": false,
+   "method": "fem",
+   "min_sf": 8.15,
+   "peak_vm_mpa": 6.133,
+   "beam_sf": 7.66,
+   "beam_deflection_mm": 1.661,
+   "critical_x_mm": 0.5,
+   "tip_deflection_mm": 1.682,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": true,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": true
+  },
+  {
+   "id": "lean4x",
+   "label": "4x load at tip (heavy lean)",
+   "seen": false,
+   "method": "fem",
+   "min_sf": 4.08,
+   "peak_vm_mpa": 12.266,
+   "beam_sf": 3.83,
+   "beam_deflection_mm": 3.322,
+   "critical_x_mm": 0.5,
+   "tip_deflection_mm": 3.365,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": false,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": false
+  },
+  {
+   "id": "mid2x",
+   "label": "2x load at mid-shelf",
+   "seen": false,
+   "method": "fem",
+   "min_sf": 16.38,
+   "peak_vm_mpa": 3.053,
+   "beam_sf": 15.37,
+   "beam_deflection_mm": 0.519,
+   "critical_x_mm": 0.5,
+   "tip_deflection_mm": 0.53,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": true,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": true
+  },
+  {
+   "id": "hot40",
+   "label": "Nominal load at 40 C ambient",
+   "seen": false,
+   "method": "fem",
+   "min_sf": 9.78,
+   "peak_vm_mpa": 3.066,
+   "beam_sf": 9.2,
+   "beam_deflection_mm": 1.384,
+   "critical_x_mm": 0.5,
+   "tip_deflection_mm": 1.402,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": true,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": true
+  },
+  {
+   "id": "tug",
+   "label": "Sideways tug: 0.5x load across the tip",
+   "seen": false,
+   "method": "beam",
+   "min_sf": 10.22,
+   "peak_vm_mpa": null,
+   "beam_sf": 10.22,
+   "beam_deflection_mm": 0.934,
+   "critical_x_mm": 0.5,
+   "tip_deflection_mm": 0.934,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": true,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": true
+  }
+ ],
+ "bbox_mm": [
+  200.0,
+  20.0,
+  30.0
+ ],
+ "volume_mm3": 120000.0,
+ "mass_g": 148.8,
+ "cost_usd": 3.72,
+ "print_time_h": 4.17,
+ "fits_build": true,
+ "min_feature_mm": 20.0,
+ "thin_ok": true,
+ "reaches_tip": true,
+ "mount_ok": true,
+ "gap_at": [],
+ "root_section": {
+  "A": 600.0,
+  "zbar": -15.0,
+  "I": 45000.0,
+  "c": 15.0,
+  "Iz": 20000.0,
+  "cz": 10.0,
+  "prongs": 1
+ },
+ "fem": {
+  "tip": {
+   "peak_vm_per_N": 0.062516,
+   "tip_deflection_per_N": 0.01715066,
+   "elements": 5320
+  },
+  "mid": {
+   "peak_vm_per_N": 0.031121,
+   "tip_deflection_per_N": 0.00539904,
+   "elements": 5320
+  }
+ },
+ "nominal_pass": true,
+ "survival": 0.8,
+ "profile": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   -30.0
+  ],
+  [
+   200.0,
+   -30.0
+  ],
+  [
+   200.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0
+  ]
+ ],
+ "width": 20.0,
+ "model": "openai/gpt-oss-20b",
+ "sample": 1,
+ "temperature": 1.0
+}

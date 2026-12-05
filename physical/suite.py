@@ -85,8 +85,20 @@ def retaining_lip(profile, saddle_x=60, height=2):
     edges = [x for z in (0, height) for interval in cut(profile, 1, z) for x in interval]
     breaks = sorted({saddle_x, *(x for x in edges if x > saddle_x),
                      *(x for x, _ in profile if x > saddle_x)})
-    return any(lo <= 0 and hi >= height for a, b in zip(breaks, breaks[1:])
-               for lo, hi in cut(profile, 0, (a + b) / 2))
+    vertical = {}
+    for (x, z), (next_x, next_z) in zip(profile, profile[1:] + profile[:1]):
+        if x == next_x and x > saddle_x:
+            vertical.setdefault(x, []).append((min(z, next_z), max(z, next_z)))
+    samples = breaks[1:] + [(a + b) / 2 for a, b in zip(breaks, breaks[1:])]
+    for x in samples:
+        top = 0
+        for lo, hi in sorted(cut(profile, 0, x) + vertical.get(x, [])):
+            if lo > top:
+                break
+            top = max(top, hi)
+            if top >= height:
+                return True
+    return False
 
 
 def hook(profile, width, case):

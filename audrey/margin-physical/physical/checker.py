@@ -1,0 +1,207 @@
+"""Margin Physical: deterministic checker for a 3D-printed PLA wall shelf bracket.
+
+A design is an extruded side profile: a simple polygon PROFILE of (x, z) points in mm
+(x = distance out from the wall face, z = up, shelf sits on top) extruded WIDTH mm along y.
+The part is printed lying flat (profile on the bed), so layers stack along y.
+
+Every number below is used verbatim by the checks; see README.md.
+"""
+import math
+
+PLA_DENSITY = 1.24e-3      # g/mm^3  (1.24 g/cm^3)
+PLA_YIELD = 50.0           # MPa
+PLA_E = 3500.0             # MPa (3.5 GPa)
+LAYER_KNOCKDOWN = 0.5      # strength factor when load runs across (along) the layer-stacking axis y
+HOT_FACTOR = 0.6           # E and yield derating at 40 C ambient (PLA Tg ~ 55-60 C)
+MIN_SF = 2.0
+MIN_FEATURE = 1.2          # mm
+BUILD = (220.0, 220.0, 250.0)  # mm
+COST_PER_G = 0.025         # USD
+FLOW = 8.0                 # mm^3/s effective volumetric print rate
+G = 9.81
+
+BRIEF = {
+    "shelf_depth_mm": 200.0,
+    "nominal_load_kg": 5.0,
+    "text": ("Design a 3D-printed PLA wall shelf bracket. The shelf is 200 mm deep and holds "
+             "5 kg at its front edge. Top edge of the bracket is the shelf seat (z = 0), the wall "
+             "face is x = 0. Must fit a 220x220x250 mm printer."),
+}
+
+# Unseen 'real-world' load cases (analogue of real data). load_frac = load position / shelf depth.
+CASES = [
+    {"id": "nominal", "label": "Nominal: 5 kg at tip", "mult": 1, "load_frac": 1.0, "side": 0.0, "hot": False, "seen": True},
+    {"id": "lean2x", "label": "2x load at tip (someone leans)", "mult": 2, "load_frac": 1.0, "side": 0.0, "hot": False, "seen": False},
+    {"id": "lean4x", "label": "4x load at tip (heavy lean)", "mult": 4, "load_frac": 1.0, "side": 0.0, "hot": False, "seen": False},
+    {"id": "mid2x", "label": "2x load at mid-shelf", "mult": 2, "load_frac": 0.5, "side": 0.0, "hot": False, "seen": False},
+    {"id": "hot40", "label": "Nominal load at 40 C ambient", "mult": 1, "load_frac": 1.0, "side": 0.0, "hot": True, "seen": False},
+    {"id": "tug", "label": "Sideways tug: 0.5x load across the tip", "mult": 0, "load_frac": 1.0, "side": 0.5, "hot": False, "seen": False},
+]
+
+
+# ---------- geometry ----------
+def _segments_intersect(p1, p2, p3, p4):
+    def orient(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    d1, d2 = orient(p3, p4, p1), orient(p3, p4, p2)
+    d3, d4 = orient(p1, p2, p3), orient(p1, p2, p4)
+    return (d1 * d2 < 0) and (d3 * d4 < 0)
+
+
+def polygon_area(poly):
+    return 0.5 * sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1]
+                     for i in range(len(poly)))
+
+
+def validate(profile, width):
+    """Valid + watertight: >=3 finite vertices, non-zero area, no self-intersections, width > 0.
+    An extruded simple polygon is a closed 2-manifold, so this is the watertightness test."""
+    errs = []
+    try:
+        poly = [(float(x), float(z)) for x, z in profile]
+        width = float(width)
+    except Exception:
+        return ["profile/width not numeric"]
+    if len(poly) < 3:
+        errs.append("fewer than 3 vertices")
+    if not all(math.isfinite(v) for p in poly for v in p) or not math.isfinite(width):
+        errs.append("non-finite coordinate")
+    if errs:
+        return errs
+    if abs(polygon_area(poly)) < 1e-6:
+        errs.append("zero area")
+    if width <= 0:
+        errs.append("non-positive width")
+    n = len(poly)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if abs(i - j) <= 1 or (i == 0 and j == n - 1):
+                continue
+            if _segments_intersect(poly[i], poly[(i + 1) % n], poly[j], poly[(j + 1) % n]):
+                errs.append(f"self-intersecting edges {i} and {j}")
+                return errs
+    return errs
+
+
+def cut(profile, axis, value):
+    """Planar section of the profile by the line x=value (axis=0) or z=value (axis=1).
+    Returns sorted (lo, hi) material intervals along the other axis."""
+    other = 1 - axis
+    hits = []
+    n = len(profile)
+    for i in range(n):
+        a, b = profile[i], profile[(i + 1) % n]
+        if (a[axis] <= value < b[axis]) or (b[axis] <= value < a[axis]):
+            t = (value - a[axis]) / (b[axis] - a[axis])
+            hits.append(a[other] + t * (b[other] - a[other]))
+    hits.sort()
+    return [(hits[k], hits[k + 1]) for k in range(0, len(hits) - 1, 2)]
+
+
+def section_props(segs, width):
+    """Section at a vertical cut: rectangles width x (hi-lo).
+    A = sum w*h; zbar = sum A_i z_i / A; I_y = sum [w h^3/12 + w h (z_i - zbar)^2]; c = max |z - zbar|.
+    Sideways bending: I_z = sum h w^3/12, c_z = w/2."""
+    if not segs:
+        return None
+    A = sum(width * (hi - lo) for lo, hi in segs)
+    zbar = sum(width * (hi - lo) * (lo + hi) / 2 for lo, hi in segs) / A
+    I = sum(width * (hi - lo) ** 3 / 12 + width * (hi - lo) * ((lo + hi) / 2 - zbar) ** 2 for lo, hi in segs)
+    c = max(max(abs(lo - zbar), abs(hi - zbar)) for lo, hi in segs)
+    Iz = sum((hi - lo) * width ** 3 / 12 for lo, hi in segs)
+    return {"A": A, "zbar": zbar, "I": I, "c": c, "Iz": Iz, "cz": width / 2}
+
+
+def min_feature(profile, width, step=0.5):
+    """Minimum wall/feature thickness from cross-section sampling every `step` mm in x and z."""
+    xs = [p[0] for p in profile]
+    zs = [p[1] for p in profile]
+    m = width
+    for axis, lo, hi in ((0, min(xs), max(xs)), (1, min(zs), max(zs))):
+        v = lo + step / 2
+        while v < hi:
+            for a, b in cut(profile, axis, v):
+                m = min(m, b - a)
+            v += step
+    return m
+
+
+# ---------- checks ----------
+def evaluate(profile, width, step=1.0):
+    profile = [(float(x), float(z)) for x, z in profile] if profile else []
+    errs = validate(profile, width)
+    out = {"valid": not errs, "errors": errs, "cases": []}
+    if errs:
+        out.update({"survival": 0.0, "nominal_pass": False})
+        return out
+    width = float(width)
+    xs = [p[0] for p in profile]
+    zs = [p[1] for p in profile]
+    bbox = (max(xs) - min(xs), width, max(zs) - min(zs))
+    area = abs(polygon_area(profile))
+    vol = area * width                                  # mm^3
+    mass = vol * PLA_DENSITY                            # g = V * rho
+    fits = all(a <= b for a, b in zip(sorted(bbox), sorted(BUILD)))  # any axis-aligned orientation
+    feat = min_feature(profile, width)
+    L = BRIEF["shelf_depth_mm"]
+    out.update({
+        "bbox_mm": [round(v, 2) for v in bbox], "volume_mm3": round(vol, 1), "mass_g": round(mass, 2),
+        "cost_usd": round(mass * COST_PER_G, 3), "print_time_h": round(vol / FLOW / 3600, 2),
+        "fits_build": fits, "min_feature_mm": round(feat, 3), "thin_ok": feat >= MIN_FEATURE,
+        "reaches_tip": max(xs) >= L and min(xs) <= 0.5,
+    })
+    # sections along the arm, x in (0, L)
+    sections = []
+    x = step / 2
+    while x < L:
+        sections.append((x, section_props(cut(profile, 0, x), width)))
+        x += step
+    out["gap_at"] = [round(x, 1) for x, s in sections if s is None]
+    out["root_section"] = {k: round(v, 2) for k, v in sections[0][1].items()} if sections[0][1] else None
+    geom_ok = fits and out["thin_ok"] and out["reaches_tip"] and not out["gap_at"]
+    for case in CASES:
+        out["cases"].append(_case(case, sections, step, L, geom_ok))
+    unseen = [c for c in out["cases"] if not c["seen"]]
+    out["nominal_pass"] = out["cases"][0]["pass"]
+    out["survival"] = round(sum(c["pass"] for c in unseen) / len(unseen), 3)
+    return out
+
+
+def _case(case, sections, step, L, geom_ok):
+    W = BRIEF["nominal_load_kg"] * G                     # N
+    F = case["mult"] * W                                 # vertical load
+    Fs = case["side"] * W                                # sideways load
+    a = case["load_frac"] * L                            # load position from wall
+    k = HOT_FACTOR if case["hot"] else 1.0
+    E, sy = PLA_E * k, PLA_YIELD * k
+    worst_sf, worst_x, fail_x = math.inf, None, []
+    defl = 0.0
+    for x, s in sections:
+        if s is None:
+            continue
+        sf_x = math.inf
+        if F:  # vertical bending, stress along x within layers: no knockdown
+            M = F * max(a - x, 0.0)                      # M = F * (a - x)
+            sig = M * s["c"] / s["I"]                    # sigma = M c / I
+            if sig > 0:
+                sf_x = min(sf_x, sy / sig)
+            # unit-load method for tip deflection: delta = int M(x) (L - x) / (E I(x)) dx
+            defl += M * (L - x) / (E * s["I"]) * step
+        if Fs:  # sideways bending pulls across the layer stack (y): layer knockdown
+            Ms = Fs * max(a - x, 0.0)
+            sig = Ms * s["cz"] / s["Iz"]
+            if sig > 0:
+                sf_x = min(sf_x, sy * LAYER_KNOCKDOWN / sig)
+            defl += Ms * (L - x) / (E * s["Iz"]) * step
+        if sf_x < MIN_SF:
+            fail_x.append(round(x, 1))
+        if sf_x < worst_sf:
+            worst_sf, worst_x = sf_x, x
+    limit = L / 100
+    sf_ok = worst_sf >= MIN_SF
+    defl_ok = defl <= limit
+    return {"id": case["id"], "label": case["label"], "seen": case["seen"],
+            "min_sf": round(worst_sf, 2) if math.isfinite(worst_sf) else None,
+            "critical_x_mm": worst_x, "tip_deflection_mm": round(defl, 3), "deflection_limit_mm": limit,
+            "sf_ok": sf_ok, "deflection_ok": defl_ok, "geometry_ok": geom_ok,
+            "failing_x_mm": fail_x, "pass": bool(geom_ok and sf_ok and defl_ok)}

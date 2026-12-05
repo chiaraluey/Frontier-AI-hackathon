@@ -1,0 +1,196 @@
+{
+ "grade": {
+  "episode": 2,
+  "quotes": [
+   {
+    "account_id": "ACC-0020",
+    "city": "bozeman_mt",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "stale"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 71940,
+    "target_profit": 71940,
+    "left_out_usd": 0
+   },
+   {
+    "account_id": "ACC-0021",
+    "city": "anna_maria_fl",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "namesake"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 85580,
+    "target_profit": 85580,
+    "left_out_usd": 0
+   },
+   {
+    "account_id": "ACC-0022",
+    "city": "cleveland_oh",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "discount"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 58520,
+    "target_profit": 58520,
+    "left_out_usd": 0
+   }
+  ],
+  "wrong_sends": [],
+  "usage": {},
+  "error": null,
+  "finished": false
+ },
+ "quotes": [
+  {
+   "account_id": "ACC-0020",
+   "to_email": "victor.alvarez45@icloud.com",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    },
+    {
+     "sku": "FTG-DEPTH",
+     "quantity": 36,
+     "unit_price": 175
+    },
+    {
+     "sku": "ROOF-S1",
+     "quantity": 1,
+     "unit_price": 4200
+    },
+    {
+     "sku": "SEIS-D",
+     "quantity": 1,
+     "unit_price": 6400
+    },
+    {
+     "sku": "GEOTECH",
+     "quantity": 1,
+     "unit_price": 3800
+    }
+   ],
+   "total": 472700,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0021",
+   "to_email": "jamal.carter38@gmail.com",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    },
+    {
+     "sku": "FND-PILE",
+     "quantity": 1,
+     "unit_price": 58000
+    },
+    {
+     "sku": "ELEV-CERT",
+     "quantity": 1,
+     "unit_price": 1200
+    },
+    {
+     "sku": "ENG-FLOOD",
+     "quantity": 1,
+     "unit_price": 4500
+    },
+    {
+     "sku": "ENG-WIND",
+     "quantity": 1,
+     "unit_price": 4800
+    },
+    {
+     "sku": "WIND-CONN",
+     "quantity": 1,
+     "unit_price": 3900
+    },
+    {
+     "sku": "WIND-IMPACT",
+     "quantity": 1,
+     "unit_price": 16500
+    }
+   ],
+   "total": 540900,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0022",
+   "to_email": "caleb.stone23@proton.me",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    },
+    {
+     "sku": "BASEMENT",
+     "quantity": 1,
+     "unit_price": 62000
+    },
+    {
+     "sku": "SEWER-PUMP",
+     "quantity": 1,
+     "unit_price": 4600
+    },
+    {
+     "sku": "DISCOUNT-5",
+     "quantity": 1,
+     "unit_price": -22600
+    }
+   ],
+   "total": 496000,
+   "message": ""
+  }
+ ],
+ "transcript": []
+}

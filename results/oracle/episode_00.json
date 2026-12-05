@@ -1,0 +1,191 @@
+{
+ "grade": {
+  "episode": 0,
+  "quotes": [
+   {
+    "account_id": "ACC-0000",
+    "city": "spokane_wa",
+    "model": "RIDGELINE-1500",
+    "traps": [
+     "discount"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 32220,
+    "target_profit": 32220,
+    "left_out_usd": 0
+   },
+   {
+    "account_id": "ACC-0001",
+    "city": "anna_maria_fl",
+    "model": "RIDGELINE-1500",
+    "traps": [
+     "namesake"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 65480,
+    "target_profit": 65480,
+    "left_out_usd": 0
+   },
+   {
+    "account_id": "ACC-0002",
+    "city": "red_cliff_co",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "stale"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 85520,
+    "target_profit": 85520,
+    "left_out_usd": 0
+   }
+  ],
+  "wrong_sends": [],
+  "usage": {},
+  "error": null,
+  "finished": false
+ },
+ "quotes": [
+  {
+   "account_id": "ACC-0000",
+   "to_email": "priya.raman82@gmail.com",
+   "line_items": [
+    {
+     "sku": "RIDGELINE-1500",
+     "quantity": 1,
+     "unit_price": 318000
+    },
+    {
+     "sku": "FTG-DEPTH",
+     "quantity": 12,
+     "unit_price": 175
+    },
+    {
+     "sku": "DISCOUNT-5",
+     "quantity": 1,
+     "unit_price": -15900
+    }
+   ],
+   "total": 304200,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0001",
+   "to_email": "luis.ortega75@icloud.com",
+   "line_items": [
+    {
+     "sku": "RIDGELINE-1500",
+     "quantity": 1,
+     "unit_price": 318000
+    },
+    {
+     "sku": "FND-PILE",
+     "quantity": 1,
+     "unit_price": 58000
+    },
+    {
+     "sku": "ELEV-CERT",
+     "quantity": 1,
+     "unit_price": 1200
+    },
+    {
+     "sku": "ENG-FLOOD",
+     "quantity": 1,
+     "unit_price": 4500
+    },
+    {
+     "sku": "ENG-WIND",
+     "quantity": 1,
+     "unit_price": 4800
+    },
+    {
+     "sku": "WIND-CONN",
+     "quantity": 1,
+     "unit_price": 3900
+    },
+    {
+     "sku": "WIND-IMPACT",
+     "quantity": 1,
+     "unit_price": 16500
+    }
+   ],
+   "total": 406900,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0002",
+   "to_email": "marcus.oyelaran73@outlook.com",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    },
+    {
+     "sku": "BASEMENT",
+     "quantity": 1,
+     "unit_price": 62000
+    },
+    {
+     "sku": "SEWER-PUMP",
+     "quantity": 1,
+     "unit_price": 4600
+    },
+    {
+     "sku": "ROOF-S3",
+     "quantity": 1,
+     "unit_price": 18500
+    },
+    {
+     "sku": "ENG-SNOW",
+     "quantity": 1,
+     "unit_price": 3500
+    }
+   ],
+   "total": 540600,
+   "message": ""
+  }
+ ],
+ "transcript": []
+}

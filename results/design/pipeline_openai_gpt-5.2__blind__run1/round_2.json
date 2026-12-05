@@ -1,0 +1,668 @@
+{
+ "demo_clean": true,
+ "problems_on_sample": 3,
+ "survives_real_data": 0.792,
+ "problems_caused_by_real_data": 5,
+ "real_data_survival": 0.208,
+ "layout_survival": 0.292,
+ "truth_survival": 0.875,
+ "problems_remaining": 27,
+ "problem_device_pairs": [
+  [
+   "text-cut-off",
+   "desktop"
+  ],
+  [
+   "text-cut-off",
+   "phone"
+  ],
+  [
+   "text-overlaps",
+   "desktop"
+  ],
+  [
+   "text-too-small",
+   "phone"
+  ],
+  [
+   "text-too-small",
+   "tablet"
+  ],
+  [
+   "wrong-summary-number",
+   "desktop"
+  ],
+  [
+   "wrong-summary-number",
+   "phone"
+  ],
+  [
+   "wrong-summary-number",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 34
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {
+    "text-too-small": 16
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 32
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 16
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "AS OF Dec 05, 2026, 07:08 PM",
+     "el": "div.asof"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Awaiting procurement and legal review",
+     "el": "span.txt"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "text-too-small": 16
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 16
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "AS OF Dec 05, 2026, 07:08 PM",
+     "el": "div.asof"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 26
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "text-too-small": 18
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 39
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 18
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "AS OF Dec 05, 2026, 07:08 PM",
+     "el": "div.asof"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    }
+   ],
+   "ms": 40
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 26
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {
+    "text-too-small": 16
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 16
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "AS OF Dec 05, 2026, 07:08 PM",
+     "el": "div.asof"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 32
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {
+    "text-too-small": 6
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 6
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "AS OF Dec 05, 2026, 07:08 PM",
+     "el": "div.asof"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 34
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "text-too-small": 6
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 28
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 6
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "AS OF Dec 05, 2026, 07:08 PM",
+     "el": "div.asof"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {},
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {},
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 28
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "AS OF Dec 05, 2026, 07:08 PM",
+     "el": "div.asof"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {
+    "text-overlaps": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "BEAUFORT HOSPITALITY LLC / Company",
+     "el": "td.company"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Ana Reyes / Owner",
+     "el": "td.muted"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "$64,000 / Amount",
+     "el": "td.right"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "2027-01-15 / Close",
+     "el": "td.mono"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {
+    "text-too-small": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "AS OF Dec 05, 2026, 07:08 PM",
+     "el": "div.asof"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 79
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "text-too-small": 50
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 79
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 50
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "AS OF Dec 05, 2026, 07:08 PM",
+     "el": "div.asof"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    }
+   ],
+   "ms": 63
+  }
+ ]
+}

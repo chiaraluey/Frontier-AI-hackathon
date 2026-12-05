@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Crash Test: a viewer for the real-data design eval.
+
+  python app/server.py            # http://localhost:8765
+
+Shows every graded design on the client's sample and on their real data, at three screen sizes,
+next to what the checker measured. Paste your own HTML to crash-test it (takes about a minute).
+"""
+import json
+import os
+import queue
+import re
+import sys
+import threading
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from realdata.grader import grade_page, inject, summarize  # noqa: E402
+from realdata.screens import SCREENS, VIEWPORTS  # noqa: E402
+from run_design import MEANING, SITUATION  # noqa: E402
+from app.leaderboard import leaderboard  # noqa: E402
+
+RESULTS = Path(os.environ.get("RESULTS_DIR", ROOT / "results" / "design")).expanduser()
+DATA = SCREENS["pipeline"]["datasets"]()
+LABELS = {"pipeline_robust": "Hand-made: robust", "pipeline_fragile": "Hand-made: fragile"}
+JOBS = {}
+JOB_LOCK = threading.Lock()
+GRADE_QUEUE = queue.Queue(maxsize=5)
+SAFE = re.compile(r"^[A-Za-z0-9_.\-]+$")
+
+
+def designs():
+    out = []
+    for d in sorted(RESULTS.iterdir()) if RESULTS.exists() else []:
+        rounds = []
+        for f in sorted(d.glob("round_*.json"), key=lambda p: int(p.stem.split("_")[1])):
+            r = summarize(json.loads(f.read_text())["cells"])
+            rounds.append({"round": int(f.stem.split("_")[1]), "demo_clean": r["demo_clean"],
+                           "survival": r["real_data_survival"], "problems": r["problems_remaining"],
+                           "on_sample": r["problems_on_sample"], "caused": r["problems_caused_by_real_data"]})
+        if rounds:
+            kind = "reference" if d.name in LABELS else "pasted" if d.name.startswith("pipeline_pasted") else "model"
+            label = LABELS.get(d.name, d.name.replace("pipeline_", "").replace("_", "/", 1))
+            try:
+                benchmark = json.loads((d / "summary.json").read_text())
+                if benchmark.get("condition") not in (None, "reference"):
+                    label = f'{benchmark["model"]} · {benchmark["condition"]} · run {benchmark["run"]}'
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
+            out.append({"id": d.name, "label": label,
+                        "kind": kind, "rounds": rounds})
+    order = {"model": 0, "pasted": 1, "reference": 2}
+    return sorted(out, key=lambda x: (order[x["kind"]], x["label"]))
+
+
+def submit_grade(html, jobs=None, jobs_queue=None):
+    jobs = JOBS if jobs is None else jobs
+    jobs_queue = GRADE_QUEUE if jobs_queue is None else jobs_queue
+    job = f"pipeline_pasted_{uuid.uuid4().hex}"
+    with JOB_LOCK:
+        jobs_queue.put_nowait((job, html))
+        jobs[job] = {"status": "queued", "id": job}
+    return job
+
+
+def grade_worker():
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        while True:
+            job, html = GRADE_QUEUE.get()
+            with JOB_LOCK:
+                JOBS[job] = {"status": "running", "id": job}
+            try:
+                result = grade_page(html, browser=browser)
+                directory = RESULTS / job
+                directory.mkdir(parents=True, exist_ok=True)
+                (directory / "round_0.html").write_text(html)
+                (directory / "round_0.json").write_text(json.dumps(result))
+                with JOB_LOCK:
+                    JOBS[job] = {"status": "done", "id": job}
+            except Exception as error:
+                with JOB_LOCK:
+                    JOBS[job] = {"status": "error", "error": str(error)[:200]}
+            finally:
+                GRADE_QUEUE.task_done()
+        browser.close()
+
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def send(self, body, ctype="application/json", code=200):
+        b = body if isinstance(body, bytes) else body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ctype + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(b)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(b)
+
+    def path_for(self, q, ext):
+        d, r = q.get("design", [""])[0], q.get("round", ["0"])[0]
+        if not SAFE.match(d) or not r.isdigit():
+            return None
+        p = RESULTS / d / f"round_{r}.{ext}"
+        return p if p.exists() else None
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        q = parse_qs(u.query)
+        if u.path == "/":
+            return self.send((Path(__file__).parent / "index.html").read_bytes(), "text/html")
+        if u.path == "/api/meta":
+            return self.send(json.dumps({"designs": designs(), "meaning": MEANING,
+                                         "situation": {"sample": "the client's tidy sample", **SITUATION},
+                                         "datasets": list(DATA), "devices": {k: v[0] for k, v in VIEWPORTS.items()}}))
+        if u.path == "/api/leaderboard":
+            return self.send(json.dumps(leaderboard(RESULTS)))
+        if u.path == "/api/result":
+            p = self.path_for(q, "json")
+            return self.send(json.dumps(summarize(json.loads(p.read_text())["cells"]))) if p else self.send("{}", code=404)
+        if u.path == "/api/page":
+            p, ds = self.path_for(q, "html"), q.get("dataset", ["sample"])[0]
+            if not p or ds not in DATA:
+                return self.send("not found", "text/plain", 404)
+            return self.send(inject(p.read_text(), DATA[ds]), "text/html")
+        if u.path == "/api/job":
+            job = q.get("id", [""])[0]
+            with JOB_LOCK:
+                status = dict(JOBS.get(job, {"status": "unknown"}))
+                if status.get("status") == "queued":
+                    with GRADE_QUEUE.mutex:
+                        status["position"] = next((i for i, queued in enumerate(GRADE_QUEUE.queue, 1)
+                                                   if queued[0] == job), None)
+            return self.send(json.dumps(status))
+        self.send("not found", "text/plain", 404)
+
+    def do_POST(self):
+        if urlparse(self.path).path != "/api/grade":
+            return self.send("not found", "text/plain", 404)
+        n = int(self.headers.get("Content-Length") or 0)
+        if n <= 0 or n > 2_000_000:
+            return self.send(json.dumps({"error": "send between 1 byte and 2 MB of HTML"}), code=400)
+        html = self.rfile.read(n).decode("utf-8", "replace")
+        try:
+            job = submit_grade(html)
+        except queue.Full:
+            return self.send(json.dumps({"error": "The grading queue is full. Please try again shortly."}), code=429)
+        self.send(json.dumps({"job": job}))
+
+
+if __name__ == "__main__":
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    threading.Thread(target=grade_worker, daemon=True, name="playwright-grader").start()
+    print(f"Crash Test on http://localhost:{port}")
+    ThreadingHTTPServer(("0.0.0.0", port), H).serve_forever()

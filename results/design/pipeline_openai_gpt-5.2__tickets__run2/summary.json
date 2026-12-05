@@ -1,0 +1,75 @@
+{
+ "model": "openai/gpt-5.2",
+ "condition": "tickets",
+ "run": 2,
+ "start": null,
+ "screen": "pipeline",
+ "feedback_situations": [
+  "empty",
+  "hard_numbers",
+  "long_names",
+  "many_deals"
+ ],
+ "heldout_situations": [
+  "markup_in_names",
+  "missing_fields",
+  "one_deal",
+  "other_scripts"
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "valid_html": true,
+   "demo_clean": false,
+   "real_data_survival": 0.25,
+   "layout_survival": 0.25,
+   "truth_survival": 1.0,
+   "problems_remaining": 19,
+   "feedback_survival": 0.25,
+   "heldout_survival": 0.25
+  },
+  {
+   "round": 1,
+   "valid_html": true,
+   "demo_clean": false,
+   "real_data_survival": 0.292,
+   "layout_survival": 0.292,
+   "truth_survival": 1.0,
+   "problems_remaining": 17,
+   "feedback_survival": 0.333,
+   "heldout_survival": 0.25,
+   "fixed": 2,
+   "newly_broken": 0,
+   "prediction": {
+    "predicted": 17,
+    "actual": 4,
+    "correct": 3,
+    "precision": 0.176,
+    "recall": 0.75,
+    "f1": 0.286
+   }
+  },
+  {
+   "round": 2,
+   "valid_html": true,
+   "demo_clean": false,
+   "real_data_survival": 0.292,
+   "layout_survival": 0.292,
+   "truth_survival": 1.0,
+   "problems_remaining": 17,
+   "feedback_survival": 0.333,
+   "heldout_survival": 0.25,
+   "fixed": 0,
+   "newly_broken": 0,
+   "prediction": {
+    "predicted": 9,
+    "actual": 3,
+    "correct": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  }
+ ],
+ "regraded": true
+}

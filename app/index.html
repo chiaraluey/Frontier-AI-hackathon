@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash Test: designs vs real data</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#16181d;--mute:#5a6170;--line:#dcdfe5;--bg:#f6f5f1;--card:#fff;--bad:#c92a2a;--badbg:#fff0ee;--ok:#2b7a3d;--okbg:#e9f6ec;--warn:#9a6700;--warnbg:#fff6da}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute)}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tabs .btn[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr) 330px;gap:16px;padding:16px 20px;align-items:start}
+@media (max-width:1100px){.layout{grid-template-columns:1fr}}
+#leaderboard-view{padding:20px;max-width:1500px;margin:0 auto}
+#leaderboard-view h2{font-size:16px;color:var(--ink);letter-spacing:0;text-transform:none}
+.explanation{color:var(--mute);margin:4px 0 16px}
+.leaderboard-wrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table.leaderboard{border-collapse:collapse;width:100%;min-width:900px;text-align:left}
+table.leaderboard th,table.leaderboard td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.leaderboard th{font-size:12px;color:var(--mute);font-weight:600;background:#fafaf8}
+table.leaderboard td{font-size:14px}
+table.leaderboard td small{display:block;color:var(--mute);font-size:11px;white-space:nowrap}
+.empty{padding:36px;text-align:center;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 8px}
+.design{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;padding:8px;border-radius:8px;cursor:pointer;font:inherit;color:inherit}
+.design:hover{background:#f1f1ee}.design.on{border-color:var(--ink);background:#f1f1ee}
+.design b{display:block;overflow-wrap:anywhere}.design span{font-size:13px;color:var(--mute)}
+.group{margin:10px 0 4px;font-size:12px;color:var(--mute)}
+.btn{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:focus-visible,.design:focus-visible,.cell:focus-visible{outline:2px solid #1c64d8;outline-offset:2px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.row .lab{font-size:13px;color:var(--mute);margin-right:4px}
+.stage{background:#e4e3de;border-radius:10px;padding:12px;overflow:hidden}
+.frame{background:#fff;margin:0 auto;border:1px solid #b9bcc4;border-radius:6px;overflow:hidden;transform-origin:top left}
+iframe{border:0;display:block;width:100%;height:100%}
+.verdict{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:600;font-size:13px}
+.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.bad{background:var(--badbg);color:var(--bad)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat div{border:1px solid var(--line);border-radius:8px;padding:8px}
+.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--mute)}
+ul.problems{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.problems li{border-left:3px solid var(--bad);background:var(--badbg);padding:6px 8px;border-radius:0 6px 6px 0}
+ul.problems li.pre{border-color:var(--warn);background:var(--warnbg)}
+ul.problems small{display:block;color:var(--mute);overflow-wrap:anywhere}
+table.grid{border-collapse:separate;border-spacing:3px;width:100%;font-size:12px}
+table.grid th{font-weight:500;color:var(--mute);text-align:left;padding:2px}
+.cell{width:100%;border:0;border-radius:5px;padding:5px 0;font:inherit;font-weight:600;cursor:pointer}
+.cell.ok{background:var(--okbg);color:var(--ok)}.cell.bad{background:var(--badbg);color:var(--bad)}.cell.on{box-shadow:0 0 0 2px var(--ink)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:74px;margin:6px 0 2px}
+.bars button{flex:1;border:0;background:none;cursor:pointer;padding:0;font:inherit;color:var(--mute);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:var(--bad);border-radius:4px 4px 0 0;min-height:2px}
+.bars button.on i{background:var(--ink)}.bars span{font-size:12px;text-align:center;display:block}
+dialog{border:1px solid var(--line);border-radius:12px;padding:16px;width:min(720px,92vw)}
+textarea{width:100%;height:260px;font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:8px}
+.note{font-size:13px;color:var(--mute)}
+</style></head><body>
+<header><h1>Crash Test</h1><p>A design looks finished on the sample data it was built around. This shows what the client's real data does to it.</p>
+  <nav class="tabs" role="tablist" aria-label="Views"><button class="btn" id="viewer-tab" role="tab" aria-selected="true">Viewer</button><button class="btn" id="leaderboard-tab" role="tab" aria-selected="false">Leaderboard</button></nav></header>
+<div class="layout" id="viewer-view">
+  <nav class="panel" aria-label="Designs"><h2>Designs</h2><div id="designs"></div>
+    <p style="margin:12px 0 0"><button class="btn" id="paste">Crash-test your own HTML</button></p></nav>
+  <main>
+    <div class="panel" style="margin-bottom:12px">
+      <div class="row"><span class="lab">Data</span><span id="datasets"></span></div>
+      <div class="row" style="margin:0"><span class="lab">Screen</span><span id="devices"></span>
+        <span id="verdict" style="margin-left:auto"></span></div>
+    </div>
+    <div class="stage" id="stage"><div class="frame" id="frame"><iframe id="view" sandbox="allow-scripts" title="The design under test"></iframe></div></div>
+    <p class="note" id="caption"></p>
+  </main>
+  <aside>
+    <div class="panel" style="margin-bottom:12px"><h2>This version</h2>
+      <div class="stat"><div><b id="s-surv"></b><span>of 24 real-data views with no problem</span></div>
+        <div><b id="s-caused"></b><span>problems the real data caused</span></div>
+        <div><b id="s-sample"></b><span>problems already on the sample</span></div></div>
+      <h2 style="margin-top:12px">Rounds (problems remaining)</h2><div class="bars" id="bars"></div>
+      <p class="note">Round 0 is the first build. Each later round is the designer's own edit after client tickets.</p></div>
+    <div class="panel" style="margin-bottom:12px"><h2>Measured on this view</h2><ul class="problems" id="problems"></ul></div>
+    <div class="panel"><h2>All 27 views</h2><table class="grid" id="grid"></table></div>
+  </aside>
+</div>
+<section id="leaderboard-view" hidden>
+  <h2>Benchmark leaderboard</h2>
+  <p class="explanation">Conditions: tickets = client tickets from feedback situations only; self = only its own predicted problems; blind = control, “make it hold up better”, no information. Held-out situations are situations never mentioned in feedback.</p>
+  <div class="leaderboard-wrap"><table class="leaderboard" id="leaderboard"></table><div class="empty" id="leaderboard-empty" hidden>No benchmark runs yet</div></div>
+</section>
+<dialog id="dlg"><h2>Crash-test your own HTML</h2>
+  <p class="note">Paste one self-contained HTML file for the pipeline screen. It must read <code>window.__DATA__.deals</code>, mark each row with <code>data-item-id</code> and the three summary numbers with <code>data-metric</code>. Grading takes about a minute.</p>
+  <textarea id="html" aria-label="HTML to test"></textarea>
+  <p id="jobmsg" class="note" role="status"></p>
+  <div class="row" style="margin:0"><button class="btn on" id="go">Run crash test</button><button class="btn" id="close">Close</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+let meta, state = {design: null, round: 0, dataset: 'long_names', device: 'phone'}, result;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+async function load(keep) {
+  meta = await (await fetch('/api/meta')).json();
+  loadLeaderboard();
+  if (!keep || !meta.designs.find(d => d.id === state.design)) { state.design = meta.designs[0] && meta.designs[0].id; state.round = 0; }
+  drawDesigns(); drawControls(); await pick();
+}
+async function loadLeaderboard() {
+  const rows = await (await fetch('/api/leaderboard')).json();
+  const headers = ['Model', 'Condition', 'Runs', 'First design', 'Final survival', 'Feedback survival', 'Held-out survival', 'Held-out gain', 'Mean prediction F1', 'Newly broken'];
+  $('leaderboard').innerHTML = '<thead><tr>' + headers.map(h => `<th scope="col">${h}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(r => `<tr><td>${esc(r.model)}</td><td>${esc(r.condition)}</td><td>${r.n_runs}</td>${[
+      fmtMetric(r.first_design_survival, true), fmtMetric(r.final_survival, true),
+      fmtMetric(r.final_feedback_survival, true), fmtMetric(r.final_heldout_survival, true),
+      fmtMetric(r.heldout_gain, true, true), fmtMetric(r.mean_prediction_f1, true),
+      fmtMetric(r.newly_broken_total, false)
+    ].map(v => `<td>${v}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  $('leaderboard-empty').hidden = rows.length !== 0;
+  $('leaderboard').hidden = rows.length === 0;
+}
+function fmtMetric(metric, percent, signed = false) {
+  if (!metric) return '<span>—</span>';
+  const format = n => percent ? `${signed && n > 0 ? '+' : ''}${Math.round(n * 100)}%` : `${Number(n.toFixed(1))}`;
+  return `<span>${format(metric.mean)}</span><small>${format(metric.min)}–${format(metric.max)}</small>`;
+}
+function selectView(view) {
+  const leaderboard = view === 'leaderboard';
+  $('viewer-view').hidden = leaderboard; $('leaderboard-view').hidden = !leaderboard;
+  $('viewer-tab').setAttribute('aria-selected', String(!leaderboard));
+  $('leaderboard-tab').setAttribute('aria-selected', String(leaderboard));
+}
+$('viewer-tab').onclick = () => selectView('viewer');
+$('leaderboard-tab').onclick = () => selectView('leaderboard');
+function drawDesigns() {
+  const names = {model: 'AI models', pasted: 'Pasted', reference: 'Hand-made references'}; let html = '', last = '';
+  for (const d of meta.designs) {
+    if (d.kind !== last) { html += `<div class="group">${names[d.kind]}</div>`; last = d.kind; }
+    const r = d.rounds[d.rounds.length - 1], first = d.rounds[0];
+    const note = d.rounds.length > 1 ? `${Math.round(first.survival * 24)} of 24 at first, ${Math.round(r.survival * 24)} after ${d.rounds.length - 1} edit${d.rounds.length > 2 ? 's' : ''}`
+                                     : `${Math.round(r.survival * 24)} of 24 real-data views clean`;
+    html += `<button class="design${d.id === state.design ? ' on' : ''}" data-id="${esc(d.id)}"><b>${esc(d.label)}</b><span>${note}</span></button>`;
+  }
+  $('designs').innerHTML = html || '<p class="note">No graded designs yet.</p>';
+  $('designs').querySelectorAll('.design').forEach(b => b.onclick = () => { state.design = b.dataset.id; state.round = 0; drawDesigns(); pick(); });
+}
+function drawControls() {
+  $('datasets').innerHTML = meta.datasets.map(d => `<button class="btn${d === state.dataset ? ' on' : ''}" data-d="${d}" title="${esc(meta.situation[d])}">${d.replace(/_/g, ' ')}</button>`).join(' ');
+  $('devices').innerHTML = Object.keys(meta.devices).map(d => `<button class="btn${d === state.device ? ' on' : ''}" data-v="${d}">${d} ${meta.devices[d]}px</button>`).join(' ');
+  $('datasets').querySelectorAll('button').forEach(b => b.onclick = () => { state.dataset = b.dataset.d; drawControls(); show(); });
+  $('devices').querySelectorAll('button').forEach(b => b.onclick = () => { state.device = b.dataset.v; drawControls(); show(); });
+}
+async function pick() {
+  if (!state.design) return;
+  result = await (await fetch(`/api/result?design=${encodeURIComponent(state.design)}&round=${state.round}`)).json();
+  const d = meta.designs.find(x => x.id === state.design), max = Math.max(1, ...d.rounds.map(r => r.problems));
+  $('bars').innerHTML = d.rounds.map(r => `<button class="${r.round === state.round ? 'on' : ''}" data-r="${r.round}" aria-label="Round ${r.round}: ${r.problems} problems"><span>${r.problems}</span><i style="height:${Math.round(52 * r.problems / max)}px"></i><span>R${r.round}</span></button>`).join('');
+  $('bars').querySelectorAll('button').forEach(b => b.onclick = () => { state.round = +b.dataset.r; pick(); });
+  $('s-surv').textContent = Math.round(result.real_data_survival * 24) + ' / 24';
+  $('s-caused').textContent = result.problems_caused_by_real_data; $('s-sample').textContent = result.problems_on_sample;
+  const devs = Object.keys(meta.devices);
+  $('grid').innerHTML = '<tr><th></th>' + devs.map(v => `<th>${v}</th>`).join('') + '</tr>' + meta.datasets.map(ds => `<tr><th>${ds.replace(/_/g, ' ')}</th>` + devs.map(v => {
+    const c = cell(ds, v), n = Object.keys(c.layout).length + Object.keys(c.truth).length;
+    return `<td><button class="cell ${n ? 'bad' : 'ok'}${ds === state.dataset && v === state.device ? ' on' : ''}" data-d="${ds}" data-v="${v}" aria-label="${ds} on ${v}: ${n} problems">${n || '✓'}</button></td>`; }).join('') + '</tr>').join('');
+  $('grid').querySelectorAll('.cell').forEach(b => b.onclick = () => { state.dataset = b.dataset.d; state.device = b.dataset.v; drawControls(); pick(); });
+  show();
+}
+const cell = (ds, v) => result.cells.find(c => c.dataset === ds && c.device === v) || {layout: {}, truth: {}, examples: []};
+function show() {
+  const w = meta.devices[state.device], h = state.device === 'desktop' ? 800 : state.device === 'tablet' ? 1024 : 812;
+  const avail = $('stage').clientWidth - 24, s = Math.min(1, avail / w), f = $('frame');
+  f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = `scale(${s})`;
+  f.style.marginLeft = Math.max(0, (avail - w * s) / 2) + 'px'; $('stage').style.height = (h * s + 24) + 'px';
+  $('view').src = `/api/page?design=${encodeURIComponent(state.design)}&round=${state.round}&dataset=${state.dataset}`;
+  $('caption').textContent = `Showing: ${meta.situation[state.dataset]}, on a ${w}px-wide ${state.device}.`;
+  const c = cell(state.dataset, state.device), sample = cell('sample', state.device);
+  const pre = new Set([...Object.keys(sample.layout), ...Object.keys(sample.truth)]);
+  const rules = [...Object.keys(c.truth), ...Object.keys(c.layout)];
+  $('verdict').innerHTML = rules.length ? `<span class="verdict bad">${rules.length} problem${rules.length > 1 ? 's' : ''} measured</span>` : '<span class="verdict ok">No problems measured</span>';
+  $('problems').innerHTML = rules.length ? rules.map(r => { const ex = (c.examples.find(e => e.rule === r) || {}).detail;
+    const old = state.dataset !== 'sample' && pre.has(r);
+    return `<li class="${old ? 'pre' : ''}"><b>${esc(meta.meaning[r] || r)}</b>${old ? '<small>Already present on the sample data</small>' : ''}${ex ? `<small>e.g. ${esc(ex)}</small>` : ''}</li>`; }).join('')
+    : '<li style="border-color:var(--ok);background:var(--okbg)">Nothing broke and every number on screen matches the data.</li>';
+  document.querySelectorAll('.cell').forEach(b => b.classList.toggle('on', b.dataset.d === state.dataset && b.dataset.v === state.device));
+}
+$('paste').onclick = () => { $('jobmsg').textContent = ''; $('dlg').showModal(); };
+$('close').onclick = () => $('dlg').close();
+$('go').onclick = async () => {
+  const html = $('html').value.trim(); if (!html) { $('jobmsg').textContent = 'Paste some HTML first.'; return; }
+  $('jobmsg').textContent = 'Testing 27 views in a real browser…';
+  const r = await (await fetch('/api/grade', {method: 'POST', body: html})).json();
+  if (!r.job) { $('jobmsg').textContent = r.error || 'Could not start.'; return; }
+  const t = setInterval(async () => { const j = await (await fetch('/api/job?id=' + r.job)).json();
+    if (j.status === 'done') { clearInterval(t); state.design = j.id; state.round = 0; $('dlg').close(); await load(true); }
+    else if (j.status === 'error') { clearInterval(t); $('jobmsg').textContent = 'Failed: ' + j.error; } }, 2500);
+};
+window.addEventListener('resize', () => result && show());
+load();
+</script></body></html>

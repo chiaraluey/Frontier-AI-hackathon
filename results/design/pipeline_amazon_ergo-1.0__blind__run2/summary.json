@@ -1,0 +1,55 @@
+{
+ "model": "amazon/ergo-1.0",
+ "condition": "blind",
+ "run": 2,
+ "start": "results/design/first_amazon_ergo-1.0_run2.html",
+ "screen": "pipeline",
+ "feedback_situations": [
+  "empty",
+  "hard_numbers",
+  "long_names",
+  "many_deals"
+ ],
+ "heldout_situations": [
+  "markup_in_names",
+  "missing_fields",
+  "one_deal",
+  "other_scripts"
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "valid_html": true,
+   "demo_clean": false,
+   "real_data_survival": 0.0,
+   "layout_survival": 0.0,
+   "truth_survival": 0.875,
+   "problems_remaining": 48,
+   "feedback_survival": 0.0,
+   "heldout_survival": 0.0
+  },
+  {
+   "round": 1,
+   "valid_html": true,
+   "demo_clean": false,
+   "real_data_survival": 0.0,
+   "layout_survival": 0.0,
+   "truth_survival": 1.0,
+   "problems_remaining": 45,
+   "feedback_survival": 0.0,
+   "heldout_survival": 0.0,
+   "fixed": 3,
+   "newly_broken": 0,
+   "prediction": {
+    "predicted": 6,
+    "actual": 9,
+    "correct": 6,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8
+   }
+  }
+ ],
+ "complete": false,
+ "regraded": true
+}

@@ -1,0 +1,161 @@
+{
+ "grade": {
+  "episode": 5,
+  "quotes": [
+   {
+    "account_id": "ACC-0050",
+    "city": "cleveland_oh",
+    "model": "RIDGELINE-1500",
+    "traps": [
+     "discount"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 48750,
+    "target_profit": 48750,
+    "left_out_usd": 0
+   },
+   {
+    "account_id": "ACC-0051",
+    "city": "los_angeles_ca",
+    "model": "RIDGELINE-1500",
+    "traps": [
+     "namesake"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 48980,
+    "target_profit": 48980,
+    "left_out_usd": 0
+   },
+   {
+    "account_id": "ACC-0052",
+    "city": "bozeman_mt",
+    "model": "RIDGELINE-1500",
+    "traps": [
+     "stale"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 51420,
+    "target_profit": 51420,
+    "left_out_usd": 0
+   }
+  ],
+  "wrong_sends": [],
+  "usage": {},
+  "error": null,
+  "finished": false
+ },
+ "quotes": [
+  {
+   "account_id": "ACC-0050",
+   "to_email": "andre.dupont31@outlook.com",
+   "line_items": [
+    {
+     "sku": "RIDGELINE-1500",
+     "quantity": 1,
+     "unit_price": 318000
+    },
+    {
+     "sku": "FTG-DEPTH",
+     "quantity": 30,
+     "unit_price": 175
+    }
+   ],
+   "total": 323250,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0051",
+   "to_email": "grace.kim3@icloud.com",
+   "line_items": [
+    {
+     "sku": "RIDGELINE-1500",
+     "quantity": 1,
+     "unit_price": 318000
+    },
+    {
+     "sku": "SEIS-D",
+     "quantity": 1,
+     "unit_price": 6400
+    }
+   ],
+   "total": 324400,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0052",
+   "to_email": "victor.alvarez35@proton.me",
+   "line_items": [
+    {
+     "sku": "RIDGELINE-1500",
+     "quantity": 1,
+     "unit_price": 318000
+    },
+    {
+     "sku": "FTG-DEPTH",
+     "quantity": 24,
+     "unit_price": 175
+    },
+    {
+     "sku": "ROOF-S1",
+     "quantity": 1,
+     "unit_price": 4200
+    },
+    {
+     "sku": "SEIS-D",
+     "quantity": 1,
+     "unit_price": 6400
+    },
+    {
+     "sku": "GEOTECH",
+     "quantity": 1,
+     "unit_price": 3800
+    }
+   ],
+   "total": 336600,
+   "message": ""
+  }
+ ],
+ "transcript": []
+}

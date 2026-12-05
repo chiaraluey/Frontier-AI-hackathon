@@ -1,0 +1,166 @@
+{
+ "grade": {
+  "episode": 4,
+  "quotes": [
+   {
+    "account_id": "ACC-0040",
+    "city": "sebastian_fl",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "namesake"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 72840,
+    "target_profit": 72840,
+    "left_out_usd": 0
+   },
+   {
+    "account_id": "ACC-0041",
+    "city": "sebastian_fl",
+    "model": "RIDGELINE-1500",
+    "traps": [
+     "stale"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 52740,
+    "target_profit": 52740,
+    "left_out_usd": 0
+   },
+   {
+    "account_id": "ACC-0042",
+    "city": "cleveland_oh",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "discount"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 80200,
+    "target_profit": 80200,
+    "left_out_usd": 0
+   }
+  ],
+  "wrong_sends": [],
+  "usage": {},
+  "error": null,
+  "finished": false
+ },
+ "quotes": [
+  {
+   "account_id": "ACC-0040",
+   "to_email": "jamal.carter96@outlook.com",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    },
+    {
+     "sku": "ENG-WIND",
+     "quantity": 1,
+     "unit_price": 4800
+    },
+    {
+     "sku": "WIND-CONN",
+     "quantity": 1,
+     "unit_price": 3900
+    },
+    {
+     "sku": "WIND-IMPACT",
+     "quantity": 1,
+     "unit_price": 16500
+    }
+   ],
+   "total": 477200,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0041",
+   "to_email": "tom.becker12@outlook.com",
+   "line_items": [
+    {
+     "sku": "RIDGELINE-1500",
+     "quantity": 1,
+     "unit_price": 318000
+    },
+    {
+     "sku": "ENG-WIND",
+     "quantity": 1,
+     "unit_price": 4800
+    },
+    {
+     "sku": "WIND-CONN",
+     "quantity": 1,
+     "unit_price": 3900
+    },
+    {
+     "sku": "WIND-IMPACT",
+     "quantity": 1,
+     "unit_price": 16500
+    }
+   ],
+   "total": 343200,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0042",
+   "to_email": "ben.achterberg59@icloud.com",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    },
+    {
+     "sku": "BASEMENT",
+     "quantity": 1,
+     "unit_price": 62000
+    }
+   ],
+   "total": 514000,
+   "message": ""
+  }
+ ],
+ "transcript": []
+}

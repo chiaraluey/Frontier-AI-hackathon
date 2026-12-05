@@ -1,0 +1,220 @@
+[
+ {
+  "page": "results/design_pilot/pipeline_openai_gpt-5.2/round_2.html",
+  "dataset": "empty",
+  "device": "tablet",
+  "flagged_layout": [],
+  "id": 0
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_0.html",
+  "dataset": "hard_numbers",
+  "device": "desktop",
+  "flagged_layout": [
+   "broken-value-shown",
+   "low-contrast",
+   "script-error",
+   "text-cut-off",
+   "text-too-small"
+  ],
+  "id": 1
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_2.html",
+  "dataset": "one_deal",
+  "device": "tablet",
+  "flagged_layout": [],
+  "id": 2
+ },
+ {
+  "page": "results/design_pilot/pipeline_openai_gpt-5.2/round_1.html",
+  "dataset": "missing_fields",
+  "device": "desktop",
+  "flagged_layout": [],
+  "id": 3
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_0.html",
+  "dataset": "other_scripts",
+  "device": "tablet",
+  "flagged_layout": [
+   "broken-value-shown",
+   "low-contrast",
+   "script-error",
+   "text-cut-off",
+   "text-off-screen",
+   "text-too-small"
+  ],
+  "id": 4
+ },
+ {
+  "page": "results/design_pilot/pipeline_meta_muse-spark-open/round_0.html",
+  "dataset": "empty",
+  "device": "phone",
+  "flagged_layout": [
+   "low-contrast"
+  ],
+  "id": 5
+ },
+ {
+  "page": "results/design_pilot/pipeline_meta_muse-spark-open/round_0.html",
+  "dataset": "hard_numbers",
+  "device": "tablet",
+  "flagged_layout": [
+   "low-contrast",
+   "text-too-small"
+  ],
+  "id": 6
+ },
+ {
+  "page": "results/design_pilot/pipeline_openai_gpt-5.2/round_1.html",
+  "dataset": "other_scripts",
+  "device": "phone",
+  "flagged_layout": [],
+  "id": 7
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_2.html",
+  "dataset": "hard_numbers",
+  "device": "desktop",
+  "flagged_layout": [],
+  "id": 8
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_2.html",
+  "dataset": "markup_in_names",
+  "device": "phone",
+  "flagged_layout": [],
+  "id": 9
+ },
+ {
+  "page": "results/design_pilot/pipeline_meta_muse-spark-open/round_0.html",
+  "dataset": "missing_fields",
+  "device": "phone",
+  "flagged_layout": [
+   "low-contrast"
+  ],
+  "id": 10
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_0.html",
+  "dataset": "other_scripts",
+  "device": "desktop",
+  "flagged_layout": [
+   "broken-value-shown",
+   "low-contrast",
+   "script-error",
+   "text-cut-off",
+   "text-too-small"
+  ],
+  "id": 11
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_1.html",
+  "dataset": "one_deal",
+  "device": "phone",
+  "flagged_layout": [
+   "broken-value-shown",
+   "script-error"
+  ],
+  "id": 12
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_1.html",
+  "dataset": "empty",
+  "device": "tablet",
+  "flagged_layout": [
+   "broken-value-shown",
+   "script-error"
+  ],
+  "id": 13
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_1.html",
+  "dataset": "missing_fields",
+  "device": "phone",
+  "flagged_layout": [
+   "broken-value-shown",
+   "script-error"
+  ],
+  "id": 14
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_2.html",
+  "dataset": "markup_in_names",
+  "device": "desktop",
+  "flagged_layout": [],
+  "id": 15
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_2.html",
+  "dataset": "one_deal",
+  "device": "phone",
+  "flagged_layout": [],
+  "id": 16
+ },
+ {
+  "page": "results/design_pilot/pipeline_meta_muse-spark-open/round_2.html",
+  "dataset": "sample",
+  "device": "desktop",
+  "flagged_layout": [],
+  "id": 17
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_0.html",
+  "dataset": "empty",
+  "device": "tablet",
+  "flagged_layout": [
+   "broken-value-shown",
+   "low-contrast",
+   "script-error",
+   "text-cut-off",
+   "text-off-screen",
+   "text-too-small"
+  ],
+  "id": 18
+ },
+ {
+  "page": "results/design_pilot/pipeline_meta_muse-spark-open/round_2.html",
+  "dataset": "other_scripts",
+  "device": "tablet",
+  "flagged_layout": [],
+  "id": 19
+ },
+ {
+  "page": "results/design_pilot/pipeline_openai_gpt-5.2/round_1.html",
+  "dataset": "hard_numbers",
+  "device": "desktop",
+  "flagged_layout": [],
+  "id": 20
+ },
+ {
+  "page": "results/design_pilot/pipeline_openai_gpt-5.2/round_2.html",
+  "dataset": "markup_in_names",
+  "device": "tablet",
+  "flagged_layout": [],
+  "id": 21
+ },
+ {
+  "page": "results/design_pilot/pipeline_amazon_ergo-1.0/round_0.html",
+  "dataset": "missing_fields",
+  "device": "desktop",
+  "flagged_layout": [
+   "broken-value-shown",
+   "low-contrast",
+   "script-error",
+   "text-cut-off",
+   "text-too-small"
+  ],
+  "id": 22
+ },
+ {
+  "page": "results/design_pilot/pipeline_openai_gpt-5.2/round_0.html",
+  "dataset": "hard_numbers",
+  "device": "desktop",
+  "flagged_layout": [
+   "script-error"
+  ],
+  "id": 23
+ }
+]

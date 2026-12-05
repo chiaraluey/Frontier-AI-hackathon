@@ -1,0 +1,55 @@
+{
+ "model": "meta/muse-spark-open",
+ "condition": "blind",
+ "run": 2,
+ "start": "results/design/first_meta_muse-spark-open_run2.html",
+ "screen": "pipeline",
+ "feedback_situations": [
+  "empty",
+  "hard_numbers",
+  "long_names",
+  "many_deals"
+ ],
+ "heldout_situations": [
+  "markup_in_names",
+  "missing_fields",
+  "one_deal",
+  "other_scripts"
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "valid_html": true,
+   "demo_clean": false,
+   "real_data_survival": 0.0,
+   "layout_survival": 0.042,
+   "truth_survival": 0.875,
+   "problems_remaining": 35,
+   "feedback_survival": 0.0,
+   "heldout_survival": 0.0
+  },
+  {
+   "round": 1,
+   "valid_html": true,
+   "demo_clean": false,
+   "real_data_survival": 0.0,
+   "layout_survival": 0.042,
+   "truth_survival": 0.875,
+   "problems_remaining": 33,
+   "feedback_survival": 0.0,
+   "heldout_survival": 0.0,
+   "fixed": 2,
+   "newly_broken": 0,
+   "prediction": {
+    "predicted": 6,
+    "actual": 11,
+    "correct": 6,
+    "precision": 1.0,
+    "recall": 0.545,
+    "f1": 0.706
+   }
+  }
+ ],
+ "complete": false,
+ "regraded": true
+}

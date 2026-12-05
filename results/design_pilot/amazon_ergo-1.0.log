@@ -1,0 +1,42 @@
+{"round": 0, "valid_html": true, "demo_clean": false, "real_data_survival": 0.0, "layout_survival": 0.0, "truth_survival": 0.0, "problems_remaining": 173}
+{"round": 1, "valid_html": true, "demo_clean": false, "real_data_survival": 0.0, "layout_survival": 0.0, "truth_survival": 0.0, "problems_remaining": 93, "fixed": 80, "newly_broken": 0, "prediction": {"predicted": 7, "actual": 25, "correct": 7, "precision": 1.0, "recall": 0.28, "f1": 0.438}}
+{"round": 2, "valid_html": true, "demo_clean": true, "real_data_survival": 0.875, "layout_survival": 1.0, "truth_survival": 0.875, "problems_remaining": 3, "fixed": 93, "newly_broken": 3, "prediction": {"predicted": 3, "actual": 15, "correct": 3, "precision": 1.0, "recall": 0.2, "f1": 0.333}}
+Traceback (most recent call last):
+  File "/home/ubuntu/repos/Frontier-AI-hackathon/run_design.py", line 159, in <module>
+    "blind": "The client says it needs to hold up better with their real data and devices."}[a.condition]
+
+  File "/home/ubuntu/repos/Frontier-AI-hackathon/run_design.py", line 147, in main
+    for k in range(1, a.rounds + 1):
+                           ^^^^^^^^^
+  File "/home/ubuntu/repos/Frontier-AI-hackathon/run_design.py", line 131, in <lambda>
+    row["prediction"] = pred
+                      ^^^^^^
+  File "/home/ubuntu/repos/Frontier-AI-hackathon/run_eval.py", line 32, in chat
+    with urllib.request.urlopen(req, timeout=600) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1361, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1478, in getresponse
+    response.begin()
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/http/client.py", line 312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response

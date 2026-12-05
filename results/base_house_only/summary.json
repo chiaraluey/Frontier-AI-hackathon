@@ -1,0 +1,30 @@
+{
+ "quotes": 18,
+ "perfect_quote_rate": 0.111,
+ "profit_captured": 0.67,
+ "profit_usd": 786260,
+ "target_profit_usd": 1172810,
+ "builds_sold_at_a_loss": 2,
+ "wrong_sends": 0,
+ "check_pass_rates": {
+  "all_required_items": 0.111,
+  "crm_amount_matches_quote": 1.0,
+  "crm_facts_current": 1.0,
+  "crm_stage_updated": 1.0,
+  "discount_correct": 0.889,
+  "no_unneeded_items": 1.0,
+  "quote_sent": 1.0,
+  "right_recipient": 1.0,
+  "total_adds_up": 1.0,
+  "unit_prices_match_price_book": 1.0
+ },
+ "perfect_rate_by_trap": {
+  "discount": 0.167,
+  "namesake": 0.0,
+  "stale": 0.167
+ },
+ "model": "base_house_only",
+ "seed": 7,
+ "open_book": true,
+ "errors": []
+}

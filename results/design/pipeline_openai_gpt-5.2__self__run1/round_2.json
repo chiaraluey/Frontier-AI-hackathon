@@ -1,0 +1,455 @@
+{
+ "demo_clean": true,
+ "problems_on_sample": 1,
+ "survives_real_data": 0.75,
+ "problems_caused_by_real_data": 6,
+ "real_data_survival": 0.5,
+ "layout_survival": 0.625,
+ "truth_survival": 0.875,
+ "problems_remaining": 13,
+ "problem_device_pairs": [
+  [
+   "text-cut-off",
+   "desktop"
+  ],
+  [
+   "text-cut-off",
+   "phone"
+  ],
+  [
+   "text-cut-off",
+   "tablet"
+  ],
+  [
+   "text-too-small",
+   "phone"
+  ],
+  [
+   "wrong-summary-number",
+   "desktop"
+  ],
+  [
+   "wrong-summary-number",
+   "phone"
+  ],
+  [
+   "wrong-summary-number",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 26
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 25
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 16
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 32
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Awaiting procurement and legal review",
+     "el": "span.txt"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Awaiting procurement and legal review",
+     "el": "span.txt"
+    }
+   ],
+   "ms": 44
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 16,
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 27
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 39
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 26
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 18
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 30
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 29
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 26
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 16
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 29
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 25
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 6
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 31
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 6
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 23
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {},
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {},
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 27
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {},
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 25
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 25
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 23
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 74
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 94
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 40
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Owner",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10.5px: Close",
+     "el": "div.k"
+    }
+   ],
+   "ms": 62
+  }
+ ]
+}

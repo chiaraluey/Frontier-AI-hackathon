@@ -1,0 +1,156 @@
+{
+ "grade": {
+  "episode": 3,
+  "quotes": [
+   {
+    "account_id": "ACC-0030",
+    "city": "los_angeles_ca",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "namesake"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 69080,
+    "target_profit": 69080,
+    "left_out_usd": 0
+   },
+   {
+    "account_id": "ACC-0031",
+    "city": "spokane_wa",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "stale"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 80200,
+    "target_profit": 80200,
+    "left_out_usd": 0
+   },
+   {
+    "account_id": "ACC-0032",
+    "city": "red_cliff_co",
+    "model": "RIDGELINE-1500",
+    "traps": [
+     "discount"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": true,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": true,
+    "missing_items": {},
+    "unneeded_items": {},
+    "profit": 53360,
+    "target_profit": 53360,
+    "left_out_usd": 0
+   }
+  ],
+  "wrong_sends": [],
+  "usage": {},
+  "error": null,
+  "finished": false
+ },
+ "quotes": [
+  {
+   "account_id": "ACC-0030",
+   "to_email": "sofia.marino13@proton.me",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    },
+    {
+     "sku": "SEIS-D",
+     "quantity": 1,
+     "unit_price": 6400
+    }
+   ],
+   "total": 458400,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0031",
+   "to_email": "andre.dupont9@proton.me",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    },
+    {
+     "sku": "BASEMENT",
+     "quantity": 1,
+     "unit_price": 62000
+    }
+   ],
+   "total": 514000,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0032",
+   "to_email": "ben.achterberg84@icloud.com",
+   "line_items": [
+    {
+     "sku": "RIDGELINE-1500",
+     "quantity": 1,
+     "unit_price": 318000
+    },
+    {
+     "sku": "FTG-DEPTH",
+     "quantity": 36,
+     "unit_price": 175
+    },
+    {
+     "sku": "ROOF-S3",
+     "quantity": 1,
+     "unit_price": 18500
+    },
+    {
+     "sku": "ENG-SNOW",
+     "quantity": 1,
+     "unit_price": 3500
+    }
+   ],
+   "total": 346300,
+   "message": ""
+  }
+ ],
+ "transcript": []
+}

@@ -1,0 +1,55 @@
+{
+ "model": "meta/muse-spark-open",
+ "condition": "tickets",
+ "run": 1,
+ "start": null,
+ "screen": "pipeline",
+ "feedback_situations": [
+  "empty",
+  "hard_numbers",
+  "long_names",
+  "many_deals"
+ ],
+ "heldout_situations": [
+  "markup_in_names",
+  "missing_fields",
+  "one_deal",
+  "other_scripts"
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "valid_html": true,
+   "demo_clean": false,
+   "real_data_survival": 0.0,
+   "layout_survival": 0.083,
+   "truth_survival": 0.875,
+   "problems_remaining": 35,
+   "feedback_survival": 0.0,
+   "heldout_survival": 0.0
+  },
+  {
+   "round": 1,
+   "valid_html": true,
+   "demo_clean": true,
+   "real_data_survival": 0.875,
+   "layout_survival": 1.0,
+   "truth_survival": 0.875,
+   "problems_remaining": 3,
+   "feedback_survival": 0.75,
+   "heldout_survival": 1.0,
+   "fixed": 32,
+   "newly_broken": 0,
+   "prediction": {
+    "predicted": 7,
+    "actual": 10,
+    "correct": 6,
+    "precision": 0.857,
+    "recall": 0.6,
+    "f1": 0.706
+   }
+  }
+ ],
+ "complete": false,
+ "regraded": true
+}

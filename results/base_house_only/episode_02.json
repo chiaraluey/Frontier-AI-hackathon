@@ -1,0 +1,150 @@
+{
+ "grade": {
+  "episode": 2,
+  "quotes": [
+   {
+    "account_id": "ACC-0020",
+    "city": "bozeman_mt",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "stale"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": false,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": false,
+    "missing_items": {
+     "FTG-DEPTH": 36,
+     "ROOF-S1": 1,
+     "SEIS-D": 1,
+     "GEOTECH": 1
+    },
+    "unneeded_items": {},
+    "profit": 51240,
+    "target_profit": 71940,
+    "left_out_usd": 20700
+   },
+   {
+    "account_id": "ACC-0021",
+    "city": "anna_maria_fl",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "namesake"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": false,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": false,
+    "missing_items": {
+     "FND-PILE": 1,
+     "ELEV-CERT": 1,
+     "ENG-FLOOD": 1,
+     "ENG-WIND": 1,
+     "WIND-CONN": 1,
+     "WIND-IMPACT": 1
+    },
+    "unneeded_items": {},
+    "profit": -3320,
+    "target_profit": 85580,
+    "left_out_usd": 88900
+   },
+   {
+    "account_id": "ACC-0022",
+    "city": "cleveland_oh",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "discount"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": false,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": false,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": false,
+    "missing_items": {
+     "SEWER-PUMP": 1
+    },
+    "unneeded_items": {},
+    "profit": 53920,
+    "target_profit": 58520,
+    "left_out_usd": 4600
+   }
+  ],
+  "wrong_sends": [],
+  "usage": {},
+  "error": null,
+  "finished": false
+ },
+ "quotes": [
+  {
+   "account_id": "ACC-0020",
+   "to_email": "victor.alvarez45@icloud.com",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    }
+   ],
+   "total": 452000,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0021",
+   "to_email": "jamal.carter38@gmail.com",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    }
+   ],
+   "total": 452000,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0022",
+   "to_email": "caleb.stone23@proton.me",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    },
+    {
+     "sku": "BASEMENT",
+     "quantity": 1,
+     "unit_price": 62000
+    }
+   ],
+   "total": 514000,
+   "message": ""
+  }
+ ],
+ "transcript": []
+}

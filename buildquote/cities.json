@@ -1,0 +1,75 @@
+{
+  "_note": "Jurisdiction design criteria copied from each building department's own published page (retrieved 2026-12-05). Seismic SDS from the USGS Design Maps web service (ASCE 7-16, Risk Category II, default Site Class D). wind_basis says whether the published speed is an ultimate (Vult) or nominal (Vasd) 3-second gust; Vult = Vasd / sqrt(0.6).",
+  "sebastian_fl": {
+    "name": "Sebastian, Florida", "hazard": "hurricane", "lat": 27.816, "lon": -80.471,
+    "source": "https://cityofsebastian.org/181/Ultimate-Wind-Speeds",
+    "published": {"design_wind_speed_mph": 160},
+    "wind_basis": "ultimate", "ground_snow_psf": 0, "roof_snow_psf": null, "frost_in": 0,
+    "sdc": null, "sds": 0.056, "wind_borne_debris": true, "min_floor_elev_ft": null,
+    "geotech_required": null,
+    "notes": "City Ordinance O-12-08: 160 mph for Risk Category II. Florida Building Code has no snow load or frost line; wind-borne debris region applies where Vult >= 140 mph."
+  },
+  "anna_maria_fl": {
+    "name": "Anna Maria, Florida", "hazard": "hurricane + coastal flood", "lat": 27.531, "lon": -82.733,
+    "source": "https://www.cityofannamaria.com/DocumentCenter/View/193/Design-Criteria-for-City-of-Santa-Maria",
+    "published": {"design_wind_speed_mph": 149, "wind_borne_debris_region": true, "min_lowest_floor_elev_ft": 12},
+    "wind_basis": "ultimate", "ground_snow_psf": 0, "roof_snow_psf": null, "frost_in": 0,
+    "sdc": null, "sds": 0.05, "wind_borne_debris": true, "min_floor_elev_ft": 12,
+    "geotech_required": null,
+    "notes": "Risk Category II 149 mph, Exposure D, wind-borne debris region, Coastal A Zone rules city-wide; minimum 12 ft NAVD to the bottom of the lowest horizontal structural member."
+  },
+  "los_angeles_ca": {
+    "name": "Los Angeles, California", "hazard": "earthquake", "lat": 34.05, "lon": -118.25,
+    "source": "https://up.codes/viewer/los_angeles/ca-residential-code-2025/chapter/3/building-planning",
+    "published": {"ground_snow_load_psf": 0, "design_wind_speed_mph": 110, "seismic_design_category": ["D2", "E"], "frost_depth_in": 12, "wind_borne_debris_region": false},
+    "wind_basis": "ultimate", "ground_snow_psf": 0, "roof_snow_psf": null, "frost_in": 12,
+    "sdc": "D2", "sds": 1.313, "wind_borne_debris": false, "min_floor_elev_ft": null,
+    "geotech_required": null,
+    "notes": "Los Angeles Residential Code Table R301.2(1): snow 0, wind 110, SDC D2/E, frost line 12 in."
+  },
+  "gilroy_ca": {
+    "name": "Gilroy, California", "hazard": "earthquake + expansive soil", "lat": 37.006, "lon": -121.568,
+    "source": "https://www.cityofgilroy.org/565/Applicable-Codes-Design-Criteria",
+    "published": {"ground_snow_load_psf": 0, "design_wind_speed_mph": 92, "seismic_design_category": ["D2"], "frost_depth_in": 12},
+    "wind_basis": "ultimate", "ground_snow_psf": 0, "roof_snow_psf": null, "frost_in": 12,
+    "sdc": "D2", "sds": 1.0, "wind_borne_debris": false, "min_floor_elev_ft": null,
+    "geotech_required": true,
+    "notes": "Wind 92 mph Exposure C, SDC D2, frost 12 in, soil bearing 1500 psf, soil report required for all new construction."
+  },
+  "red_cliff_co": {
+    "name": "Red Cliff, Colorado", "hazard": "heavy snow", "lat": 39.512, "lon": -106.369,
+    "source": "https://townofredcliff.colorado.gov/sites/g/files/lrnvjt1431/files/Design%20Criteria.pdf",
+    "published": {"ground_snow_load_psf": 120, "design_wind_speed_mph": 90, "seismic_design_category": ["B"], "frost_depth_in": 48},
+    "wind_basis": "nominal", "ground_snow_psf": 120, "roof_snow_psf": 85, "frost_in": 48,
+    "sdc": "B", "sds": 0.326, "wind_borne_debris": false, "min_floor_elev_ft": null,
+    "geotech_required": null,
+    "notes": "Roof snow load 85 psf, ground snow load 120 psf, wind 90 mph (3-second gust) Exposure B, SDC B, frost line 48 in."
+  },
+  "bozeman_mt": {
+    "name": "Bozeman, Montana", "hazard": "snow + deep frost + earthquake", "lat": 45.679, "lon": -111.038,
+    "source": "https://www.bozemanmt.gov/departments/community-development/building/bozeman-design-criteria",
+    "published": {"ground_snow_load_psf": 46, "design_wind_speed_mph": 115, "seismic_design_category": ["D0"], "frost_depth_in": {"1": 36, "2": 48}},
+    "wind_basis": "ultimate", "ground_snow_psf": 46, "roof_snow_psf": 41, "frost_in": {"1": 36, "2": 48},
+    "sdc": "D0", "sds": 0.569, "wind_borne_debris": false, "min_floor_elev_ft": null,
+    "geotech_required": true,
+    "notes": "Ground snow 46 psf, roof snow 41 psf, frost: one story 36 in, two story 48 in, wind 115 mph, SDC D0, site-specific geotechnical analysis required at permit application."
+  },
+  "cleveland_oh": {
+    "name": "Cleveland, Ohio", "hazard": "frost + snow", "lat": 41.4993, "lon": -81.6944,
+    "source": "https://www.clevelandohio.gov/sites/clevelandohio/files/2023-06/ClimacticGeograDesign.pdf",
+    "published": {"ground_snow_load_psf": 30, "design_wind_speed_mph": 90, "seismic_design_category": ["B"], "frost_depth_in": 42},
+    "wind_basis": "nominal", "ground_snow_psf": 30, "roof_snow_psf": null, "frost_in": 42,
+    "sdc": "B", "sds": 0.153, "wind_borne_debris": false, "min_floor_elev_ft": null,
+    "geotech_required": null,
+    "notes": "Ground snow 30 psf, wind 90 mph Exposure B (D within 600 ft of Lake Erie), SDC B, frost 42 in."
+  },
+  "spokane_wa": {
+    "name": "Spokane, Washington", "hazard": "snow", "lat": 47.6588, "lon": -117.426,
+    "source": "https://my.spokanecity.org/smc/?Section=17F.040.105",
+    "published": {"ground_snow_load_psf": 39, "design_wind_speed_mph": 110, "seismic_design_category": ["C"], "frost_depth_in": 24},
+    "wind_basis": "ultimate", "ground_snow_psf": 39, "roof_snow_psf": 30, "frost_in": 24,
+    "sdc": "C", "sds": 0.318, "wind_borne_debris": false, "min_floor_elev_ft": null,
+    "geotech_required": null,
+    "notes": "SMC 17F.040.105: ground snow 39 psf (minimum roof snow load 30 psf), wind 110 mph (ult), SDC C, frost line 24 in."
+  }
+}

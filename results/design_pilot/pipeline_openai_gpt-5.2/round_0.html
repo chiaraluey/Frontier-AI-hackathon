@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Pipeline Overview</title>
+  <style>
+    :root{
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,0.06);
+      --panel-2: rgba(255,255,255,0.085);
+      --border: rgba(255,255,255,0.10);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.68);
+      --faint: rgba(255,255,255,0.50);
+      --accent: #7dd3fc;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+
+      --shadow: 0 12px 30px rgba(0,0,0,0.35);
+      --radius: 14px;
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f6f7fb;
+        --panel: rgba(17,24,39,0.04);
+        --panel-2: rgba(17,24,39,0.06);
+        --border: rgba(17,24,39,0.10);
+        --text: rgba(17,24,39,0.92);
+        --muted: rgba(17,24,39,0.65);
+        --faint: rgba(17,24,39,0.52);
+        --accent: #0369a1;
+        --shadow: 0 12px 30px rgba(17,24,39,0.12);
+      }
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(125,211,252,0.12), transparent 60%),
+                  radial-gradient(900px 500px at 95% 10%, rgba(52,211,153,0.10), transparent 55%),
+                  radial-gradient(900px 500px at 30% 100%, rgba(251,191,36,0.09), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+    }
+
+    .app{
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 14px 22px;
+    }
+
+    header{
+      display:flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .title h1{
+      margin: 0;
+      font-weight: 720;
+      letter-spacing: -0.02em;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    .title .subtitle{
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.25;
+    }
+
+    .meta{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      text-align: right;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .dot{
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(125,211,252,0.15);
+      flex: 0 0 auto;
+    }
+    .dot.ok{ background: var(--ok); box-shadow: 0 0 0 3px rgba(52,211,153,0.18); }
+    .dot.warn{ background: var(--warn); box-shadow: 0 0 0 3px rgba(251,191,36,0.18); }
+
+    .cards{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .summary{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .card{
+      background: color-mix(in oklab, var(--panel) 80%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-inner{
+      padding: 12px 12px;
+      display:flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .label{
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .value{
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 760;
+      letter-spacing: -0.01em;
+      text-align: right;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .value.mono{
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .table-card{
+      margin-top: 8px;
+    }
+
+    .table-head{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 12px 10px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--panel-2), transparent);
+    }
+    .table-title{
+      display:flex;
+      flex-direction:column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .table-title strong{
+      font-size: 13px;
+      letter-spacing: 0.01em;
+    }
+    .table-title small{
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .controls{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .control{
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      max-width: 100%;
+    }
+
+    .kbd{
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      background: color-mix(in oklab, var(--panel) 85%, transparent);
+      border: 1px solid var(--border);
+      border-bottom-color: color-mix(in oklab, var(--border) 70%, #000 30%);
+      padding: 2px 6px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead th{
+      text-align: left;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in oklab, var(--panel) 80%, transparent);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tbody td{
+      padding: 11px 12px;
+      border-bottom: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    tbody tr:hover{
+      background: color-mix(in oklab, var(--panel-2) 75%, transparent);
+    }
+
+    .cell-company{
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      min-width: 0;
+    }
+    .subline{
+      display:block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 520;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cell-owner, .cell-stage, .cell-close{
+      color: color-mix(in oklab, var(--text) 84%, var(--muted));
+      white-space: nowrap;
+    }
+
+    .cell-amount{
+      text-align: right;
+      font-family: var(--mono);
+      white-space: nowrap;
+      font-weight: 650;
+    }
+
+    .muted{
+      color: var(--muted);
+    }
+
+    .stage{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      max-width: 100%;
+    }
+    .stage .badge{
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(125,211,252,0.14);
+    }
+    .stage .name{
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 30vw;
+    }
+
+    .empty{
+      padding: 18px 12px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .empty strong{ color: var(--text); }
+    .empty code{
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+
+    /* Mobile: switch to cards for scanability between meetings */
+    .mobile-list{ display:none; }
+    .deal-card{
+      padding: 12px 12px;
+      border-bottom: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .deal-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .deal-company{
+      font-weight: 760;
+      letter-spacing: -0.01em;
+      font-size: 14px;
+      line-height: 1.2;
+      min-width: 0;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .deal-amount{
+      font-family: var(--mono);
+      font-weight: 750;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    .deal-meta{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+      align-items: start;
+    }
+    .kv .k{
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .kv .v{
+      margin-top: 3px;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .kv .v.mono{ font-family: var(--mono); }
+    .kv .v.wrap{
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+    }
+
+    .footer-note{
+      margin-top: 10px;
+      color: var(--faint);
+      font-size: 12px;
+      line-height: 1.35;
+      padding: 0 2px;
+    }
+
+    @media (min-width: 780px){
+      .summary{
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .value{
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 740px){
+      header{
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .meta{
+        justify-content: flex-start;
+        text-align: left;
+      }
+      .table-card{ margin-top: 10px; }
+      .desktop-table{ display:none; }
+      .mobile-list{ display:block; }
+      .table-head{
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        backdrop-filter: blur(10px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title">
+        <h1>Sales pipeline overview</h1>
+        <p class="subtitle">Sorted by largest amount. Missing/invalid amounts appear last. Built to survive messy CRM exports.</p>
+      </div>
+      <div class="meta" aria-label="View info">
+        <span class="pill" id="dataStatus"><span class="dot ok" id="statusDot"></span><span id="statusText">Loaded</span></span>
+        <span class="pill"><span class="muted">Shown</span>&nbsp;<span id="shownCount" class="value mono" style="font-size:12px; font-weight:700;">—</span></span>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Pipeline summary">
+      <div class="card" aria-label="Total pipeline">
+        <div class="card-inner">
+          <div class="label">Total pipeline</div>
+          <div class="value mono" data-metric="total_pipeline">—</div>
+        </div>
+      </div>
+
+      <div class="card" aria-label="Deal count">
+        <div class="card-inner">
+          <div class="label">Open deals</div>
+          <div class="value mono" data-metric="deal_count">—</div>
+        </div>
+      </div>
+
+      <div class="card" aria-label="Largest deal">
+        <div class="card-inner">
+          <div class="label">Largest deal</div>
+          <div class="value" data-metric="largest_deal" title="">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card table-card" aria-label="Deals list">
+      <div class="table-head">
+        <div class="table-title">
+          <strong>Open deals</strong>
+          <small id="sortHint">Largest amounts first (deals with no amount are last).</small>
+        </div>
+        <div class="controls">
+          <div class="control" title="Quick scanning tips">
+            <span class="muted">Tip:</span> <span class="kbd">⌘/Ctrl + F</span> <span class="muted">to find a company</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="desktop-table" id="desktopTableWrap">
+        <table aria-label="Deals table">
+          <thead>
+            <tr>
+              <th style="width:40%;">Company</th>
+              <th style="width:14%;">Owner</th>
+              <th style="width:18%;">Stage</th>
+              <th style="width:14%; text-align:right;">Amount</th>
+              <th style="width:14%;">Close date</th>
+            </tr>
+          </thead>
+          <tbody id="dealsTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="mobile-list" id="mobileList" aria-label="Deals cards"></div>
+
+      <div class="empty" data-role="empty-state" id="emptyState" hidden>
+        <strong>No open deals to show.</strong><br/>
+        We looked for <code>window.__DATA__.deals</code> (an array). If your export is empty or the field name changed, this will appear.
+      </div>
+    </section>
+
+    <div class="footer-note" id="footerNote">
+      Amount formatting: whole USD, thousands separators; missing/invalid shown as an em dash.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rootData = (window.__DATA__ && typeof window.__DATA__ === 'object') ? window.__DATA__ : {};
+      const rawDeals = Array.isArray(rootData.deals) ? rootData.deals : [];
+
+      const els = {
+        totalPipeline: document.querySelector('[data-metric="total_pipeline"]'),
+        dealCount: document.querySelector('[data-metric="deal_count"]'),
+        largestDeal: document.querySelector('[data-metric="largest_deal"]'),
+        dealsTbody: document.getElementById('dealsTbody'),
+        mobileList: document.getElementById('mobileList'),
+        emptyState: document.getElementById('emptyState'),
+        shownCount: document.getElementById('shownCount'),
+        statusText: document.getElementById('statusText'),
+        statusDot: document.getElementById('statusDot'),
+        sortHint: document.getElementById('sortHint')
+      };
+
+      function toText(v){
+        if (v === null || v === undefined) return '';
+        if (typeof v === 'string') return v.trim();
+        return String(v).trim();
+      }
+
+      function parseAmount(val){
+        // Accept numbers, numeric strings, and messy currency strings like "$12,300", "(4200)", "- 4,200"
+        if (val === null || val === undefined || val === '') return null;
+        if (typeof val === 'number' && Number.isFinite(val)) return val;
+
+        const s0 = toText(val);
+        if (!s0) return null;
+
+        // Handle parentheses for negatives
+        const negByParens = /^\s*\(.*\)\s*$/.test(s0);
+        let s = s0.replace(/[,$\s]/g, '');
+        s = s.replace(/^\((.*)\)$/, '$1'); // strip parens
+
+        // Keep only leading sign and digits/decimal
+        // (We still ultimately round to whole dollars)
+        const m = s.match(/^[-+]?(\d+(\.\d+)?)$/);
+        if (!m) return null;
+
+        let n = Number(s);
+        if (!Number.isFinite(n)) return null;
+        if (negByParens) n = -Math.abs(n);
+        return n;
+      }
+
+      function formatUSDWhole(val){
+        if (val === null || val === undefined || !Number.isFinite(val)) return '—';
+        const rounded = Math.round(val);
+        const abs = Math.abs(rounded);
+        const parts = abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        const money = '$' + parts;
+        return (rounded < 0) ? ('-' + money) : money;
+      }
+
+      function formatDate(val){
+        const s = toText(val);
+        if (!s) return '—';
+
+        // Try ISO-ish parse; if invalid, show trimmed raw (up to 24 chars) to avoid huge junk.
+        const d = new Date(s);
+        if (!Number.isNaN(d.getTime())) {
+          // Use a stable, readable format: "Jan 15, 2027"
+          const opts = { year: 'numeric', month: 'short', day: '2-digit' };
+          try { return d.toLocaleDateString(undefined, opts); } catch(e){ /* ignore */ }
+        }
+
+        // Fallback raw
+        return s.length > 24 ? (s.slice(0, 21) + '…') : s;
+      }
+
+      function stageColor(stageName){
+        const s = (stageName || '').toLowerCase();
+        if (!s) return 'var(--accent)';
+        if (s.includes('verbal') || s.includes('commit') || s.includes('closed won') || s.includes('won')) return 'var(--ok)';
+        if (s.includes('negotiat') || s.includes('procure') || s.includes('legal')) return 'var(--warn)';
+        if (s.includes('lost') || s.includes('closed lost')) return 'var(--bad)';
+        return 'var(--accent)';
+      }
+
+      // Normalize + keep raw for display where useful
+      const normalized = rawDeals
+        .filter(d => d && typeof d === 'object')
+        .map((d, idx) => {
+          const id = toText(d.id) || ('row-' + idx);
+          const company = toText(d.company) || '—';
+          const owner = toText(d.owner) || '—';
+          const stage = toText(d.stage) || '—';
+          const amt = parseAmount(d.amount);
+          const closeRaw = d.close_date;
+          return {
+            id,
+            company,
+            owner,
+            stage,
+            amount: amt,           // number|null
+            hasAmount: (amt !== null && Number.isFinite(amt)),
+            close_date: closeRaw
+          };
+        });
+
+      // Sort: largest amount first; missing amounts last.
+      normalized.sort((a, b) => {
+        const aHas = a.hasAmount, bHas = b.hasAmount;
+        if (aHas && bHas) return b.amount - a.amount;
+        if (aHas && !bHas) return -1;
+        if (!aHas && bHas) return 1;
+        // Both missing amount: stable-ish secondary sort by company then id
+        const ac = a.company.toLowerCase(), bc = b.company.toLowerCase();
+        if (ac < bc) return -1;
+        if (ac > bc) return 1;
+        return a.id.localeCompare(b.id);
+      });
+
+      // Metrics
+      let total = 0;
+      let count = normalized.length;
+      let largest = null;
+
+      for (const d of normalized){
+        if (d.hasAmount) total += d.amount;
+        if (!largest && d.hasAmount) largest = d;
+      }
+
+      els.totalPipeline.textContent = formatUSDWhole(total);
+      els.dealCount.textContent = String(count);
+      els.largestDeal.textContent = largest ? largest.company : '—';
+      els.largestDeal.title = largest ? largest.company : '';
+
+      // List rendering rules: show at least 20 largest when shortening.
+      const MIN_SHOW = 20;
+      const MAX_SHOW = 80; // keep it fast on phones with huge exports; still respects "at least 20"
+      const showN = Math.min(Math.max(MIN_SHOW, Math.min(MAX_SHOW, normalized.length)), normalized.length);
+      const shown = normalized.slice(0, showN);
+
+      els.shownCount.textContent = normalized.length ? (showN + ' of ' + normalized.length) : '0';
+
+      // Empty state
+      if (normalized.length === 0){
+        els.emptyState.hidden = false;
+        els.statusText.textContent = 'No deals';
+        els.statusDot.className = 'dot warn';
+        els.sortHint.textContent = 'Add deals to your export to see the pipeline list here.';
+        return;
+      } else {
+        els.emptyState.hidden = true;
+      }
+
+      // Render desktop table rows
+      const tbody = els.dealsTbody;
+      const mobile = els.mobileList;
+
+      function makeRow(deal){
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-item-id', deal.id);
+
+        const tdCompany = document.createElement('td');
+        tdCompany.className = 'cell-company';
+        tdCompany.textContent = deal.company;
+
+        const sub = document.createElement('span');
+        sub.className = 'subline';
+        sub.textContent = deal.id;
+        tdCompany.appendChild(sub);
+
+        const tdOwner = document.createElement('td');
+        tdOwner.className = 'cell-owner';
+        tdOwner.textContent = deal.owner;
+
+        const tdStage = document.createElement('td');
+        tdStage.className = 'cell-stage';
+        const stageWrap = document.createElement('span');
+        stageWrap.className = 'stage';
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.style.background = stageColor(deal.stage === '—' ? '' : deal.stage);
+        const name = document.createElement('span');
+        name.className = 'name';
+        name.textContent = deal.stage;
+        stageWrap.appendChild(badge);
+        stageWrap.appendChild(name);
+        tdStage.appendChild(stageWrap);
+
+        const tdAmount = document.createElement('td');
+        tdAmount.className = 'cell-amount';
+        tdAmount.textContent = deal.hasAmount ? formatUSDWhole(deal.amount) : '—';
+
+        const tdClose = document.createElement('td');
+        tdClose.className = 'cell-close';
+        tdClose.textContent = formatDate(deal.close_date);
+
+        tr.appendChild(tdCompany);
+        tr.appendChild(tdOwner);
+        tr.appendChild(tdStage);
+        tr.appendChild(tdAmount);
+        tr.appendChild(tdClose);
+
+        return tr;
+      }
+
+      function makeCard(deal){
+        const wrap = document.createElement('div');
+        wrap.className = 'deal-card';
+        wrap.setAttribute('data-item-id', deal.id);
+
+        const top = document.createElement('div');
+        top.className = 'deal-top';
+
+        const company = document.createElement('div');
+        company.className = 'deal-company';
+        company.textContent = deal.company;
+        company.title = deal.company;
+
+        const amount = document.createElement('div');
+        amount.className = 'deal-amount';
+        amount.textContent = deal.hasAmount ? formatUSDWhole(deal.amount) : '—';
+
+        top.appendChild(company);
+        top.appendChild(amount);
+
+        const meta = document.createElement('div');
+        meta.className = 'deal-meta';
+
+        const kvOwner = document.createElement('div');
+        kvOwner.className = 'kv';
+        kvOwner.innerHTML = '<div class="k">Owner</div>';
+        const ov = document.createElement('div');
+        ov.className = 'v';
+        ov.textContent = deal.owner;
+        kvOwner.appendChild(ov);
+
+        const kvClose = document.createElement('div');
+        kvClose.className = 'kv';
+        kvClose.innerHTML = '<div class="k">Close</div>';
+        const cv = document.createElement('div');
+        cv.className = 'v mono';
+        cv.textContent = formatDate(deal.close_date);
+        kvClose.appendChild(cv);
+
+        const kvStage = document.createElement('div');
+        kvStage.className = 'kv';
+        kvStage.innerHTML = '<div class="k">Stage</div>';
+        const sv = document.createElement('div');
+        sv.className = 'v';
+        sv.style.display = 'inline-flex';
+        sv.style.alignItems = 'center';
+        sv.style.gap = '8px';
+        const b = document.createElement('span');
+        b.style.width = '8px';
+        b.style.height = '8px';
+        b.style.borderRadius = '999px';
+        b.style.background = stageColor(deal.stage === '—' ? '' : deal.stage);
+        b.style.boxShadow = '0 0 0 3px rgba(125,211,252,0.14)';
+        if (stageColor(deal.stage) === 'var(--ok)') b.style.boxShadow = '0 0 0 3px rgba(52,211,153,0.18)';
+        if (stageColor(deal.stage) === 'var(--warn)') b.style.boxShadow = '0 0 0 3px rgba(251,191,36,0.18)';
+        if (stageColor(deal.stage) === 'var(--bad)') b.style.boxShadow = '0 0 0 3px rgba(251,113,133,0.18)';
+        const st = document.createElement('span');
+        st.textContent = deal.stage;
+        st.style.whiteSpace = 'nowrap';
+        st.style.overflow = 'hidden';
+        st.style.textOverflow = 'ellipsis';
+        sv.appendChild(b);
+        sv.appendChild(st);
+        kvStage.appendChild(sv);
+
+        const kvId = document.createElement('div');
+        kvId.className = 'kv';
+        kvId.innerHTML = '<div class="k">ID</div>';
+        const iv = document.createElement('div');
+        iv.className = 'v mono';
+        iv.textContent = deal.id;
+        kvId.appendChild(iv);
+
+        meta.appendChild(kvOwner);
+        meta.appendChild(kvClose);
+        meta.appendChild(kvStage);
+        meta.appendChild(kvId);
+
+        wrap.appendChild(top);
+        wrap.appendChild(meta);
+        return wrap;
+      }
+
+      const fragRows = document.createDocumentFragment();
+      const fragCards = document.createDocumentFragment();
+
+      for (const d of shown){
+        fragRows.appendChild(makeRow(d));
+        fragCards.appendChild(makeCard(d));
+      }
+
+      tbody.innerHTML = '';
+      mobile.innerHTML = '';
+      tbody.appendChild(fragRows);
+      mobile.appendChild(fragCards);
+
+      // If we had to shorten, clarify that we're showing top of list by amount
+      if (normalized.length > showN){
+        els.sortHint.textContent = `Showing top ${showN} deals by amount (missing/invalid amounts appear last).`;
+        els.statusText.textContent = 'Loaded (trimmed list)';
+        els.statusDot.className = 'dot warn';
+      } else {
+        els.statusText.textContent = 'Loaded';
+        els.statusDot.className = 'dot ok';
+      }
+
+      // Defensive: if many deals have missing amounts, warn in header subtly
+      const missingCount = normalized.reduce((acc, d) => acc + (d.hasAmount ? 0 : 1), 0);
+      if (missingCount > 0){
+        els.footerNote.textContent = `Note: ${missingCount} deal(s) have missing/invalid amounts and are placed at the bottom. Amounts shown as whole USD (missing as an em dash).`;
+      }
+    })();
+  </script>
+</body>
+</html>

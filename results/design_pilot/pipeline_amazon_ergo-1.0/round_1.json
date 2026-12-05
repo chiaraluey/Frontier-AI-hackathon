@@ -1,0 +1,746 @@
+{
+ "demo_clean": false,
+ "problems_on_sample": 12,
+ "survives_real_data": 0.875,
+ "problems_caused_by_real_data": 3,
+ "real_data_survival": 0.0,
+ "layout_survival": 0.0,
+ "truth_survival": 0.0,
+ "problems_remaining": 93,
+ "problem_device_pairs": [
+  [
+   "broken-value-shown",
+   "desktop"
+  ],
+  [
+   "broken-value-shown",
+   "phone"
+  ],
+  [
+   "broken-value-shown",
+   "tablet"
+  ],
+  [
+   "missing-row",
+   "desktop"
+  ],
+  [
+   "missing-row",
+   "phone"
+  ],
+  [
+   "missing-row",
+   "tablet"
+  ],
+  [
+   "no-empty-state",
+   "desktop"
+  ],
+  [
+   "no-empty-state",
+   "phone"
+  ],
+  [
+   "no-empty-state",
+   "tablet"
+  ],
+  [
+   "script-error",
+   "desktop"
+  ],
+  [
+   "script-error",
+   "phone"
+  ],
+  [
+   "script-error",
+   "tablet"
+  ],
+  [
+   "wrong-summary-number",
+   "desktop"
+  ],
+  [
+   "wrong-summary-number",
+   "phone"
+  ],
+  [
+   "wrong-summary-number",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 14
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 28
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 45
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 12
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 9,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 28
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 9,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 9,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 23
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 11
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 16
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 31
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 16
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 12
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 10
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 19
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "no-empty-state": 1
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 21
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "no-empty-state": 1
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 18
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "no-empty-state": 1
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 1,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 18
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 1,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 10
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 1,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 10
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 20,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 51
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 20,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 56
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 20,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "Pipeline\n      \n      Sales overview\n    \n  \n\n  \n    \n      \n        Revenue overview\n    ",
+     "el": "body"
+    },
+    {
+     "rule": "script-error",
+     "detail": "Failed to execute 'write' on 'Document': Invalid or unexpected token",
+     "el": ""
+    }
+   ],
+   "ms": 62
+  }
+ ]
+}

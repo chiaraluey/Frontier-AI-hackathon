@@ -1,0 +1,3 @@
+{"round": 0, "valid_html": true, "demo_clean": false, "real_data_survival": 0.0, "layout_survival": 0.0, "truth_survival": 0.875, "problems_remaining": 48}
+{"round": 1, "valid_html": true, "demo_clean": true, "real_data_survival": 0.875, "layout_survival": 1.0, "truth_survival": 0.875, "problems_remaining": 3, "fixed": 45, "newly_broken": 0, "prediction": {"predicted": 6, "actual": 12, "correct": 6, "precision": 1.0, "recall": 0.5, "f1": 0.667}}
+{"round": 2, "valid_html": true, "demo_clean": true, "real_data_survival": 1.0, "layout_survival": 1.0, "truth_survival": 1.0, "problems_remaining": 0, "fixed": 3, "newly_broken": 0, "prediction": {"predicted": 3, "actual": 3, "correct": 0, "precision": 0.0, "recall": 0.0, "f1": 0.0}}

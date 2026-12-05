@@ -1,0 +1,30 @@
+{
+ "quotes": 18,
+ "perfect_quote_rate": 1.0,
+ "profit_captured": 1.0,
+ "profit_usd": 1172810,
+ "target_profit_usd": 1172810,
+ "builds_sold_at_a_loss": 0,
+ "wrong_sends": 0,
+ "check_pass_rates": {
+  "all_required_items": 1.0,
+  "crm_amount_matches_quote": 1.0,
+  "crm_facts_current": 1.0,
+  "crm_stage_updated": 1.0,
+  "discount_correct": 1.0,
+  "no_unneeded_items": 1.0,
+  "quote_sent": 1.0,
+  "right_recipient": 1.0,
+  "total_adds_up": 1.0,
+  "unit_prices_match_price_book": 1.0
+ },
+ "perfect_rate_by_trap": {
+  "discount": 1.0,
+  "namesake": 1.0,
+  "stale": 1.0
+ },
+ "model": "oracle",
+ "seed": 7,
+ "open_book": true,
+ "errors": []
+}

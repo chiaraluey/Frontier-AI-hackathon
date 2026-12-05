@@ -1,0 +1,344 @@
+{
+ "demo_clean": true,
+ "problems_on_sample": 0,
+ "survives_real_data": 0.667,
+ "problems_caused_by_real_data": 8,
+ "real_data_survival": 0.667,
+ "layout_survival": 0.667,
+ "truth_survival": 1.0,
+ "problems_remaining": 8,
+ "problem_device_pairs": [
+  [
+   "script-error",
+   "desktop"
+  ],
+  [
+   "script-error",
+   "phone"
+  ],
+  [
+   "script-error",
+   "tablet"
+  ],
+  [
+   "text-cut-off",
+   "phone"
+  ],
+  [
+   "text-cut-off",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 35
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 42
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 46
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 19
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Amount",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Close date",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "$90,000",
+     "el": "td.cell-amount"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Jan 15, 2027",
+     "el": "td.cell-close"
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 6
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Maximilian-Alexander von Hohenlohe-Schillingsf\u00fcrst",
+     "el": "div.v"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Close",
+     "el": "div.k"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Jan 15, 2027",
+     "el": "div.v"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "ID",
+     "el": "div.k"
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 44
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 45
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {
+    "script-error": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "script-error",
+     "detail": "Cannot set properties of undefined (setting 'textContent')",
+     "el": ""
+    }
+   ],
+   "ms": 39
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {
+    "script-error": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "script-error",
+     "detail": "Cannot set properties of undefined (setting 'textContent')",
+     "el": ""
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "script-error": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "script-error",
+     "detail": "Cannot set properties of undefined (setting 'textContent')",
+     "el": ""
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {
+    "script-error": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "script-error",
+     "detail": "Cannot set properties of undefined (setting 'textContent')",
+     "el": ""
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {
+    "script-error": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "script-error",
+     "detail": "Cannot set properties of undefined (setting 'textContent')",
+     "el": ""
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {
+    "script-error": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "script-error",
+     "detail": "Cannot set properties of undefined (setting 'textContent')",
+     "el": ""
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 23
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 32
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 23
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 9
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 10
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 9
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 23
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 23
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 33
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 98
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 118
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 73
+  }
+ ]
+}

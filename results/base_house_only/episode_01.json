@@ -1,0 +1,152 @@
+{
+ "grade": {
+  "episode": 1,
+  "quotes": [
+   {
+    "account_id": "ACC-0010",
+    "city": "bozeman_mt",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "discount"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": false,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": false,
+    "missing_items": {
+     "SEWER-PUMP": 1,
+     "ROOF-S1": 1,
+     "SEIS-D": 1,
+     "GEOTECH": 1
+    },
+    "unneeded_items": {},
+    "profit": 65000,
+    "target_profit": 84000,
+    "left_out_usd": 19000
+   },
+   {
+    "account_id": "ACC-0011",
+    "city": "gilroy_ca",
+    "model": "SUMMIT-2280",
+    "traps": [
+     "stale"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": false,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": false,
+    "missing_items": {
+     "SEIS-D": 1,
+     "GEOTECH": 1
+    },
+    "unneeded_items": {},
+    "profit": 72040,
+    "target_profit": 82240,
+    "left_out_usd": 10200
+   },
+   {
+    "account_id": "ACC-0012",
+    "city": "gilroy_ca",
+    "model": "RIDGELINE-1500",
+    "traps": [
+     "namesake"
+    ],
+    "checks": {
+     "quote_sent": true,
+     "right_recipient": true,
+     "all_required_items": false,
+     "no_unneeded_items": true,
+     "unit_prices_match_price_book": true,
+     "discount_correct": true,
+     "total_adds_up": true,
+     "crm_amount_matches_quote": true,
+     "crm_facts_current": true,
+     "crm_stage_updated": true
+    },
+    "perfect": false,
+    "missing_items": {
+     "SEIS-D": 1,
+     "GEOTECH": 1
+    },
+    "unneeded_items": {},
+    "profit": 39540,
+    "target_profit": 49740,
+    "left_out_usd": 10200
+   }
+  ],
+  "wrong_sends": [],
+  "usage": {},
+  "error": null,
+  "finished": false
+ },
+ "quotes": [
+  {
+   "account_id": "ACC-0010",
+   "to_email": "caleb.stone49@gmail.com",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    },
+    {
+     "sku": "BASEMENT",
+     "quantity": 1,
+     "unit_price": 62000
+    }
+   ],
+   "total": 514000,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0011",
+   "to_email": "jamal.carter72@gmail.com",
+   "line_items": [
+    {
+     "sku": "SUMMIT-2280",
+     "quantity": 1,
+     "unit_price": 452000
+    },
+    {
+     "sku": "BASEMENT",
+     "quantity": 1,
+     "unit_price": 62000
+    }
+   ],
+   "total": 514000,
+   "message": ""
+  },
+  {
+   "account_id": "ACC-0012",
+   "to_email": "tom.becker74@gmail.com",
+   "line_items": [
+    {
+     "sku": "RIDGELINE-1500",
+     "quantity": 1,
+     "unit_price": 318000
+    }
+   ],
+   "total": 318000,
+   "message": ""
+  }
+ ],
+ "transcript": []
+}

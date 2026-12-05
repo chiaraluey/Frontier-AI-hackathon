@@ -1,0 +1,43 @@
+{
+ "model": "openai/gpt-5.2",
+ "condition": "tickets",
+ "run": 2,
+ "start": null,
+ "screen": "pipeline",
+ "feedback_situations": [],
+ "heldout_situations": [],
+ "rounds": [
+  {
+   "round": 0,
+   "valid_html": true,
+   "demo_clean": true,
+   "real_data_survival": 0.75,
+   "layout_survival": 0.75,
+   "truth_survival": 0.75,
+   "problems_remaining": 0,
+   "feedback_survival": 0.25,
+   "heldout_survival": 0.5
+  },
+  {
+   "round": 1,
+   "valid_html": true,
+   "demo_clean": true,
+   "real_data_survival": 0.5,
+   "layout_survival": 0.5,
+   "truth_survival": 0.5,
+   "problems_remaining": 0,
+   "feedback_survival": 0.5,
+   "heldout_survival": 0.5,
+   "fixed": 0,
+   "newly_broken": 1,
+   "prediction": {
+    "predicted": 0,
+    "actual": 0,
+    "correct": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 0.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pipeline Overview</title>
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: rgba(255,255,255,0.06);
+      --panel2: rgba(255,255,255,0.04);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.68);
+      --faint: rgba(255,255,255,0.45);
+      --border: rgba(255,255,255,0.10);
+      --border2: rgba(255,255,255,0.14);
+      --good: #4ade80;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+      --accent: #60a5fa;
+      --shadow: 0 10px 35px rgba(0,0,0,0.35);
+      --radius: 14px;
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{ box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(96,165,250,0.20), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(74,222,128,0.14), transparent 55%),
+        radial-gradient(900px 700px at 50% 120%, rgba(251,191,36,0.12), transparent 55%),
+        linear-gradient(180deg, #070b14 0%, #0b1220 55%, #070b14 100%);
+      overflow-x: hidden;
+    }
+
+    .wrap-anywhere{
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      hyphens: auto;
+      min-width: 0;
+    }
+
+    .wrap{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+    }
+
+    header{
+      display:flex;
+      align-items:flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .titleblock{
+      display:flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    h1{
+      font-size: 18px;
+      letter-spacing: 0.2px;
+      margin: 0;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+    .subtitle{
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.25;
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .dot{
+      width: 7px; height: 7px; border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(96,165,250,0.12);
+      flex: 0 0 auto;
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .search{
+      position: relative;
+      width: min(420px, 60vw);
+      min-width: 180px;
+      flex: 1 1 auto;
+    }
+    .search input{
+      width: 100%;
+      padding: 10px 12px 10px 34px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      outline: none;
+      box-shadow: none;
+      font-size: 13.5px;
+    }
+    .search input::placeholder{ color: rgba(255,255,255,0.40); }
+    .search svg{
+      position:absolute;
+      left: 10px; top: 50%;
+      transform: translateY(-50%);
+      width: 16px; height: 16px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .summary{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .metric{
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border-radius: var(--radius);
+      padding: 12px 12px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .metric .label{
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .metric .value{
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .metric .hint{
+      margin-top: 7px;
+      font-size: 11.5px;
+      color: var(--faint);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+
+    .panel{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panelhead{
+      padding: 12px 12px 10px;
+      display:flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      min-width: 0;
+    }
+
+    .panelhead .left{
+      display:flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .panelhead .title{
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.2px;
+      margin: 0;
+    }
+    .panelhead .meta{
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toggle{
+      display:flex;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      padding: 4px;
+      border-radius: 12px;
+      flex: 0 0 auto;
+      max-width: 100%;
+    }
+    .toggle button{
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .toggle button[aria-pressed="true"]{
+      background: rgba(96,165,250,0.20);
+      color: rgba(255,255,255,0.92);
+      box-shadow: inset 0 0 0 1px rgba(96,165,250,0.35);
+    }
+
+    /* Table (desktop / wide) */
+    .tablewrap{ display:none; }
+    table{
+      width:100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+    }
+    thead th{
+      text-align:left;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.60);
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    tbody td{
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      vertical-align: middle;
+      color: rgba(255,255,255,0.88);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    tbody tr:hover td{
+      background: rgba(255,255,255,0.03);
+    }
+    .mono{ font-family: var(--mono); font-size: 12.5px; color: rgba(255,255,255,0.80); }
+    .muted{ color: rgba(255,255,255,0.62); }
+    .amount{
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--mono);
+    }
+    .close{
+      font-variant-numeric: tabular-nums;
+      font-family: var(--mono);
+      color: rgba(255,255,255,0.72);
+    }
+
+    /* FIX: Long legal names were clipped to 2 lines with no access.
+       New behavior:
+       - default: 2-line clamp to keep scanability
+       - on hover or keyboard focus-within: expand to show full content (wraps)
+       - also keep title attribute for native tooltip (mouse) */
+    td.td-company, td.td-owner{
+      white-space: normal;
+      overflow: hidden;
+      text-overflow: clip;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      hyphens: auto;
+      line-height: 1.25;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      position: relative;
+    }
+    tbody tr:hover td.td-company,
+    tbody tr:hover td.td-owner,
+    tbody tr:focus-within td.td-company,
+    tbody tr:focus-within td.td-owner{
+      -webkit-line-clamp: unset;
+      line-clamp: unset;
+      display: block; /* allow full wrap */
+      white-space: normal;
+      overflow: visible;
+      background: rgba(255,255,255,0.04);
+    }
+    /* Provide a subtle affordance that a cell is truncated */
+    .clamped{
+      position: relative;
+      padding-right: 18px;
+    }
+    .clamped::after{
+      content: "↵";
+      position: absolute;
+      right: 8px;
+      bottom: 10px;
+      color: rgba(255,255,255,0.35);
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(1px);
+      transition: opacity 120ms ease;
+      pointer-events: none;
+    }
+    tbody tr:hover .clamped::after{ opacity: 1; }
+
+    /* Stage badge */
+    .stage{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .stage .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.86);
+      font-size: 12px;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .stage .badge span{
+      min-width:0;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .stage .chip{
+      width: 7px; height: 7px; border-radius: 999px;
+      flex: 0 0 auto;
+    }
+
+    /* Cards (mobile) */
+    .cards{ display:block; padding: 8px; }
+    .card{
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 8px 0;
+      min-width: 0;
+    }
+    .cardtop{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+    .company{
+      font-weight: 750;
+      font-size: 14px;
+      line-height: 1.2;
+      margin: 0;
+      min-width:0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      hyphens: auto;
+    }
+    .owner{
+      margin: 6px 0 0;
+      color: rgba(255,255,255,0.70);
+      font-size: 12.5px;
+      line-height: 1.2;
+      min-width:0;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .amtbig{
+      text-align:right;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 750;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .rows{
+      display:grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px 10px;
+      min-width: 0;
+    }
+    .kv{ min-width: 0; }
+    .kv .k{
+      color: rgba(255,255,255,0.55);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kv .v{
+      font-size: 12.8px;
+      color: rgba(255,255,255,0.88);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .kv .v.wrap{
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.25;
+    }
+
+    .footerbar{
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items:center;
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.62);
+      font-size: 12px;
+      min-width: 0;
+    }
+    .footerbar .note{
+      min-width:0;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .footerbar .count{
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .empty{
+      padding: 16px 12px;
+      color: rgba(255,255,255,0.72);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .empty strong{ color: rgba(255,255,255,0.92); }
+    .empty .box{
+      border: 1px dashed rgba(255,255,255,0.20);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    @media (min-width: 860px){
+      .cards{ display:none; }
+      .tablewrap{ display:block; }
+      .summary{ gap: 12px; }
+      h1{ font-size: 20px; }
+      .metric .value{ font-size: 22px; }
+    }
+    @media (max-width: 420px){
+      .summary{ grid-template-columns: 1fr; }
+      .search{ width: 100%; }
+      .actions{ width: 100%; justify-content: space-between; }
+      header{ align-items:flex-start; flex-direction: column; }
+      .footerbar{ flex-direction: column; align-items: flex-start; }
+      .footerbar .note{ white-space: normal; overflow: visible; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="titleblock">
+        <h1>Pipeline overview</h1>
+        <p class="subtitle">
+          <span class="pill"><span class="dot" aria-hidden="true"></span>Open deals, sorted by largest amount</span>
+          <span class="pill" id="asOfPill">As of —</span>
+        </p>
+      </div>
+
+      <div class="actions">
+        <div class="search" aria-label="Search deals">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" opacity="0.9"/>
+            <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+          </svg>
+          <input id="q" type="search" placeholder="Search company, owner, stage…" autocomplete="off" />
+        </div>
+
+        <div class="toggle" role="group" aria-label="View switcher">
+          <button id="btnAuto" type="button" aria-pressed="true" title="Auto (cards on phones, table on laptops)">Auto</button>
+          <button id="btnCards" type="button" aria-pressed="false">Cards</button>
+          <button id="btnTable" type="button" aria-pressed="false">Table</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="summary" aria-label="Pipeline summary">
+        <div class="metric">
+          <div class="label">Total pipeline</div>
+          <div class="value" data-metric="total_pipeline">—</div>
+          <div class="hint" id="totalHint">Sum of all deal amounts (missing/invalid excluded)</div>
+        </div>
+        <div class="metric">
+          <div class="label">Open deals</div>
+          <div class="value" data-metric="deal_count">—</div>
+          <div class="hint" id="countHint">Deals in this list (before search filter)</div>
+        </div>
+        <div class="metric">
+          <div class="label">Largest deal</div>
+          <div class="value" data-metric="largest_deal">—</div>
+          <div class="hint" id="largestHint">Company with the highest amount</div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Open deals list">
+        <div class="panelhead">
+          <div class="left">
+            <p class="title">Deals</p>
+            <p class="meta" id="metaLine">Showing top deals by amount</p>
+          </div>
+          <div class="pill" id="shownCountPill">Shown: —</div>
+        </div>
+
+        <div id="emptyState" class="empty" data-role="empty-state" style="display:none;">
+          <div class="box">
+            <strong>No open deals to show.</strong>
+            <div style="margin-top:6px; color: rgba(255,255,255,0.62);">
+              Check your CRM export (missing <span class="mono">deals</span> array) or adjust your search.
+            </div>
+          </div>
+        </div>
+
+        <div class="tablewrap" id="tableWrap">
+          <table aria-label="Deals table">
+            <thead>
+              <tr>
+                <th style="width:34%;">Company</th>
+                <th style="width:16%;">Owner</th>
+                <th style="width:22%;">Stage</th>
+                <th style="width:14%; text-align:right;">Amount</th>
+                <th style="width:14%;">Close</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="cards" id="cards"></div>
+
+        <div class="footerbar" aria-label="List footer">
+          <div class="note" id="footerNote">Sorted by amount (largest first). Deals missing amount appear last.</div>
+          <div class="count" id="footerCount">—</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function(){
+      const data = (window && window.__DATA__) ? window.__DATA__ : {};
+      const rawDeals = Array.isArray(data.deals) ? data.deals : [];
+
+      const elTotal = document.querySelector('[data-metric="total_pipeline"]');
+      const elCount = document.querySelector('[data-metric="deal_count"]');
+      const elLargest = document.querySelector('[data-metric="largest_deal"]');
+      const emptyState = document.getElementById('emptyState');
+      const tbody = document.getElementById('tbody');
+      const cards = document.getElementById('cards');
+      const metaLine = document.getElementById('metaLine');
+      const shownCountPill = document.getElementById('shownCountPill');
+      const footerCount = document.getElementById('footerCount');
+      const q = document.getElementById('q');
+
+      const btnAuto = document.getElementById('btnAuto');
+      const btnCards = document.getElementById('btnCards');
+      const btnTable = document.getElementById('btnTable');
+      const tableWrap = document.getElementById('tableWrap');
+
+      function asText(v){
+        if (v === null || v === undefined) return '';
+        return String(v).trim();
+      }
+
+      function parseAmount(v){
+        if (v === null || v === undefined) return { valid:false, num: null };
+        if (typeof v === 'number' && Number.isFinite(v)) return { valid:true, num: v };
+        const s0 = String(v).trim();
+        if (!s0) return { valid:false, num: null };
+
+        let s = s0;
+        let neg = false;
+        if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+
+        s = s.replace(/[$,\s]/g, '').replace(/[^\d.\-]/g, '');
+        if (!s || s === '-' || s === '.' || s === '-.' ) return { valid:false, num: null };
+
+        let n = Number(s);
+        if (!Number.isFinite(n)) return { valid:false, num: null };
+        if (neg) n = -Math.abs(n);
+        return { valid:true, num: n };
+      }
+
+      function formatMoneyWholeUSD(n){
+        if (n === null || n === undefined || !Number.isFinite(n)) return '—';
+        const sign = n < 0 ? '-' : '';
+        const abs = Math.round(Math.abs(n));
+        const s = abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return sign + '$' + s;
+      }
+
+      function formatCloseDate(v){
+        const s = asText(v);
+        if (!s) return '—';
+
+        const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m){
+          const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+          const dt = new Date(Date.UTC(y, mo-1, d));
+          if (!isNaN(dt.getTime())){
+            const fmt = new Intl.DateTimeFormat('en-US', { month:'short', day:'numeric', year:'numeric', timeZone:'UTC' });
+            return fmt.format(dt);
+          }
+        }
+
+        const dt2 = new Date(s);
+        if (!isNaN(dt2.getTime())){
+          return new Intl.DateTimeFormat('en-US', { month:'short', day:'numeric', year:'numeric' }).format(dt2);
+        }
+
+        return s.length > 22 ? (s.slice(0, 22) + '…') : s;
+      }
+
+      function stageColor(stage){
+        const t = asText(stage).toLowerCase();
+        if (!t) return 'rgba(255,255,255,0.55)';
+        if (t.includes('closed') && t.includes('won')) return 'rgba(74,222,128,0.95)';
+        if (t.includes('closed') && (t.includes('lost') || t.includes('no'))) return 'rgba(251,113,133,0.95)';
+        if (t.includes('verbal')) return 'rgba(251,191,36,0.95)';
+        if (t.includes('negoti')) return 'rgba(96,165,250,0.95)';
+        if (t.includes('proposal') || t.includes('quote')) return 'rgba(167,139,250,0.95)';
+        if (t.includes('disco') || t.includes('qualif')) return 'rgba(52,211,153,0.95)';
+        return 'rgba(255,255,255,0.55)';
+      }
+
+      function normDeal(d){
+        const id = asText(d && d.id) || asText(d && d.deal_id) || asText(d && d.ID) || asText(d && d.Id) || ('deal-' + Math.random().toString(16).slice(2));
+        const company = asText(d && d.company) || asText(d && d.account) || asText(d && d.account_name) || asText(d && d.company_name) || 'Unknown company';
+        const owner = asText(d && d.owner) || asText(d && d.rep) || asText(d && d.owner_name) || asText(d && d.sales_rep) || 'Unassigned';
+        const stage = asText(d && d.stage) || asText(d && d.deal_stage) || asText(d && d.pipeline_stage) || '—';
+        const amt = parseAmount(d && d.amount);
+        const closeRaw = (d && (d.close_date ?? d.closeDate ?? d.expected_close ?? d.close)) ;
+        const close = formatCloseDate(closeRaw);
+        return { id, company, owner, stage, amount: amt.valid ? amt.num : null, amountValid: amt.valid, close, _raw: d };
+      }
+
+      const deals = rawDeals.map(normDeal);
+
+      const countAll = deals.length;
+      const total = deals.reduce((sum, d) => sum + (d.amountValid ? d.amount : 0), 0);
+      const withAmount = deals.filter(d => d.amountValid).sort((a,b)=> b.amount - a.amount);
+      const largest = withAmount.length ? withAmount[0].company : '—';
+
+      elTotal.textContent = formatMoneyWholeUSD(total);
+      elCount.textContent = String(countAll);
+      elLargest.textContent = largest || '—';
+
+      const sorted = deals.slice().sort((a,b)=>{
+        const aHas = a.amountValid, bHas = b.amountValid;
+        if (aHas && bHas){
+          if (b.amount !== a.amount) return b.amount - a.amount;
+          return (a.company || '').localeCompare(b.company || '');
+        }
+        if (aHas && !bHas) return -1;
+        if (!aHas && bHas) return 1;
+        return (a.company || '').localeCompare(b.company || '');
+      });
+
+      function computeLimit(n){
+        if (n <= 0) return 0;
+        const min = 20;
+        const softCap = 200;
+        return Math.min(n, Math.max(min, softCap));
+      }
+      const limit = computeLimit(sorted.length);
+
+      function matchesQuery(d, query){
+        if (!query) return true;
+        const q = query.toLowerCase();
+        return (
+          (d.company && d.company.toLowerCase().includes(q)) ||
+          (d.owner && d.owner.toLowerCase().includes(q)) ||
+          (d.stage && d.stage.toLowerCase().includes(q)) ||
+          (d.close && d.close.toLowerCase().includes(q)) ||
+          (d.id && d.id.toLowerCase().includes(q))
+        );
+      }
+
+      function render(list, query){
+        tbody.innerHTML = '';
+        cards.innerHTML = '';
+
+        const base = list.slice(0, limit);
+        const filtered = base.filter(d => matchesQuery(d, query));
+
+        const nothingOverall = list.length === 0;
+        const nothingToShow = filtered.length === 0;
+
+        emptyState.style.display = (nothingOverall || nothingToShow) ? 'block' : 'none';
+        tableWrap.style.display = (nothingOverall || nothingToShow) ? 'none' : '';
+        cards.style.display = (nothingOverall || nothingToShow) ? 'none' : '';
+
+        const shownText = nothingOverall
+          ? 'Shown: 0'
+          : `Shown: ${filtered.length} of ${Math.min(list.length, limit)}${list.length > limit ? ` (top ${limit})` : ''}`;
+        shownCountPill.textContent = shownText;
+
+        metaLine.textContent = list.length > limit
+          ? `Showing top ${limit} deals by amount (of ${list.length} total)`
+          : `Showing ${list.length} deals, sorted by amount`;
+
+        footerCount.textContent = nothingOverall ? '0 deals' : `${filtered.length} shown`;
+
+        if (nothingOverall || nothingToShow) return;
+
+        for (const d of filtered){
+          const tr = document.createElement('tr');
+          tr.setAttribute('data-item-id', d.id);
+
+          // Company
+          const tdCompany = document.createElement('td');
+          tdCompany.className = 'td-company clamped';
+          tdCompany.textContent = d.company || 'Unknown company';
+          tdCompany.title = d.company || '';
+          tr.appendChild(tdCompany);
+
+          // Owner
+          const tdOwner = document.createElement('td');
+          tdOwner.className = 'td-owner clamped';
+          tdOwner.textContent = d.owner || 'Unassigned';
+          tdOwner.title = d.owner || '';
+          tr.appendChild(tdOwner);
+
+          // Stage
+          const tdStage = document.createElement('td');
+          const stageWrap = document.createElement('div');
+          stageWrap.className = 'stage';
+          const badge = document.createElement('div');
+          badge.className = 'badge';
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.style.background = stageColor(d.stage);
+          const stageText = document.createElement('span');
+          stageText.textContent = d.stage || '—';
+          stageText.title = d.stage || '';
+          badge.appendChild(chip);
+          badge.appendChild(stageText);
+          stageWrap.appendChild(badge);
+          tdStage.appendChild(stageWrap);
+          tr.appendChild(tdStage);
+
+          // Amount
+          const tdAmount = document.createElement('td');
+          tdAmount.className = 'amount';
+          tdAmount.textContent = d.amountValid ? formatMoneyWholeUSD(d.amount) : '—';
+          tr.appendChild(tdAmount);
+
+          // Close
+          const tdClose = document.createElement('td');
+          tdClose.className = 'close';
+          tdClose.textContent = d.close || '—';
+          tr.appendChild(tdClose);
+
+          tbody.appendChild(tr);
+
+          // Card (mobile)
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.setAttribute('data-item-id', d.id);
+
+          const top = document.createElement('div');
+          top.className = 'cardtop';
+
+          const left = document.createElement('div');
+          left.style.minWidth = '0';
+          left.style.flex = '1 1 auto';
+
+          const company = document.createElement('p');
+          company.className = 'company';
+          company.textContent = d.company || 'Unknown company';
+          company.title = d.company || '';
+
+          const owner = document.createElement('p');
+          owner.className = 'owner';
+          owner.textContent = d.owner ? `Owner: ${d.owner}` : 'Owner: Unassigned';
+          owner.title = d.owner || '';
+
+          left.appendChild(company);
+          left.appendChild(owner);
+
+          const right = document.createElement('div');
+          right.style.flex = '0 0 auto';
+          const amt = document.createElement('div');
+          amt.className = 'amtbig';
+          amt.textContent = d.amountValid ? formatMoneyWholeUSD(d.amount) : '—';
+          right.appendChild(amt);
+
+          top.appendChild(left);
+          top.appendChild(right);
+
+          const rows = document.createElement('div');
+          rows.className = 'rows';
+
+          const kvStage = document.createElement('div');
+          kvStage.className = 'kv';
+          kvStage.innerHTML = '<div class="k">Stage</div>';
+          const vStage = document.createElement('div');
+          vStage.className = 'v';
+
+          const badge2 = document.createElement('span');
+          badge2.className = 'pill';
+          badge2.style.borderColor = 'rgba(255,255,255,0.14)';
+          badge2.style.background = 'rgba(255,255,255,0.03)';
+          badge2.style.maxWidth = '100%';
+          badge2.style.minWidth = '0';
+          badge2.style.overflow = 'hidden';
+
+          const dot = document.createElement('span');
+          dot.className = 'dot';
+          dot.style.width = '7px';
+          dot.style.height = '7px';
+          dot.style.background = stageColor(d.stage);
+          dot.style.boxShadow = '0 0 0 3px rgba(255,255,255,0.06)';
+
+          const st = document.createElement('span');
+          st.style.minWidth = '0';
+          st.style.overflow = 'hidden';
+          st.style.textOverflow = 'ellipsis';
+          st.style.whiteSpace = 'nowrap';
+          st.textContent = d.stage || '—';
+          st.title = d.stage || '';
+
+          badge2.innerHTML = '';
+          badge2.appendChild(dot);
+          badge2.appendChild(st);
+          vStage.appendChild(badge2);
+          kvStage.appendChild(vStage);
+
+          const kvClose = document.createElement('div');
+          kvClose.className = 'kv';
+          kvClose.innerHTML = '<div class="k">Close</div>';
+          const vClose = document.createElement('div');
+          vClose.className = 'v mono wrap';
+          vClose.textContent = d.close || '—';
+          vClose.title = d.close || '';
+          kvClose.appendChild(vClose);
+
+          rows.appendChild(kvStage);
+          rows.appendChild(kvClose);
+
+          card.appendChild(top);
+          card.appendChild(rows);
+
+          cards.appendChild(card);
+        }
+      }
+
+      let forcedView = 'auto'; // 'auto'|'cards'|'table'
+      function setPressed(){
+        btnAuto.setAttribute('aria-pressed', forcedView === 'auto' ? 'true':'false');
+        btnCards.setAttribute('aria-pressed', forcedView === 'cards' ? 'true':'false');
+        btnTable.setAttribute('aria-pressed', forcedView === 'table' ? 'true':'false');
+
+        const wide = window.matchMedia('(min-width: 860px)').matches;
+        const wantTable = forcedView === 'table' || (forcedView === 'auto' && wide);
+        const wantCards = forcedView === 'cards' || (forcedView === 'auto' && !wide);
+
+        tableWrap.style.display = wantTable ? '' : 'none';
+        cards.style.display = wantCards ? '' : 'none';
+      }
+
+      btnAuto.addEventListener('click', ()=>{ forcedView='auto'; setPressed(); });
+      btnCards.addEventListener('click', ()=>{ forcedView='cards'; setPressed(); });
+      btnTable.addEventListener('click', ()=>{ forcedView='table'; setPressed(); });
+
+      window.addEventListener('resize', ()=>{ if (forcedView === 'auto') setPressed(); });
+
+      q.addEventListener('input', ()=>{
+        render(sorted, q.value);
+        setPressed();
+      });
+
+      try{
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat('en-US', { weekday:'short', month:'short', day:'numeric' });
+        document.getElementById('asOfPill').textContent = 'As of ' + fmt.format(now);
+      }catch(e){}
+
+      render(sorted, '');
+      setPressed();
+    })();
+  </script>
+</body>
+</html>

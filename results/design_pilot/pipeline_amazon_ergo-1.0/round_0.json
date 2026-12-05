@@ -1,0 +1,1146 @@
+{
+ "demo_clean": false,
+ "problems_on_sample": 22,
+ "survives_real_data": 0.875,
+ "problems_caused_by_real_data": 3,
+ "real_data_survival": 0.0,
+ "layout_survival": 0.0,
+ "truth_survival": 0.0,
+ "problems_remaining": 173,
+ "problem_device_pairs": [
+  [
+   "broken-value-shown",
+   "desktop"
+  ],
+  [
+   "broken-value-shown",
+   "phone"
+  ],
+  [
+   "broken-value-shown",
+   "tablet"
+  ],
+  [
+   "low-contrast",
+   "desktop"
+  ],
+  [
+   "low-contrast",
+   "phone"
+  ],
+  [
+   "low-contrast",
+   "tablet"
+  ],
+  [
+   "missing-row",
+   "desktop"
+  ],
+  [
+   "missing-row",
+   "phone"
+  ],
+  [
+   "missing-row",
+   "tablet"
+  ],
+  [
+   "no-empty-state",
+   "desktop"
+  ],
+  [
+   "no-empty-state",
+   "phone"
+  ],
+  [
+   "no-empty-state",
+   "tablet"
+  ],
+  [
+   "script-error",
+   "desktop"
+  ],
+  [
+   "script-error",
+   "phone"
+  ],
+  [
+   "script-error",
+   "tablet"
+  ],
+  [
+   "text-cut-off",
+   "desktop"
+  ],
+  [
+   "text-cut-off",
+   "phone"
+  ],
+  [
+   "text-cut-off",
+   "tablet"
+  ],
+  [
+   "text-off-screen",
+   "tablet"
+  ],
+  [
+   "text-too-small",
+   "desktop"
+  ],
+  [
+   "text-too-small",
+   "phone"
+  ],
+  [
+   "text-too-small",
+   "tablet"
+  ],
+  [
+   "wrong-summary-number",
+   "desktop"
+  ],
+  [
+   "wrong-summary-number",
+   "phone"
+  ],
+  [
+   "wrong-summary-number",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 48
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "text-off-screen": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 30
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 4,
+    "text-cut-off": 1,
+    "low-contrast": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Total pipeline",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Open deals",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Largest deal",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "0px: Sorted by amount \u00b7 high to low",
+     "el": "div.sort-note"
+    }
+   ],
+   "ms": 98
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 57
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "text-off-screen": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 72
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 4,
+    "text-cut-off": 1,
+    "low-contrast": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Total pipeline",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Open deals",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Largest deal",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "0px: Sorted by amount \u00b7 high to low",
+     "el": "div.sort-note"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 9,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 12
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "text-off-screen": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 9,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 17
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 4,
+    "text-cut-off": 1,
+    "low-contrast": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 9,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Total pipeline",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Open deals",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Largest deal",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "0px: Sorted by amount \u00b7 high to low",
+     "el": "div.sort-note"
+    }
+   ],
+   "ms": 10
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 10
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "text-off-screen": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 18
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 4,
+    "text-cut-off": 1,
+    "low-contrast": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 8,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Total pipeline",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Open deals",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Largest deal",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "0px: Sorted by amount \u00b7 high to low",
+     "el": "div.sort-note"
+    }
+   ],
+   "ms": 8
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 10
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "text-off-screen": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 10
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 4,
+    "text-cut-off": 1,
+    "low-contrast": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Total pipeline",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Open deals",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Largest deal",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "0px: Sorted by amount \u00b7 high to low",
+     "el": "div.sort-note"
+    }
+   ],
+   "ms": 8
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 9
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "text-off-screen": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 10
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 4,
+    "text-cut-off": 1,
+    "low-contrast": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 3,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Total pipeline",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Open deals",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Largest deal",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "0px: Sorted by amount \u00b7 high to low",
+     "el": "div.sort-note"
+    }
+   ],
+   "ms": 16
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "no-empty-state": 1
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 15
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "text-off-screen": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "no-empty-state": 1
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 10
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 4,
+    "text-cut-off": 1,
+    "low-contrast": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "no-empty-state": 1
+   },
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Total pipeline",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Open deals",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Largest deal",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "0px: Sorted by amount \u00b7 high to low",
+     "el": "div.sort-note"
+    }
+   ],
+   "ms": 17
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 1,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 17
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "text-off-screen": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 1,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 13
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 4,
+    "text-cut-off": 1,
+    "low-contrast": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 1,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Total pipeline",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Open deals",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Largest deal",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "0px: Sorted by amount \u00b7 high to low",
+     "el": "div.sort-note"
+    }
+   ],
+   "ms": 15
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 20,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 55
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1,
+    "text-too-small": 5,
+    "low-contrast": 2,
+    "text-off-screen": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 20,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Open deals sorted by amount, largest first",
+     "el": "caption.sr-only"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 41
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "text-too-small": 4,
+    "text-cut-off": 1,
+    "low-contrast": 1,
+    "broken-value-shown": 1,
+    "script-error": 1
+   },
+   "truth": {
+    "missing-row": 20,
+    "wrong-summary-number": 3
+   },
+   "examples": [
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Total pipeline",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Open deals",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "10px: Largest deal",
+     "el": "h2.metric-label"
+    },
+    {
+     "rule": "text-too-small",
+     "detail": "0px: Sorted by amount \u00b7 high to low",
+     "el": "div.sort-note"
+    }
+   ],
+   "ms": 44
+  }
+ ]
+}

@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Pipeline Overview</title>
+  <style>
+    :root{
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,0.06);
+      --panel-2: rgba(255,255,255,0.085);
+      --border: rgba(255,255,255,0.10);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.68);
+      --faint: rgba(255,255,255,0.50);
+      --accent: #7dd3fc;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+
+      --shadow: 0 12px 30px rgba(0,0,0,0.35);
+      --radius: 14px;
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f6f7fb;
+        --panel: rgba(17,24,39,0.04);
+        --panel-2: rgba(17,24,39,0.06);
+        --border: rgba(17,24,39,0.10);
+        --text: rgba(17,24,39,0.92);
+        --muted: rgba(17,24,39,0.65);
+        --faint: rgba(17,24,39,0.52);
+        --accent: #0369a1;
+        --shadow: 0 12px 30px rgba(17,24,39,0.12);
+      }
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(125,211,252,0.12), transparent 60%),
+                  radial-gradient(900px 500px at 95% 10%, rgba(52,211,153,0.10), transparent 55%),
+                  radial-gradient(900px 500px at 30% 100%, rgba(251,191,36,0.09), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+    }
+
+    .app{
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 14px 22px;
+    }
+
+    header{
+      display:flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .title h1{
+      margin: 0;
+      font-weight: 720;
+      letter-spacing: -0.02em;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    .title .subtitle{
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.25;
+    }
+
+    .meta{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      text-align: right;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .dot{
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(125,211,252,0.15);
+      flex: 0 0 auto;
+    }
+    .dot.ok{ background: var(--ok); box-shadow: 0 0 0 3px rgba(52,211,153,0.18); }
+    .dot.warn{ background: var(--warn); box-shadow: 0 0 0 3px rgba(251,191,36,0.18); }
+    .dot.bad{ background: var(--bad); box-shadow: 0 0 0 3px rgba(251,113,133,0.18); }
+
+    .summary{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card{
+      background: color-mix(in oklab, var(--panel) 80%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-inner{
+      padding: 12px 12px;
+      display:flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .label{
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .value{
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 760;
+      letter-spacing: -0.01em;
+      text-align: right;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .value.mono{
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .table-card{
+      margin-top: 8px;
+    }
+
+    .table-head{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 12px 10px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--panel-2), transparent);
+    }
+    .table-title{
+      display:flex;
+      flex-direction:column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .table-title strong{
+      font-size: 13px;
+      letter-spacing: 0.01em;
+    }
+    .table-title small{
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .controls{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .control{
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      max-width: 100%;
+    }
+
+    .kbd{
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      background: color-mix(in oklab, var(--panel) 85%, transparent);
+      border: 1px solid var(--border);
+      border-bottom-color: color-mix(in oklab, var(--border) 70%, #000 30%);
+      padding: 2px 6px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Desktop/tablet list: allow horizontal scroll so nothing is clipped with no recourse */
+    .desktop-table{
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      min-width: 980px;
+    }
+
+    thead th{
+      text-align: left;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in oklab, var(--panel) 80%, transparent);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    tbody td{
+      padding: 11px 12px;
+      border-bottom: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    tbody tr:hover{
+      background: color-mix(in oklab, var(--panel-2) 75%, transparent);
+    }
+
+    .cell-company{
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      min-width: 0;
+      max-width: 520px;
+    }
+    .cell-company .company-name{
+      display:block;
+      min-width: 0;
+      max-width: 520px;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .subline{
+      display:block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 520;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cell-owner, .cell-stage, .cell-close{
+      color: color-mix(in oklab, var(--text) 84%, var(--muted));
+      white-space: nowrap;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cell-amount{
+      text-align: right;
+      font-family: var(--mono);
+      white-space: nowrap;
+      font-weight: 650;
+    }
+
+    .muted{ color: var(--muted); }
+
+    .stage{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .stage .badge{
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(125,211,252,0.14);
+    }
+    .stage .name{
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 34vw;
+      display:inline-block;
+      vertical-align: bottom;
+    }
+
+    /* Tap/hover reveal for clipped values (desktop/tablet via title; mobile adds an in-app drawer) */
+    .reveal{
+      cursor: help;
+      text-decoration: none;
+    }
+
+    .empty{
+      padding: 18px 12px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .empty strong{ color: var(--text); }
+    .empty code{
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+
+    /* Mobile: cards for scanability */
+    .mobile-list{ display:none; }
+    .deal-card{
+      padding: 12px 12px;
+      border-bottom: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .deal-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .deal-company{
+      font-weight: 760;
+      letter-spacing: -0.01em;
+      font-size: 14px;
+      line-height: 1.2;
+      min-width: 0;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 72vw;
+    }
+    .deal-amount{
+      font-family: var(--mono);
+      font-weight: 750;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    .deal-meta{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+      align-items: start;
+    }
+    .kv .k{
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .kv .v{
+      margin-top: 3px;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .kv .v.mono{ font-family: var(--mono); }
+
+    /* NEW: "Read full value" affordance on mobile for clipped fields */
+    .v.with-more{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .v.with-more .text{
+      min-width: 0;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1 1 auto;
+    }
+    .more-btn{
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklab, var(--panel) 90%, transparent);
+      color: var(--text);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .more-btn:active{
+      transform: translateY(1px);
+    }
+    .more-btn svg{
+      width: 16px;
+      height: 16px;
+      opacity: 0.9;
+    }
+
+    /* Mobile value drawer (no reliance on OS tooltips) */
+    .drawer-backdrop{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display:none;
+    }
+    .drawer{
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 51;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      background: color-mix(in oklab, var(--bg) 75%, var(--panel-2));
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -18px 50px rgba(0,0,0,0.35);
+      display:none;
+      max-height: 78vh;
+      overflow:auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .drawer-head{
+      padding: 10px 12px 8px;
+      position: sticky;
+      top: 0;
+      background: linear-gradient(180deg,
+        color-mix(in oklab, var(--bg) 78%, var(--panel-2)),
+        color-mix(in oklab, var(--bg) 70%, transparent)
+      );
+      border-bottom: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+    }
+    .grabber{
+      width: 46px;
+      height: 5px;
+      border-radius: 999px;
+      background: color-mix(in oklab, var(--border) 70%, transparent);
+      margin: 0 auto 8px;
+    }
+    .drawer-title{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .drawer-title .left{
+      min-width: 0;
+    }
+    .drawer-title .context{
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      max-width: 78vw;
+    }
+    .drawer-title .field{
+      margin-top: 2px;
+      font-weight: 760;
+      letter-spacing: -0.01em;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+      max-width: 78vw;
+    }
+    .drawer-close{
+      flex: 0 0 auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklab, var(--panel) 92%, transparent);
+      color: var(--text);
+      padding: 8px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .drawer-body{
+      padding: 12px;
+    }
+    .drawer-value{
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: color-mix(in oklab, var(--panel) 86%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .drawer-actions{
+      display:flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklab, var(--panel) 92%, transparent);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      min-width: 120px;
+    }
+    .btn.secondary{
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .footer-note{
+      margin-top: 10px;
+      color: var(--faint);
+      font-size: 12px;
+      line-height: 1.35;
+      padding: 0 2px;
+    }
+
+    @media (min-width: 780px){
+      .summary{
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .value{ font-size: 20px; }
+    }
+
+    @media (max-width: 740px){
+      header{
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .meta{
+        justify-content: flex-start;
+        text-align: left;
+      }
+      .table-card{ margin-top: 10px; }
+      .desktop-table{ display:none; }
+      .mobile-list{ display:block; }
+      .table-head{
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        backdrop-filter: blur(10px);
+      }
+      table{ min-width: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title">
+        <h1>Sales pipeline overview</h1>
+        <p class="subtitle">Sorted by largest amount. Missing/invalid amounts appear last. Built to survive messy CRM exports.</p>
+      </div>
+      <div class="meta" aria-label="View info">
+        <span class="pill" id="dataStatus"><span class="dot ok" id="statusDot"></span><span id="statusText">Loaded</span></span>
+        <span class="pill"><span class="muted">Shown</span>&nbsp;<span id="shownCount" class="value mono" style="font-size:12px; font-weight:700;">—</span></span>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Pipeline summary">
+      <div class="card" aria-label="Total pipeline">
+        <div class="card-inner">
+          <div class="label">Total pipeline</div>
+          <div class="value mono" data-metric="total_pipeline">—</div>
+        </div>
+      </div>
+
+      <div class="card" aria-label="Deal count">
+        <div class="card-inner">
+          <div class="label">Open deals</div>
+          <div class="value mono" data-metric="deal_count">—</div>
+        </div>
+      </div>
+
+      <div class="card" aria-label="Largest deal">
+        <div class="card-inner">
+          <div class="label">Largest deal</div>
+          <div class="value reveal" data-metric="largest_deal" title="">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card table-card" aria-label="Deals list">
+      <div class="table-head">
+        <div class="table-title">
+          <strong>Open deals</strong>
+          <small id="sortHint">Largest amounts first (deals with no amount are last).</small>
+        </div>
+        <div class="controls">
+          <div class="control" title="Quick scanning tips">
+            <span class="muted">Tip:</span> <span class="kbd">⌘/Ctrl + F</span> <span class="muted">to find a company</span>
+          </div>
+          <div class="control" id="scrollHint" title="On tablet, swipe sideways to see all columns" style="display:none;">
+            <span class="muted">Hint:</span> <span class="muted">Swipe sideways for more columns</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="desktop-table" id="desktopTableWrap" aria-label="Deals table scroller">
+        <table aria-label="Deals table">
+          <thead>
+            <tr>
+              <th style="width:40%;">Company</th>
+              <th style="width:14%;">Owner</th>
+              <th style="width:18%;">Stage</th>
+              <th style="width:14%; text-align:right;">Amount</th>
+              <th style="width:14%;">Close date</th>
+            </tr>
+          </thead>
+          <tbody id="dealsTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="mobile-list" id="mobileList" aria-label="Deals cards"></div>
+
+      <div class="empty" data-role="empty-state" id="emptyState" hidden>
+        <strong>No open deals to show.</strong><br/>
+        We looked for <code>window.__DATA__.deals</code> (an array). If your export is empty or the field name changed, this will appear.
+      </div>
+    </section>
+
+    <div class="footer-note" id="footerNote">
+      Amount formatting: whole USD, thousands separators; missing/invalid shown as an em dash.
+    </div>
+  </div>
+
+  <!-- Mobile full-text drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Full value" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="grabber" aria-hidden="true"></div>
+      <div class="drawer-title">
+        <div class="left">
+          <div class="context" id="drawerContext">—</div>
+          <div class="field" id="drawerField">—</div>
+        </div>
+        <button class="drawer-close" id="drawerCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-value" id="drawerValue">—</div>
+      <div class="drawer-actions">
+        <button class="btn" id="copyBtn" type="button">Copy</button>
+        <button class="btn secondary" id="doneBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rootData = (window.__DATA__ && typeof window.__DATA__ === 'object') ? window.__DATA__ : {};
+      const rawDeals = Array.isArray(rootData.deals) ? rootData.deals : [];
+
+      const els = {
+        totalPipeline: document.querySelector('[data-metric="total_pipeline"]'),
+        dealCount: document.querySelector('[data-metric="deal_count"]'),
+        largestDeal: document.querySelector('[data-metric="largest_deal"]'),
+        dealsTbody: document.getElementById('dealsTbody'),
+        mobileList: document.getElementById('mobileList'),
+        emptyState: document.getElementById('emptyState'),
+        shownCount: document.getElementById('shownCount'),
+        statusText: document.getElementById('statusText'),
+        statusDot: document.getElementById('statusDot'),
+        sortHint: document.getElementById('sortHint'),
+        footerNote: document.getElementById('footerNote'),
+        scrollHint: document.getElementById('scrollHint'),
+        desktopTableWrap: document.getElementById('desktopTableWrap'),
+
+        drawerBackdrop: document.getElementById('drawerBackdrop'),
+        drawer: document.getElementById('drawer'),
+        drawerContext: document.getElementById('drawerContext'),
+        drawerField: document.getElementById('drawerField'),
+        drawerValue: document.getElementById('drawerValue'),
+        drawerCloseBtn: document.getElementById('drawerCloseBtn'),
+        copyBtn: document.getElementById('copyBtn'),
+        doneBtn: document.getElementById('doneBtn')
+      };
+
+      function safeSetText(el, text){
+        if (!el) return;
+        el.textContent = text;
+      }
+      function safeSetTitle(el, title){
+        if (!el) return;
+        el.title = title || '';
+      }
+
+      function toText(v){
+        if (v === null || v === undefined) return '';
+        if (typeof v === 'string') return v.trim();
+        return String(v).trim();
+      }
+
+      function parseAmount(val){
+        if (val === null || val === undefined) return null;
+        if (typeof val === 'number') return Number.isFinite(val) ? val : null;
+
+        let s0 = toText(val);
+        if (!s0) return null;
+
+        const negByParens = /^\s*\(.*\)\s*$/.test(s0);
+
+        let s = s0
+          .replace(/[^\d.,()+\-]/g, '')
+          .replace(/^\((.*)\)$/, '$1')
+          .replace(/,/g, '');
+
+        const m = s.match(/^[-+]?(\d+(\.\d+)?)$/);
+        if (!m) return null;
+
+        let n = Number(s);
+        if (!Number.isFinite(n)) return null;
+        if (negByParens) n = -Math.abs(n);
+        return n;
+      }
+
+      function formatUSDWhole(val){
+        if (val === null || val === undefined || !Number.isFinite(val)) return '—';
+        const rounded = Math.round(val);
+        const abs = Math.abs(rounded);
+        const parts = abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        const money = '$' + parts;
+        return (rounded < 0) ? ('-' + money) : money;
+      }
+
+      function formatDate(val){
+        const s = toText(val);
+        if (!s) return '—';
+        const d = new Date(s);
+        if (!Number.isNaN(d.getTime())) {
+          const opts = { year: 'numeric', month: 'short', day: '2-digit' };
+          try { return d.toLocaleDateString(undefined, opts); } catch(e){ /* ignore */ }
+        }
+        return s.length > 48 ? (s.slice(0, 45) + '…') : s;
+      }
+
+      function stageColor(stageName){
+        const s = (stageName || '').toLowerCase();
+        if (!s) return 'var(--accent)';
+        if (s.includes('verbal') || s.includes('commit') || s.includes('closed won') || s.includes('won')) return 'var(--ok)';
+        if (s.includes('negotiat') || s.includes('procure') || s.includes('legal')) return 'var(--warn)';
+        if (s.includes('lost') || s.includes('closed lost')) return 'var(--bad)';
+        return 'var(--accent)';
+      }
+
+      // Drawer (mobile full text)
+      let lastActiveElement = null;
+
+      function isDrawerOpen(){
+        return !!(els.drawer && els.drawer.style.display === 'block');
+      }
+
+      function openDrawer(opts){
+        if (!els.drawer || !els.drawerBackdrop) return;
+        lastActiveElement = document.activeElement;
+
+        safeSetText(els.drawerContext, opts && opts.context ? opts.context : '—');
+        safeSetText(els.drawerField, opts && opts.field ? opts.field : '—');
+        safeSetText(els.drawerValue, (opts && (opts.value !== undefined) && (opts.value !== null) && String(opts.value).length) ? String(opts.value) : '—');
+
+        els.drawerBackdrop.style.display = 'block';
+        els.drawer.style.display = 'block';
+        els.drawerBackdrop.setAttribute('aria-hidden', 'false');
+        els.drawer.setAttribute('aria-hidden', 'false');
+
+        // focus close for accessibility
+        try { els.drawerCloseBtn && els.drawerCloseBtn.focus(); } catch(e){ /* ignore */ }
+      }
+
+      function closeDrawer(){
+        if (!els.drawer || !els.drawerBackdrop) return;
+        els.drawerBackdrop.style.display = 'none';
+        els.drawer.style.display = 'none';
+        els.drawerBackdrop.setAttribute('aria-hidden', 'true');
+        els.drawer.setAttribute('aria-hidden', 'true');
+
+        if (lastActiveElement && typeof lastActiveElement.focus === 'function'){
+          try { lastActiveElement.focus(); } catch(e){ /* ignore */ }
+        }
+        lastActiveElement = null;
+      }
+
+      function copyToClipboard(text){
+        const t = (text === null || text === undefined) ? '' : String(text);
+        // Prefer modern API; fall back to execCommand.
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          return navigator.clipboard.writeText(t);
+        }
+        return new Promise((resolve, reject) => {
+          try{
+            const ta = document.createElement('textarea');
+            ta.value = t;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            resolve();
+          }catch(e){ reject(e); }
+        });
+      }
+
+      if (els.drawerBackdrop) els.drawerBackdrop.addEventListener('click', closeDrawer);
+      if (els.drawerCloseBtn) els.drawerCloseBtn.addEventListener('click', closeDrawer);
+      if (els.doneBtn) els.doneBtn.addEventListener('click', closeDrawer);
+      if (els.copyBtn) els.copyBtn.addEventListener('click', function(){
+        const value = els.drawerValue ? els.drawerValue.textContent : '';
+        copyToClipboard(value).then(() => {
+          safeSetText(els.copyBtn, 'Copied');
+          setTimeout(() => safeSetText(els.copyBtn, 'Copy'), 900);
+        }).catch(() => {
+          safeSetText(els.copyBtn, 'Copy failed');
+          setTimeout(() => safeSetText(els.copyBtn, 'Copy'), 900);
+        });
+      });
+
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape' && isDrawerOpen()){
+          e.preventDefault();
+          closeDrawer();
+        }
+      });
+
+      // Normalize; keep display strings separate from sort/metric fields.
+      const normalized = rawDeals
+        .filter(d => d && typeof d === 'object')
+        .map((d, idx) => {
+          const id = toText(d.id) || ('row-' + idx);
+
+          const companyTxt = toText(d.company);
+          const ownerTxt = toText(d.owner);
+          const stageTxt = toText(d.stage);
+          const closeTxt = toText(d.close_date);
+
+          const amt = parseAmount(d.amount);
+
+          return {
+            id,
+            companyRaw: companyTxt,
+            ownerRaw: ownerTxt,
+            stageRaw: stageTxt,
+            closeRaw: closeTxt,
+
+            company: companyTxt || '—',
+            owner: ownerTxt || '—',
+            stage: stageTxt || '—',
+            amount: amt, // number|null
+            hasAmount: (amt !== null && Number.isFinite(amt)),
+            close_date: d.close_date
+          };
+        });
+
+      normalized.sort((a, b) => {
+        const aHas = a.hasAmount, bHas = b.hasAmount;
+        if (aHas && bHas) return b.amount - a.amount;
+        if (aHas && !bHas) return -1;
+        if (!aHas && bHas) return 1;
+        const ac = (a.company || '').toLowerCase(), bc = (b.company || '').toLowerCase();
+        if (ac < bc) return -1;
+        if (ac > bc) return 1;
+        return (a.id || '').localeCompare(b.id || '');
+      });
+
+      // Metrics
+      let total = 0;
+      for (const d of normalized){
+        if (d.hasAmount) total += d.amount;
+      }
+      const count = normalized.length;
+      const largest = normalized.find(d => d.hasAmount) || null;
+
+      safeSetText(els.totalPipeline, formatUSDWhole(total));
+      safeSetText(els.dealCount, String(count));
+      safeSetText(els.largestDeal, largest ? largest.company : '—');
+      safeSetTitle(els.largestDeal, largest ? largest.company : '');
+
+      // List rendering rules: show at least 20 largest when shortening.
+      const MIN_SHOW = 20;
+      const MAX_SHOW = 80;
+      const showN = normalized.length === 0 ? 0 : Math.min(Math.max(MIN_SHOW, Math.min(MAX_SHOW, normalized.length)), normalized.length);
+      const shown = normalized.slice(0, showN);
+
+      safeSetText(els.shownCount, normalized.length ? (showN + ' of ' + normalized.length) : '0');
+
+      // Empty state
+      if (normalized.length === 0){
+        if (els.emptyState) els.emptyState.hidden = false;
+        safeSetText(els.statusText, 'No deals');
+        if (els.statusDot) els.statusDot.className = 'dot warn';
+        safeSetText(els.sortHint, 'Add deals to your export to see the pipeline list here.');
+        if (els.scrollHint) els.scrollHint.style.display = 'none';
+        return;
+      } else {
+        if (els.emptyState) els.emptyState.hidden = true;
+      }
+
+      // Tablet hint: show when desktop table is horizontally scrollable.
+      function updateScrollHint(){
+        if (!els.desktopTableWrap || !els.scrollHint) return;
+        const isScrollable = els.desktopTableWrap.scrollWidth > els.desktopTableWrap.clientWidth + 2;
+        els.scrollHint.style.display = isScrollable ? 'flex' : 'none';
+      }
+
+      const tbody = els.dealsTbody;
+      const mobile = els.mobileList;
+
+      function makeRow(deal){
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-item-id', deal.id);
+
+        const tdCompany = document.createElement('td');
+        tdCompany.className = 'cell-company';
+
+        const company = document.createElement('span');
+        company.className = 'company-name reveal';
+        company.textContent = deal.company;
+        company.title = deal.companyRaw || deal.company;
+        tdCompany.appendChild(company);
+
+        const sub = document.createElement('span');
+        sub.className = 'subline';
+        sub.textContent = deal.id;
+        tdCompany.appendChild(sub);
+
+        const tdOwner = document.createElement('td');
+        tdOwner.className = 'cell-owner reveal';
+        tdOwner.textContent = deal.owner;
+        tdOwner.title = deal.ownerRaw || '';
+
+        const tdStage = document.createElement('td');
+        tdStage.className = 'cell-stage';
+        const stageWrap = document.createElement('span');
+        stageWrap.className = 'stage';
+
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        const color = stageColor(deal.stageRaw);
+        badge.style.background = color;
+
+        const name = document.createElement('span');
+        name.className = 'name reveal';
+        name.textContent = deal.stage;
+        name.title = deal.stageRaw || '';
+
+        stageWrap.appendChild(badge);
+        stageWrap.appendChild(name);
+        tdStage.appendChild(stageWrap);
+
+        const tdAmount = document.createElement('td');
+        tdAmount.className = 'cell-amount';
+        tdAmount.textContent = deal.hasAmount ? formatUSDWhole(deal.amount) : '—';
+
+        const tdClose = document.createElement('td');
+        tdClose.className = 'cell-close reveal';
+        const closeText = formatDate(deal.close_date);
+        tdClose.textContent = closeText;
+        tdClose.title = deal.closeRaw || '';
+
+        tr.appendChild(tdCompany);
+        tr.appendChild(tdOwner);
+        tr.appendChild(tdStage);
+        tr.appendChild(tdAmount);
+        tr.appendChild(tdClose);
+
+        return tr;
+      }
+
+      function iconDots(){
+        // vertical dots icon (inline, no external assets)
+        return (
+          '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+            '<circle cx="12" cy="5.5" r="1.8" fill="currentColor"></circle>' +
+            '<circle cx="12" cy="12" r="1.8" fill="currentColor"></circle>' +
+            '<circle cx="12" cy="18.5" r="1.8" fill="currentColor"></circle>' +
+          '</svg>'
+        );
+      }
+
+      function makeCard(deal){
+        const wrap = document.createElement('div');
+        wrap.className = 'deal-card';
+        wrap.setAttribute('data-item-id', deal.id);
+
+        const top = document.createElement('div');
+        top.className = 'deal-top';
+
+        const company = document.createElement('div');
+        company.className = 'deal-company';
+        company.textContent = deal.company;
+        company.title = deal.companyRaw || deal.company;
+
+        const amount = document.createElement('div');
+        amount.className = 'deal-amount';
+        amount.textContent = deal.hasAmount ? formatUSDWhole(deal.amount) : '—';
+
+        top.appendChild(company);
+        top.appendChild(amount);
+
+        const meta = document.createElement('div');
+        meta.className = 'deal-meta';
+
+        function addMoreButton(vEl, opts){
+          // Show an explicit affordance to read full clipped text on mobile.
+          // Always add for potentially long fields; it’s cheap and solves “no way to read the rest”.
+          const holder = document.createElement('div');
+          holder.className = 'v with-more';
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'text';
+          textSpan.textContent = opts.display;
+          if (opts.title) textSpan.title = opts.title;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'more-btn';
+          btn.setAttribute('aria-label', 'Show full ' + opts.field);
+          btn.innerHTML = iconDots();
+          btn.addEventListener('click', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            openDrawer({
+              context: (deal.companyRaw || deal.company || 'Deal') + ' • ' + (deal.id || ''),
+              field: opts.field,
+              value: opts.full
+            });
+          });
+
+          holder.appendChild(textSpan);
+          holder.appendChild(btn);
+
+          vEl.textContent = '';
+          vEl.appendChild(holder);
+        }
+
+        function kv(label, value, opts){
+          const box = document.createElement('div');
+          box.className = 'kv';
+
+          const k = document.createElement('div');
+          k.className = 'k';
+          k.textContent = label;
+
+          const v = document.createElement('div');
+          v.className = 'v' + (opts && opts.mono ? ' mono' : '');
+
+          const raw = (opts && opts.raw !== undefined) ? opts.raw : value;
+          const display = (value === null || value === undefined || value === '') ? '—' : String(value);
+          const full = (raw === null || raw === undefined || String(raw).trim() === '') ? display : String(raw);
+
+          // For long/legal names, stages, and close dates with messy strings:
+          // keep ellipsis but provide a reliable in-app way to read the full value.
+          if (opts && opts.more) {
+            addMoreButton(v, { field: label, display: display, full: full, title: opts.title || '' });
+          } else {
+            v.textContent = display;
+            if (opts && opts.title) v.title = opts.title;
+          }
+
+          box.appendChild(k);
+          box.appendChild(v);
+          return box;
+        }
+
+        meta.appendChild(kv('Owner', deal.owner, { raw: deal.ownerRaw, title: deal.ownerRaw || '', more: true }));
+        meta.appendChild(kv('Close', formatDate(deal.close_date), { raw: deal.closeRaw || toText(deal.close_date), mono: true, title: deal.closeRaw || '', more: true }));
+
+        // Stage with dot + "more"
+        const kvStage = document.createElement('div');
+        kvStage.className = 'kv';
+        const kS = document.createElement('div');
+        kS.className = 'k';
+        kS.textContent = 'Stage';
+
+        const vS = document.createElement('div');
+        vS.className = 'v';
+
+        // Build stage content with dot, then add more button wrapper.
+        const stageHolder = document.createElement('div');
+        stageHolder.className = 'v with-more';
+
+        const left = document.createElement('span');
+        left.className = 'text';
+        left.style.display = 'inline-flex';
+        left.style.alignItems = 'center';
+        left.style.gap = '8px';
+        left.style.minWidth = '0';
+        left.title = deal.stageRaw || '';
+
+        const b = document.createElement('span');
+        b.style.width = '8px';
+        b.style.height = '8px';
+        b.style.borderRadius = '999px';
+        const c = stageColor(deal.stageRaw);
+        b.style.background = c;
+        b.style.boxShadow = '0 0 0 3px rgba(125,211,252,0.14)';
+        if (c === 'var(--ok)') b.style.boxShadow = '0 0 0 3px rgba(52,211,153,0.18)';
+        if (c === 'var(--warn)') b.style.boxShadow = '0 0 0 3px rgba(251,191,36,0.18)';
+        if (c === 'var(--bad)') b.style.boxShadow = '0 0 0 3px rgba(251,113,133,0.18)';
+
+        const st = document.createElement('span');
+        st.textContent = deal.stage;
+        st.style.whiteSpace = 'nowrap';
+        st.style.overflow = 'hidden';
+        st.style.textOverflow = 'ellipsis';
+        st.style.minWidth = '0';
+
+        left.appendChild(b);
+        left.appendChild(st);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'more-btn';
+        btn.setAttribute('aria-label', 'Show full Stage');
+        btn.innerHTML = iconDots();
+        btn.addEventListener('click', function(e){
+          e.preventDefault();
+          e.stopPropagation();
+          openDrawer({
+            context: (deal.companyRaw || deal.company || 'Deal') + ' • ' + (deal.id || ''),
+            field: 'Stage',
+            value: (deal.stageRaw || deal.stage || '—')
+          });
+        });
+
+        stageHolder.appendChild(left);
+        stageHolder.appendChild(btn);
+        vS.appendChild(stageHolder);
+
+        kvStage.appendChild(kS);
+        kvStage.appendChild(vS);
+
+        meta.appendChild(kvStage);
+        meta.appendChild(kv('ID', deal.id, { mono: true }));
+
+        // Also make tapping the company name open full company (common pain: long legal entity names)
+        company.style.cursor = 'pointer';
+        company.setAttribute('role', 'button');
+        company.setAttribute('tabindex', '0');
+        function openCompany(){
+          openDrawer({
+            context: deal.id || 'Deal',
+            field: 'Company',
+            value: (deal.companyRaw || deal.company || '—')
+          });
+        }
+        company.addEventListener('click', openCompany);
+        company.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCompany(); }
+        });
+
+        wrap.appendChild(top);
+        wrap.appendChild(meta);
+        return wrap;
+      }
+
+      const fragRows = document.createDocumentFragment();
+      const fragCards = document.createDocumentFragment();
+
+      for (const d of shown){
+        fragRows.appendChild(makeRow(d));
+        fragCards.appendChild(makeCard(d));
+      }
+
+      if (tbody) {
+        tbody.innerHTML = '';
+        tbody.appendChild(fragRows);
+      }
+      if (mobile) {
+        mobile.innerHTML = '';
+        mobile.appendChild(fragCards);
+      }
+
+      if (normalized.length > showN){
+        safeSetText(els.sortHint, `Showing top ${showN} deals by amount (missing/invalid amounts appear last).`);
+        safeSetText(els.statusText, 'Loaded (trimmed list)');
+        if (els.statusDot) els.statusDot.className = 'dot warn';
+      } else {
+        safeSetText(els.statusText, 'Loaded');
+        if (els.statusDot) els.statusDot.className = 'dot ok';
+      }
+
+      const missingCount = normalized.reduce((acc, d) => acc + (d.hasAmount ? 0 : 1), 0);
+      if (missingCount > 0){
+        safeSetText(
+          els.footerNote,
+          `Note: ${missingCount} deal(s) have missing/invalid amounts and are placed at the bottom. Amounts shown as whole USD (missing as an em dash).`
+        );
+      } else {
+        safeSetText(
+          els.footerNote,
+          'Amounts shown as whole USD with thousands separators; missing/invalid shown as an em dash.'
+        );
+      }
+
+      updateScrollHint();
+      window.addEventListener('resize', updateScrollHint, { passive: true });
+      window.addEventListener('orientationchange', updateScrollHint, { passive: true });
+    })();
+  </script>
+</body>
+</html>

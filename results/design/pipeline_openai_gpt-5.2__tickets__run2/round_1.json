@@ -1,0 +1,467 @@
+{
+ "demo_clean": false,
+ "problems_on_sample": 3,
+ "survives_real_data": 1.0,
+ "problems_caused_by_real_data": 0,
+ "real_data_survival": 0.292,
+ "layout_survival": 0.292,
+ "truth_survival": 1.0,
+ "problems_remaining": 17,
+ "problem_device_pairs": [
+  [
+   "text-cut-off",
+   "desktop"
+  ],
+  [
+   "text-cut-off",
+   "phone"
+  ],
+  [
+   "text-cut-off",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "PENINSULA MFH OWNER LLC",
+     "el": "div.value"
+    }
+   ],
+   "ms": 29
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Sum of all deal amounts (missing/invalid excluded)",
+     "el": "div.hint"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "PENINSULA MFH OWNER LLC",
+     "el": "div.value"
+    }
+   ],
+   "ms": 45
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "PENINSULA MFH OWNER LLC",
+     "el": "div.value"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Showing 8 deals, sorted by amount",
+     "el": "p.meta"
+    }
+   ],
+   "ms": 38
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "M\u00fcller, Bauunternehmung, Gesellschaft mit beschr\u00e4nkter Haftung und Co., Kommanditgesellsch",
+     "el": "div.value"
+    }
+   ],
+   "ms": 28
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Sum of all deal amounts (missing/invalid excluded)",
+     "el": "div.hint"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "M\u00fcller, Bauunternehmung, Gesellschaft mit beschr\u00e4nkter Haftung und Co., Kommanditgesellsch",
+     "el": "div.value"
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "M\u00fcller, Bauunternehmung, Gesellschaft mit beschr\u00e4nkter Haftung und Co., Kommanditgesellsch",
+     "el": "div.value"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Showing 8 deals, sorted by amount",
+     "el": "p.meta"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Owner: Maximilian-Alexander von Hohenlohe-Schillingsf\u00fcrst",
+     "el": "p.owner"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Beijing Zhuhuihang Property Management Co., Ltd.",
+     "el": "div.value"
+    }
+   ],
+   "ms": 29
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Sum of all deal amounts (missing/invalid excluded)",
+     "el": "div.hint"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Beijing Zhuhuihang Property Management Co., Ltd.",
+     "el": "div.value"
+    }
+   ],
+   "ms": 57
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Beijing Zhuhuihang Property Management Co., Ltd.",
+     "el": "div.value"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Showing 9 deals, sorted by amount",
+     "el": "p.meta"
+    }
+   ],
+   "ms": 27
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 55
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Sum of all deal amounts (missing/invalid excluded)",
+     "el": "div.hint"
+    }
+   ],
+   "ms": 27
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Showing 8 deals, sorted by amount",
+     "el": "p.meta"
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 52
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Sum of all deal amounts (missing/invalid excluded)",
+     "el": "div.hint"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "PREMIER 1500 NAGEL, LLC",
+     "el": "div.value"
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Showing 3 deals, sorted by amount",
+     "el": "p.meta"
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 25
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Sum of all deal amounts (missing/invalid excluded)",
+     "el": "div.hint"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "\u05de\u05d5\u05e8 \u05d8\u05e7 \u05d5\u05e9\u05d5\u05e7\u05d9 \u05d4\u05d5\u05df \u05d1\u05e2\"\u05de",
+     "el": "div.value"
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Showing 3 deals, sorted by amount",
+     "el": "p.meta"
+    }
+   ],
+   "ms": 39
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Sum of all deal amounts (missing/invalid excluded)",
+     "el": "div.hint"
+    }
+   ],
+   "ms": 41
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 34
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 28
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Sum of all deal amounts (missing/invalid excluded)",
+     "el": "div.hint"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "BEAUFORT HOSPITALITY LLC",
+     "el": "div.value"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "BEAUFORT HOSPITALITY LLC",
+     "el": "div.value"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Showing 1 deals, sorted by amount",
+     "el": "p.meta"
+    }
+   ],
+   "ms": 46
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 196
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Sum of all deal amounts (missing/invalid excluded)",
+     "el": "div.hint"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "KARICAO TRADING - FZCO",
+     "el": "div.value"
+    }
+   ],
+   "ms": 209
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Showing top 200 deals by amount (of 1400 total)",
+     "el": "p.meta"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Shown: 200 of 200 (top 200)",
+     "el": "div.pill"
+    }
+   ],
+   "ms": 251
+  }
+ ]
+}

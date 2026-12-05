@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Pipeline</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #17243a;
+      --muted: #475467;
+      --subtle: #596579;
+      --line: #d8e1ea;
+      --navy: #102a43;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f2;
+      --accent-ink: #075e58;
+      --danger: #b42318;
+      --shadow: 0 1px 2px rgba(16, 42, 67, 0.04), 0 8px 24px rgba(16, 42, 67, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .app-header-inner {
+      width: min(1240px, calc(100% - 48px));
+      min-height: 68px;
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--navy);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px;
+    }
+
+    .brand-mark span {
+      display: block;
+      width: 3px;
+      border-radius: 3px;
+      background: #62d8ce;
+    }
+
+    .brand-mark span:nth-child(1) { height: 7px; opacity: 0.75; }
+    .brand-mark span:nth-child(2) { height: 12px; opacity: 0.9; }
+    .brand-mark span:nth-child(3) { height: 16px; }
+
+    .header-context {
+      min-width: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 650;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      width: min(1240px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 38px 0 28px;
+    }
+
+    .page-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px 24px;
+      margin-bottom: 26px;
+    }
+
+    .page-heading > div {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent-ink);
+      font-size: 12px;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 3.2vw, 38px);
+      line-height: 1.18;
+      font-weight: 760;
+      letter-spacing: -0.035em;
+      overflow-wrap: anywhere;
+    }
+
+    .page-subtitle {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .currency-note {
+      flex: 0 1 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      max-width: 100%;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #344054;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .currency-note::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-soft);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.3fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .metric-card {
+      min-width: 0;
+      max-width: 100%;
+      padding: 22px 23px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .metric-card--total {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .metric-label {
+      margin: 0 0 13px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .metric-card--total .metric-label {
+      color: #d3dfeb;
+    }
+
+    .metric-value {
+      max-width: 100%;
+      margin: 0;
+      font-size: clamp(27px, 2.7vw, 34px);
+      line-height: 1.2;
+      font-weight: 760;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .metric-card--total .metric-value {
+      color: #8ce8df;
+    }
+
+    .metric-value--company {
+      padding-top: 3px;
+      font-size: clamp(18px, 1.8vw, 22px);
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-note {
+      margin: 11px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .metric-card--total .metric-note {
+      color: #c3d2de;
+    }
+
+    .deals-panel {
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      min-width: 0;
+      padding: 19px 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-heading {
+      flex: 1 1 360px;
+      min-width: 0;
+    }
+
+    .panel-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px 10px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+    }
+
+    .deal-count-badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: #344054;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .panel-subtitle {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .sort-note {
+      flex: 0 1 auto;
+      min-width: 0;
+      padding-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .sort-note strong {
+      color: #344054;
+      font-weight: 750;
+    }
+
+    .table-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .deals-table {
+      width: 100%;
+      min-width: 0;
+      border-collapse: collapse;
+      table-layout: fixed;
+      text-align: left;
+    }
+
+    .deals-table th {
+      height: auto;
+      min-height: 43px;
+      padding: 12px 18px;
+      background: #f7f9fc;
+      border-bottom: 1px solid var(--line);
+      color: #475467;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 800;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .deals-table th:first-child,
+    .deals-table td:first-child {
+      padding-left: 22px;
+    }
+
+    .deals-table th:last-child,
+    .deals-table td:last-child {
+      padding-right: 22px;
+    }
+
+    .deals-table td {
+      min-width: 0;
+      padding: 16px 18px;
+      border-bottom: 1px solid #e7edf3;
+      color: #344054;
+      font-size: 13px;
+      line-height: 1.55;
+      vertical-align: middle;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .deals-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .deals-table tbody tr:hover {
+      background: #fafcfd;
+    }
+
+    .company-cell {
+      color: var(--ink);
+      font-weight: 720;
+    }
+
+    .owner-cell {
+      color: #3f4c5f;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      max-width: 100%;
+      padding: 5px 9px;
+      border: 1px solid #bfdcd7;
+      border-radius: 12px;
+      background: #f0f8f6;
+      color: #244c49;
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 650;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .stage-pill::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin: 0 7px 1px 0;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .amount-cell {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 760;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .amount-cell.is-negative {
+      color: var(--danger);
+    }
+
+    .close-cell {
+      color: #3f4c5f;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .deals-table th.amount-heading,
+    .deals-table th.close-heading {
+      text-align: right;
+    }
+
+    .sort-arrow {
+      margin-left: 4px;
+      color: var(--accent-ink);
+      font-size: 12px;
+    }
+
+    .is-missing {
+      color: var(--subtle);
+      font-weight: 500;
+    }
+
+    .empty-state {
+      padding: 58px 24px 62px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #cfd9e3;
+      border-radius: 14px;
+      background: #f7fafc;
+      color: #475467;
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 500;
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .empty-state p {
+      max-width: 410px;
+      margin: 8px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      padding: 16px 2px 0;
+      color: #4b596a;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .page-footer span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 1000px) {
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-card--largest {
+        grid-column: 1 / -1;
+      }
+
+      .metric-value--company {
+        font-size: 21px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .app-header-inner,
+      main {
+        width: min(100% - 32px, 760px);
+      }
+
+      .deals-panel {
+        overflow: visible;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .panel-header {
+        padding: 17px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .sort-note {
+        text-align: left;
+      }
+
+      .table-scroll {
+        overflow: visible;
+      }
+
+      .deals-table,
+      .deals-table tbody {
+        display: block;
+        min-width: 0;
+      }
+
+      .deals-table colgroup,
+      .deals-table thead {
+        display: none;
+      }
+
+      .deals-table tbody {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .deals-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(120px, 0.78fr);
+        grid-template-areas:
+          "company amount"
+          "owner owner"
+          "stage close";
+        gap: 14px 16px;
+        padding: 17px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .deals-table tbody tr:hover {
+        background: var(--surface);
+      }
+
+      .deals-table td,
+      .deals-table td:first-child,
+      .deals-table td:last-child {
+        display: block;
+        min-width: 0;
+        height: auto;
+        padding: 0;
+        border: 0;
+        text-align: left;
+        white-space: normal;
+      }
+
+      .deals-table td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 5px;
+        color: #475467;
+        font-size: 12px;
+        line-height: 1.35;
+        font-weight: 800;
+        letter-spacing: 0.055em;
+        text-transform: uppercase;
+      }
+
+      .deals-table td[data-field="company"] { grid-area: company; }
+      .deals-table td[data-field="owner"] { grid-area: owner; }
+      .deals-table td[data-field="stage"] { grid-area: stage; }
+      .deals-table td[data-field="amount"] { grid-area: amount; }
+      .deals-table td[data-field="close_date"] { grid-area: close; }
+
+      .company-cell {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .owner-cell {
+        font-size: 13px;
+      }
+
+      .amount-cell {
+        font-size: 15px;
+        text-align: right;
+      }
+
+      .amount-cell::before,
+      .close-cell::before {
+        text-align: right;
+      }
+
+      .close-cell {
+        font-size: 13px;
+        text-align: right;
+      }
+
+      .empty-state {
+        margin-top: 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-header-inner {
+        min-height: 60px;
+        gap: 14px;
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      .header-context {
+        font-size: 12px;
+      }
+
+      main {
+        padding-top: 27px;
+      }
+
+      .page-heading {
+        align-items: flex-start;
+        margin-bottom: 21px;
+      }
+
+      .page-subtitle {
+        font-size: 13px;
+      }
+
+      .currency-note {
+        font-size: 12px;
+      }
+
+      .metrics {
+        gap: 12px;
+        margin-bottom: 17px;
+      }
+
+      .metric-card {
+        padding: 18px;
+        border-radius: 14px;
+      }
+
+      .metric-label {
+        margin-bottom: 10px;
+        font-size: 12px;
+      }
+
+      .metric-value {
+        font-size: clamp(24px, 7vw, 30px);
+      }
+
+      .metric-value--company {
+        font-size: 19px;
+      }
+
+      .metric-note {
+        font-size: 12px;
+      }
+
+      .panel-header {
+        padding: 16px;
+      }
+
+      .page-footer {
+        flex-direction: column;
+        padding-inline: 2px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .metrics {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .metric-card--largest {
+        grid-column: auto;
+      }
+
+      .deals-table tbody tr {
+        grid-template-columns: minmax(0, 1fr) minmax(108px, 0.78fr);
+        gap: 13px 12px;
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .deals-table tbody tr {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "company"
+          "amount"
+          "owner"
+          "stage"
+          "close";
+      }
+
+      .amount-cell,
+      .close-cell {
+        text-align: left;
+      }
+
+      .amount-cell::before,
+      .close-cell::before {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Pipeline</span>
+      </div>
+      <span class="header-context">Sales overview</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Revenue overview</p>
+        <h1>Sales pipeline</h1>
+        <p class="page-subtitle">Every open opportunity, ranked by deal size.</p>
+      </div>
+      <span class="currency-note">All amounts in USD</span>
+    </div>
+
+    <section class="metrics" aria-label="Pipeline summary">
+      <article class="metric-card metric-card--total">
+        <h2 class="metric-label">Total pipeline</h2>
+        <p class="metric-value" data-metric="total_pipeline">$0</p>
+        <p class="metric-note">Sum of all known open deal amounts</p>
+      </article>
+
+      <article class="metric-card">
+        <h2 class="metric-label">Open deals</h2>
+        <p class="metric-value" data-metric="deal_count">0</p>
+        <p class="metric-note">Currently in the pipeline</p>
+      </article>
+
+      <article class="metric-card metric-card--largest">
+        <h2 class="metric-label">Largest deal</h2>
+        <p class="metric-value metric-value--company" data-metric="largest_deal">—</p>
+        <p class="metric-note">Company with the highest-value opportunity</p>
+      </article>
+    </section>
+
+    <section class="deals-panel" aria-labelledby="deals-heading">
+      <div class="panel-header">
+        <div class="panel-heading">
+          <div class="panel-title-line">
+            <h2 id="deals-heading">Open deals</h2>
+            <span class="deal-count-badge" id="deal-count-badge">0 deals</span>
+          </div>
+          <p class="panel-subtitle" id="deals-description">Open deals sorted by amount, largest first. Deals without an amount appear last.</p>
+        </div>
+        <div class="sort-note">Sorted by <strong>amount: high to low</strong></div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="deals-table" id="deals-table" aria-describedby="deals-description">
+          <colgroup>
+            <col style="width: 26%">
+            <col style="width: 16%">
+            <col style="width: 19%">
+            <col style="width: 18%">
+            <col style="width: 21%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Company</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Stage</th>
+              <th scope="col" class="amount-heading">Amount <span class="sort-arrow" aria-hidden="true">↓</span></th>
+              <th scope="col" class="close-heading">Close date</th>
+            </tr>
+          </thead>
+          <tbody id="deals-body"></tbody>
+        </table>
+
+        <div class="empty-state" data-role="empty-state" role="status" hidden>
+          <div class="empty-icon" aria-hidden="true">—</div>
+          <h3>No open deals</h3>
+          <p>There are no open opportunities to show. New deals will appear here as soon as they are added to the pipeline.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Whole US dollars · Missing values shown as an em dash</span>
+      <span>Largest amounts appear first</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var DASH = "\u2014";
+      var data = window.__DATA__;
+      var sourceDeals = data && Array.isArray(data.deals) ? data.deals : [];
+
+      var totalMetric = document.querySelector('[data-metric="total_pipeline"]');
+      var countMetric = document.querySelector('[data-metric="deal_count"]');
+      var largestMetric = document.querySelector('[data-metric="largest_deal"]');
+      var dealsBody = document.getElementById("deals-body");
+      var dealsTable = document.getElementById("deals-table");
+      var emptyState = document.querySelector('[data-role="empty-state"]');
+      var dealCountBadge = document.getElementById("deal-count-badge");
+
+      function asText(value) {
+        if (typeof value === "string") return value.trim();
+        if (typeof value === "number" && Number.isFinite(value)) return String(value);
+        return "";
+      }
+
+      function isPlaceholderText(text) {
+        if (!text) return true;
+
+        var normalized = text.replace(/\s+/g, " ").trim();
+
+        return /^(?:n\s*\/\s*a|n\.?a\.?|null|undefined|none|not available|not applicable|no data|nan|[+-]?infinity|invalid date|[-–—?]+)$/i.test(normalized);
+      }
+
+      function displayText(value) {
+        var text = asText(value);
+        return isPlaceholderText(text) ? DASH : text;
+      }
+
+      function parseAmount(value) {
+        if (typeof value === "number") {
+          return Number.isFinite(value) ? value : null;
+        }
+
+        if (typeof value !== "string") return null;
+
+        var text = value.trim();
+        if (isPlaceholderText(text)) return null;
+
+        var negative = false;
+        var trailingMinus = /(?:-|−|–|—)\s*$/;
+
+        if (trailingMinus.test(text)) {
+          negative = true;
+          text = text.replace(trailingMinus, "").trim();
+        }
+
+        if (text.charAt(0) === "(" && text.charAt(text.length - 1) === ")") {
+          negative = true;
+          text = text.slice(1, -1).trim();
+        }
+
+        text = text
+          .replace(/USD/gi, "")
+          .replace(/US\$/gi, "")
+          .replace(/\$/g, "")
+          .replace(/^[−–—]/, "-")
+          .replace(/,/g, "")
+          .replace(/[\s\u00a0\u202f']/g, "");
+
+        if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return null;
+
+        var parsed = Number(text);
+        if (!Number.isFinite(parsed)) return null;
+
+        return negative ? -Math.abs(parsed) : parsed;
+      }
+
+      function formatMoney(value) {
+        if (typeof value !== "number" || !Number.isFinite(value)) return DASH;
+
+        var absoluteValue = Math.round(Math.abs(value));
+        var isNegative = value < 0 && absoluteValue !== 0;
+        var formatted;
+
+        try {
+          formatted = absoluteValue.toLocaleString("en-US", {
+            maximumFractionDigits: 0,
+            useGrouping: true
+          });
+        } catch (error) {
+          formatted = String(absoluteValue);
+        }
+
+        if (
+          !formatted ||
+          formatted === "NaN" ||
+          formatted === "Infinity" ||
+          formatted === "∞"
+        ) {
+          return DASH;
+        }
+
+        return isNegative ? "-$" + formatted : "$" + formatted;
+      }
+
+      function normalizeToken(value) {
+        return asText(value)
+          .toLowerCase()
+          .replace(/[_-]+/g, " ")
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+      }
+
+      function isClosedToken(token) {
+        if (!token) return false;
+
+        return token === "won" ||
+          token === "lost" ||
+          token === "dead" ||
+          token === "disqualified" ||
+          token === "cancelled" ||
+          token === "canceled" ||
+          token === "inactive" ||
+          token === "archived" ||
+          token.indexOf("closed") === 0;
+      }
+
+      function isOpenDeal(deal) {
+        var explicitOpen = deal.is_open;
+
+        if (explicitOpen === undefined) explicitOpen = deal.isOpen;
+        if (explicitOpen === undefined) explicitOpen = deal.open;
+
+        if (
+          explicitOpen === false ||
+          explicitOpen === 0 ||
+          (
+            typeof explicitOpen === "string" &&
+            /^(?:false|no|n|0|closed|off|inactive)$/i.test(explicitOpen.trim())
+          )
+        ) {
+          return false;
+        }
+
+        if (isClosedToken(normalizeToken(deal.status))) return false;
+        if (isClosedToken(normalizeToken(deal.stage))) return false;
+
+        return true;
+      }
+
+      function missingDate() {
+        return { text: DASH, dateTime: "", missing: true };
+      }
+
+      function buildDate(year, month, day) {
+        if (
+          !Number.isInteger(year) ||
+          !Number.isInteger(month) ||
+          !Number.isInteger(day) ||
+          year < 1 ||
+          year > 9999 ||
+          month < 1 ||
+          month > 12 ||
+          day < 1 ||
+          day > 31
+        ) {
+          return missingDate();
+        }
+
+        var date = new Date(Date.UTC(2000, month - 1, day));
+        date.setUTCFullYear(year);
+
+        if (
+          date.getUTCFullYear() !== year ||
+          date.getUTCMonth() !== month - 1 ||
+          date.getUTCDate() !== day
+        ) {
+          return missingDate();
+        }
+
+        var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        var iso = String(year).padStart(4, "0") + "-" +
+          String(month).padStart(2, "0") + "-" +
+          String(day).padStart(2, "0");
+
+        return {
+          text: months[month - 1] + " " + day + ", " + year,
+          dateTime: iso,
+          missing: false
+        };
+      }
+
+      function formatDate(value) {
+        if (value instanceof Date) {
+          var time = value.getTime();
+          if (!Number.isFinite(time)) return missingDate();
+
+          return buildDate(
+            value.getUTCFullYear(),
+            value.getUTCMonth() + 1,
+            value.getUTCDate()
+          );
+        }
+
+        var raw = asText(value);
+        if (isPlaceholderText(raw)) return missingDate();
+
+        var match = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:$|[T\s])/);\n        if (match) {\n          return buildDate(Number(match[1]), Number(match[2]), Number(match[3]));\n        }\n\n        match = raw.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})(?:$|\s)/);\n        if (match) {\n          return buildDate(Number(match[1]), Number(match[2]), Number(match[3]));\n        }\n\n        match = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);\n        if (match) {\n          var first = Number(match[1]);\n          var second = Number(match[2]);\n          var slashYear = Number(match[3]);\n          var slashMonth = first;\n          var slashDay = second;\n\n          if (first > 12 && second <= 12) {\n            slashMonth = second;\n            slashDay = first;\n          }\n\n          return buildDate(slashYear, slashMonth, slashDay);\n        }\n\n        match = raw.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);\n        if (match) {\n          var dashFirst = Number(match[1]);\n          var dashSecond = Number(match[2]);\n          var dashYear = Number(match[3]);\n          var dashMonth = dashFirst;\n          var dashDay = dashSecond;\n\n          if (dashFirst > 12 && dashSecond <= 12) {\n            dashMonth = dashSecond;\n            dashDay = dashFirst;\n          }\n\n          return buildDate(dashYear, dashMonth, dashDay);\n        }\n\n        return { text: raw, dateTime: \"\", missing: false };\n      }\n\n      var deals = [];\n\n      sourceDeals.forEach(function (deal, index) {\n        if (!deal || typeof deal !== \"object\" || Array.isArray(deal)) return;\n        if (!isOpenDeal(deal)) return;\n\n        var amount = parseAmount(deal.amount);\n\n        deals.push({\n          id: asText(deal.id),\n          company: asText(deal.company),\n          owner: asText(deal.owner),\n          stage: asText(deal.stage),\n          amount: amount,\n          hasAmount: amount !== null,\n          closeDate: formatDate(deal.close_date),\n          originalIndex: index\n        });\n      });\n\n      var total = deals.reduce(function (sum, deal) {\n        return sum + (deal.hasAmount ? deal.amount : 0);\n      }, 0);\n\n      var largest = deals.reduce(function (best, deal) {\n        if (!deal.hasAmount) return best;\n        if (!best || deal.amount > best.amount) return deal;\n        return best;\n      }, null);\n\n      deals.sort(function (a, b) {\n        if (a.hasAmount && b.hasAmount) {\n          if (a.amount > b.amount) return -1;\n          if (a.amount < b.amount) return 1;\n        } else if (a.hasAmount !== b.hasAmount) {\n          return a.hasAmount ? -1 : 1;\n        }\n\n        return a.originalIndex - b.originalIndex;\n      });\n\n      totalMetric.textContent = formatMoney(total);\n      countMetric.textContent = String(deals.length);\n      largestMetric.textContent = largest ? displayText(largest.company) : DASH;\n      dealCountBadge.textContent = deals.length + \" \" + (deals.length === 1 ? \"deal\" : \"deals\");\n\n      function createCell(field, label, className) {\n        var cell = document.createElement(\"td\");\n        cell.setAttribute(\"data-label\", label);\n        cell.setAttribute(\"data-field\", field);\n        if (className) cell.className = className;\n        return cell;\n      }\n\n      function appendTextCell(row, field, label, value, className) {\n        var cell = createCell(field, label, className);\n        var shown = displayText(value);\n\n        cell.textContent = shown;\n        if (shown === DASH) cell.classList.add(\"is-missing\");\n\n        row.appendChild(cell);\n      }\n\n      var fragment = document.createDocumentFragment();\n\n      deals.forEach(function (deal) {\n        var row = document.createElement(\"tr\");\n        row.setAttribute(\"data-item-id\", deal.id);\n\n        appendTextCell(row, \"company\", \"Company\", deal.company, \"company-cell\");\n        appendTextCell(row, \"owner\", \"Owner\", deal.owner, \"owner-cell\");\n\n        var stageCell = createCell(\"stage\", \"Stage\", \"\");\n        var stage = displayText(deal.stage);\n\n        if (stage === DASH) {\n          stageCell.textContent = DASH;\n          stageCell.classList.add(\"is-missing\");\n        } else {\n          var stagePill = document.createElement(\"span\");\n          stagePill.className = \"stage-pill\";\n          stagePill.textContent = stage;\n          stageCell.appendChild(stagePill);\n        }\n        row.appendChild(stageCell);\n\n        var amountCell = createCell(\"amount\", \"Amount\", \"amount-cell\");\n        if (deal.hasAmount) {\n          amountCell.textContent = formatMoney(deal.amount);\n          if (deal.amount < 0) amountCell.classList.add(\"is-negative\");\n        } else {\n          amountCell.textContent = DASH;\n          amountCell.classList.add(\"is-missing\");\n        }\n        row.appendChild(amountCell);\n\n        var closeCell = createCell(\"close_date\", \"Close date\", \"close-cell\");\n        if (deal.closeDate.dateTime) {\n          var time = document.createElement(\"time\");\n          time.setAttribute(\"datetime\", deal.closeDate.dateTime);\n          time.textContent = deal.closeDate.text;\n          closeCell.appendChild(time);\n        } else {\n          closeCell.textContent = deal.closeDate.text;\n          if (deal.closeDate.missing) closeCell.classList.add(\"is-missing\");\n        }\n        row.appendChild(closeCell);\n\n        fragment.appendChild(row);\n      });\n\n      dealsBody.appendChild(fragment);\n\n      var isEmpty = deals.length === 0;\n      dealsTable.hidden = isEmpty;\n      emptyState.hidden = !isEmpty;\n    }());\n  </script>\n</body>
+</html>

@@ -1,0 +1,19 @@
+{
+ "model": "fragile",
+ "screen": "pipeline",
+ "tickets_shown": true,
+ "rounds": [
+  {
+   "round": 0,
+   "valid_html": true,
+   "demo_clean": true,
+   "real_data_survival": 0.042,
+   "layout_survival": 0.042,
+   "truth_survival": 0.125,
+   "problems_remaining": 98,
+   "feedback_survival": 0.0,
+   "heldout_survival": 0.083
+  }
+ ],
+ "regraded": true
+}

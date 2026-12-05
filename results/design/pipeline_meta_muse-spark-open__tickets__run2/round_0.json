@@ -1,0 +1,863 @@
+{
+ "demo_clean": false,
+ "problems_on_sample": 4,
+ "survives_real_data": 0.75,
+ "problems_caused_by_real_data": 7,
+ "real_data_survival": 0.0,
+ "layout_survival": 0.042,
+ "truth_survival": 0.875,
+ "problems_remaining": 35,
+ "problem_device_pairs": [
+  [
+   "low-contrast",
+   "desktop"
+  ],
+  [
+   "low-contrast",
+   "phone"
+  ],
+  [
+   "low-contrast",
+   "tablet"
+  ],
+  [
+   "text-cut-off",
+   "desktop"
+  ],
+  [
+   "text-cut-off",
+   "phone"
+  ],
+  [
+   "text-cut-off",
+   "tablet"
+  ],
+  [
+   "text-overlaps",
+   "phone"
+  ],
+  [
+   "text-overlaps",
+   "tablet"
+  ],
+  [
+   "wrong-order",
+   "desktop"
+  ],
+  [
+   "wrong-order",
+   "phone"
+  ],
+  [
+   "wrong-order",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 8
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 51
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 8,
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 Designed by Tally & Rule \u00b7 Revenue screens that stand up to real data",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 No external requests \u00b7 Renders from window.__DATA__",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 window.__DATA__",
+     "el": "code"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 8,
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 34
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 8,
+    "text-cut-off": 3,
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 32
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 1,
+    "low-contrast": 3,
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Maximilian-Alexander von Hohenlohe-Schillingsf\u00fcrst",
+     "el": "span.owner-name"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 Designed by Tally & Rule \u00b7 Revenue screens that stand up to real data",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 No external requests \u00b7 Renders from window.__DATA__",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 window.__DATA__",
+     "el": "code"
+    }
+   ],
+   "ms": 23
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 8
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 8,
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 57
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 Designed by Tally & Rule \u00b7 Revenue screens that stand up to real data",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 No external requests \u00b7 Renders from window.__DATA__",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 window.__DATA__",
+     "el": "code"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 9
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 32
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 9,
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 31
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 4
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 \u2014",
+     "el": "div.cell"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 Designed by Tally & Rule \u00b7 Revenue screens that stand up to real data",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 No external requests \u00b7 Renders from window.__DATA__",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 window.__DATA__",
+     "el": "code"
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 11
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 11
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 6
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 \u2014",
+     "el": "div.cell"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 \u2014",
+     "el": "div.cell"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 \u2014",
+     "el": "div.cell"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 Designed by Tally & Rule \u00b7 Revenue screens that stand up to real data",
+     "el": "div"
+    }
+   ],
+   "ms": 30
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 8
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 35
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 8,
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 Designed by Tally & Rule \u00b7 Revenue screens that stand up to real data",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 No external requests \u00b7 Renders from window.__DATA__",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 window.__DATA__",
+     "el": "code"
+    }
+   ],
+   "ms": 28
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 8
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 21
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 8
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 21
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 Designed by Tally & Rule \u00b7 Revenue screens that stand up to real data",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 No external requests \u00b7 Renders from window.__DATA__",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 window.__DATA__",
+     "el": "code"
+    }
+   ],
+   "ms": 21
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 8
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 39
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 8
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 Designed by Tally & Rule \u00b7 Revenue screens that stand up to real data",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 No external requests \u00b7 Renders from window.__DATA__",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.45:1 window.__DATA__",
+     "el": "code"
+    }
+   ],
+   "ms": 30
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 375
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 5,
+    "text-cut-off": 194
+   },
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Company",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Owner",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Stage",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "2.56:1 Amount",
+     "el": "div"
+    }
+   ],
+   "ms": 408
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {},
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [],
+   "ms": 391
+  }
+ ]
+}

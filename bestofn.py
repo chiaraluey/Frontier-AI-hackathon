@@ -51,7 +51,7 @@ def main():
     base, var = PROVIDERS[a.provider]
     if not os.environ.get(var):
         sys.exit(f"{var} is not set")
-    out = Path(a.out) / a.model.replace("/", "_")
+    out = Path(a.out) / (a.model.replace("/", "_") + ("" if a.temperature == 1.0 else f"_t{a.temperature:g}"))
     out.mkdir(parents=True, exist_ok=True)
     prompt = brief_text(a.screen) + "\n\nReturn the complete HTML file in one ```html block."
 

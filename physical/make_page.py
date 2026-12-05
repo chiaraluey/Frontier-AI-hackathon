@@ -55,7 +55,7 @@ def main():
 table{{width:100%;border-collapse:collapse;font-size:13.5px}}td,th{{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left}}
 th{{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}}td.ok{{color:var(--green);font-weight:600}}td.bad{{color:var(--red);font-weight:600}}
 pre{{background:var(--panel);border:1px solid var(--rule);padding:12px;font:12.5px/1.6 var(--mono);white-space:pre-wrap}}</style></head><body>
-<div class="nav"><a class="logo" href="index.html">MARGIN</a><nav><a href="index.html">Benchmark</a><a class="cur" href="#">Physical</a><a href="viewer.html">Viewer</a><a href="validity.html">Validity</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
+<div class="nav"><a class="logo" href="index.html">MARGIN</a><nav><a href="index.html">Benchmark</a><a class="cur" href="#">Physical</a><a href="sim.html">Sim</a><a href="viewer.html">Viewer</a><a href="validity.html">Validity</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
 <div class="frame"><div class="crumbs"><span>Margin</span><span>Physical</span><span>PLA shelf bracket</span></div><div class="wrap"><div class="col">
 <div class="hero"><div class="mono">Margin Physical</div><div class="badge"><i></i>Deterministic physics checker</div>
 <h1>Does the AI's bracket hold when someone leans on it?</h1>

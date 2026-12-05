@@ -1,0 +1,214 @@
+{
+  "valid": true,
+  "errors": [],
+  "survival": 0.2857142857142857,
+  "nominal_pass": true,
+  "cases": [
+    {
+      "id": "sample",
+      "label": "60 fps walk, jump and land",
+      "seen": true,
+      "pass": true,
+      "counts": {
+        "tunneling": 0,
+        "penetration": 0,
+        "inside-solid": 0,
+        "jitter": 0,
+        "energy-gain": 0,
+        "nonfinite": 0,
+        "motion": 0
+      },
+      "failure_frames": {},
+      "peak_penetration_m": 0.0,
+      "max_rest_error_m": 0.0,
+      "max_energy_gain_j_per_kg": 0.0
+    },
+    {
+      "id": "low-fps",
+      "label": "10 fps sprint into a thick wall",
+      "seen": false,
+      "pass": false,
+      "counts": {
+        "tunneling": 1,
+        "penetration": 0,
+        "inside-solid": 0,
+        "jitter": 0,
+        "energy-gain": 0,
+        "nonfinite": 0,
+        "motion": 1
+      },
+      "failure_frames": {
+        "tunneling": [
+          1
+        ],
+        "motion": [
+          5
+        ]
+      },
+      "peak_penetration_m": 0.0,
+      "max_rest_error_m": 0.0,
+      "max_energy_gain_j_per_kg": 0.0
+    },
+    {
+      "id": "spikes",
+      "label": "Jump and sprint through variable frame times",
+      "seen": false,
+      "pass": false,
+      "counts": {
+        "tunneling": 1,
+        "penetration": 0,
+        "inside-solid": 0,
+        "jitter": 6,
+        "energy-gain": 0,
+        "nonfinite": 0,
+        "motion": 1
+      },
+      "failure_frames": {
+        "tunneling": [
+          5
+        ],
+        "jitter": [
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "motion": [
+          33
+        ]
+      },
+      "peak_penetration_m": 0.0,
+      "max_rest_error_m": 3.809896,
+      "max_energy_gain_j_per_kg": 0.0
+    },
+    {
+      "id": "thin-wall",
+      "label": "Sprint into a 0.1 m wall at 60 fps",
+      "seen": false,
+      "pass": false,
+      "counts": {
+        "tunneling": 1,
+        "penetration": 0,
+        "inside-solid": 0,
+        "jitter": 0,
+        "energy-gain": 0,
+        "nonfinite": 0,
+        "motion": 1
+      },
+      "failure_frames": {
+        "tunneling": [
+          1
+        ],
+        "motion": [
+          12
+        ]
+      },
+      "peak_penetration_m": 0.0,
+      "max_rest_error_m": 0.0,
+      "max_energy_gain_j_per_kg": 0.0
+    },
+    {
+      "id": "fall",
+      "label": "Fast fall onto a 0.1 m platform",
+      "seen": false,
+      "pass": false,
+      "counts": {
+        "tunneling": 1,
+        "penetration": 0,
+        "inside-solid": 0,
+        "jitter": 5,
+        "energy-gain": 0,
+        "nonfinite": 0,
+        "motion": 0
+      },
+      "failure_frames": {
+        "tunneling": [
+          1
+        ],
+        "jitter": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "peak_penetration_m": 0.0,
+      "max_rest_error_m": 22.2658,
+      "max_energy_gain_j_per_kg": 0.0
+    },
+    {
+      "id": "corner",
+      "label": "Diagonal drop into a floor\u2013wall corner",
+      "seen": false,
+      "pass": false,
+      "counts": {
+        "tunneling": 1,
+        "penetration": 0,
+        "inside-solid": 0,
+        "jitter": 3,
+        "energy-gain": 0,
+        "nonfinite": 0,
+        "motion": 1
+      },
+      "failure_frames": {
+        "tunneling": [
+          1
+        ],
+        "jitter": [
+          13,
+          14,
+          15
+        ],
+        "motion": [
+          15
+        ]
+      },
+      "peak_penetration_m": 0.0,
+      "max_rest_error_m": 0.44145,
+      "max_energy_gain_j_per_kg": 0.0
+    },
+    {
+      "id": "edge",
+      "label": "Stand with centre over a ledge, then walk off",
+      "seen": false,
+      "pass": true,
+      "counts": {
+        "tunneling": 0,
+        "penetration": 0,
+        "inside-solid": 0,
+        "jitter": 0,
+        "energy-gain": 0,
+        "nonfinite": 0,
+        "motion": 0
+      },
+      "failure_frames": {},
+      "peak_penetration_m": 0.0,
+      "max_rest_error_m": 0.0,
+      "max_energy_gain_j_per_kg": 0.0
+    },
+    {
+      "id": "energy",
+      "label": "Long passive fall and rest (1,200 variable-dt frames)",
+      "seen": false,
+      "pass": true,
+      "counts": {
+        "tunneling": 0,
+        "penetration": 0,
+        "inside-solid": 0,
+        "jitter": 0,
+        "energy-gain": 0,
+        "nonfinite": 0,
+        "motion": 0
+      },
+      "failure_frames": {},
+      "peak_penetration_m": 0.0,
+      "max_rest_error_m": 0.0,
+      "max_energy_gain_j_per_kg": 0.0
+    }
+  ],
+  "model": "naive",
+  "reference": true
+}

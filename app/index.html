@@ -122,6 +122,13 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 </div>
 
 <div class="col">
+<section class="s" id="crosscheck" hidden><h2>Where the textbook formula fails</h2>
+<p id="cc-lead"></p>
+<div style="overflow-x:auto"><table class="tbl" id="cc-table"><thead></thead><tbody></tbody></table></div>
+<img id="cc-img" alt="Von Mises stress from 2D FEA for three brackets, including two thin arms joined only at the tip" style="width:100%;border:1px solid var(--rule);margin:14px 0 6px;display:none">
+<p class="note">Crosscheck by Audrey Wan · <a href="https://github.com/audreyywan/margin-physical">audreyywan/margin-physical</a></p>
+</section>
+
 <section class="s" id="arena"><h2>Design Arena vs Margin</h2>
 <p><a href="https://www.designarena.ai/leaderboard">Design Arena</a> ranks models by human pairwise votes on how a design looks. A bracket can look solid in a render and still snap. Margin judges it with simulated physics under real loads.</p>
 <table class="tbl"><thead><tr><th></th><th>Design Arena</th><th>Margin Physical</th></tr></thead><tbody>
@@ -201,6 +208,18 @@ function render(d) {
     $('ex-pair').innerHTML = picks.map(c => `<div class="pair" style="margin-bottom:14px">${shot('robust', ro, c)}${shot('fragile', fr, c)}</div>`).join('');
     $('ex-verdict').innerHTML = `<div><b>Stated load</b>Both pass: safety factor ${sf(ro.cases[0].min_sf)} vs ${sf(fr.cases[0].min_sf)}</div>` + picks.map(c => `<div><b>${esc(c.label)}</b>Robust ${sf(rc(c.id).min_sf)}, fragile ${sf(fc(c.id).min_sf)} (need ${C.min_sf})</div>`).join('') + `<div class="f"><b>Verdict</b>Fragile survives ${pct(fr.survival)} of unseen loads; robust ${pct(ro.survival)}.</div>`;
   } else { $('ex-pair').outerHTML = ''; $('ex-verdict').outerHTML = ''; $('ex-text').textContent = 'Reference heatmaps not generated yet.'; }
+  const X = d.crosscheck;
+  if (X) {
+    $('crosscheck').hidden = false;
+    const ex = X.example;
+    $('cc-lead').innerHTML = `Beam theory (σ = Mc/I) and 2D FEA agree on <b>${X.agree} of ${X.verdicts}</b> in-plane verdicts across ${X.designs} designs. All ${X.beam_pass_fea_fail} disagreements go one way: beam theory passes a bracket that FEA fails${X.fea_pass_beam_fail ? ` (${X.fea_pass_beam_fail} the other way)` : ''}.`
+      + (ex ? ` The worst case is ${esc(ex.family)}: they pass beam theory but bend separately. <code>${esc(ex.design)}</code> deflects ${ex.beam_mm} mm by beam theory and ${ex.fea_mm} mm in FEA${ex.family_median_ratio ? `; that family's median is ${ex.family_median_ratio.toFixed(0)}× beam theory` : ''}.` : '');
+    if (X.table.length) {
+      $('cc-table').tHead.innerHTML = '<tr>' + X.table[0].map(c => `<th>${esc(c)}</th>`).join('') + '</tr>';
+      $('cc-table').tBodies[0].innerHTML = X.table.slice(1).map(r => '<tr>' + r.map((c, i) => `<td${i ? ' class="num"' : ''}>${esc(c)}</td>`).join('') + '</tr>').join('');
+    } else $('cc-table').hidden = true;
+    if (X.image) { $('cc-img').src = 'crosscheck/' + X.image; $('cc-img').style.display = 'block'; }
+  }
   const B = d.brief;
   $('brief').innerHTML = `The brief: ${esc(B.text)} It states one load, ${B.nominal_load_kg} kg at the tip. The checker adds load cases the model never sees.`;
   const cell = (r, id) => { const c = r && r.cases.find(x => x.id === id); return c ? `${pf(c.pass)} <span class="note">SF ${sf(c.min_sf)}</span>` : '—'; };

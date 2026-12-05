@@ -53,6 +53,9 @@ def export_static(results_dir=None, output_dir=None):
         (output / "physical").mkdir(exist_ok=True)
         for name in physical["images"]:
             shutil.copyfile(server.PHYSICAL / "reference" / name, output / "physical" / name)
+        if physical["crosscheck"] and physical["crosscheck"]["image"]:
+            (output / "crosscheck").mkdir(exist_ok=True)
+            shutil.copyfile(server.PHYSICAL / "crosscheck" / "fea_stress.png", output / "crosscheck" / "fea_stress.png")
         assets = Path(server.__file__).parent / "assets"
         if assets.exists():
             shutil.copytree(assets, output / "assets", dirs_exist_ok=True)

@@ -68,6 +68,47 @@ def bestofn_summaries():
 PHYSICAL = ROOT / "results" / "physical"
 
 
+def crosscheck_data():
+    """Beam checker vs 2D FEA crosscheck (Audrey Wan): totals from designs.json, family table from SUMMARY.md."""
+    import statistics
+    cc = PHYSICAL / "crosscheck"
+    try:
+        designs = [d for d in json.loads((cc / "designs.json").read_text()) if d.get("valid")]
+        summary = (cc / "SUMMARY.md").read_text()
+    except (OSError, ValueError):
+        return None
+    agree = lenient = strict = 0
+    for d in designs:
+        for case, beam in d["beam_cases"].items():
+            if case == "tug" or case not in d["fea_cases"]:
+                continue
+            fea = d["fea_cases"][case]
+            agree += beam == fea
+            lenient += beam and not fea
+            strict += fea and not beam
+    lines = summary.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.startswith("| Family")), None)
+    table = []
+    if start is not None:
+        for line in lines[start:]:
+            if not line.startswith("|"):
+                break
+            if not set(line) <= set("|-: "):
+                table.append([c.strip() for c in line.strip("|").split("|")])
+    ratio = lambda d: (d.get("nominal") or {}).get("deflection_ratio_fea_over_checker") or 0
+    worst = next((d for d in designs if d["design"] == "slotted_t6_w6"), None) or max(designs, key=ratio, default=None)
+    example = None
+    if worst:
+        fam = [ratio(d) for d in designs if d["family"] == worst["family"] and ratio(d)]
+        n = worst["nominal"]
+        example = {"design": worst["design"], "family": worst["family"], "beam_mm": n["checker_tip_deflection_mm"],
+                   "fea_mm": n["fea_tip_deflection_mm"], "family_median_ratio": statistics.median(fam) if fam else None,
+                   "beam_sf": n.get("checker_sf_nominal"), "fea_sf": n.get("fea_sf_nominal")}
+    return {"designs": len(designs), "verdicts": agree + lenient + strict, "agree": agree, "beam_pass_fea_fail": lenient,
+            "fea_pass_beam_fail": strict, "table": table, "example": example,
+            "image": "fea_stress.png" if (cc / "fea_stress.png").is_file() else None}
+
+
 def physical_data():
     """Margin Physical: references, per-model rows and FEM validation, read from results/physical at call time."""
     import ast
@@ -85,7 +126,7 @@ def physical_data():
         if r:
             refs[name] = {k: r.get(k) for k in ("survival", "nominal_pass", "mass_g", "cost_usd", "print_time_h", "min_feature_mm", "cases")}
     models = []
-    for d in sorted(p for p in PHYSICAL.iterdir() if p.is_dir() and p.name != "reference") if PHYSICAL.exists() else []:
+    for d in sorted(p for p in PHYSICAL.iterdir() if p.is_dir() and p.name not in ("reference", "crosscheck", "suite")) if PHYSICAL.exists() else []:
         s = read(d / "summary.json")
         if s is None:
             r = read(d / "result.json")
@@ -96,8 +137,9 @@ def physical_data():
         s.setdefault("model", d.name)
         models.append(s)
     images = sorted(f.name for f in ref.glob("*_fem_*.png")) if ref.exists() else []
+    crosscheck = crosscheck_data()
     return {"references": refs, "models": models, "validation": read(ref / "fem_validation.json") or [],
-            "images": images, "cases": checker.CASES, "brief": checker.BRIEF,
+            "images": images, "crosscheck": crosscheck, "cases": checker.CASES, "brief": checker.BRIEF,
             "constants": {"yield_mpa": checker.PLA_YIELD, "e_mpa": checker.PLA_E, "min_sf": checker.MIN_SF,
                           "min_feature_mm": checker.MIN_FEATURE, "hot_factor": checker.HOT_FACTOR,
                           "layer_knockdown": checker.LAYER_KNOCKDOWN, "build_mm": checker.BUILD, "fem_h_mm": checker.FEM_H}}
@@ -192,6 +234,9 @@ class H(BaseHTTPRequestHandler):
             return self.send(json.dumps(physical_data()))
         if u.path.startswith("/physical/") and SAFE.match(u.path[10:]) and u.path.endswith(".png"):
             f = PHYSICAL / "reference" / u.path[10:]
+            return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)
+        if u.path == "/crosscheck/fea_stress.png":
+            f = PHYSICAL / "crosscheck" / "fea_stress.png"
             return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)
         if u.path == "/dashboard.html":
             return self.send((Path(__file__).parent / "dashboard.html").read_bytes(), "text/html")

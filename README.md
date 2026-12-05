@@ -2,6 +2,14 @@
 
 A deterministic benchmark for physics in AI-designed parts. A model designs for a tidy nominal brief; the checker holds geometry fixed and measures what fails under unseen load, temperature, orientation, or stability conditions.
 
+## Rerun everything (one command)
+
+```sh
+./rerun.sh
+```
+
+It installs dependencies, runs the tests, regrades the saved model designs, builds the site and serves it at http://localhost:8765.
+
 ## Run locally
 
 ```sh

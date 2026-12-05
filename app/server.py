@@ -78,6 +78,11 @@ def v2_summary():
         if not row.get("path", "").startswith("results/design/") or row.get("condition") == "reference" \
                 or run_dir.name.startswith("pipeline_pasted_"):
             continue
+        try:
+            if json.loads((run_dir / "summary.json").read_text()).get("complete", True) is False:
+                continue
+        except (OSError, ValueError, AttributeError):
+            pass
         runs.setdefault((row["model"], row["condition"], row.get("run")), []).append(row)
     groups = {}
     for (model, condition, _), rows in runs.items():

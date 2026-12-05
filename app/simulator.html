@@ -62,6 +62,16 @@ input[type=range]{width:100%;accent-color:#17191e}
 .warn{color:var(--red);font-size:13px;min-height:0}
 footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;background:var(--white);padding:22px 28px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:12px var(--mono);color:var(--mute);letter-spacing:.05em;text-transform:uppercase}
 @media (max-width:900px){.app{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--rule)}.nav{padding:12px 16px}.nav nav{gap:14px}.nav nav a.hide-sm{display:none}.frame{border-radius:0;border-left:0;border-right:0}.hero{padding:24px 16px 16px}h1{font-size:38px}footer{padding:18px 16px}}
+
+@keyframes mUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mIn{from{opacity:0}to{opacity:1}}
+@keyframes mGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+a,button,.btn,.btnl,.chip,.seg button,.nav nav a,tr td{transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,opacity .18s ease}
+
+.hero>*{animation:mUp .7s cubic-bezier(.2,.7,.2,1) both}.hero>*:nth-child(2){animation-delay:.06s}.hero>*:nth-child(3){animation-delay:.12s}
+.verdict{transition:background-color .3s ease,color .3s ease}.verdict .big{transition:color .3s ease}
+.btn:active,.chip:active{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="nav"><a class="logo" href="index.html"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</a>
 <nav><a href="index.html">Benchmark</a><a class="hide-sm" href="index.html#results">Results</a><a class="hide-sm" href="index.html#validation">Validation</a><a class="cur" href="simulator.html">Simulator</a><a class="hide-sm" href="index.html#method">Methodology</a><a class="hide-sm" href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>

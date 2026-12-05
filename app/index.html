@@ -102,6 +102,21 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 .doc{display:grid;grid-template-columns:200px minmax(0,1fr)}.toc{position:sticky;top:16px;align-self:start;padding:56px 12px 0 24px;font-size:13px}.toc a{display:block;text-decoration:none;color:#4a4d54;padding:4px 0;border-left:2px solid transparent;padding-left:10px}.toc a:hover{color:var(--red);border-left-color:var(--red)}
 @media (max-width:1100px){.doc{display:block}.toc{display:none}}
 .pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+
+@keyframes mUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mIn{from{opacity:0}to{opacity:1}}
+@keyframes mGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+a,button,.btn,.btnl,.chip,.seg button,.nav nav a,tr td{transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,opacity .18s ease}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero>*{animation:mUp .7s cubic-bezier(.2,.7,.2,1) both}.hero>*:nth-child(2){animation-delay:.06s}.hero>*:nth-child(3){animation-delay:.12s}.hero>*:nth-child(4){animation-delay:.18s}.hero>*:nth-child(5){animation-delay:.24s}
+#v-table,#v-pareto,#v-waffle{animation:mIn .35s ease both}
+.detail{animation:mUp .35s cubic-bezier(.2,.7,.2,1) both}
+.minibar i{transform-origin:left;animation:mGrow .8s cubic-bezier(.2,.7,.2,1) both}
+.samp,.cards>div,.shot{transition:transform .2s ease,box-shadow .2s ease}
+.samp:hover,.shot:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(23,25,30,.08)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style></head><body>
 <div class="nav"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</a>
 <nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="#validation">Validation</a><a href="/simulator.html">Simulator</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
@@ -370,4 +385,5 @@ let DATA = null;
 $('px').onchange = () => DATA && leaderboard(DATA, DATA.models.slice().sort((a, b) => (b.survival ?? -1) - (a.survival ?? -1)));
 get('/physical.json').then(d => { DATA = d; render(d); }).catch(() => { $('lb').tBodies[0].innerHTML = '<tr><td colspan="11" class="note">Runs in progress.</td></tr>'; });
 </script>
+<script>(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('section.s,.panel,.pair,.verdict,.cards').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');io.observe(el)}})})();</script>
 </body></html>

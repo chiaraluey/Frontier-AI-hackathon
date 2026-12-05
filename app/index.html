@@ -129,6 +129,17 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <p>Margin measures that gap. A model plays the designer at a fictional studio, Tally &amp; Rule. It designs a client's sales-pipeline dashboard from an 8-deal sample. Margin then loads the client's real data into the exact same page and renders it on a laptop, a tablet and a phone. A deterministic browser checker measures what broke and whether every number on screen is still true. The model then gets client tickets and edits its own page, round after round.</p>
 </section>
 
+<section class="s" id="arena"><h2>Design Arena vs Margin</h2>
+<p><a href="https://www.designarena.ai/leaderboard">Design Arena</a> ranks models by human pairwise votes (Elo) on how a design looks with the prompt's own content. Margin asks a different question: does the design still work when the real data arrives?</p>
+<table class="tbl"><thead><tr><th></th><th>Design Arena</th><th>Margin</th></tr></thead><tbody>
+<tr><td><b>Judge</b></td><td>Human votes</td><td>Deterministic browser checker: reproducible, zero voters</td></tr>
+<tr><td><b>Data</b></td><td>The prompt's own content</td><td>Injected real customer data the model never saw</td></tr>
+<tr><td><b>Measures</b></td><td>Looks</td><td>Survival: geometry, WCAG, truth of the numbers</td></tr>
+<tr><td><b>Over time</b></td><td>One shot</td><td>Recursive edits, scored on held-out situations</td></tr>
+<tr><td><b>Use</b></td><td>A ranking</td><td>A ranking and a reward signal for best-of-N and training</td></tr>
+</tbody></table>
+</section>
+
 <section class="s"><h2>Results</h2>
 <p id="results-text"></p>
 </section>
@@ -142,6 +153,7 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
   <div class="shot"><div class="tag"><span style="color:var(--red)">● Real customer names</span><span>768 px</span></div><img src="assets/example_long_names.png" alt="The same dashboard with real long company names: Amount and Close date pushed off the right edge"><div class="callout"><span>Amount + Close date clipped here</span></div></div>
 </div>
 <div class="verdict"><div><b>Expected</b>Every deal's amount and close date readable</div><div><b>Measured</b>Amount, Close date and $90,000 clipped outside the table (<span class="formula">text-cut-off</span>)</div><div class="f"><b>Verdict</b>No deal value visible on real data. Fail.</div></div>
+<div class="verdict" style="grid-template-columns:1fr;border-top:1px solid var(--rule);margin-top:14px"><div class="f"><b>Pretty but wrong</b>On the sample, GPT-5.2's dashboard looks finished. On real data, the same page loses its Amount column. A judge who only sees the sample can't catch this; Margin's checker can.</div></div>
 <p class="note" style="margin-top:10px">Browse every design, data situation, screen and edit round in the <a href="viewer.html">viewer</a>.</p>
 </section>
 </div>

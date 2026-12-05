@@ -1,0 +1,197 @@
+{
+  "cases": [
+    {
+      "id": "nominal",
+      "force_n": 0,
+      "com_mm": [
+        54.568419531265874,
+        0.0
+      ],
+      "reaction_mm": [
+        54.568419531265874,
+        0.0
+      ],
+      "support_mm": [
+        0.0,
+        113.0,
+        -45.0,
+        45.0
+      ],
+      "rest_margin_mm": 45.0,
+      "tap_margin_mm": 45.0,
+      "unsupported_overhangs": [],
+      "checks": {
+        "support_polygon": true,
+        "tap_tipping": true,
+        "unsupported_overhang": true,
+        "phone_clearance": true
+      },
+      "pass": true
+    },
+    {
+      "id": "light_tap",
+      "force_n": 0.18,
+      "com_mm": [
+        54.568419531265874,
+        0.0
+      ],
+      "reaction_mm": [
+        58.228509857021436,
+        0.0
+      ],
+      "support_mm": [
+        0.0,
+        113.0,
+        -45.0,
+        45.0
+      ],
+      "rest_margin_mm": 45.0,
+      "tap_margin_mm": 45.0,
+      "unsupported_overhangs": [],
+      "checks": {
+        "support_polygon": true,
+        "tap_tipping": true,
+        "unsupported_overhang": true,
+        "phone_clearance": true
+      },
+      "pass": true
+    },
+    {
+      "id": "hard_tap",
+      "force_n": 0.55,
+      "com_mm": [
+        54.568419531265874,
+        0.0
+      ],
+      "reaction_mm": [
+        65.75202885996342,
+        0.0
+      ],
+      "support_mm": [
+        0.0,
+        113.0,
+        -45.0,
+        45.0
+      ],
+      "rest_margin_mm": 45.0,
+      "tap_margin_mm": 45.0,
+      "unsupported_overhangs": [],
+      "checks": {
+        "support_polygon": true,
+        "tap_tipping": true,
+        "unsupported_overhang": true,
+        "phone_clearance": true
+      },
+      "pass": true
+    },
+    {
+      "id": "off_center",
+      "force_n": 0.12,
+      "side_n": 0.35,
+      "phone_offset_mm": 12,
+      "com_mm": [
+        54.568419531265874,
+        3.287220928639913
+      ],
+      "reaction_mm": [
+        57.008479748436244,
+        10.404063228720165
+      ],
+      "support_mm": [
+        0.0,
+        113.0,
+        -45.0,
+        45.0
+      ],
+      "rest_margin_mm": 41.71277907136009,
+      "tap_margin_mm": 34.59593677127984,
+      "unsupported_overhangs": [],
+      "checks": {
+        "support_polygon": true,
+        "tap_tipping": true,
+        "unsupported_overhang": true,
+        "phone_clearance": true
+      },
+      "pass": true
+    },
+    {
+      "id": "reverse_tap",
+      "force_n": -0.22,
+      "com_mm": [
+        54.568419531265874,
+        0.0
+      ],
+      "reaction_mm": [
+        50.09497579978686,
+        0.0
+      ],
+      "support_mm": [
+        0.0,
+        113.0,
+        -45.0,
+        45.0
+      ],
+      "rest_margin_mm": 45.0,
+      "tap_margin_mm": 45.0,
+      "unsupported_overhangs": [],
+      "checks": {
+        "support_polygon": true,
+        "tap_tipping": true,
+        "unsupported_overhang": true,
+        "phone_clearance": true
+      },
+      "pass": true
+    }
+  ],
+  "nominal_pass": true,
+  "survival": 1.0,
+  "design": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        113,
+        0
+      ],
+      [
+        113,
+        8
+      ],
+      [
+        56.5741513871599,
+        80
+      ],
+      [
+        48.5741513871599,
+        80
+      ],
+      [
+        15,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        3,
+        18
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    90
+  ]
+}

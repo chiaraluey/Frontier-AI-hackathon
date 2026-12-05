@@ -1,0 +1,32 @@
+[
+ {
+  "h_mm": 4.0,
+  "elements": 600,
+  "delta_fem": 0.151,
+  "delta_theory": 0.155,
+  "delta_err": -0.026,
+  "sigma_fem": 1.454,
+  "sigma_theory": 1.562,
+  "sigma_err": -0.0692
+ },
+ {
+  "h_mm": 2.0,
+  "elements": 2400,
+  "delta_fem": 0.1585,
+  "delta_theory": 0.155,
+  "delta_err": 0.0224,
+  "sigma_fem": 1.534,
+  "sigma_theory": 1.562,
+  "sigma_err": -0.018
+ },
+ {
+  "h_mm": 1.0,
+  "elements": 9600,
+  "delta_fem": 0.1607,
+  "delta_theory": 0.155,
+  "delta_err": 0.0369,
+  "sigma_fem": 1.558,
+  "sigma_theory": 1.562,
+  "sigma_err": -0.003
+ }
+]

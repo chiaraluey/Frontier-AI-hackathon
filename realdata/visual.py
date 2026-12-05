@@ -197,10 +197,10 @@ def _product(page, seen, data, bounds, slow_ms):
 
 
 def _rotated_face(before, after):
-    threshold = math.cos(math.radians(1))
+    threshold = 1 + 2 * math.cos(math.radians(1))
     return any(
-        sum(x * y for x, y in zip(a, b)) < threshold
-        for key in before.keys() & after.keys() for a, b in zip(before[key], after[key])
+        sum(x * y for a, b in zip(before[key], after[key]) for x, y in zip(a, b)) < threshold
+        for key in before.keys() & after.keys()
     )
 
 

@@ -46,8 +46,20 @@
   };
   const group = attr => [...document.querySelectorAll('['+attr+']')].map(e => ({id:e.getAttribute(attr), ...info(e)}));
   const scene = document.querySelector('[data-scene]');
-  const axes = m => [[m.m11,m.m12,m.m13], [m.m21,m.m22,m.m23], [m.m31,m.m32,m.m33]]
-    .map(axis => axis.map(n => n/(Math.hypot(...axis) || 1)));
+  const basisOf = m => [[m.m11,m.m12,m.m13], [m.m21,m.m22,m.m23], [m.m31,m.m32,m.m33]];
+  const axes = m => basisOf(m).map(axis => axis.map(n => n/(Math.hypot(...axis) || 1)));
+  const matrixOf = basis => new DOMMatrix([...basis.flatMap(axis => [...axis,0]), 0,0,0,1]);
+  const rotationOf = m => {
+    let basis = basisOf(m);
+    for (let step = 0; step < 32; step++) {
+      const inverse = basisOf(matrixOf(basis).inverse());
+      const next = basis.map((axis,i) => axis.map((n,j) => (n + inverse[j][i])/2));
+      if (!next.every(axis => axis.every(Number.isFinite))) return null;
+      if (next.every((axis,i) => axis.every((n,j) => Math.abs(n-basis[i][j]) < 1e-8))) return next;
+      basis = next;
+    }
+    return null;
+  };
   const localTransform = e => {
     const s = getComputedStyle(e);
     const m = new DOMMatrix(s.transform === 'none' ? undefined : s.transform);
@@ -93,7 +105,8 @@
         const basis = axes(matrix);
         if (basis.some(axis => !axis.some(Boolean))) continue;
         const key = JSON.stringify([object.dataset.objectId, faces.length, index, e.localName]);
-        pose[key] = basis;
+        const rotation = rotationOf(matrix);
+        if (rotation) pose[key] = rotation;
         depths.push(matrix.m43);
         depth ||= [basis[0][2],basis[1][2],basis[2][0],basis[2][1]].some(n => Math.abs(n) > 0.002);
       }

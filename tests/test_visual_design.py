@@ -215,6 +215,13 @@ def test_rerendered_faces_keep_their_identity_during_rotation(browser):
     assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", still, rerender)
 
 
+def test_parent_stretch_does_not_count_as_rotation(browser):
+    stretch = "scene.addEventListener('pointermove', () => rig.style.scale='1.4 1 1');"
+    still = ".box{transform:rotateX(-7deg) rotateY(-23deg)!important}"
+    assert "scene-no-rotation" not in problems(browser, "product_3d", "desktop", mutation=stretch)
+    assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", still, stretch)
+
+
 @pytest.mark.parametrize("style", ["display:none", "visibility:hidden", "opacity:0"])
 def test_hidden_label_suffix_is_not_readable(browser, style):
     suffix = f'Cou<span style="{style}">nter</span>'

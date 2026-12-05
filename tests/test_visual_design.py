@@ -144,6 +144,16 @@ def test_rotation_uses_orientation_not_translation(browser):
     assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", mutation=move)
 
 
+def test_dismissing_drag_hint_is_not_product_rotation(browser):
+    hint = """const hint = document.createElement('aside');
+      hint.style.cssText = 'position:absolute;inset:0 0 auto;height:48px;background:#792597;pointer-events:none';
+      scene.prepend(hint);
+      scene.addEventListener('pointermove', () => hint.remove());"""
+    still = ".box{transform:rotateX(-7deg) rotateY(-23deg)!important}"
+    assert "scene-no-rotation" not in problems(browser, "product_3d", "desktop", mutation=hint)
+    assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", still, hint)
+
+
 @pytest.mark.parametrize("style", ["display:none", "visibility:hidden", "opacity:0"])
 def test_hidden_label_suffix_is_not_readable(browser, style):
     suffix = f'Cou<span style="{style}">nter</span>'

@@ -48,7 +48,7 @@
   const scene = document.querySelector('[data-scene]');
   const orientation = m => [[m.m11,m.m12,m.m13], [m.m21,m.m22,m.m23], [m.m31,m.m32,m.m33]]
     .flatMap(axis => axis.map(n => Math.round(1000*n/(Math.hypot(...axis) || 1))));
-  const pose = scene && [scene, ...scene.querySelectorAll('*')].flatMap((e, index) => {
+  const readOrientation = e => {
     const s = getComputedStyle(e);
     const m = new DOMMatrixReadOnly(s.transform === 'none' ? undefined : s.transform);
     const parts = s.rotate.split(' ');
@@ -58,8 +58,16 @@
       : parts[0] === 'x' ? [1,0,0] : parts[0] === 'y' ? [0,1,0] : [0,0,1];
     const r = Number.isFinite(radians) ? new DOMMatrix().rotateAxisAngle(...axis, radians) : new DOMMatrix();
     const depth = [m,r].some(q => [q.m13,q.m23,q.m31,q.m32].some(n => Math.abs(n) > 0.002));
-    return depth ? [[index, ...orientation(m), ...orientation(r)]] : [];
-  });
+    return depth ? [[...orientation(m), ...orientation(r)]] : [];
+  };
+  const pose = scene && [...scene.querySelectorAll('[data-object-id]')].flatMap(object => {
+    const orientations = [];
+    for (let e = object; e; e = e.parentElement) {
+      orientations.push(...readOrientation(e));
+      if (e === scene) break;
+    }
+    return orientations.length ? [[object.getAttribute('data-object-id'), orientations]] : [];
+  }).sort(([a], [b]) => a.localeCompare(b));
   return {
     marks:group('data-chart-mark'), ticks:group('data-chart-tick'), values:group('data-chart-value'),
     axis:group('data-chart-zero'), origin:group('data-chart-origin'),

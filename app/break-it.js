@@ -24,13 +24,26 @@ function pipelineTruth(seen, deals) {
   const containsAmount = (text, value) => new RegExp(
     "(?<![0-9,.$−-])" + value.replace("$", "\\$") + "(?![0-9]|,[0-9])"
   ).test(text || "");
+  const datePatterns = new Map();
+  const containsDate = (text, value) => {
+    if (!value) return true;
+    if (!datePatterns.has(value)) {
+      const date = new Date(value + "T00:00:00Z");
+      const day = date.getUTCDate();
+      const year = date.getUTCFullYear();
+      const names = ["short", "long"].map(month => date.toLocaleDateString("en-US", {month, timeZone:"UTC"}));
+      const named = "(?:" + names.join("|") + ") 0?" + day + ",? " + year;
+      datePatterns.set(value, new RegExp("\\b(?:" + value + "|" + named + ")\\b", "i"));
+    }
+    return datePatterns.get(value).test(text);
+  };
   const required = deals.length <= 60 ? order : order.slice(0, 20);
   const missing = required.filter(row => !present.has(row.id));
   let wrong = 0;
   for (const [id, text] of present) {
     const d = expected.get(id);
     if (!text.includes(norm(d.company)) || (d.owner && !text.includes(norm(d.owner)))
-        || !containsAmount(text, money(d.amount))) wrong++;
+        || !containsAmount(text, money(d.amount)) || !containsDate(text, d.close_date)) wrong++;
   }
   const total = deals.reduce((sum,d) => sum + d.amount, 0);
   const m = seen.metrics;

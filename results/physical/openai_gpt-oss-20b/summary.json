@@ -8,6 +8,7 @@
   },
   "mean": 0.267,
   "valid_designs": 3,
+  "rejected_samples": [],
   "failed_unseen_load_cases": {
     "lean2x": 2,
     "lean4x": 3,

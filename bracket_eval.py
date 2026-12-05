@@ -2,12 +2,15 @@
 
   OPENAI_API_KEY=... python bracket_eval.py --model M --base-url https://host/v1
 Writes results/physical/<model>/sample_<n>/{result.json, part.stl, part.png, script.py}.
+Updates results/physical/<model>/summary.json after each sample grade.
 """
 import argparse, json, os, re, subprocess, sys, tempfile
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 from physical.checker import BRIEF, evaluate
+from physical.model_results import SAMPLE_DIR, read_samples, summarize
 from physical.render import render, write_stl
 
 PROMPT = BRIEF["text"] + """
@@ -88,7 +91,11 @@ def grade_script(script, outdir, name, sample=None, temperature=None):
         res["sample"] = sample
     if temperature is not None:
         res["temperature"] = temperature
-    json.dump(res, open(os.path.join(outdir, "result.json"), "w"), indent=1)
+    folder = Path(outdir)
+    (folder / "result.json").write_text(json.dumps(res, indent=1))
+    if SAMPLE_DIR.fullmatch(folder.name):
+        summary = summarize(name, read_samples(folder.parent))
+        (folder.parent / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return res
 
 

@@ -60,6 +60,8 @@ Muse Spark has no completed leaderboard run. These differences are descriptive: 
 
 The [visual tasks](realdata/visual.py) reuse the three viewports. **Bookings chart:** verify one bar per month, signed distance from zero on one linear scale, chronological centers, and visible, non-overlapping full-value labels. **Product preview:** check the CSS 3D pose, visible object bounds, and labels before and after a drag; require changes to the pose and at least 2% of sampled scene pixels. Blank scenes and console errors fail. These are browser checks, not judgments of beauty or exact 3D dimensions.
 
+- **3D grader limits:** DOM-matrix checks do not inspect pseudo-element surfaces and can misgrade nested perspective rigs or repaints that change face order.
+
 Rerun either with `python run_design.py --model <id> --screen bookings_chart --condition blind --rounds 0` (or `--screen product_3d`).
 
 [Per-model attempt table](results/visual_design/ATTEMPTS.md): Gateway rejected both tasks for every model with HTTP 402 before generating HTML. No model scores are available.

@@ -46,6 +46,9 @@ def export_static(results_dir=None, output_dir=None):
             raise ValueError("app/index.html has no head element")
         index = index[:head.end()] + "<script>window.STATIC=true</script>" + index[head.end():]
         (output / "index.html").write_text(index)
+        assets = Path(server.__file__).parent / "assets"
+        if assets.exists():
+            shutil.copytree(assets, output / "assets", dirs_exist_ok=True)
 
         metadata = server.metadata()
         metadata["designs"] = [design for design in metadata["designs"] if design["kind"] != "pasted"]

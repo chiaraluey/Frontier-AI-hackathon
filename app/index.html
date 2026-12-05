@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crash Test: designs vs real data</title>
+<title>Margin: AI designs vs real data</title>
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -56,10 +56,47 @@ table.grid th{font-weight:500;color:var(--mute);text-align:left;padding:2px}
 dialog{border:1px solid var(--line);border-radius:12px;padding:16px;width:min(720px,92vw)}
 textarea{width:100%;height:260px;font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:8px}
 .note{font-size:13px;color:var(--mute)}
+.hero{padding:22px 20px 6px;max-width:1500px;margin:0 auto}
+.hero h2{font-size:24px;text-transform:none;letter-spacing:-.01em;color:var(--ink);margin:0 0 4px}
+.hero .sub{color:var(--mute);margin:0 0 14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.pair{grid-template-columns:1fr}}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
+.shot img{width:100%;display:block;border-radius:6px;border:1px solid var(--line);aspect-ratio:3/4;object-fit:cover;object-position:top}
+.shot .tag{font-size:12px;font-weight:600;margin-bottom:6px}
+.shot.bad{border-color:var(--bad)}
+.callout{position:absolute;right:10px;top:30%;bottom:12px;width:5%;border:3px solid var(--bad);border-radius:6px;background:rgba(201,42,42,.10)}
+.callout span{position:absolute;right:-3px;top:-3px;transform:translateY(-100%);background:var(--bad);color:#fff;font-size:12px;font-weight:600;padding:3px 7px;border-radius:6px 6px 0 0;white-space:nowrap}
+.verdictrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media (max-width:900px){.verdictrow{grid-template-columns:1fr}}
+.verdictrow div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.verdictrow b{display:block;font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.verdictrow .fail{border-color:var(--bad);background:var(--badbg);color:var(--bad);font-weight:700}
+.rank{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.rank .r{display:grid;grid-template-columns:170px 1fr 60px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.rank .track{background:#eeede8;border-radius:5px;height:18px;position:relative;overflow:hidden}
+.rank .track i{position:absolute;left:0;top:0;bottom:0;background:var(--bad);border-radius:5px}
+.rank .track i.after{background:var(--ok);opacity:.85}
 </style></head><body>
-<header><h1>Crash Test</h1><p>A design looks finished on the sample data it was built around. This shows what the client's real data does to it.</p>
-  <nav class="tabs" role="tablist" aria-label="Views"><button class="btn" id="viewer-tab" role="tab" aria-selected="true">Viewer</button><button class="btn" id="leaderboard-tab" role="tab" aria-selected="false">Leaderboard</button></nav></header>
-<div class="layout" id="viewer-view">
+<header><h1>Margin</h1><p>A design looks finished on the sample data it was built around. This shows what the client's real data does to it.</p>
+  <nav class="tabs" role="tablist" aria-label="Views"><button class="btn" id="example-tab" role="tab" aria-selected="true">Example</button><button class="btn" id="viewer-tab" role="tab" aria-selected="false">Viewer</button><button class="btn" id="leaderboard-tab" role="tab" aria-selected="false">Leaderboard</button></nav></header>
+<section class="hero" id="example-view">
+  <h2>GPT-5.2 designed this dashboard. Its header says &ldquo;Built to survive messy CRM exports.&rdquo;</h2>
+  <p class="sub">Task: design a client's sales-pipeline dashboard from their 8-deal sample. Margin then loads the client's real customers (real company names from the GLEIF registry) on a tablet.</p>
+  <div class="pair">
+    <div class="shot"><div class="tag" style="color:var(--ok)">Client's sample data: looks finished</div><img src="assets/example_sample.png" alt="GPT-5.2 dashboard on sample data: every deal shows its amount and close date"></div>
+    <div class="shot bad"><div class="tag" style="color:var(--bad)">Real customer names: same design, same tablet</div><img src="assets/example_long_names.png" alt="The same dashboard with real long company names: the Amount and Close date columns are pushed off the right edge"><div class="callout"><span>Amount and Close date are past this edge</span></div></div>
+  </div>
+  <div class="verdictrow">
+    <div><b>Expected</b>Every deal's amount and close date readable</div>
+    <div><b>Measured</b>Amount, Close date and $90,000 clipped outside the table (text-cut-off)</div>
+    <div class="fail"><b>Verdict</b>No deal value visible on real data. Fail.</div>
+  </div>
+  <h2 style="font-size:16px;margin-top:6px">Real-data survival by model (share of 24 real-data views with no measured problem)</h2>
+  <div class="rank" id="rank"></div>
+  <p class="note">Red: the model's first design. Green: after client-ticket feedback rounds (mean over runs). Pilot numbers from few runs; see Leaderboard for every condition and the held-out split.</p>
+</section>
+<div class="layout" id="viewer-view" hidden>
   <nav class="panel" aria-label="Designs"><h2>Designs</h2><div id="designs"></div>
     <p style="margin:12px 0 0" id="paste-entry"><button class="btn" id="paste">Crash-test your own HTML</button></p>
     <p class="note" id="readonly-note" hidden>Read-only copy. To grade your own page, run <code>python app/server.py</code> from the repo.</p></nav>
@@ -122,8 +159,20 @@ async function load(keep) {
   if (!keep || !meta.designs.find(d => d.id === state.design)) { state.design = meta.designs[0] && meta.designs[0].id; state.round = 0; }
   drawDesigns(); drawControls(); await pick();
 }
+function drawRank(rows) {
+  const m = x => x ? x.mean : null;
+  const t = rows.filter(r => r.condition === 'tickets' && r.first_design_survival)
+    .map(r => ({model: r.model, first_design_survival: m(r.first_design_survival), final_survival: m(r.final_survival), n: r.n_runs}))
+    .sort((a, b) => (b.final_survival ?? 0) - (a.final_survival ?? 0));
+  const pct = v => v == null ? '—' : Math.round(v * 100) + '%';
+  $('rank').innerHTML = t.length ? t.map(r => `<div class="r"><span>${esc(r.model)}<small style="display:block;color:var(--mute);font-size:11px">${r.n} run${r.n === 1 ? '' : 's'}</small></span><div>
+    <div class="track" title="First design"><i style="width:${(r.first_design_survival || 0) * 100}%"></i></div>
+    <div class="track" style="margin-top:3px" title="After feedback"><i class="after" style="width:${(r.final_survival || 0) * 100}%"></i></div></div>
+    <span>${pct(r.first_design_survival)}<br>${pct(r.final_survival)}</span></div>`).join('') : '<p class="note">No runs yet.</p>';
+}
 async function loadLeaderboard() {
   const rows = await getJSON(api('leaderboard'));
+  drawRank(rows);
   const headers = ['Model', 'Condition', 'Runs', 'First design', 'Final survival', 'Feedback survival', 'Held-out survival', 'Held-out gain', 'Mean prediction F1', 'Newly broken'];
   $('leaderboard').innerHTML = '<thead><tr>' + headers.map(h => `<th scope="col">${h}</th>`).join('') + '</tr></thead><tbody>' +
     rows.map(r => `<tr><td>${esc(r.model)}</td><td>${esc(r.condition)}</td><td>${r.n_runs}</td>${[
@@ -141,11 +190,11 @@ function fmtMetric(metric, percent, signed = false) {
   return `<span>${format(metric.mean)}</span><small>${format(metric.min)}–${format(metric.max)}</small>`;
 }
 function selectView(view) {
-  const leaderboard = view === 'leaderboard';
-  $('viewer-view').hidden = leaderboard; $('leaderboard-view').hidden = !leaderboard;
-  $('viewer-tab').setAttribute('aria-selected', String(!leaderboard));
-  $('leaderboard-tab').setAttribute('aria-selected', String(leaderboard));
+  for (const v of ['example', 'viewer', 'leaderboard']) {
+    $(v + '-view').hidden = v !== view; $(v + '-tab').setAttribute('aria-selected', String(v === view));
+  }
 }
+$('example-tab').onclick = () => selectView('example');
 $('viewer-tab').onclick = () => selectView('viewer');
 $('leaderboard-tab').onclick = () => selectView('leaderboard');
 function drawDesigns() {

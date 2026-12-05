@@ -119,7 +119,7 @@ def retest(browser):
             cells.append({"dataset": a["dataset"], "device": a["device"], "same": comparable(a) == comparable(b),
                           "same_as_saved": comparable(a) == comparable(s),
                           "slow": ["too-slow" in a["layout"], "too-slow" in b["layout"]], "ms": [a["ms"], b["ms"]],
-                          "problems": sorted(set(a["layout"]) | set(a["truth"]) - {"too-slow"})})
+                          "problems": sorted((set(a["layout"]) | set(a["truth"])) - {"too-slow"})})
         out.append({"design": design, "round": rnd, "survival": [r["real_data_survival"] for r in runs],
                     "saved_survival": saved["real_data_survival"], "cells": cells})
     return out

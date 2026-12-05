@@ -382,4 +382,5 @@ def test_static_export_includes_validity_page(tmp_path):
     validity = (output / "validity.html").read_text()
     assert "Does the grader actually work?" in validity
     assert json.loads((output / "validity.json").read_text())["planted"]["rows"]
-    assert 'href="validity.html"' in (output / "index.html").read_text()
+    assert 'href="validity.html"' in (output / "dashboard.html").read_text()
+    assert 'href="dashboard.html"' in (output / "index.html").read_text()

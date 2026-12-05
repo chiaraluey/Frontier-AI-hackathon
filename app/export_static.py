@@ -40,7 +40,7 @@ def export_static(results_dir=None, output_dir=None):
         api_dir = output / "api"
         if api_dir.exists():
             shutil.rmtree(api_dir)
-        for name in ("index.html", "viewer.html"):
+        for name in ("index.html", "viewer.html", "dashboard.html"):
             page = (Path(server.__file__).parent / name).read_text()
             head = re.search(r"<head(?:\s[^>]*)?>", page, re.IGNORECASE)
             if not head:
@@ -48,6 +48,11 @@ def export_static(results_dir=None, output_dir=None):
             page = page[:head.end()] + "<script>window.STATIC=true</script>" + page[head.end():]
             (output / name).write_text(page)
         _write_json(output / "bestofn.json", server.bestofn_summaries())
+        physical = server.physical_data()
+        _write_json(output / "physical.json", physical)
+        (output / "physical").mkdir(exist_ok=True)
+        for name in physical["images"]:
+            shutil.copyfile(server.PHYSICAL / "reference" / name, output / "physical" / name)
         assets = Path(server.__file__).parent / "assets"
         if assets.exists():
             shutil.copytree(assets, output / "assets", dirs_exist_ok=True)

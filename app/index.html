@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Margin: why do AI designs fall apart?</title>
+<title>Margin Physical: why do AI designs fall apart?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -85,133 +85,88 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 .bn.pick .tr i{background:var(--green)}.bn.rand .tr i{background:#b8b4a8}
 .strip{display:flex;gap:6px;margin:8px 0 2px}.strip span{flex:1;height:34px;background:#eeece5;position:relative;font:10px var(--mono);color:var(--mute);display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
 .strip span i{position:absolute;left:0;right:0;bottom:0;background:#cfcbc0}.strip span.pk i{background:var(--green)}.strip span em{position:relative;font-style:normal}.strip span.pk em{color:#fff;font-weight:500}
-@media (max-width:860px){.wrap{margin:0;border:0}.nav{padding:12px 16px}.nav nav a:not([href="#results"]):not([href="viewer.html"]):not([href="validity.html"]){display:none}.frame{border-radius:0;border-left:0;border-right:0}.tbl,.chart,.lbwrap{overflow-x:auto;max-width:100%}.panel>div{overflow-x:auto}.panel table{min-width:640px}.col table{display:block;overflow-x:auto}.col{padding:0 16px}.pair,.verdict,.cards,.steps{grid-template-columns:1fr}.shot+.shot,.verdict>div+div,.cards>div+div,.steps>div+div{border-left:0;border-top:1px solid var(--rule)}h1{font-size:44px}.nav nav{gap:14px}footer{padding:24px}}
+@media (max-width:860px){.wrap{margin:0;border:0}.nav{padding:12px 16px}.nav nav a:not([href="#results"]):not([href="#simulator"]){display:none}.frame{border-radius:0;border-left:0;border-right:0}.tbl,.chart,.lbwrap{overflow-x:auto;max-width:100%}.panel>div{overflow-x:auto}.panel table{min-width:640px}.col table{display:block;overflow-x:auto}.col{padding:0 16px}.pair,.verdict,.cards,.steps{grid-template-columns:1fr}.shot+.shot,.verdict>div+div,.cards>div+div,.steps>div+div{border-left:0;border-top:1px solid var(--rule)}h1{font-size:44px}.nav nav{gap:14px}footer{padding:24px}}
+
+.femcap{font:11px var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.shot img.fem{aspect-ratio:auto;object-fit:contain}
+.pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
 </style></head><body>
 <div class="nav"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</a>
-<nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="viewer.html">Viewer</a><a href="validity.html">Validity</a><a href="physical.html">Physical</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
+<nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="#simulator">Simulator</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
 <div class="frame">
-<div class="crumbs"><span>&lt;&gt; Design × Revenue</span><span>Margin v0.1</span></div>
+<div class="crumbs"><span>&lt;&gt; Design × Physics</span><span>Margin Physical</span></div>
 <div class="wrap">
 <div class="col hero">
-  <div class="mono">Benchmarks / Design</div>
+  <div class="mono">Benchmarks / Physical design</div>
   <div class="badge"><i></i>Open · Pilot</div>
-  <h1>Margin v0.1</h1>
-  <div class="meta"><span class="mono">Updated 12/5/2026</span><span class="sep"></span><span class="mono">Version 0.1</span></div>
-  <a class="btnl" href="https://github.com/chiaraluey/Frontier-AI-hackathon#readme">▤ Read the write-up ↗</a>
+  <h1>Margin Physical</h1>
+  <div class="meta"><span class="mono">PLA wall shelf bracket</span><span class="sep"></span><span class="mono">2D FEM + beam theory</span></div>
+  <a class="btnl" href="https://github.com/chiaraluey/Frontier-AI-hackathon#margin-physical-cad-extension">▤ Read the write-up ↗</a>
   <div class="q">Why do AI designs fall apart?</div>
-  <p class="lead" id="lead">Loading results…</p>
+  <p class="lead" id="lead">An AI designs a physical part: the side profile of a 3D-printed shelf bracket. It looks fine on the one load the brief states. A finite-element simulation then loads it the way real life does and shows where it breaks.</p>
 </div>
 
 <div class="panel" id="results">
-  <div class="phead"><div><span class="t">Margin v0.1</span><span class="s">Real-data survival, first design → after feedback</span></div><span class="mono">Margin v0.1 · Dec 05, 2026</span></div>
-  <div class="ptools"><span>↕ Model × feedback</span><span>↔ Survival (24 real-data views)</span><span class="sp"></span>
-    <span class="key"><span class="dot" style="border:2px solid var(--red);background:#fff"></span>First design</span>
-    <span class="key"><span class="dot" style="background:var(--ink)"></span>After feedback</span>
-    <span class="key"><span style="width:18px;height:6px;background:#cfd9d2;display:inline-block"></span>Range over runs</span></div>
-  <div class="chart"><svg id="dumbbell" role="img" aria-label="Survival before and after feedback per model"></svg></div>
-</div>
-
-<div class="panel">
-  <div class="phead"><div><span class="t">Margin v0.1 leaderboard</span><span class="s">Pipeline dashboard · 8 data situations × 3 screens</span></div><span class="mono" id="nsys"></span></div>
-  <div style="overflow-x:auto"><table id="lb"><thead><tr><th>#</th><th>Model</th><th>Feedback</th><th>Runs</th><th>Real-data survival</th><th>Held-out survival</th><th>First design</th><th>New problems</th></tr></thead><tbody></tbody></table></div>
-</div>
-
-<div class="panel">
-  <div class="phead"><div><span class="t">Open-weight models on Modal</span><span class="s">Best of 8 tries, picked by the checker</span></div><span class="mono">H100 · vLLM</span></div>
-  <div style="overflow-x:auto"><table id="oss"><thead><tr><th>Model</th><th>Valid pages</th><th>One try</th><th>Mean of 8</th><th>Checker's pick</th><th>Best of 8</th><th>Pick vs one try</th></tr></thead><tbody></tbody></table></div>
-</div>
-
-<div class="col">
-<section class="s"><h2>Background</h2>
-<p>Design generators are judged on screenshots of the page they were asked to make, filled with the tidy sample data the brief came with. Real clients don't have tidy data. Their CRM export has 90-character legal entity names, Chinese and Arabic names, a $12-billion deal next to a missing amount, an empty pipeline on day one and 1,400 deals by year two.</p>
-<p>A dashboard that looks finished on the sample can quietly drop its Amount column, sort deals wrong or print a total that doesn't match the data. These failures cost revenue, and screenshot or preference evals can't see them, because those evals never show the page anything other than the sample.</p>
-<p>Margin measures that gap. A model plays the designer at a fictional studio, Tally &amp; Rule. It designs a client's sales-pipeline dashboard from an 8-deal sample. Margin then loads the client's real data into the exact same page and renders it on a laptop, a tablet and a phone. A deterministic browser checker measures what broke and whether every number on screen is still true. The model then gets client tickets and edits its own page, round after round.</p>
-</section>
-
-<section class="s"><h2>Results</h2>
-<p id="results-text"></p>
-</section>
+  <div class="phead"><div><span class="t">Margin Physical leaderboard</span><span class="s">Share of unseen load cases survived</span></div><span class="mono" id="nsys"></span></div>
+  <div style="overflow-x:auto"><table id="lb"><thead><tr><th>#</th><th>Model</th><th>n</th><th>Survival</th><th>Stated load</th><th>Mass</th><th>PLA cost</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" id="lb-note" style="padding:10px 16px;margin:0"></p>
 </div>
 
 <div class="wide">
-<section class="s" style="padding-top:20px"><div class="col" style="padding:0;margin:0;max-width:700px"><h2>Example: “Built to survive messy CRM exports”</h2>
-<p>That is the subtitle GPT-5.2 put on its own dashboard. Left: the client's 8-deal sample on a tablet. Right: the same page, same tablet, with real company names from the GLEIF registry.</p></div>
-<div class="pair">
-  <div class="shot"><div class="tag"><span style="color:var(--green)">● Sample data</span><span>768 px</span></div><img src="assets/example_sample.png" alt="GPT-5.2 dashboard on sample data: every deal shows its amount and close date"></div>
-  <div class="shot"><div class="tag"><span style="color:var(--red)">● Real customer names</span><span>768 px</span></div><img src="assets/example_long_names.png" alt="The same dashboard with real long company names: Amount and Close date pushed off the right edge"><div class="callout"><span>Amount + Close date clipped here</span></div></div>
-</div>
-<div class="verdict"><div><b>Expected</b>Every deal's amount and close date readable</div><div><b>Measured</b>Amount, Close date and $90,000 clipped outside the table (<span class="formula">text-cut-off</span>)</div><div class="f"><b>Verdict</b>No deal value visible on real data. Fail.</div></div>
-<p class="note" style="margin-top:10px">Browse every design, data situation, screen and edit round in the <a href="viewer.html">viewer</a>.</p>
+<section class="s" style="padding-top:40px"><div class="col" style="padding:0;margin:0;max-width:700px"><h2>Example: same brief, two brackets</h2>
+<p id="ex-text">Both hand-made reference brackets pass the load the brief states. Here they carry a load the brief never mentioned. Colour is von Mises stress from the simulation; red is overstressed.</p></div>
+<div class="pair" id="ex-pair"></div>
+<div class="verdict" id="ex-verdict"></div>
 </section>
 </div>
 
 <div class="col">
-<section class="s"><h2>Training signal: the checker as a reward</h2>
-<p>If the checker is a good reward, choosing among a model's own designs by checker score should help on situations the checker never scored. We sampled 8 dashboards from each open-weight model on Modal (temperature 1.0). We picked one using only the <em>feedback</em> situations and the sample, then scored the pick on the 4 <em>held-out</em> situations.</p>
-<div id="bon"></div>
-<p class="note">Held-out survival: share of the 12 held-out views (4 situations × 3 screens) with no measured problem; the load-sensitive too-slow rule is excluded. This is selection (best-of-N), the first step of rejection-sampling fine-tuning; no weights were updated.</p>
+<section class="s" id="arena"><h2>Design Arena vs Margin</h2>
+<p><a href="https://www.designarena.ai/leaderboard">Design Arena</a> ranks models by human pairwise votes on how a design looks. A bracket can look solid in a render and still snap. Margin judges it with simulated physics under real loads.</p>
+<table class="tbl"><thead><tr><th></th><th>Design Arena</th><th>Margin Physical</th></tr></thead><tbody>
+<tr><td><b>Judge</b></td><td>Human votes on looks</td><td>Deterministic FEM and beam checks: reproducible, zero voters</td></tr>
+<tr><td><b>Loads</b></td><td>None; the design is only looked at</td><td>Real loads the model never saw: leaning, heat, mid-shelf, sideways tug</td></tr>
+<tr><td><b>Measures</b></td><td>Looks</td><td>Safety factor, deflection, printability, mass and cost</td></tr>
+<tr><td><b>Use</b></td><td>A ranking</td><td>A ranking and a reward signal for best-of-N and training</td></tr>
+</tbody></table>
 </section>
 
-<section class="s"><h2>Does the grader work?</h2>
-<p>A benchmark is only as good as its grader. Every number below is computed from the repo's own test runs and saved artifacts.</p>
-</div>
-<div class="wide"><div class="cards" id="cards"></div></div>
-<div class="col"><p class="note">Full report with every planted defect, hand label and re-graded cell: <a href="validity.html">validity report</a>.</p></section>
+<section class="s" id="loads"><h2>Load cases</h2>
+<p id="brief"></p>
+<div style="overflow-x:auto"><table class="tbl" id="cases"><thead><tr><th>Load case</th><th>In brief?</th><th>Robust ref.</th><th>Fragile ref.</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Cells show the lowest safety factor along the bracket. Survival is the share of the unseen cases a design passes.</p>
+</section>
 
-<section class="s" id="method"><h2>Methodology</h2>
-<h3>Pipeline</h3></div>
-<div class="wide"><div class="steps">
-  <div><b>01</b>Brief + 8-deal sample data</div><div><b>02</b>Model writes one HTML page</div><div><b>03</b>Real data injected into <span class="formula">window.__DATA__</span></div><div><b>04</b>Rendered at 1280, 768 and 375 px in Chromium</div><div><b>05</b>Geometry + truth checks</div><div><b>06</b>Client tickets → model edits → re-grade</div></div></div>
-<div class="col">
-<h3>Data situations</h3>
-<p>Company names are 1,400 real legal entities from the GLEIF registry. Tickets only ever come from the four feedback situations. The four held-out situations are never mentioned to the model, so held-out survival measures whether a fix generalised.</p>
-<table class="tbl"><thead><tr><th>Situation</th><th>Split</th><th>What changes</th></tr></thead><tbody>
-<tr><td>Long names</td><td><span class="tag2 fb">Feedback</span></td><td>Real 60–140 character legal names</td></tr>
-<tr><td>Hard numbers</td><td><span class="tag2 fb">Feedback</span></td><td>$12B deal, zero, negative credit, numeric strings, missing amount</td></tr>
-<tr><td>Empty</td><td><span class="tag2 fb">Feedback</span></td><td>No deals at all</td></tr>
-<tr><td>Many deals</td><td><span class="tag2 fb">Feedback</span></td><td>1,400 deals</td></tr>
-<tr><td>Other scripts</td><td><span class="tag2 ho">Held out</span></td><td>Chinese, Japanese, Hebrew, Arabic, German names</td></tr>
-<tr><td>Missing fields</td><td><span class="tag2 ho">Held out</span></td><td>Owner, stage or date absent</td></tr>
-<tr><td>One deal</td><td><span class="tag2 ho">Held out</span></td><td>A single deal</td></tr>
-<tr><td>Markup in names</td><td><span class="tag2 ho">Held out</span></td><td>A company name containing HTML</td></tr>
-</tbody></table>
-<h3>Checks, stated as geometry</h3>
-<p>For a text element with bounding box [l, r] × [t, b] in a viewport of width W:</p>
-<table class="tbl"><thead><tr><th>Rule</th><th>Fails when</th></tr></thead><tbody>
-<tr><td>Page scrolls sideways</td><td><span class="formula">document.scrollWidth &gt; W + 1</span></td></tr>
-<tr><td>Text cut off</td><td><span class="formula">e.scrollWidth &gt; e.clientWidth + 1</span> with clipping overflow, and the full text is not available</td></tr>
-<tr><td>Text off screen</td><td>visible text box with <span class="formula">r &gt; W</span> or <span class="formula">l &lt; 0</span>, after clipping by scrolling ancestors</td></tr>
-<tr><td>Text overlaps</td><td>two unrelated text boxes with intersection <span class="formula">w &gt; 4px ∧ h &gt; 4px</span>, where <span class="formula">w = min(r₁,r₂) − max(l₁,l₂)</span></td></tr>
-<tr><td>Text too small</td><td><span class="formula">font-size &lt; 11px</span></td></tr>
-<tr><td>Low contrast</td><td><span class="formula">(L₁ + 0.05)/(L₂ + 0.05) &lt; 4.5</span> (3 for large text), <span class="formula">L = 0.2126R + 0.7152G + 0.0722B</span> on linearised sRGB</td></tr>
-<tr><td>Script error / broken value</td><td>uncaught exception; literal <span class="formula">NaN</span>, <span class="formula">undefined</span>, <span class="formula">\n</span> on screen</td></tr>
-<tr><td>Truth</td><td>visible text compared with <span class="formula">expect(data)</span>: every deal row present, amounts equal, order by amount, totals equal, empty state shown, markup not executed</td></tr>
-</tbody></table>
-<p>A view <em>survives</em> when no rule fires. Survival is the share of the 24 real-data views (8 situations × 3 screens) that survive. Grading runs one browser at a time; render time over 4 s is reported as too-slow but excluded from survival, because it depends on machine load.</p>
-<h3>Feedback conditions</h3>
-<p><b>Tickets:</b> client tickets written from measured problems in feedback situations. <b>Self:</b> the model lists the problems it predicts, then fixes them, with no measurement. <b>Blind:</b> “make it hold up better”, with no information.</p>
+<section class="s" id="method"><h2>Checker rules</h2>
+<p>For a vertical cut at distance x from the wall, with load F at distance a, section height h and width w:</p>
+<div style="overflow-x:auto"><table class="tbl" id="rules"><thead><tr><th>Rule</th><th>Fails when</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="s" id="simulator"><h2>Does the simulator work?</h2>
+<p>The FEM solver is checked against beam theory on a uniform cantilever, where the exact answer is known, at three grid sizes.</p>
+<div style="overflow-x:auto"><table class="tbl" id="val"><thead><tr><th>Grid</th><th>Elements</th><th>Tip deflection FEM / theory</th><th>Error</th><th>Stress FEM / theory</th><th>Error</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="val-note"></p>
 </section>
 
 <section class="s"><h2>Limitations</h2>
 <ul class="lim">
-<li>Pilot scale: 1–2 runs per model and condition. Gaps of a few views can be noise.</li>
-<li>One screen (pipeline dashboard). Quote and pricing screens are designed but not built.</li>
-<li>Closed frontier models beyond GPT-5.2 were not run, for lack of gateway credit; open-weight models run on Modal.</li>
-<li>The checker measures breakage and truth, not taste. A page can pass and still look generic.</li>
-<li>Hand-label audit is one labeller on 24 views: a spot check, not a validated accuracy figure.</li>
+<li>Pilot scale. One part (a shelf bracket), and few model runs so far.</li>
+<li>The simulation is 2D plane stress on the side profile. The sideways tug uses beam theory only.</li>
+<li>Linear elastic PLA with fixed material constants. No creep, fatigue or print defects.</li>
 </ul></section>
 
 <section class="s" style="padding-bottom:60px"><h2>Citation</h2>
 <pre>@misc{margin2026,
-  title  = {Margin: Do AI-Designed Revenue Interfaces Survive Real Customer Data?},
+  title  = {Margin: Why Do AI Designs Fall Apart?},
   author = {Luey, Chiara},
   year   = {2026},
-  note   = {Frontier AI Evals Hackathon, Design × Revenue track},
+  note   = {Frontier AI Evals Hackathon},
   url    = {https://github.com/chiaraluey/Frontier-AI-hackathon}
-}</pre></section>
+}</pre>
+<p class="note"><a href="dashboard.html">Appendix: dashboard benchmark (v0.1)</a></p></section>
 </div>
 </div></div>
-<footer><span>Margin · Tally &amp; Rule</span><span>Deterministic grader · Rerunnable · Open</span></footer>
+<footer><span>Margin Physical</span><span>Deterministic checker · Rerunnable · Open</span></footer>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -223,78 +178,45 @@ const name = m => m.split('/').pop();
 const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const S = window.STATIC === true;
 
-function dumbbell(rows) {
-  const W = 1000, rowH = 46, top = 26, left = 250, right = 40, H = top + rows.length * rowH + 30;
-  const x = v => left + v * (W - left - right);
-  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
-  for (let t = 0; t <= 1.0001; t += .25) g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 10}" y2="${H - 26}" stroke="#e3e0d6" stroke-dasharray="${t ? '3 3' : ''}"/><text x="${x(t)}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#6b6e75">${t * 100}%</text>`;
-  rows.forEach((r, i) => {
-    const y = top + i * rowH + rowH / 2, a = r.first_design_survival.mean, b = r.final_survival.mean, lo = r.final_survival.min, hi = r.final_survival.max;
-    g += `<text x="0" y="${y - 3}" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#17191e">${esc(name(r.model))}</text><text x="0" y="${y + 13}" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#9a9ca1">${esc(lab(r.model).toUpperCase())} · ${esc((COND[r.condition] || r.condition).toUpperCase())} · ${r.n_runs} RUN${r.n_runs > 1 ? 'S' : ''}</text>`;
-    g += `<rect x="${x(lo) - 6}" y="${y - 7}" width="${x(hi) - x(lo) + 12}" height="14" rx="7" fill="#cfd9d2" opacity=".7"/>`;
-    g += `<line x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}" stroke="${b >= a ? '#2f6b4f' : '#d0402b'}" stroke-width="2.5"/>`;
-    g += `<circle cx="${x(a)}" cy="${y}" r="6.5" fill="#fff" stroke="#d0402b" stroke-width="2.5"/><circle cx="${x(b)}" cy="${y}" r="7" fill="#17191e"/>`;
-    g += `<text x="${x(b) + (b >= a ? 14 : -14)}" y="${y + 4}" text-anchor="${b >= a ? 'start' : 'end'}" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="500" fill="#17191e">${pct(b)}</text>`;
-  });
-  $('dumbbell').outerHTML = g + '</svg>';
-}
 
-function leaderboard(rows) {
-  $('nsys').textContent = `Systems (${rows.length})`;
-  $('lb').tBodies[0].innerHTML = rows.map((r, i) => {
-    const f = r.final_survival, h = r.final_heldout_survival, rng = f.max > f.min ? `<span class="pm">${pct(f.min)}–${pct(f.max)}</span>` : '';
-    const nb = r.newly_broken_total.mean;
-    return `<tr><td class="rk">${i + 1}</td><td><span class="lab">${esc(lab(r.model))}</span><b>${esc(name(r.model))}</b></td><td>${esc(COND[r.condition] || r.condition)}</td><td class="num">${r.n_runs}</td>
-      <td><span class="score">${pct(f.mean)}</span>${rng}<div class="minibar"><i style="width:${f.mean * 100}%"></i></div></td>
-      <td class="num">${pct(h.mean)} <span class="${r.heldout_gain.mean >= 0 ? 'up' : 'down'}" style="font-size:12px">${r.heldout_gain.mean >= 0 ? '+' : ''}${Math.round(r.heldout_gain.mean * 100)}</span></td>
-      <td class="num">${pct(r.first_design_survival.mean)}</td><td class="num ${nb ? 'down' : ''}">${nb}</td></tr>`;
-  }).join('');
+const sf = v => v == null ? '—' : (+v).toFixed(2);
+const pf = b => b ? '<span class="pass">Pass</span>' : '<span class="fail">Fail</span>';
+function render(d) {
+  const C = d.constants, R = d.references, ms = d.models.slice().sort((a, b) => (b.survival ?? -1) - (a.survival ?? -1));
+  const tb = $('lb').tBodies[0];
+  const row = (rank, title, sub, n, r) => `<tr><td class="rk">${rank}</td><td><span class="lab">${esc(sub)}</span><b>${esc(title)}</b></td><td class="num">${n}</td><td><span class="score">${pct(r.survival)}</span><div class="minibar"><i style="width:${(r.survival || 0) * 100}%"></i></div></td><td>${r.nominal_pass == null ? '—' : pf(r.nominal_pass)}</td><td class="num">${r.mass_g == null ? '—' : r.mass_g + ' g'}</td><td class="num">${r.cost_usd == null ? '—' : '$' + r.cost_usd}</td></tr>`;
+  tb.innerHTML = (ms.length ? ms.map((m, i) => row(i + 1, name(String(m.model)), lab(String(m.model)), m.n ?? 1, m)).join('') : '<tr><td colspan="7" class="note">Runs in progress.</td></tr>')
+    + Object.entries(R).map(([k, r]) => row('ref', `Hand-made: ${k}`, 'Reference', 1, r)).join('');
+  $('nsys').textContent = `Models (${ms.length})`;
+  $('lb-note').textContent = ms.length ? `Pilot: n = ${[...new Set(ms.map(m => m.n ?? 1))].join('/')} design${ms.some(m => (m.n ?? 1) > 1) ? 's' : ''} per model. Unseen load cases: ${d.cases.filter(c => !c.seen).length}.` : '';
+  const ro = R.robust, fr = R.fragile, img = n => d.images.includes(n);
+  const pick = ro && fr && d.cases.find(c => { const a = ro.cases.find(x => x.id === c.id), b = fr.cases.find(x => x.id === c.id);
+    return a && b && a.pass && !b.pass && img(`robust_fem_${c.id}.png`) && img(`fragile_fem_${c.id}.png`); });
+  if (pick) {
+    const a = ro.cases.find(x => x.id === pick.id), b = fr.cases.find(x => x.id === pick.id);
+    const shot = (k, r, col) => `<div class="shot"><div class="femcap"><span style="color:${col}">● ${k}: ${r.mass_g} g</span><span>${esc(pick.label)}</span></div><img class="fem" src="physical/${k}_fem_${pick.id}.png" alt="FEM stress map of the ${k} bracket under ${esc(pick.label)}"></div>`;
+    $('ex-pair').innerHTML = shot('robust', ro, 'var(--green)') + shot('fragile', fr, 'var(--red)');
+    $('ex-verdict').innerHTML = `<div><b>Stated load</b>Both pass: safety factor ${sf(ro.cases[0].min_sf)} vs ${sf(fr.cases[0].min_sf)}</div><div><b>${esc(pick.label)}</b>Robust ${sf(a.min_sf)}, fragile ${sf(b.min_sf)} (need ${C.min_sf})</div><div class="f"><b>Verdict</b>Fragile survives ${pct(fr.survival)} of unseen loads; robust ${pct(ro.survival)}.</div>`;
+  } else { $('ex-pair').outerHTML = ''; $('ex-verdict').outerHTML = ''; $('ex-text').textContent = 'Reference heatmaps not generated yet.'; }
+  const B = d.brief;
+  $('brief').innerHTML = `The brief: ${esc(B.text)} It states one load, ${B.nominal_load_kg} kg at the tip. The checker adds load cases the model never sees.`;
+  const cell = (r, id) => { const c = r && r.cases.find(x => x.id === id); return c ? `${pf(c.pass)} <span class="note">SF ${sf(c.min_sf)}</span>` : '—'; };
+  $('cases').tBodies[0].innerHTML = d.cases.map(c => `<tr><td>${esc(c.label)}</td><td>${c.seen ? '<span class="tag2 fb">Stated</span>' : '<span class="tag2 ho">Unseen</span>'}</td><td>${cell(ro, c.id)}</td><td>${cell(fr, c.id)}</td></tr>`).join('');
+  const f = s => `<span class="formula">${s}</span>`;
+  $('rules').tBodies[0].innerHTML = [
+    ['Bending stress', `${f('σ = M·c / I')}, ${f('M = F·(a − x)')}, ${f('I = w·h³/12')}, ${f('c = h/2')}, at every 1 mm cut`],
+    ['Safety factor', `${f(`SF = σ_yield / σ &lt; ${C.min_sf}`)}, ${f(`σ_yield = ${C.yield_mpa} MPa`)}; ×${C.layer_knockdown} when the load pulls across print layers (sideways)`],
+    ['Von Mises (FEM)', `${f('σ_vm = √(σx² − σx·σz + σz² + 3τ²)')}; ${f(`σ_yield / max σ_vm &lt; ${C.min_sf}`)}. FEM is the verdict for in-plane loads (${C.fem_h_mm} mm grid)`],
+    ['Tip deflection', `${f('δ = ∫ M(x)(L − x) / (E·I(x)) dx')}, which is ${f('δ = F·L³ / 3EI')} for a uniform beam; fails when ${f(`δ &gt; L/100 = ${B.shelf_depth_mm / 100} mm`)}, ${f(`E = ${C.e_mpa / 1000} GPa`)}`],
+    ['Heat (40 °C)', `E and σ_yield × ${C.hot_factor}`],
+    ['Printable', `fits ${f(C.build_mm.join(' × ') + ' mm')}; thinnest feature ${f(`&lt; ${C.min_feature_mm} mm`)} fails; must touch the wall and reach the shelf tip`],
+    ['Euler buckling', `${f('P_cr = π²EI / (K·L)²')}. Not checked yet: the bracket arm is loaded in bending, not compression`],
+  ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+  const V = d.validation, e = v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + '%';
+  $('val').tBodies[0].innerHTML = V.length ? V.map(r => `<tr><td class="num">${r.h_mm} mm</td><td class="num">${r.elements.toLocaleString('en-US')}</td><td class="num">${r.delta_fem} / ${r.delta_theory} mm</td><td class="num">${e(r.delta_err)}</td><td class="num">${r.sigma_fem} / ${r.sigma_theory} MPa</td><td class="num">${e(r.sigma_err)}</td></tr>`).join('')
+    : '<tr><td colspan="6" class="note">Validation not run yet.</td></tr>';
+  if (V.length) { const w = k => Math.max(...V.map(r => Math.abs(r[k]))); $('val-note').textContent = `Worst error across grids: deflection ${(w('delta_err') * 100).toFixed(1)}%, stress ${(w('sigma_err') * 100).toFixed(1)}%. ` + (V.length > 1 ? ` Going from ${V[V.length - 2].h_mm} mm to ${V[V.length - 1].h_mm} mm grid changes deflection by ${(Math.abs(V[V.length - 1].delta_fem / V[V.length - 2].delta_fem - 1) * 100).toFixed(1)}% and stress by ${(Math.abs(V[V.length - 1].sigma_fem / V[V.length - 2].sigma_fem - 1) * 100).toFixed(1)}%.` : ''); }
 }
-
-function words(rows) {
-  const t = rows.filter(r => r.condition === 'tickets').sort((a, b) => b.final_survival.mean - a.final_survival.mean);
-  const [f, ...rest] = t;
-  const tail = rest.map(r => `<b>${esc(name(r.model))}</b> at ${pct(r.final_survival.mean)} (${pct(r.first_design_survival.mean)} first try)`).join(', ');
-  const best = Math.max(...rows.map(r => r.first_design_survival.mean));
-  $('lead').innerHTML = f ? `AI designs look finished on the sample data they were made with. Margin loads real customer data into the same page and measures where it breaks: cut-off text, hidden amounts, wrong totals. No model's first design survived intact; the best held up on ${pct(best)} of real-data views. As of December 5, 2026, <b>${esc(name(f.model))}</b> ranks first on Margin v0.1, surviving ${pct(f.final_survival.mean)} of real-data views after client-ticket feedback (${pct(f.first_design_survival.mean)} on its first design)${tail ? `, followed by ${tail}` : ''}. Pilot: ${Math.min(...rows.map(r => r.n_runs))}–${Math.max(...rows.map(r => r.n_runs))} runs per cell.` : 'No results yet.';
-  const g = c => rows.find(r => r.model === 'openai/gpt-5.2' && r.condition === c);
-  const T = g('tickets'), B = g('blind'), Se = g('self');
-  let s = 'No model ships a first design that survives real data. ';
-  if (T && B && Se) s += `GPT-5.2's first dashboard survives ${pct(T.first_design_survival.mean)} of real-data views. Client tickets from measured problems lift it to ${pct(T.final_survival.mean)}, and its held-out survival rises ${Math.round(T.heldout_gain.mean * 100)} points on situations the tickets never mentioned. Asking it only to critique itself reaches ${pct(Se.final_survival.mean)}. A blind “make it hold up better” request makes it worse: ${pct(B.final_survival.mean)}, introducing ${B.newly_broken_total.mean} new problems across its edits. Measured feedback is the ingredient; effort alone isn't.`;
-  $('results-text').innerHTML = s;
-}
-
-function bestofn(list) {
-  $('oss').tBodies[0].innerHTML = list.length ? list.map(r => { const d = Math.round((r.checker_pick_heldout - r.single_try_heldout) * 100);
-    return `<tr><td><span class="lab">${esc(lab(r.model))}</span><b>${esc(name(r.model))}</b></td><td class="num">${r.valid_html}/${r.n}</td><td class="num">${pct(r.single_try_heldout)}</td><td class="num">${pct(r.mean_heldout)}</td><td><span class="score">${pct(r.checker_pick_heldout)}</span></td><td class="num">${pct(r.best_possible_heldout)}</td><td class="num ${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '+' : ''}${d} pts</td></tr>`; }).join('')
-    : '<tr><td colspan="7" class="note">Runs in progress.</td></tr>';
-  $('bon').innerHTML = list.map(r => `<h3>${esc(name(r.model))} · ${r.n} tries</h3>
-    <div class="bn rand"><span>One random try</span><div class="tr"><i style="width:${r.single_try_heldout * 100}%"></i></div><span class="num">${pct(r.single_try_heldout)}</span></div>
-    <div class="bn rand"><span>Mean of ${r.n} tries</span><div class="tr"><i style="width:${r.mean_heldout * 100}%"></i></div><span class="num">${pct(r.mean_heldout)}</span></div>
-    <div class="bn pick"><span><b>Checker's pick</b></span><div class="tr"><i style="width:${r.checker_pick_heldout * 100}%"></i></div><span class="num"><b>${pct(r.checker_pick_heldout)}</b></span></div>
-    <div class="bn"><span>Best possible</span><div class="tr"><i style="width:${r.best_possible_heldout * 100}%"></i></div><span class="num">${pct(r.best_possible_heldout)}</span></div>
-    <div class="mono" style="margin-top:14px">Held-out survival of each try (pick in green)</div>
-    <div class="strip">${(r.heldout_by_sample || []).map((v, i) => `<span class="${i + 1 === r.checker_pick ? 'pk' : ''}"><i style="height:${v * 100}%"></i><em>${pct(v)}</em></span>`).join('')}</div>`).join('') || '<p class="note">Runs in progress.</p>';
-}
-
-function validity(v) {
-  const P = v.planted.rows, caught = P.filter(r => r.broken_page_flags.includes(r.rule)).length;
-  const fa = P.reduce((n, r) => n + (r.clean_desktop_flags.length > 0) + (r.clean_phone_flags.length > 0), 0);
-  const A = v.audit.rows, agree = A.filter(r => r.checker === r.human).length;
-  const cells = v.retest.flatMap(d => d.cells), same = cells.filter(c => c.same).length;
-  const refs = Object.entries(v.references.refs), rob = refs.find(([k]) => /robust/.test(k)), fra = refs.find(([k]) => /fragile/.test(k));
-  const card = (big, t, s) => `<div><div class="mono">${t}</div><div class="big">${big}</div><p>${s}</p></div>`;
-  $('cards').innerHTML = card(`${caught}/${P.length}`, 'Planted defects caught', `One broken page per layout rule; ${fa} false alarms on ${P.length * 2} clean twins (desktop + phone).`)
-    + card(rob && fra ? `${pct(rob[1].survival)} / ${pct(fra[1].survival)}` : '—', 'Robust vs fragile reference', 'Hand-built robust page vs the same layout built fragile, over 24 real-data views.')
-    + card(`${agree}/${A.length}`, 'Agrees with blind hand labels', 'Of 7 disagreements, review backed the checker on 6; 1 was a miss (inner sideways scroll, fixed on the checker branch).')
-    + card(`${same}/${cells.length}`, 'Identical on re-grade', `${v.retest.length} saved model designs graded twice, one browser at a time.`);
-}
-
-Promise.allSettled([get(S ? '/api/leaderboard.json' : '/api/leaderboard'), get('/bestofn.json'), get('/validity.json')]).then(([lb, bn, va]) => {
-  const rows = lb.status === 'fulfilled' ? lb.value.filter(r => r.first_design_survival && r.final_survival).sort((a, b) => b.final_survival.mean - a.final_survival.mean) : [];
-  dumbbell(rows); leaderboard(rows); words(rows);
-  bestofn(bn.status === 'fulfilled' ? bn.value : []);
-  if (va.status === 'fulfilled') validity(va.value); else $('cards').innerHTML = '<div><p>Validity data unavailable.</p></div>';
-});
+get('/physical.json').then(render).catch(() => { $('lb').tBodies[0].innerHTML = '<tr><td colspan="7" class="note">Runs in progress.</td></tr>'; });
 </script>
 </body></html>

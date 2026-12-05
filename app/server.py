@@ -65,6 +65,38 @@ def bestofn_summaries():
     return rows
 
 
+PHYSICAL = ROOT / "results" / "physical"
+
+
+def physical_data():
+    """Margin Physical: references, per-model rows and FEM validation, read from results/physical at call time."""
+    from physical import checker
+    ref = PHYSICAL / "reference"
+    read = lambda f: json.loads(f.read_text()) if f.is_file() else None
+    refs = {}
+    for name in ("robust", "fragile"):
+        r = read(ref / f"{name}.json")
+        if r:
+            refs[name] = {k: r.get(k) for k in ("survival", "nominal_pass", "mass_g", "cost_usd", "print_time_h", "min_feature_mm", "cases")}
+    models = []
+    for d in sorted(p for p in PHYSICAL.iterdir() if p.is_dir() and p.name != "reference") if PHYSICAL.exists() else []:
+        s = read(d / "summary.json")
+        if s is None:
+            r = read(d / "result.json")
+            if r is None:
+                continue
+            s = {"model": r.get("model"), "n": 1, "survival": r.get("survival"), "nominal_pass": r.get("nominal_pass"),
+                 "valid": r.get("valid"), "mass_g": r.get("mass_g"), "cost_usd": r.get("cost_usd")}
+        s.setdefault("model", d.name)
+        models.append(s)
+    images = sorted(f.name for f in ref.glob("*_fem_*.png")) if ref.exists() else []
+    return {"references": refs, "models": models, "validation": read(ref / "fem_validation.json") or [],
+            "images": images, "cases": checker.CASES, "brief": checker.BRIEF,
+            "constants": {"yield_mpa": checker.PLA_YIELD, "e_mpa": checker.PLA_E, "min_sf": checker.MIN_SF,
+                          "min_feature_mm": checker.MIN_FEATURE, "hot_factor": checker.HOT_FACTOR,
+                          "layer_knockdown": checker.LAYER_KNOCKDOWN, "build_mm": checker.BUILD, "fem_h_mm": checker.FEM_H}}
+
+
 def metadata():
     return {"designs": designs(), "meaning": MEANING,
             "situation": {"sample": "the client's tidy sample", **SITUATION},
@@ -150,6 +182,13 @@ class H(BaseHTTPRequestHandler):
         if u.path.startswith("/assets/") and SAFE.match(u.path[8:].replace(".png", "")):
             f = Path(__file__).parent / "assets" / u.path[8:]
             return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)
+        if u.path == "/physical.json":
+            return self.send(json.dumps(physical_data()))
+        if u.path.startswith("/physical/") and SAFE.match(u.path[10:]) and u.path.endswith(".png"):
+            f = PHYSICAL / "reference" / u.path[10:]
+            return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)
+        if u.path == "/dashboard.html":
+            return self.send((Path(__file__).parent / "dashboard.html").read_bytes(), "text/html")
         if u.path == "/viewer.html":
             return self.send((Path(__file__).parent / "viewer.html").read_bytes(), "text/html")
         if u.path == "/bestofn.json":

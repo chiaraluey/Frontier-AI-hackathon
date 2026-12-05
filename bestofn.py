@@ -29,6 +29,11 @@ def survival(res, names):
     return round(sum(ok) / len(ok), 3)
 
 
+def problems_in(res, names):
+    return sum(len(c["truth"]) + len([r for r in c["layout"] if r != "too-slow"])
+               for c in res["cells"] if c["dataset"] in names)
+
+
 def sample_clean(res):
     return all(not c["truth"] and not [r for r in c["layout"] if r != "too-slow"]
                for c in res["cells"] if c["dataset"] == "sample")
@@ -76,11 +81,12 @@ def main():
                 jpath.write_text(json.dumps(res, indent=1))
             rows.append({"sample": i, "valid_html": bool(html), "sample_clean": sample_clean(res),
                          "feedback": survival(res, FEEDBACK), "heldout": survival(res, HELDOUT),
-                         "problems": res["problems_remaining"]})
+                         "problems": res["problems_remaining"],
+                         "selection_problems": problems_in(res, FEEDBACK | {"sample"})})
             print(json.dumps(rows[-1]), flush=True)
         browser.close()
 
-    pick = max(rows, key=lambda r: (r["feedback"], r["sample_clean"], -r["problems"], -r["sample"]))
+    pick = max(rows, key=lambda r: (r["feedback"], r["sample_clean"], -r["selection_problems"], -r["sample"]))
     summary = {"model": a.model, "n": a.n, "temperature": a.temperature, "samples": rows,
                "single_try_heldout": rows[0]["heldout"],
                "mean_heldout": round(sum(r["heldout"] for r in rows) / len(rows), 3),

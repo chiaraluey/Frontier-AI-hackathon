@@ -20,14 +20,29 @@
       }
     }
     const range = document.createRange();
-    range.selectNodeContents(e);
-    const text = [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5)
-      .map(r => ({left:r.left, right:r.right, top:r.top, bottom:r.bottom}));
+    const text = [];
+    let content = '';
+    const walker = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      let readable = true;
+      for (let p = node.parentElement; p; p = p.parentElement) {
+        const style = getComputedStyle(p);
+        if (style.display === 'none' || style.visibility !== 'visible' || +style.opacity <= 0.05) readable = false;
+        if (p === e) break;
+      }
+      if (!readable) continue;
+      range.selectNodeContents(node);
+      const rects = [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5);
+      if (!rects.length && node.textContent.trim()) continue;
+      content += node.textContent;
+      text.push(...rects.map(r => ({left:r.left, right:r.right, top:r.top, bottom:r.bottom})));
+    }
     const s = getComputedStyle(e);
     const fill = e instanceof SVGElement ? s.fill : s.backgroundColor;
     const painted = !['none', 'transparent', 'rgba(0, 0, 0, 0)'].includes(fill) &&
       (!(e instanceof SVGElement) || +s.fillOpacity > 0.05);
-    return {b, shown, visible, text, content: e.textContent, painted};
+    return {b, shown, visible, text, content, painted};
   };
   const group = attr => [...document.querySelectorAll('['+attr+']')].map(e => ({id:e.getAttribute(attr), ...info(e)}));
   const scene = document.querySelector('[data-scene]');

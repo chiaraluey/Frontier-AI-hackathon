@@ -144,6 +144,14 @@ def test_rotation_uses_orientation_not_translation(browser):
     assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", mutation=move)
 
 
+@pytest.mark.parametrize("style", ["display:none", "visibility:hidden", "opacity:0"])
+def test_hidden_label_suffix_is_not_readable(browser, style):
+    suffix = f'Cou<span style="{style}">nter</span>'
+    mutation = f"document.querySelector('[data-object-label]').innerHTML={suffix!r}"
+    assert "scene-wrong-object" not in problems(browser, "product_3d", "desktop")
+    assert "scene-wrong-object" in problems(browser, "product_3d", "desktop", mutation=mutation)
+
+
 @pytest.mark.parametrize("screen", ["bookings_chart", "product_3d"])
 def test_stress_cases_and_model_brief(browser, screen):
     assert "data-item-id" not in brief_text(screen)

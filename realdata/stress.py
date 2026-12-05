@@ -108,13 +108,18 @@ def measure_axis(browser, html, axis, viewport):
     return summarize_axis(points)
 
 
-def measure_design(browser, html_path):
-    path = Path(html_path)
-    html_bytes = path.read_bytes()
-    html = html_bytes.decode("utf-8")
+def _round_number(path):
     round_match = re.fullmatch(r"round_(\d+)\.html", path.name)
     if not round_match:
         raise ValueError(f"expected a round_K.html file: {path}")
+    return int(round_match.group(1))
+
+
+def measure_design(browser, html_path):
+    path = Path(html_path)
+    round_number = _round_number(path)
+    html_bytes = path.read_bytes()
+    html = html_bytes.decode("utf-8")
     axes = {}
     for axis in ("name_length", "amount_digits", "deal_count"):
         axes[axis] = {
@@ -122,7 +127,7 @@ def measure_design(browser, html_path):
             for viewport in ("phone", "desktop")
         }
     axes["width"] = {"any": measure_axis(browser, html, "width", "any")}
-    return {"design": path.parent.name, "round": int(round_match.group(1)), "source": str(path),
+    return {"design": path.parent.name, "round": round_number, "source": str(path),
             "sha256": hashlib.sha256(html_bytes).hexdigest(), "axes": axes}
 
 
@@ -179,9 +184,9 @@ def run_sweep(html_paths, output_dir):
     paths = [Path(path) for path in html_paths]
     if not paths:
         raise ValueError("provide at least one round_K.html file")
-    labels = {(path.parent.name, path.stem) for path in paths}
+    labels = {(path.parent.name, _round_number(path)) for path in paths}
     if len(labels) != len(paths):
-        raise ValueError("each input must have a distinct parent directory name and round filename")
+        raise ValueError("each input must have a distinct parent directory name and round number")
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
     results = []

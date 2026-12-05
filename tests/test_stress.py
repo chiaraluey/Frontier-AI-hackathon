@@ -1,8 +1,16 @@
 from pathlib import Path
 
+import pytest
 from playwright.sync_api import sync_playwright
 
 from realdata import stress
+
+
+def test_sweep_rejects_duplicate_output_rounds(tmp_path):
+    output = tmp_path / "out"
+    with pytest.raises(ValueError, match="distinct parent directory name and round number"):
+        stress.run_sweep([tmp_path / "round_1.html", tmp_path / "round_01.html"], output)
+    assert not output.exists()
 
 
 def test_breaks_compare_to_axis_base_but_never_excuse_truth_errors():

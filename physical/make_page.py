@@ -1,9 +1,11 @@
 """Build app/physical.html (Margin Physical) from files that exist under results/physical/."""
-import base64, glob, html, json, os, re
+import base64, html, json, os, re
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys; sys.path.insert(0, ROOT)
 from physical.checker import BRIEF, CASES
+from physical.model_results import read_samples, summarize
 
 def img(path):
     return "data:image/png;base64," + base64.b64encode(open(path, "rb").read()).decode() if os.path.exists(path) else ""
@@ -22,6 +24,41 @@ def card(title, r, png):
              f"min feature {r.get('min_feature_mm','?')} mm · bbox {r.get('bbox_mm','?')} mm")
     im = f"<img src='{img(png)}' alt='{html.escape(title)} render'>" if os.path.exists(png) else ""
     return f"<div class=card><div class=phead><span class=t>{html.escape(title)}</span></div><div class=pb><p class=lead>{facts}</p>{im}{table(r) if r.get('cases') else '<p>'+html.escape('; '.join(r.get('errors',[])))+'</p>'}</div></div>"
+
+
+def model_cards(out):
+    cards = []
+    for folder in sorted(Path(out).glob("*")):
+        if not folder.is_dir() or folder.name in {"reference", "suite"}:
+            continue
+        samples = read_samples(folder)
+        if not samples:
+            legacy = folder / "result.json"
+            if legacy.is_file():
+                result = json.loads(legacy.read_text())
+                cards.append(card(f"Model: {result.get('model', folder.name)}", result, folder / "part.png"))
+            continue
+        summary_path = folder / "summary.json"
+        saved = json.loads(summary_path.read_text()) if summary_path.is_file() else {}
+        model = html.escape(saved.get("model") or samples[0][2].get("model", folder.name))
+        summary = summarize(model, samples)
+        rows = []
+        for (number, sample_folder, result), row in zip(samples, summary["samples"]):
+            failed = ", ".join(html.escape(case_id) for case_id in row["failed_cases"])
+            if not result["cases"]:
+                reason = "; ".join(result.get("errors", []))
+                failed = "Not run" + (f" · {html.escape(reason)}" if reason else "")
+            render = img(sample_folder / "part.png")
+            part = f"<img loading='lazy' src='{render}' alt='{model} sample {number} bracket render'>" if render else "—"
+            rows.append(f"<tr><th scope='row'>Sample {number}</th><td>{row['survival']:.1%}</td>"
+                        f"<td>{failed or 'None'}</td><td>{part}</td></tr>")
+        cards.append(
+            f"<div class=card><div class=phead><span class=t>{model}</span></div>"
+            f"<div class=pb><p class=lead><b>{summary['mean']:.1%}</b> mean survival · {summary['n']} samples</p>"
+            "<table class=model-samples><thead><tr><th>Sample</th><th>Survival</th><th>Failed cases</th>"
+            f"<th>Part render</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></div>"
+        )
+    return cards
 
 
 def suite_section(out):
@@ -84,9 +121,7 @@ def main():
     ref = os.path.join(out, "reference")
     cards = [card(f"Reference: {n}", json.load(open(os.path.join(ref, f"{n}.json"))), os.path.join(ref, f"{n}.png"))
              for n in ("robust", "fragile") if os.path.exists(os.path.join(ref, f"{n}.json"))]
-    models = sorted(p for p in glob.glob(os.path.join(ROOT, "results", "physical", "*", "result.json")) if "/reference/" not in p)
-    mcards = [card(f"Model: {json.load(open(p)).get('model', os.path.basename(os.path.dirname(p)))}", json.load(open(p)),
-                   os.path.join(os.path.dirname(p), "part.png")) for p in models]
+    mcards = model_cards(out)
     fem_list = []
     for c in CASES:
         if c["mult"] and not c["side"]:
@@ -107,8 +142,8 @@ def main():
 table{{width:100%;border-collapse:collapse;font-size:13.5px}}td,th{{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left}}
 th{{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}}td.ok{{color:var(--green);font-weight:600}}td.bad{{color:var(--red);font-weight:600}}
 pre{{background:var(--panel);border:1px solid var(--rule);padding:12px;font:12.5px/1.6 var(--mono);white-space:pre-wrap}}
-.pb{{overflow-x:auto}}.nav nav a[href^="#"]{{display:inline!important}}</style></head><body>
-<div class="nav"><a class="logo" href="index.html">MARGIN</a><nav><a href="#suite">Suite</a><a href="#validation">Validation</a><a href="#method">Method</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
+.pb{{overflow-x:auto}}.model-samples img{{width:160px;max-width:100%;margin:0}}.nav nav a[href^="#"]{{display:inline!important}}</style></head><body>
+<div class="nav"><a class="logo" href="index.html">MARGIN</a><nav><a href="#suite">Suite</a><a href="#validation">Validation</a><a href="#model-runs">Model Runs</a><a href="#method">Method</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
 <div class="frame"><div class="crumbs"><span>Margin Physical</span><span>Physics benchmark</span></div><div class="wrap"><div class="col">
 <div class="hero"><div class="mono">Margin Physical</div><div class="badge"><i></i>Deterministic physics checker</div>
 <h1>Does an AI design survive outside the brief?</h1>
@@ -123,7 +158,7 @@ pre{{background:var(--panel);border:1px solid var(--rule);padding:12px;font:12.5
 <div class="col"><h3>Second validation: simply supported beam</h3><p class="lead">A 200 × 24 × 10 mm beam on a pin and roller carries 0.3 N/mm uniformly along the top. At midspan, beam theory predicts δ = 5qL⁴/(384EI) and σ = (qL²/8)c/I.</p></div>
 <div class="pb">{simple}</div>
 <div class="panel">{''.join(cards)}</div>
-<div class="col"><p class="q">Model runs</p></div><div class="panel">{mhtml}</div>
+<div id="model-runs"><div class="col"><p class="q">Model runs</p><p class="lead">Saved shelf-bracket grades. Survival is measured across five held-out load cases; the nominal case is listed if it failed but does not count toward survival.</p></div><div class="panel">{mhtml}</div></div>
 <div class="col" id="method"><p class="q">Formulas (all in physical/checker.py)</p><pre>Geometry: extruded side profile PROFILE (x,z) mm × WIDTH mm, printed flat (layers stack along y).
 Valid/watertight: simple polygon (no self-intersections), area > 0, WIDTH > 0.
 Volume V = |area| · WIDTH;  mass = V · 1.24 g/cm³;  cost = mass · $0.025/g;  print time = V / 8 mm³/s.

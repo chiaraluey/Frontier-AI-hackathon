@@ -251,6 +251,47 @@ def test_rerun_clears_stale_files(tmp_path):
     assert not (tmp_path / "part.stl").exists() and not (tmp_path / "part.png").exists()
 
 
+def test_rerun_rebuilds_summary_from_all_saved_samples(tmp_path):
+    src = open(os.path.join(ROOT, "physical", "designs", "robust.py")).read()
+    grade_script(src, tmp_path / "sample_2", "model", sample=2)
+    summary = tmp_path / "summary.json"
+    assert json.loads(summary.read_text())["mean"] == 1
+    grade_script(src, tmp_path / "sample_10", "model", sample=10)
+    assert json.loads(summary.read_text())["n"] == 2
+    grade_script("raise SystemExit(3)", tmp_path / "sample_2", "model", sample=2)
+    result = json.loads(summary.read_text())
+    assert result["mean"] == 0.5 and result["valid_designs"] == result["n"] - 1 == 1
+    assert result["survival_per_sample"] == {"2": 0.0, "10": 1.0}
+    assert [row["sample"] for row in result["samples"]] == [2, 10]
+
+
+def test_model_cards_show_only_grades_and_renders_on_disk(tmp_path):
+    from PIL import Image
+    from physical.make_page import model_cards
+
+    folder = tmp_path / "model"
+    first, second = folder / "sample_1", folder / "sample_2"
+    first.mkdir(parents=True)
+    second.mkdir()
+    (first / "result.json").write_text(json.dumps({
+        "model": "fixture", "survival": 0.8, "valid": True, "nominal_pass": True,
+        "cases": [{"id": "lean4x", "pass": False}, {"id": "tug", "pass": True}],
+    }))
+    (second / "result.json").write_text(json.dumps({
+        "model": "fixture", "survival": 0, "valid": False, "nominal_pass": False,
+        "cases": [], "errors": ["script failed"],
+    }))
+    (folder / "summary.json").write_text(json.dumps({"model": "fixture", "mean": 0.3, "n": 3}))
+    Image.new("RGB", (1, 1)).save(first / "part.png")
+    cards = model_cards(tmp_path)
+    assert len(cards) == 1
+    page = cards[0]
+    assert "fixture" in page and "40.0%</b> mean survival · 2 samples" in page
+    assert "Sample 1</th><td>80.0%</td><td>lean4x" in page
+    assert "Sample 2</th><td>0.0%</td><td>Not run · script failed" in page
+    assert "tug" not in page and "Sample 3" not in page and page.count("data:image/png;base64,") == 1
+
+
 def test_vertex_touching_cut_is_one_interval():
     # V-notch whose apex sits exactly on the cut line x = 50
     prof = [(0, 0), (40, 0), (50, -10), (60, 0), (200, 0), (200, -40), (0, -40)]

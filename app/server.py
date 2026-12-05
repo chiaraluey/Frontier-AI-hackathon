@@ -139,6 +139,10 @@ class H(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         if u.path == "/":
             return self.send((Path(__file__).parent / "index.html").read_bytes(), "text/html")
+        if u.path in ("/validity.html", "/validity.json"):
+            f = Path(__file__).parent / u.path.lstrip("/")
+            if f.exists():
+                return self.send(f.read_bytes(), "text/html" if f.suffix == ".html" else "application/json")
         if u.path.startswith("/assets/") and SAFE.match(u.path[8:].replace(".png", "")):
             f = Path(__file__).parent / "assets" / u.path[8:]
             return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)

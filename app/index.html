@@ -8,7 +8,9 @@ body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,san
 header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
 header h1{font-size:20px;margin:0;letter-spacing:-.01em}
 header p{margin:0;color:var(--mute)}
-.tabs{display:flex;gap:6px;margin-left:auto}
+.header-actions{display:flex;gap:6px;margin-left:auto;align-items:center}
+.tabs{display:flex;gap:6px}
+#validity-link{text-decoration:none}
 .tabs .btn[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr) 330px;gap:16px;padding:16px 20px;align-items:start}
 @media (max-width:1100px){.layout{grid-template-columns:1fr}}
@@ -88,6 +90,8 @@ header p{color:#9aa3b2;font-size:13px}
 .tabs .btn{background:transparent;border:0;color:#aab2c0;border-radius:8px;padding:6px 14px;font-weight:500;font-size:13px}
 .tabs .btn:hover{color:#fff}
 .tabs .btn[aria-selected="true"]{background:#fff;color:var(--ink)}
+header #validity-link{background:#1a1f28;border:0;color:#fff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:500}
+header #validity-link:hover{background:#262c37}
 .hero{max-width:none;padding:0;margin:0}
 .hero>h2,.hero>.sub{max-width:1400px;margin-left:auto;margin-right:auto;padding:0 28px}
 .hero>h2:first-child{padding-top:44px;font-size:34px;line-height:1.15;letter-spacing:-.03em;font-weight:750;max-width:1400px}
@@ -127,7 +131,7 @@ ul.problems li{border-radius:0 8px 8px 0}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style></head><body>
 <header><h1>Margin</h1><p>A design looks finished on the sample data it was built around. This shows what the client's real data does to it.</p>
-  <nav class="tabs" role="tablist" aria-label="Views"><button class="btn" id="example-tab" role="tab" aria-selected="true">Example</button><button class="btn" id="viewer-tab" role="tab" aria-selected="false">Viewer</button><button class="btn" id="leaderboard-tab" role="tab" aria-selected="false">Leaderboard</button></nav></header>
+  <div class="header-actions"><nav class="tabs" role="tablist" aria-label="Views"><button class="btn" id="example-tab" role="tab" aria-selected="true">Example</button><button class="btn" id="viewer-tab" role="tab" aria-selected="false">Viewer</button><button class="btn" id="leaderboard-tab" role="tab" aria-selected="false">Leaderboard</button></nav><a class="btn" id="validity-link" href="validity.html">Does it work?</a></div></header>
 <section class="hero" id="example-view">
   <h2>GPT-5.2 designed this dashboard. Its header says &ldquo;Built to survive messy CRM exports.&rdquo;</h2>
   <p class="sub">Task: design a client's sales-pipeline dashboard from their 8-deal sample. Margin then loads the client's real customers (real company names from the GLEIF registry) on a tablet.</p>

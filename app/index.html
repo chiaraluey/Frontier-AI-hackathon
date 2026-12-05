@@ -196,7 +196,8 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <pre>valk run start --agent margin-designer --dataset margin/pipeline \
   --provider modal --model MODEL \
   -k base_url URL -s OPENAI_API_KEY SECRET</pre>
-<div style="overflow-x:auto"><table class="tbl" id="valk"><thead><tr><th>Model</th><th>Run</th><th>Score</th><th>Tasks finished</th></tr></thead><tbody></tbody></table></div>
+<div style="overflow-x:auto"><table class="tbl" id="valk"><thead><tr><th>Rank</th><th>Model</th><th>Score</th><th>Cost / Test</th><th>Tokens / Test</th><th>Duration / Test</th></tr></thead><tbody></tbody></table></div>
+<div class="tbl chart" id="valk-chart" hidden><svg id="valk-svg" role="img" aria-label="Valkyrie score versus cost per test"></svg></div>
 </section>
 
 <section class="s"><h2>Does the grader work?</h2>
@@ -344,8 +345,26 @@ function v2(d) {
 }
 
 function valkyrie(list) {
-  $('valk').tBodies[0].innerHTML = list.length ? list.map(r => `<tr><td><b>${esc(r.model)}</b></td><td class="num">${esc(r.run_id)}</td><td><span class="score">${pct(r.score)}</span></td><td class="num">${r.tasks_finished}/${r.tasks_total}</td></tr>`).join('')
-    : '<tr><td colspan="4" class="note">No runs recorded yet.</td></tr>';
+  const has = v => typeof v === 'number' && isFinite(v);
+  const fmt = (v, f) => has(v) ? f(v) : '—';
+  const rows = list.slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+  $('valk').tBodies[0].innerHTML = rows.length ? rows.map((r, i) => `<tr><td class="rk">${i + 1}</td><td><span class="lab">${esc(lab(r.model).toUpperCase())}${r.run_id ? ' · ' + esc(r.run_id) : ''}</span><b>${esc(name(r.model))}</b></td><td><span class="score">${pct(r.score)}</span><span class="pm">${has(r.tasks_finished) && has(r.tasks_total) ? `${r.tasks_finished}/${r.tasks_total} tasks` : ''}</span></td>
+    <td class="num">${fmt(r.cost_per_test_usd, v => '$' + (v < 1 ? v.toFixed(3) : v.toFixed(2)))}</td><td class="num">${fmt(r.tokens_per_test, v => Math.round(v).toLocaleString('en-US'))}</td><td class="num">${fmt(r.duration_per_test_s, v => v.toFixed(1) + ' s')}</td></tr>`).join('')
+    : '<tr><td colspan="6" class="note">No runs recorded yet.</td></tr>';
+  const pts = rows.filter(r => has(r.cost_per_test_usd) && r.cost_per_test_usd > 0 && has(r.score));
+  if (pts.length < 2) return;
+  const W = 700, H = 300, L = 52, R = 20, T = 16, B = 44, lc = pts.map(r => Math.log10(r.cost_per_test_usd));
+  let lo = Math.floor(Math.min(...lc)), hi = Math.ceil(Math.max(...lc)); if (hi === lo) hi = lo + 1;
+  const x = c => L + (Math.log10(c) - lo) / (hi - lo) * (W - L - R), y = v => H - B - v * (H - T - B);
+  const mono = 'font-family="IBM Plex Mono,monospace" font-size="12" fill="#6b6e75"';
+  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  for (let t = 0; t <= 1.0001; t += .25) g += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#e3e0d6" stroke-dasharray="${t ? '3 3' : ''}"/><text x="${L - 10}" y="${y(t) + 4}" text-anchor="end" ${mono}>${t * 100}%</text>`;
+  for (let e = lo; e <= hi; e++) { const c = 10 ** e; g += `<line x1="${x(c)}" x2="${x(c)}" y1="${T}" y2="${H - B}" stroke="#e3e0d6" stroke-dasharray="${e > lo ? '3 3' : ''}"/><text x="${x(c)}" y="${H - B + 20}" text-anchor="middle" ${mono}>$${c >= 1 ? c : c.toFixed(-e)}</text>`; }
+  g += `<text x="${W - R}" y="${H - 4}" text-anchor="end" ${mono}>COST / TEST (LOG) →</text>`;
+  pts.forEach(r => { const cx = x(r.cost_per_test_usd), cy = y(r.score), right = cx > W - 220;
+    g += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="#17191e"/><text x="${cx + (right ? -12 : 12)}" y="${cy + 4}" text-anchor="${right ? 'end' : 'start'}" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#17191e">${esc(name(r.model))} · ${pct(r.score)}</text>`; });
+  $('valk-svg').outerHTML = g + '</svg>';
+  $('valk-chart').hidden = false;
 }
 
 function validity(v) {

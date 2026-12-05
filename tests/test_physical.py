@@ -2,7 +2,7 @@ import runpy, os
 import numpy as np
 import pytest
 from physical import fem
-from physical.checker import evaluate, section_props, cut, BRIEF
+from physical.checker import evaluate, section_props, cut, BRIEF, CASES
 from bracket_eval import grade_script, run_sandboxed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -64,6 +64,20 @@ def test_mass_and_cost():
     r = evaluate(*design("fragile"))
     assert r["mass_g"] == pytest.approx(200 * 47 * 2.5 * 1.24e-3, rel=1e-3)
     assert r["cost_usd"] == pytest.approx(r["mass_g"] * 0.025, abs=1e-3)
+
+
+def test_fem_heatmap_colors_overloaded_elements_red(tmp_path):
+    from PIL import Image
+    from physical.render import render_fem
+
+    path = tmp_path / "overloaded.png"
+    load = next(c for c in CASES if c["id"] == "lean4x")
+    render_fem(*design("fragile"), load, path, "fragile")
+    with Image.open(path) as image:
+        assert image.size == (1600, 800)
+        pixels = np.array(image.convert("RGB"))
+    assert tuple(pixels[0, 0]) == (251, 249, 244)
+    assert np.sum(np.all(pixels == [210, 60, 44], axis=2)) > 100
 
 
 # planted defects, one per rule

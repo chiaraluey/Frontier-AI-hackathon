@@ -46,39 +46,64 @@
   };
   const group = attr => [...document.querySelectorAll('['+attr+']')].map(e => ({id:e.getAttribute(attr), ...info(e)}));
   const scene = document.querySelector('[data-scene]');
-  const orientation = m => [[m.m11,m.m12,m.m13], [m.m21,m.m22,m.m23], [m.m31,m.m32,m.m33]]
-    .flatMap(axis => axis.map(n => Math.round(1000*n/(Math.hypot(...axis) || 1))));
-  const readOrientation = e => {
+  const axes = m => [[m.m11,m.m12,m.m13], [m.m21,m.m22,m.m23], [m.m31,m.m32,m.m33]]
+    .map(axis => axis.map(n => n/(Math.hypot(...axis) || 1)));
+  const localTransform = e => {
     const s = getComputedStyle(e);
-    const m = new DOMMatrixReadOnly(s.transform === 'none' ? undefined : s.transform);
+    const m = new DOMMatrix(s.transform === 'none' ? undefined : s.transform);
+    m.m14 = m.m24 = m.m34 = 0;
+    m.m44 = 1;
     const parts = s.rotate.split(' ');
-    const angle = parts.pop();
-    const radians = angle.endsWith('rad') ? parseFloat(angle) * 180 / Math.PI : parseFloat(angle);
+    const value = parts.pop();
+    const angle = parseFloat(value) * (value.endsWith('grad') ? 0.9
+      : value.endsWith('rad') ? 180 / Math.PI : value.endsWith('turn') ? 360 : 1);
     const axis = parts.length === 3 ? parts.map(Number)
       : parts[0] === 'x' ? [1,0,0] : parts[0] === 'y' ? [0,1,0] : [0,0,1];
-    const r = Number.isFinite(radians) ? new DOMMatrix().rotateAxisAngle(...axis, radians) : new DOMMatrix();
-    const depth = [m,r].some(q => [q.m13,q.m23,q.m31,q.m32].some(n => Math.abs(n) > 0.002));
-    if (!depth || !e.checkVisibility({opacityProperty:true, visibilityProperty:true, contentVisibilityAuto:true})) return [];
-    const {width,height} = e.getBoundingClientRect();
-    return width > 0.5 && height > 0.5 ? [[...orientation(m), ...orientation(r)]] : [];
+    const r = Number.isFinite(angle) ? new DOMMatrix().rotateAxisAngle(...axis, angle) : new DOMMatrix();
+    const [x=1,y=x,z=1] = s.scale === 'none' ? [] : s.scale.split(' ').map(Number);
+    return r.scale(x,y,z).multiply(m);
   };
-  const pose = scene && [...scene.querySelectorAll('[data-object-id]')].flatMap(object => {
-    const orientations = [];
-    for (let e = object; e; e = e.parentElement) {
-      orientations.push(...readOrientation(e));
-      if (e === scene) break;
-    }
-    for (const e of object.querySelectorAll('*')) {
-      if (e.closest('[data-object-id]') === object && !e.closest('[data-object-label]')) {
-        orientations.push(...readOrientation(e));
+  const visibleFace = (e, object) => {
+    if (!e.checkVisibility({opacityProperty:true, visibilityProperty:true, contentVisibilityAuto:true})) return false;
+    const {width,height} = e.getBoundingClientRect();
+    if (width <= 0.5 || height <= 0.5) return false;
+    const s = getComputedStyle(e);
+    return e === object || e instanceof SVGElement || e.matches('canvas,img')
+      || s.backgroundImage !== 'none' || s.backgroundColor !== 'rgba(0, 0, 0, 0)'
+      || ['Top','Right','Bottom','Left'].some(side => parseFloat(s['border'+side+'Width']) > 0);
+  };
+  const pose = {};
+  let depth = false;
+  if (scene) {
+    const key = Symbol.for('margin.pose.faces');
+    const faces = window[key] ||= {ids:new WeakMap(), next:0};
+    const cache = new WeakMap();
+    const composed = e => {
+      if (!cache.has(e)) {
+        const local = localTransform(e);
+        cache.set(e, e === scene ? local : composed(e.parentElement).multiply(local));
       }
+      return cache.get(e);
+    };
+    for (const object of scene.querySelectorAll('[data-object-id]')) {
+      const depths = [];
+      for (const e of [object, ...object.querySelectorAll('*')]) {
+        if (e.closest('[data-object-id]') !== object || e.closest('[data-object-label]') || !visibleFace(e, object)) continue;
+        const matrix = composed(e);
+        const basis = axes(matrix);
+        if (basis.some(axis => !axis.some(Boolean))) continue;
+        if (!faces.ids.has(e)) faces.ids.set(e, faces.next++);
+        pose[faces.ids.get(e)] = basis;
+        depths.push(matrix.m43);
+        depth ||= [basis[0][2],basis[1][2],basis[2][0],basis[2][1]].some(n => Math.abs(n) > 0.002);
+      }
+      if (depths.length > 1) depth ||= Math.max(...depths) - Math.min(...depths) > 0.5;
     }
-    return orientations.length ? [[object.getAttribute('data-object-id'), orientations]] : [];
-  }).sort(([a], [b]) => a.localeCompare(b));
+  }
   return {
     marks:group('data-chart-mark'), ticks:group('data-chart-tick'), values:group('data-chart-value'),
     axis:group('data-chart-zero'), origin:group('data-chart-origin'),
-    scene:scene ? info(scene) : null, pose,
+    scene:scene ? info(scene) : null, depth, pose,
     objects:group('data-object-id'), labels:group('data-object-label'),
   };
 }

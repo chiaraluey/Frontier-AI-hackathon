@@ -177,6 +177,35 @@ def test_hidden_face_does_not_supply_depth(browser, hidden):
     assert "scene-no-depth" in problems(browser, "product_3d", "phone", css + f".side{{{hidden}}}", TAG_PRODUCT_WRAPPER)
 
 
+def test_zero_size_parent_can_rotate_visible_faces(browser):
+    css = """.box{transform:none!important}.side{display:none}
+      .face{transform:none;width:55px;height:52px}
+      .pivot{position:relative;width:0;height:0;transform-style:preserve-3d;transform:rotateY(-23deg)}"""
+    pivot = """for (const box of rig.children) {
+      const pivot = document.createElement('div');
+      pivot.className = 'pivot';
+      pivot.append(...box.children);
+      box.append(pivot);
+    }"""
+    rotate = """scene.addEventListener('pointermove', () => {
+      for (const pivot of rig.querySelectorAll('.pivot')) pivot.style.transform = 'rotateY(17deg)';
+    });"""
+    assert not {"scene-no-depth", "scene-no-rotation"} & problems(browser, "product_3d", "desktop", css, pivot + rotate)
+    assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", css, pivot)
+
+
+def test_disappearing_tilted_face_is_not_rotation(browser):
+    hide = """scene.addEventListener('pointermove', () => {
+      for (const side of rig.querySelectorAll('.side')) side.style.display = 'none';
+    });"""
+    css = ".side{transform:rotateY(35deg)}"
+    flat = ".box{transform:none!important}.face{transform:none}"
+    assert "scene-no-rotation" not in problems(browser, "product_3d", "desktop", css, TAG_PRODUCT_WRAPPER + hide)
+    result = problems(browser, "product_3d", "desktop", css + flat, TAG_PRODUCT_WRAPPER + hide)
+    assert "scene-no-depth" not in result
+    assert "scene-no-rotation" in result
+
+
 @pytest.mark.parametrize("style", ["display:none", "visibility:hidden", "opacity:0"])
 def test_hidden_label_suffix_is_not_readable(browser, style):
     suffix = f'Cou<span style="{style}">nter</span>'

@@ -401,7 +401,8 @@ def test_static_export_writes_v2_and_valkyrie_json(tmp_path, monkeypatch):
                                "condition": "tickets", "run": run, "round": rnd, "v1_real_data_survival": s,
                                "v2_suite_survival": s, "v2_heldout_survival": s}
     (root / "results" / "v2" / "summary.json").write_text(json.dumps({
-        "suite": "v2", "complete": False, "count": 3, "rows": [row(1, 0, .2), row(1, 1, .6), row(2, 0, .4)]}))
+        "suite": "v2", "complete": False, "count": 3, "rows": [row(1, 0, .2), row(1, 1, .6), row(2, 0, .4),
+                                                             dict(row(1, 0, 1), path="results/design/pipeline_pasted_x/round_0.html")]}))
     export_static(fixture, output)
     models = json.loads((output / "v2.json").read_text())["models"]
     assert models == [{"model": "o/m", "condition": "tickets", "n_runs": 2, "v1_final_survival": .5,

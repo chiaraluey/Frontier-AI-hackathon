@@ -74,7 +74,9 @@ def v2_summary():
         return None
     runs = {}
     for row in summary.get("rows", []):
-        if not row.get("path", "").startswith("results/design/") or row.get("condition") == "reference":
+        run_dir = ROOT / Path(row.get("path", "")).parent
+        if not row.get("path", "").startswith("results/design/") or row.get("condition") == "reference" \
+                or run_dir.name.startswith("pipeline_pasted_"):
             continue
         runs.setdefault((row["model"], row["condition"], row.get("run")), []).append(row)
     groups = {}

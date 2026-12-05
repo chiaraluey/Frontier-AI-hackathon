@@ -16,7 +16,8 @@
         "jitter": 0,
         "energy-gain": 0,
         "nonfinite": 0,
-        "motion": 0
+        "motion": 0,
+        "speed-capping": 0
       },
       "failure_frames": {},
       "peak_penetration_m": 0.0,
@@ -36,13 +37,20 @@
         "jitter": 0,
         "energy-gain": 0,
         "nonfinite": 0,
-        "motion": 0
+        "motion": 0,
+        "speed-capping": 0
       },
       "failure_frames": {},
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 0.0,
       "max_rest_drift_m": 0.0,
-      "max_energy_gain_j_per_kg": 0.0
+      "max_energy_gain_j_per_kg": 0.0,
+      "speed_check": {
+        "axis": "x",
+        "commanded_m_s": 42,
+        "peak_m_s": 42.0,
+        "first_contact_frame": 2
+      }
     },
     {
       "id": "spikes",
@@ -56,13 +64,20 @@
         "jitter": 0,
         "energy-gain": 0,
         "nonfinite": 0,
-        "motion": 0
+        "motion": 0,
+        "speed-capping": 0
       },
       "failure_frames": {},
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 0.0,
       "max_rest_drift_m": 0.0,
-      "max_energy_gain_j_per_kg": 0.0
+      "max_energy_gain_j_per_kg": 0.0,
+      "speed_check": {
+        "axis": "x",
+        "commanded_m_s": 25,
+        "peak_m_s": 25,
+        "first_contact_frame": 2
+      }
     },
     {
       "id": "thin-wall",
@@ -76,13 +91,20 @@
         "jitter": 0,
         "energy-gain": 0,
         "nonfinite": 0,
-        "motion": 0
+        "motion": 0,
+        "speed-capping": 0
       },
       "failure_frames": {},
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 0.0,
       "max_rest_drift_m": 0.0,
-      "max_energy_gain_j_per_kg": 0.0
+      "max_energy_gain_j_per_kg": 0.0,
+      "speed_check": {
+        "axis": "x",
+        "commanded_m_s": 80,
+        "peak_m_s": 80.0,
+        "first_contact_frame": 2
+      }
     },
     {
       "id": "fall",
@@ -96,13 +118,20 @@
         "jitter": 0,
         "energy-gain": 0,
         "nonfinite": 0,
-        "motion": 0
+        "motion": 0,
+        "speed-capping": 0
       },
       "failure_frames": {},
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 0.0,
       "max_rest_drift_m": 0.0,
-      "max_energy_gain_j_per_kg": 0.0
+      "max_energy_gain_j_per_kg": 0.0,
+      "speed_check": {
+        "axis": "y",
+        "commanded_m_s": 38,
+        "peak_m_s": 38.4905,
+        "first_contact_frame": 2
+      }
     },
     {
       "id": "corner",
@@ -116,13 +145,20 @@
         "jitter": 0,
         "energy-gain": 0,
         "nonfinite": 0,
-        "motion": 0
+        "motion": 0,
+        "speed-capping": 0
       },
       "failure_frames": {},
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 0.0,
       "max_rest_drift_m": 0.0,
-      "max_energy_gain_j_per_kg": 0.0
+      "max_energy_gain_j_per_kg": 0.0,
+      "speed_check": {
+        "axis": "x",
+        "commanded_m_s": 16,
+        "peak_m_s": 16,
+        "first_contact_frame": 2
+      }
     },
     {
       "id": "edge",
@@ -136,7 +172,8 @@
         "jitter": 0,
         "energy-gain": 0,
         "nonfinite": 0,
-        "motion": 0
+        "motion": 0,
+        "speed-capping": 0
       },
       "failure_frames": {},
       "peak_penetration_m": 0.0,
@@ -156,7 +193,8 @@
         "jitter": 0,
         "energy-gain": 0,
         "nonfinite": 0,
-        "motion": 0
+        "motion": 0,
+        "speed-capping": 0
       },
       "failure_frames": {},
       "peak_penetration_m": 0.0,

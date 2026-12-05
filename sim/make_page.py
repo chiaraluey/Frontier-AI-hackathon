@@ -23,12 +23,14 @@ def card(path, result):
         counts = " · ".join(f"{rule}: {count}" for rule, count in case["counts"].items() if count)
         label = escape(case["label"]) + (" (seen)" if case["seen"] else "")
         marker = '<span class="ok">Pass</span>' if case["pass"] else '<span class="bad">Fail</span>'
-        rows.append(f"<tr><td>{label}</td><td>{marker}</td><td>{escape(counts or '—')}</td></tr>")
+        speed = case.get("speed_check")
+        measured = f"{speed['peak_m_s']:g} / {speed['commanded_m_s']:g} m/s" if speed else "—"
+        rows.append(f"<tr><td>{label}</td><td>{marker}</td><td>{measured}</td><td>{escape(counts or '—')}</td></tr>")
     errors = escape("; ".join(result.get("errors", [])))
     return f"""<article class="card"><div class="phead"><span class="t">{title}</span></div>
 <div class="pb"><p class="lead">Survival <b>{result['survival']:.0%}</b> · sample {'pass' if result['nominal_pass'] else 'fail'}</p>
 {f'<p class="bad">{errors}</p>' if errors else ''}{image}
-<table><thead><tr><th>Scenario</th><th>Result</th><th>Failed frames by rule</th></tr></thead>
+<table><thead><tr><th>Scenario</th><th>Result</th><th>Pre-contact speed / command</th><th>Failed frames by rule</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div></article>"""
 
 
@@ -67,6 +69,7 @@ td,th{{padding:7px;border-bottom:1px solid var(--rule)}}.ok{{color:var(--green)}
 <div class="panel">{models}</div>
 <div class="col section"><h2 class="q">What the checker measures</h2>
 <p class="lead">Tunneling: the segment between clear frame endpoints intersects a solid and the endpoints straddle opposite faces of its character-expanded bounds. This avoids mistaking a normal departure from a ledge for a pass through it. Penetration: the square overlaps a solid by more than 1 μm. Inside-solid: penetration on the final frame. Rest jitter: more than 2 mm of vertical displacement, more than 0.03 m/s vertical speed, loss of grounded status, or more than 1 cm of horizontal drift during a continuous stretch of no input. Passive energy gain: kinetic plus gravitational potential energy rises more than 0.025 J/kg above its prior low. Missing or non-finite state and missed motion checkpoints also fail the scenario.</p>
+<p class="lead">Speed capping: before the first blocking contact on the measured axis, the character must reach at least 90% of the sprint command or scripted initial falling speed. A frame only gets credit for speed supported by both the reported velocity and the distance moved in the commanded direction. Floor support does not block a horizontal sprint.</p>
 </div></div></main></body></html>
 """
     (ROOT / "app" / "sim.html").write_text(page)

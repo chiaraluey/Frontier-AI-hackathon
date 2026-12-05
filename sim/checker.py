@@ -6,7 +6,7 @@ from sim.scenarios import CASES
 
 RULES = (
     "tunneling", "penetration", "inside-solid", "jitter",
-    "energy-gain", "nonfinite", "motion",
+    "energy-gain", "nonfinite", "motion", "speed-capping",
 )
 EPS = 1e-6
 
@@ -17,9 +17,9 @@ def valid_state(state):
                     for k in ("x", "y", "vx", "vy")))
 
 
-def expanded(rect, half):
+def expanded(rect, half, inset=EPS):
     x0, y0, x1, y1 = rect
-    return x0 - half + EPS, y0 - half + EPS, x1 + half - EPS, y1 + half - EPS
+    return x0 - half + inset, y0 - half + inset, x1 + half - inset, y1 + half - inset
 
 
 def depth(state, box):
@@ -47,6 +47,19 @@ def crosses(before, after, box):
     return through_faces and entry < exit_
 
 
+def contacts_axis(before, after, box, axis, direction):
+    other = "y" if axis == "x" else "x"
+    i = 0 if axis == "x" else 1
+    face = box[i if direction > 0 else i + 2]
+    distance = direction * (face - before[axis])
+    advance = direction * (after[axis] - before[axis])
+    if distance < -EPS or advance < 0 or advance < distance - EPS:
+        return False
+    fraction = min(1, max(0, distance / advance)) if advance else 0
+    lateral = before[other] + fraction * (after[other] - before[other])
+    return box[1 - i] + EPS < lateral < box[3 - i] - EPS
+
+
 def replay(step, case):
     state = case.start.copy()
     for dt, vx, jump in case.frames:
@@ -65,6 +78,12 @@ def score(case, states):
     peak_overlap = max_gain = rest_error = rest_drift = 0.0
     rest_x = None
     energy_min = math.inf
+    axis = case.speed_axis
+    if axis:
+        commanded = case.frames[0][1] if axis == "x" else case.start["vy"]
+        direction = 1 if commanded > 0 else -1
+        speed_boxes = [expanded(rect, world["half"], inset=0) for rect in case.solids]
+        contact_frame, speed_frame, peak_speed = None, 0, 0.0
     checkpoints = {}
     for frame, field, low, high in case.bounds:
         checkpoints.setdefault(frame, []).append((field, low, high))
@@ -83,6 +102,14 @@ def score(case, states):
                 failures["inside-solid"].append(frame)
         if any(crosses(before, state, box) for box in boxes):
             failures["tunneling"].append(frame)
+        if axis and contact_frame is None:
+            speed_frame = frame
+            if overlap > EPS or any(contacts_axis(before, state, box, axis, direction) for box in speed_boxes):
+                contact_frame = frame
+            else:
+                dt = case.frames[frame - 1][0]
+                displacement_speed = direction * (state[axis] - before[axis]) / dt
+                peak_speed = max(peak_speed, min(direction * state["v" + axis], displacement_speed))
         if case.rest and frame >= case.rest[0]:
             error = abs(state["y"] - case.rest[1])
             rest_error = max(rest_error, error)
@@ -113,6 +140,14 @@ def score(case, states):
     if len(track) - 1 < len(case.frames) and not failures["nonfinite"]:
         failures["nonfinite"].append(len(track))
         track.append(None)
+    speed_check = {}
+    if axis:
+        if speed_frame and peak_speed < 0.9 * abs(commanded):
+            failures["speed-capping"].append(speed_frame)
+        speed_check["speed_check"] = {
+            "axis": axis, "commanded_m_s": abs(commanded), "peak_m_s": round(peak_speed, 6),
+            "first_contact_frame": contact_frame,
+        }
     counts = {rule: len(frames) for rule, frames in failures.items()}
     return {
         "id": case.id, "label": case.label, "seen": case.seen, "pass": not any(counts.values()),
@@ -121,6 +156,7 @@ def score(case, states):
         "max_rest_error_m": round(rest_error, 6), "max_rest_drift_m": round(rest_drift, 6),
         "max_energy_gain_j_per_kg": round(max_gain, 6),
         "trajectory": track,
+        **speed_check,
     }
 
 

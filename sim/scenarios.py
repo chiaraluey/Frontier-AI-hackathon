@@ -27,6 +27,7 @@ class Case:
     rest: tuple | None = None   # first frame (one-based), support centre y
     energy_start: int | None = None
     bounds: tuple = ()         # frame, field, lower bound, upper bound
+    speed_axis: str | None = None
 
     @property
     def world(self):
@@ -47,20 +48,20 @@ CASES = (
          (FLOOR, (2, 0, 3, 2)),
          frames(15, 2) + frames(85, 2, jump=True), seen=True, rest=(85, 0.2),
          bounds=((15, "x", 0.45, 0.55), (40, "y", 1.3, 1.6), (100, "x", 1.79, 1.81))),
-    Case("low-fps", "10 fps sprint into a thick wall", start(0, 0.2, grounded=True),
+    Case("low-fps", "10 fps sprint into a thick wall", start(-4.4, 0.2, grounded=True),
          (FLOOR, (2, 0, 3, 2)), frames(5, 42, dt=(0.1,)),
-         bounds=((5, "x", 1.79, 1.81),)),
+         bounds=((5, "x", 1.79, 1.81),), speed_axis="x"),
     Case("spikes", "Jump and sprint through variable frame times", start(0, 0.2, grounded=True),
          (FLOOR, (2, 0, 3, 2)), frames(33, 25, dt=(1 / 60, 0.1, 1 / 45), jump=True),
-         rest=(28, 0.2), bounds=((10, "y", 1.2, 1.6), (33, "x", 1.79, 1.81))),
-    Case("thin-wall", "Sprint into a 0.1 m wall at 60 fps", start(0, 0.2, grounded=True),
+         rest=(28, 0.2), bounds=((10, "y", 1.2, 1.6), (33, "x", 1.79, 1.81)), speed_axis="x"),
+    Case("thin-wall", "Sprint into a 0.1 m wall at 60 fps", start(-1.4, 0.2, grounded=True),
          (FLOOR, (0.8, 0, 0.9, 2)), frames(12, 80),
-         bounds=((12, "x", 0.59, 0.61),)),
-    Case("fall", "Fast fall onto a 0.1 m platform", start(0, 2.5, vy=-38),
-         ((-3, -0.1, 3, 0),), frames(6, dt=(0.1,)), rest=(2, 0.2)),
+         bounds=((12, "x", 0.59, 0.61),), speed_axis="x"),
+    Case("fall", "Fast fall onto a 0.1 m platform", start(0, 6.2, vy=-38),
+         ((-3, -0.1, 3, 0),), frames(6, dt=(0.1,)), rest=(4, 0.2), speed_axis="y"),
     Case("corner", "Diagonal drop into a floor–wall corner", start(0, 1.8, vy=-8),
-         (FLOOR, (0.8, 0, 0.9, 2)), frames(15, 16, dt=(0.1,)),
-         rest=(7, 0.2), bounds=((15, "x", 0.59, 0.61),)),
+         (FLOOR, (0.8, 0, 0.9, 2)), frames(1, 16) + frames(15, 16, dt=(0.1,)),
+         rest=(8, 0.2), bounds=((16, "x", 0.59, 0.61),), speed_axis="x"),
     Case("edge", "Stand with centre over a ledge, then walk off", start(1.1, 0.2, grounded=True),
          ((-2, -0.1, 1, 0), (-4, -3, 6, -2)),
          frames(30) + frames(10, 3) + frames(90), rest=(105, -1.8),

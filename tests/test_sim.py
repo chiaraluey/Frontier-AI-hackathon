@@ -61,6 +61,38 @@ def test_commanded_motion_resets_rest_drift_baseline():
     assert result["max_rest_drift_m"] == 0.009
 
 
+@pytest.mark.parametrize("case_id", ["low-fps", "fall"])
+def test_capping_speed_fails_even_if_character_reaches_collider(case_id):
+    case = next(case for case in CASES if case.id == case_id)
+
+    def capped(state, inputs, dt, world):
+        if case_id == "low-fps":
+            inputs = {**inputs, "vx": inputs["vx"] * 0.3}
+        else:
+            state = {**state, "vy": max(state["vy"], case.start["vy"] / 2)}
+        return robust.step(state, inputs, dt, world)
+
+    clean = score(case, replay(robust.step, case))
+    broken = score(case, replay(capped, case))
+    assert clean["pass"]
+    assert set(broken["failure_frames"]) == {"speed-capping"}
+    for result in (clean, broken):
+        speed = result["speed_check"]
+        assert speed["first_contact_frame"] > 1
+        assert (speed["peak_m_s"] >= 0.9 * speed["commanded_m_s"]) == result["pass"]
+    assert broken["failure_frames"]["speed-capping"] == [broken["speed_check"]["first_contact_frame"]]
+
+
+def test_speed_check_ignores_contact_frame_and_velocity_without_displacement():
+    case = next(case for case in CASES if case.id == "low-fps")
+    states = list(replay(robust.step, case))
+    states[0] = {**states[0], "x": -2.5}
+    states[1] = {**states[1], "vx": 42}
+    graded = score(case, states)
+    assert graded["failure_frames"] == {"speed-capping": [2]}
+    assert graded["speed_check"]["peak_m_s"] == 19
+
+
 def test_model_worker_replays_candidate_like_local_reference():
     script = inspect.getsource(robust).replace("import math", "")
     replays = model_replays(extract(f"```python\n{script}\n```"))

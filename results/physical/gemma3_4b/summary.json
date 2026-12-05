@@ -1,0 +1,33 @@
+{
+  "model": "gemma3:4b",
+  "n": 1,
+  "survival_per_sample": {
+    "1": 0.0
+  },
+  "mean": 0.0,
+  "valid_designs": 0,
+  "rejected_samples": [
+    {
+      "sample": 1,
+      "reasons": [
+        "script failed: Traceback (most recent call last):\n  File \"/tmp/tmp71nztovo/runner.py\", line 4, in <module>\n    print(\"@@RESULT@@\" + json.dumps({\"PROFILE\": [list(map(float, p)) for p in d[\"PROFILE\"]], \"WIDTH\": float(d[\"WIDTH\"])}))\nKeyError: 'PROFILE'\n"
+      ]
+    }
+  ],
+  "failed_unseen_load_cases": {
+    "lean2x": 0,
+    "lean4x": 0,
+    "mid2x": 0,
+    "hot40": 0,
+    "tug": 0
+  },
+  "samples": [
+    {
+      "sample": 1,
+      "valid": false,
+      "nominal_pass": false,
+      "survival": 0.0,
+      "failed_cases": []
+    }
+  ]
+}

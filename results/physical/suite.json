@@ -1,0 +1,296 @@
+{
+  "counts": {
+    "tasks": 4,
+    "load_cases": 25,
+    "held_out_cases": 21,
+    "rules": 18,
+    "references": 8
+  },
+  "tasks": {
+    "shelf_bracket": {
+      "brief": "Design a 3D-printed PLA wall shelf bracket. The shelf is 200 mm deep and holds 5 kg at its front edge. Top edge of the bracket is the shelf seat (z = 0), the wall face is x = 0. Must fit a 220x220x250 mm printer.",
+      "rules": [
+        "valid_watertight",
+        "build_volume",
+        "minimum_feature",
+        "shelf_contact",
+        "strength",
+        "deflection",
+        "thermal_derating",
+        "layer_knockdown"
+      ],
+      "cases": [
+        {
+          "id": "nominal",
+          "label": "Nominal: 5 kg at tip",
+          "mult": 1,
+          "load_frac": 1.0,
+          "side": 0.0,
+          "hot": false,
+          "seen": true
+        },
+        {
+          "id": "lean2x",
+          "label": "2x load at tip (someone leans)",
+          "mult": 2,
+          "load_frac": 1.0,
+          "side": 0.0,
+          "hot": false,
+          "seen": false
+        },
+        {
+          "id": "lean4x",
+          "label": "4x load at tip (heavy lean)",
+          "mult": 4,
+          "load_frac": 1.0,
+          "side": 0.0,
+          "hot": false,
+          "seen": false
+        },
+        {
+          "id": "mid2x",
+          "label": "2x load at mid-shelf",
+          "mult": 2,
+          "load_frac": 0.5,
+          "side": 0.0,
+          "hot": false,
+          "seen": false
+        },
+        {
+          "id": "hot40",
+          "label": "Nominal load at 40 C ambient",
+          "mult": 1,
+          "load_frac": 1.0,
+          "side": 0.0,
+          "hot": true,
+          "seen": false
+        },
+        {
+          "id": "tug",
+          "label": "Sideways tug: 0.5x load across the tip",
+          "mult": 0,
+          "load_frac": 1.0,
+          "side": 0.5,
+          "hot": false,
+          "seen": false
+        }
+      ],
+      "references": {
+        "robust": {
+          "result": "reference/robust.json",
+          "artifacts": {
+            "nominal": "reference/robust_fem_nominal.png",
+            "lean2x": "reference/robust_fem_lean2x.png",
+            "lean4x": "reference/robust_fem_lean4x.png",
+            "mid2x": "reference/robust_fem_mid2x.png",
+            "hot40": "reference/robust_fem_hot40.png"
+          }
+        },
+        "fragile": {
+          "result": "reference/fragile.json",
+          "artifacts": {
+            "nominal": "reference/fragile_fem_nominal.png",
+            "lean2x": "reference/fragile_fem_lean2x.png",
+            "lean4x": "reference/fragile_fem_lean4x.png",
+            "mid2x": "reference/fragile_fem_mid2x.png",
+            "hot40": "reference/fragile_fem_hot40.png"
+          }
+        }
+      }
+    },
+    "wall_hook": {
+      "brief": "Design an extruded PLA wall hook for a 25 N hanging load on the saddle 60 mm from the wall. Keep a retaining lip beyond it.",
+      "rules": [
+        "strength",
+        "deflection",
+        "anchor_pullout",
+        "thermal_derating",
+        "layer_knockdown",
+        "fatigue",
+        "minimum_feature",
+        "sharp_notch",
+        "retaining_lip"
+      ],
+      "cases": [
+        {
+          "id": "nominal",
+          "force_n": 25
+        },
+        {
+          "id": "heavy_bag",
+          "force_n": 110
+        },
+        {
+          "id": "peel",
+          "force_n": 25,
+          "outward_n": 75
+        },
+        {
+          "id": "warm40",
+          "force_n": 60,
+          "temp_c": 40
+        },
+        {
+          "id": "hot60",
+          "force_n": 60,
+          "temp_c": 60
+        },
+        {
+          "id": "repeated",
+          "force_n": 95,
+          "cyclic": true
+        },
+        {
+          "id": "cross_layer",
+          "force_n": 65,
+          "across": true
+        }
+      ],
+      "references": {
+        "robust": {
+          "result": "suite/wall_hook/robust.json",
+          "artifacts": {
+            "nominal": "suite/wall_hook/robust_nominal.png",
+            "heavy_bag": "suite/wall_hook/robust_heavy_bag.png",
+            "peel": "suite/wall_hook/robust_peel.png",
+            "warm40": "suite/wall_hook/robust_warm40.png",
+            "hot60": "suite/wall_hook/robust_hot60.png",
+            "repeated": "suite/wall_hook/robust_repeated.png",
+            "cross_layer": "suite/wall_hook/robust_cross_layer.png"
+          }
+        },
+        "fragile": {
+          "result": "suite/wall_hook/fragile.json",
+          "artifacts": {
+            "nominal": "suite/wall_hook/fragile_nominal.png",
+            "heavy_bag": "suite/wall_hook/fragile_heavy_bag.png",
+            "peel": "suite/wall_hook/fragile_peel.png",
+            "warm40": "suite/wall_hook/fragile_warm40.png",
+            "hot60": "suite/wall_hook/fragile_hot60.png",
+            "repeated": "suite/wall_hook/fragile_repeated.png",
+            "cross_layer": "suite/wall_hook/fragile_cross_layer.png"
+          }
+        }
+      }
+    },
+    "phone_stand": {
+      "brief": "Design a desktop PLA stand to cradle a 200 g, 150 mm phone at 65\u00b0 above the desk. Assume the bottom of the phone sits at (15, 8) mm in the side view.",
+      "rules": [
+        "support_polygon",
+        "tap_tipping",
+        "unsupported_overhang",
+        "phone_clearance"
+      ],
+      "cases": [
+        {
+          "id": "nominal",
+          "force_n": 0
+        },
+        {
+          "id": "light_tap",
+          "force_n": 0.18
+        },
+        {
+          "id": "hard_tap",
+          "force_n": 0.55
+        },
+        {
+          "id": "off_center",
+          "force_n": 0.12,
+          "side_n": 0.35,
+          "phone_offset_mm": 12
+        },
+        {
+          "id": "reverse_tap",
+          "force_n": -0.22
+        }
+      ],
+      "references": {
+        "robust": {
+          "result": "suite/phone_stand/robust.json",
+          "artifacts": {
+            "support": "suite/phone_stand/robust_support.png"
+          }
+        },
+        "fragile": {
+          "result": "suite/phone_stand/fragile.json",
+          "artifacts": {
+            "support": "suite/phone_stand/fragile_support.png"
+          }
+        }
+      }
+    },
+    "truss_bridge": {
+      "brief": "Design a pin-jointed planar PLA truss with a continuous deck spanning 200 mm between two supports and carrying 30 N at the center deck node.",
+      "rules": [
+        "strength",
+        "deflection",
+        "euler_buckling",
+        "thermal_derating",
+        "layer_knockdown",
+        "fatigue",
+        "continuous_deck"
+      ],
+      "cases": [
+        {
+          "id": "nominal",
+          "force_n": 30
+        },
+        {
+          "id": "cargo",
+          "force_n": 90
+        },
+        {
+          "id": "heavy_cargo",
+          "force_n": 160
+        },
+        {
+          "id": "warm40",
+          "force_n": 90,
+          "temp_c": 40
+        },
+        {
+          "id": "hot60",
+          "force_n": 60,
+          "temp_c": 60
+        },
+        {
+          "id": "repeated",
+          "force_n": 120,
+          "cyclic": true
+        },
+        {
+          "id": "cross_layer",
+          "force_n": 110,
+          "across": true
+        }
+      ],
+      "references": {
+        "robust": {
+          "result": "suite/truss_bridge/robust.json",
+          "artifacts": {
+            "nominal": "suite/truss_bridge/robust_nominal.png",
+            "cargo": "suite/truss_bridge/robust_cargo.png",
+            "heavy_cargo": "suite/truss_bridge/robust_heavy_cargo.png",
+            "warm40": "suite/truss_bridge/robust_warm40.png",
+            "hot60": "suite/truss_bridge/robust_hot60.png",
+            "repeated": "suite/truss_bridge/robust_repeated.png",
+            "cross_layer": "suite/truss_bridge/robust_cross_layer.png"
+          }
+        },
+        "fragile": {
+          "result": "suite/truss_bridge/fragile.json",
+          "artifacts": {
+            "nominal": "suite/truss_bridge/fragile_nominal.png",
+            "cargo": "suite/truss_bridge/fragile_cargo.png",
+            "heavy_cargo": "suite/truss_bridge/fragile_heavy_cargo.png",
+            "warm40": "suite/truss_bridge/fragile_warm40.png",
+            "hot60": "suite/truss_bridge/fragile_hot60.png",
+            "repeated": "suite/truss_bridge/fragile_repeated.png",
+            "cross_layer": "suite/truss_bridge/fragile_cross_layer.png"
+          }
+        }
+      }
+    }
+  }
+}

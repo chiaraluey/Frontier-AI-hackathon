@@ -4,11 +4,11 @@
       "id": "nominal",
       "force_n": 0,
       "com_mm": [
-        55.4287308616946,
+        54.568419531265874,
         0.0
       ],
       "reaction_mm": [
-        55.4287308616946,
+        54.568419531265874,
         0.0
       ],
       "support_mm": [
@@ -23,7 +23,8 @@
       "checks": {
         "support_polygon": true,
         "tap_tipping": true,
-        "unsupported_overhang": true
+        "unsupported_overhang": true,
+        "phone_clearance": true
       },
       "pass": true
     },
@@ -31,11 +32,11 @@
       "id": "light_tap",
       "force_n": 0.18,
       "com_mm": [
-        55.4287308616946,
+        54.568419531265874,
         0.0
       ],
       "reaction_mm": [
-        59.03531106406378,
+        58.228509857021436,
         0.0
       ],
       "support_mm": [
@@ -50,7 +51,8 @@
       "checks": {
         "support_polygon": true,
         "tap_tipping": true,
-        "unsupported_overhang": true
+        "unsupported_overhang": true,
+        "phone_clearance": true
       },
       "pass": true
     },
@@ -58,11 +60,11 @@
       "id": "hard_tap",
       "force_n": 0.55,
       "com_mm": [
-        55.4287308616946,
+        54.568419531265874,
         0.0
       ],
       "reaction_mm": [
-        66.4488370356004,
+        65.75202885996342,
         0.0
       ],
       "support_mm": [
@@ -77,7 +79,8 @@
       "checks": {
         "support_polygon": true,
         "tap_tipping": true,
-        "unsupported_overhang": true
+        "unsupported_overhang": true,
+        "phone_clearance": true
       },
       "pass": true
     },
@@ -87,12 +90,12 @@
       "side_n": 0.35,
       "phone_offset_mm": 12,
       "com_mm": [
-        55.4287308616946,
-        3.2772021432902023
+        54.568419531265874,
+        3.287220928639913
       ],
       "reaction_mm": [
-        57.83311766327405,
-        10.289996981230262
+        57.008479748436244,
+        10.404063228720165
       ],
       "support_mm": [
         0.0,
@@ -100,13 +103,14 @@
         -45.0,
         45.0
       ],
-      "rest_margin_mm": 41.722797856709796,
-      "tap_margin_mm": 34.71000301876974,
+      "rest_margin_mm": 41.71277907136009,
+      "tap_margin_mm": 34.59593677127984,
       "unsupported_overhangs": [],
       "checks": {
         "support_polygon": true,
         "tap_tipping": true,
-        "unsupported_overhang": true
+        "unsupported_overhang": true,
+        "phone_clearance": true
       },
       "pass": true
     },
@@ -114,11 +118,11 @@
       "id": "reverse_tap",
       "force_n": -0.22,
       "com_mm": [
-        55.4287308616946,
+        54.568419531265874,
         0.0
       ],
       "reaction_mm": [
-        51.02068839213228,
+        50.09497579978686,
         0.0
       ],
       "support_mm": [
@@ -133,7 +137,8 @@
       "checks": {
         "support_polygon": true,
         "tap_tipping": true,
-        "unsupported_overhang": true
+        "unsupported_overhang": true,
+        "phone_clearance": true
       },
       "pass": true
     }
@@ -167,19 +172,19 @@
         8
       ],
       [
-        10,
+        6,
         8
       ],
       [
-        10,
+        6,
         18
       ],
       [
-        5,
+        3,
         18
       ],
       [
-        5,
+        3,
         8
       ],
       [

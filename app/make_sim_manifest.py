@@ -12,7 +12,7 @@ def sim_designs(physical=PHYSICAL):
     out = []
     dirs = sorted(p for p in physical.iterdir() if p.is_dir() and p.name not in SKIP) if physical.exists() else []
     for d in dirs:
-        for f in sorted(d.glob("*.json")):
+        for f in sorted(d.rglob("*.json")):
             try:
                 data = json.loads(f.read_text())
             except (ValueError, OSError):
@@ -21,10 +21,16 @@ def sim_designs(physical=PHYSICAL):
                 if not isinstance(item, dict):
                     continue
                 profile, width = item.get("profile"), item.get("width")
-                if isinstance(profile, list) and len(profile) >= 3 and isinstance(width, (int, float)) and width > 0:
-                    model = item.get("model") or d.name
-                    out.append({"name": f"{model} · {f.stem}" if f.stem not in ("result", "design") else str(model),
-                                "profile": profile, "width": width})
+                if not (isinstance(profile, list) and isinstance(width, (int, float)) and width > 0):
+                    continue
+                pts = [[float(x), float(z)] for x, z in profile]
+                pts = [q for i, q in enumerate(pts) if q != pts[i - 1]]  # drop repeated / closing vertices
+                if len(pts) < 3:
+                    continue
+                model = str(item.get("model") or d.name).split("/")[-1]
+                tag = f"sample {item['sample']}" if item.get("sample") is not None else f.parent.name if f.stem == "result" else f.stem
+                out.append({"name": f"{model} · {tag}", "profile": pts, "width": width,
+                            "survival": item.get("survival")})
     return out
 
 

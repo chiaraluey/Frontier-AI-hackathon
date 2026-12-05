@@ -3,12 +3,22 @@
     "tasks": 4,
     "load_cases": 25,
     "held_out_cases": 21,
-    "rules": 15,
+    "rules": 18,
     "references": 8
   },
   "tasks": {
     "shelf_bracket": {
       "brief": "Design a 3D-printed PLA wall shelf bracket. The shelf is 200 mm deep and holds 5 kg at its front edge. Top edge of the bracket is the shelf seat (z = 0), the wall face is x = 0. Must fit a 220x220x250 mm printer.",
+      "rules": [
+        "valid_watertight",
+        "build_volume",
+        "minimum_feature",
+        "shelf_contact",
+        "strength",
+        "deflection",
+        "thermal_derating",
+        "layer_knockdown"
+      ],
       "cases": [
         {
           "id": "nominal",
@@ -65,16 +75,6 @@
           "seen": false
         }
       ],
-      "rules": [
-        "valid_watertight",
-        "build_volume",
-        "minimum_feature",
-        "shelf_contact",
-        "strength",
-        "deflection",
-        "thermal_derating",
-        "layer_knockdown"
-      ],
       "references": {
         "robust": {
           "result": "reference/robust.json",
@@ -108,7 +108,8 @@
         "layer_knockdown",
         "fatigue",
         "minimum_feature",
-        "sharp_notch"
+        "sharp_notch",
+        "retaining_lip"
       ],
       "cases": [
         {
@@ -177,7 +178,8 @@
       "rules": [
         "support_polygon",
         "tap_tipping",
-        "unsupported_overhang"
+        "unsupported_overhang",
+        "phone_clearance"
       ],
       "cases": [
         {
@@ -207,13 +209,21 @@
         "robust": {
           "result": "suite/phone_stand/robust.json",
           "artifacts": {
-            "support": "suite/phone_stand/robust_support.png"
+            "nominal": "suite/phone_stand/robust_support.png",
+            "light_tap": "suite/phone_stand/robust_light_tap.png",
+            "hard_tap": "suite/phone_stand/robust_hard_tap.png",
+            "off_center": "suite/phone_stand/robust_off_center.png",
+            "reverse_tap": "suite/phone_stand/robust_reverse_tap.png"
           }
         },
         "fragile": {
           "result": "suite/phone_stand/fragile.json",
           "artifacts": {
-            "support": "suite/phone_stand/fragile_support.png"
+            "nominal": "suite/phone_stand/fragile_support.png",
+            "light_tap": "suite/phone_stand/fragile_light_tap.png",
+            "hard_tap": "suite/phone_stand/fragile_hard_tap.png",
+            "off_center": "suite/phone_stand/fragile_off_center.png",
+            "reverse_tap": "suite/phone_stand/fragile_reverse_tap.png"
           }
         }
       }
@@ -226,7 +236,8 @@
         "euler_buckling",
         "thermal_derating",
         "layer_knockdown",
-        "fatigue"
+        "fatigue",
+        "continuous_deck"
       ],
       "cases": [
         {

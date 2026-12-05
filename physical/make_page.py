@@ -58,10 +58,13 @@ def suite_section(out):
         title = task.replace("_", " ").title()
         blocks.append(f"<div class=card><div class=phead><span class=t>{title}</span></div><div class=pb>"
                       f"<p class=lead>{html.escape(info['brief'])}</p><table><tr><th>Load case</th>{heading}</tr>"
-                      f"{''.join(rows)}</table><details><summary>View simulation plots</summary>"
+                      f"{''.join(rows)}</table><details><summary>View stress maps and stability diagrams</summary>"
                       f"<div class=femgrid>{''.join(plots)}</div></details></div></div>")
     summary = f"{counts['tasks']} tasks · {counts['load_cases']} load cases ({counts['held_out_cases']} held out) · {counts['rules']} rules"
-    return f"<div class=col id=suite><p class=q>Simulation suite</p><p class=lead>{summary}</p></div><div class=panel>{''.join(blocks)}</div>"
+    return (f"<div class=col id=suite><p class=q>Simulation suite</p><p class=lead>{summary}</p>"
+            "<p class=lead>Stress maps show overload in red. A case can still fail without red if it pulls an anchor out, buckles, or deflects too far. "
+            "Phone stand diagrams instead show the support polygon, center of mass, and the floor reaction under a tap.</p>"
+            f"</div><div class=panel>{''.join(blocks)}</div>")
 
 
 def validation_table(path, probe):

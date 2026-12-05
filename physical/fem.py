@@ -24,30 +24,38 @@ class SimulationError(ValueError):
     pass
 
 
-def mesh(profile, h):
+def _grid_axis(lo, hi, h, knots):
+    stops = [lo, *sorted({k for k in knots if lo + TOL < k < hi - TOL}), hi]
+    spans = [np.linspace(a, b, max(1, int(round((b - a) / h))) + 1)[:-1]
+             for a, b in zip(stops, stops[1:])]
+    return np.concatenate([*spans, [hi]])
+
+
+def mesh(profile, h, *, x_knots=(), z_knots=()):
     P = np.asarray(profile, float)
     x0, z0 = P.min(0)
     x1, z1 = P.max(0)
-    nx, nz = max(1, int(round((x1 - x0) / h))), max(1, int(round((z1 - z0) / h)))
-    hx, hz = (x1 - x0) / nx, (z1 - z0) / nz
+    xs, zs = _grid_axis(x0, x1, h, x_knots), _grid_axis(z0, z1, h, z_knots)
+    nx, nz = len(xs) - 1, len(zs) - 1
     ii, jj = np.meshgrid(np.arange(nx), np.arange(nz), indexing="ij")
-    centres = np.c_[x0 + (ii.ravel() + 0.5) * hx, z0 + (jj.ravel() + 0.5) * hz]
+    ci, cj = ii.ravel(), jj.ravel()
+    centres = np.c_[(xs[ci] + xs[ci + 1]) / 2, (zs[cj] + zs[cj + 1]) / 2]
     keep = Path(P).contains_points(centres)
     # Clip each polygon edge against the open cell interiors. An edge that only
     # touches a grid line or a corner does not cut a cell.
-    half = np.array([hx, hz]) / 2 - 1e-9
+    half = np.c_[np.diff(xs)[ci], np.diff(zs)[cj]] / 2 - 1e-9
     for p, q in zip(P, np.roll(P, -1, axis=0)):
         start, end = np.zeros(len(centres)), np.ones(len(centres))
         for axis, d in enumerate(q - p):
             offset = centres[:, axis] - p[axis]
             if d == 0:
-                end[np.abs(offset) >= half[axis]] = -1
+                end[np.abs(offset) >= half[:, axis]] = -1
             else:
-                lo, hi = (offset - half[axis]) / d, (offset + half[axis]) / d
+                lo, hi = (offset - half[:, axis]) / d, (offset + half[:, axis]) / d
                 start = np.maximum(start, np.minimum(lo, hi))
                 end = np.minimum(end, np.maximum(lo, hi))
         keep &= start >= end
-    ci, cj = ii.ravel()[keep], jj.ravel()[keep]
+    ci, cj = ci[keep], cj[keep]
     nid = lambda i, j: i * (nz + 1) + j
     n00, n10, n11, n01 = nid(ci, cj), nid(ci + 1, cj), nid(ci + 1, cj + 1), nid(ci, cj + 1)
     alt = (ci + cj) % 2 == 0
@@ -56,8 +64,8 @@ def mesh(profile, h):
     tris = np.r_[t1, t2]
     used, tris = np.unique(tris, return_inverse=True)
     tris = tris.reshape(-1, 3)
-    xy = np.c_[x0 + (used // (nz + 1)) * hx, z0 + (used % (nz + 1)) * hz]
-    return xy, tris, (hx, hz)
+    xy = np.c_[xs[used // (nz + 1)], zs[used % (nz + 1)]]
+    return xy, tris, ((x1 - x0) / nx, (z1 - z0) / nz)
 
 
 def _b_matrices(xy, tris):
@@ -90,6 +98,24 @@ def _tip_contact(xy, tris, seat, shelf_depth):
     return pair, np.array([1 - fraction, fraction])
 
 
+def _contact_span(profile, x, z):
+    p = np.asarray(profile, float)
+    q = np.roll(p, -1, axis=0)
+    winding = np.sign(np.sum(p[:, 0] * q[:, 1] - p[:, 1] * q[:, 0]))
+    edges = sorted((min(x0, x1), max(x0, x1)) for (x0, z0), (x1, z1) in zip(p, q)
+                   if abs(z0 - z) <= TOL and abs(z1 - z) <= TOL and winding * (x1 - x0) < 0)
+    spans = []
+    for lo, hi in edges:
+        if spans and lo <= spans[-1][1] + TOL:
+            spans[-1] = (spans[-1][0], max(spans[-1][1], hi))
+        else:
+            spans.append((lo, hi))
+    for lo, hi in spans:
+        if lo - TOL <= x <= hi + TOL:
+            return lo, hi
+    raise SimulationError("no physical upward contact surface at the specified saddle")
+
+
 def _linear_response(xy, tris, width, E, f, fixed_dofs):
     D = E / (1 - NU ** 2) * np.array([[1, NU, 0], [NU, 1, 0], [0, 0, (1 - NU) / 2]])
     B, A = _b_matrices(xy, tris)
@@ -112,7 +138,11 @@ def _linear_response(xy, tris, width, E, f, fixed_dofs):
 
 
 def solve(profile, width, E, load="tip", a=None, F=1.0, h=1.5, *, shelf_depth=200.0, contact_z=None):
-    xy, tris, (hx, hz) = mesh(profile, h)
+    x_knots, z_knots = (), ()
+    if contact_z is not None:
+        x_knots = (*_contact_span(profile, shelf_depth, contact_z), shelf_depth)
+        z_knots = (contact_z,)
+    xy, tris, (hx, hz) = mesh(profile, h, x_knots=x_knots, z_knots=z_knots)
     if not len(tris):
         raise SimulationError("no fully interior mesh cells")
     wall, seat_z = min(p[0] for p in profile), max(p[1] for p in profile)

@@ -7,6 +7,8 @@
       "allowable_mpa": 25.0,
       "deflection_mm": 0.01742514833458673,
       "buckling_sf": 294.8950065228603,
+      "buckling_sf_down": 294.8950065228603,
+      "buckling_sf_up": null,
       "checks": {
         "strength": true,
         "deflection": true,
@@ -21,6 +23,8 @@
       "allowable_mpa": 25.0,
       "deflection_mm": 0.0522754450037602,
       "buckling_sf": 98.29833550762008,
+      "buckling_sf_down": 98.29833550762008,
+      "buckling_sf_up": null,
       "checks": {
         "strength": true,
         "deflection": true,
@@ -35,6 +39,8 @@
       "allowable_mpa": 25.0,
       "deflection_mm": 0.09293412445112924,
       "buckling_sf": 55.292813723036296,
+      "buckling_sf_down": 55.292813723036296,
+      "buckling_sf_up": null,
       "checks": {
         "strength": true,
         "deflection": true,
@@ -50,6 +56,8 @@
       "allowable_mpa": 15.0,
       "deflection_mm": 0.08712574167293366,
       "buckling_sf": 58.97900130457204,
+      "buckling_sf_down": 58.97900130457204,
+      "buckling_sf_up": null,
       "checks": {
         "strength": true,
         "deflection": true,
@@ -65,6 +73,8 @@
       "allowable_mpa": 6.25,
       "deflection_mm": 0.13940118667669385,
       "buckling_sf": 36.861875815357536,
+      "buckling_sf_down": 36.861875815357536,
+      "buckling_sf_up": null,
       "checks": {
         "strength": true,
         "deflection": true,
@@ -80,6 +90,8 @@
       "allowable_mpa": 25.0,
       "deflection_mm": 0.06970059333834693,
       "buckling_sf": 73.72375163071507,
+      "buckling_sf_down": 73.72375163071507,
+      "buckling_sf_up": 147.44750326143017,
       "checks": {
         "strength": true,
         "deflection": true,
@@ -96,6 +108,8 @@
       "allowable_mpa": 12.5,
       "deflection_mm": 0.06389221056015135,
       "buckling_sf": 80.42591086987099,
+      "buckling_sf_down": 80.42591086987099,
+      "buckling_sf_up": null,
       "checks": {
         "strength": true,
         "deflection": true,

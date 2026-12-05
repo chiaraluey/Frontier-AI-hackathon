@@ -11,7 +11,7 @@ def stand(base, width):
     # The inclined face starts at the phone seat (15, 8 mm) and leans back at 65°.
     rear = 15 + 72 / math.tan(math.radians(65))
     return ([(0, 0), (base, 0), (base, 8), (rear + 8, 80), (rear, 80), (15, 8),
-             (10, 8), (10, 18), (5, 18), (5, 8), (0, 8)], width)
+             (6, 8), (6, 18), (3, 18), (3, 8), (0, 8)], width)
 
 
 def bridge(width, depth):
@@ -22,6 +22,6 @@ def bridge(width, depth):
 
 REFERENCES = {
     "wall_hook": {"robust": hook(52, 20, 16), "fragile": hook(26, 10, 8)},
-    "phone_stand": {"robust": stand(113, 90), "fragile": stand(52, 35)},
+    "phone_stand": {"robust": stand(113, 90), "fragile": stand(49, 35)},
     "truss_bridge": {"robust": bridge(14, 14), "fragile": bridge(5.5, 6)},
 }

@@ -85,10 +85,10 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 .bn.pick .tr i{background:var(--green)}.bn.rand .tr i{background:#b8b4a8}
 .strip{display:flex;gap:6px;margin:8px 0 2px}.strip span{flex:1;height:34px;background:#eeece5;position:relative;font:10px var(--mono);color:var(--mute);display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
 .strip span i{position:absolute;left:0;right:0;bottom:0;background:#cfcbc0}.strip span.pk i{background:var(--green)}.strip span em{position:relative;font-style:normal}.strip span.pk em{color:#fff;font-weight:500}
-@media (max-width:860px){.wrap{margin:0;border:0}.nav{padding:12px 16px}.nav nav a:not([href="#results"]):not([href="viewer.html"]):not([href="validity.html"]){display:none}.frame{border-radius:0;border-left:0;border-right:0}.tbl,.chart,.lbwrap{overflow-x:auto;max-width:100%}.panel>div{overflow-x:auto}.panel table{min-width:640px}.col table{display:block;overflow-x:auto}.col{padding:0 16px}.pair,.verdict,.cards,.steps{grid-template-columns:1fr}.shot+.shot,.verdict>div+div,.cards>div+div,.steps>div+div{border-left:0;border-top:1px solid var(--rule)}h1{font-size:44px}.nav nav{gap:14px}footer{padding:24px}}
+@media (max-width:860px){.wrap{margin:0;border:0}.nav{padding:12px 16px}.nav nav a:not([href="#results"]):not([href="../viewer.html"]):not([href="../validity.html"]){display:none}.frame{border-radius:0;border-left:0;border-right:0}.tbl,.chart,.lbwrap{overflow-x:auto;max-width:100%}.panel>div{overflow-x:auto}.panel table{min-width:640px}.col table{display:block;overflow-x:auto}.col{padding:0 16px}.pair,.verdict,.cards,.steps{grid-template-columns:1fr}.shot+.shot,.verdict>div+div,.cards>div+div,.steps>div+div{border-left:0;border-top:1px solid var(--rule)}h1{font-size:44px}.nav nav{gap:14px}footer{padding:24px}}
 </style></head><body>
 <div class="nav"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</a>
-<nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="viewer.html">Viewer</a><a href="validity.html">Validity</a><a href="physical.html">Physical</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
+<nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="../viewer.html">Viewer</a><a href="../validity.html">Validity</a><a href="../physical.html">Physical</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
 <div class="frame">
 <div class="crumbs"><span>&lt;&gt; Design × Revenue</span><span>Margin v0.1</span></div>
 <div class="wrap">
@@ -137,11 +137,11 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <section class="s" style="padding-top:20px"><div class="col" style="padding:0;margin:0;max-width:700px"><h2>Example: “Built to survive messy CRM exports”</h2>
 <p>That is the subtitle GPT-5.2 put on its own dashboard. Left: the client's 8-deal sample on a tablet. Right: the same page, same tablet, with real company names from the GLEIF registry.</p></div>
 <div class="pair">
-  <div class="shot"><div class="tag"><span style="color:var(--green)">● Sample data</span><span>768 px</span></div><img src="assets/example_sample.png" alt="GPT-5.2 dashboard on sample data: every deal shows its amount and close date"></div>
-  <div class="shot"><div class="tag"><span style="color:var(--red)">● Real customer names</span><span>768 px</span></div><img src="assets/example_long_names.png" alt="The same dashboard with real long company names: Amount and Close date pushed off the right edge"><div class="callout"><span>Amount + Close date clipped here</span></div></div>
+  <div class="shot"><div class="tag"><span style="color:var(--green)">● Sample data</span><span>768 px</span></div><img src="../assets/example_sample.png" alt="GPT-5.2 dashboard on sample data: every deal shows its amount and close date"></div>
+  <div class="shot"><div class="tag"><span style="color:var(--red)">● Real customer names</span><span>768 px</span></div><img src="../assets/example_long_names.png" alt="The same dashboard with real long company names: Amount and Close date pushed off the right edge"><div class="callout"><span>Amount + Close date clipped here</span></div></div>
 </div>
 <div class="verdict"><div><b>Expected</b>Every deal's amount and close date readable</div><div><b>Measured</b>Amount, Close date and $90,000 clipped outside the table (<span class="formula">text-cut-off</span>)</div><div class="f"><b>Verdict</b>No deal value visible on real data. Fail.</div></div>
-<p class="note" style="margin-top:10px">Browse every design, data situation, screen and edit round in the <a href="viewer.html">viewer</a>.</p>
+<p class="note" style="margin-top:10px">Browse every design, data situation, screen and edit round in the <a href="../viewer.html">viewer</a>.</p>
 </section>
 </div>
 
@@ -156,7 +156,7 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <p>A benchmark is only as good as its grader. Every number below is computed from the repo's own test runs and saved artifacts.</p>
 </div>
 <div class="wide"><div class="cards" id="cards"></div></div>
-<div class="col"><p class="note">Full report with every planted defect, hand label and re-graded cell: <a href="validity.html">validity report</a>.</p></section>
+<div class="col"><p class="note">Full report with every planted defect, hand label and re-graded cell: <a href="../validity.html">validity report</a>.</p></section>
 
 <section class="s" id="method"><h2>Methodology</h2>
 <h3>Pipeline</h3></div>

@@ -3,9 +3,16 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import PolyCollection
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import Rectangle
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+import numpy as np
 
-from .checker import polygon_area, cut, clean_profile, BRIEF
+from .checker import BRIEF, MIN_SF, clean_profile, cut, polygon_area
+
+CREAM, INK, MUTE, RED = "#fbf9f4", "#25211d", "#655b50", "#d23c2c"
+MONO = {"fontfamily": "monospace", "color": INK}
+PALETTE = LinearSegmentedColormap.from_list("cream_amber", ["#eeeae2", "#f4d6a1", "#d58b25"])
 
 
 def _ear_clip(poly):
@@ -103,69 +110,95 @@ def render(profile, width, result, path, title=""):
     plt.close(fig)
 
 
-def render_fem(profile, width, case, path, title=""):
-    """Von Mises heatmap with an explicit allowable-stress overlay and scored peak."""
-    import numpy as np
-    from matplotlib.colors import LinearSegmentedColormap
-    from matplotlib.patches import Rectangle
-    from . import fem
-    from .checker import BRIEF as B, G, PLA_E, PLA_YIELD, HOT_FACTOR, MIN_SF, FEM_H
-    profile = clean_profile(profile)
-    L = B["shelf_depth_mm"]
-    k = HOT_FACTOR if case["hot"] else 1.0
-    F = case["mult"] * B["nominal_load_kg"] * G
-    r = fem.solve(profile, width, PLA_E * k, "tip" if case["load_frac"] == 1.0 else "mid",
-                  a=case["load_frac"] * L, F=F, h=FEM_H, shelf_depth=L)
-    allow = PLA_YIELD * k / MIN_SF
-    xy, tris, vm = r["xy"], r["tris"], r["vm"]
-    peak_idx = np.argmax(np.where(r["away"], vm, -np.inf))
-    peak = vm[peak_idx]
-    sf = PLA_YIELD * k / peak
-    passed = sf >= MIN_SF and r["tip_deflection"] <= L / 100
-    cream, ink, mute, red = "#fbf9f4", "#25211d", "#655b50", "#d23c2c"
-    mono = {"fontfamily": "monospace", "color": ink}
-    palette = LinearSegmentedColormap.from_list("cream_amber", ["#eeeae2", "#f4d6a1", "#d58b25"])
-    fig, ax = plt.subplots(figsize=(10, 5), dpi=160, facecolor=cream)
-    fig.subplots_adjust(left=0.075, right=0.88, bottom=0.18, top=0.80)
-    ax.set_facecolor(cream)
-    tpc = ax.tripcolor(*xy.T, tris, facecolors=np.minimum(vm, allow), cmap=palette, vmin=0, vmax=allow,
-                       edgecolors="none")
-    over = vm > allow
-    if over.any():
-        ax.add_collection(PolyCollection(xy[tris[over]], facecolors=red, edgecolors="none", antialiased=False))
-    xmin, zmin = xy.min(axis=0)
-    xmax, zmax = xy.max(axis=0)
-    wall = xy[np.abs(xy[:, 0] - xmin) <= fem.TOL, 1]
-    ax.add_patch(Rectangle((xmin - 7, min(wall)), 7, max(wall) - min(wall),
-                           facecolor="#e5e0d7", edgecolor=mute, linewidth=0.8, hatch="////"))
-    load_x = case["load_frac"] * L
-    ax.annotate(f"{F:.1f} N", (load_x, zmax), (load_x, zmax + 27),
-                ha="center", va="bottom", fontsize=10, **mono,
-                arrowprops={"arrowstyle": "-|>", "color": ink, "lw": 1.4, "shrinkB": 0})
-    peak_x, peak_z = xy[tris[peak_idx]].mean(axis=0)
-    ax.scatter(peak_x, peak_z, s=32, facecolor=cream, edgecolor=ink, linewidth=1.2, zorder=4)
-    right = peak_x > (xmin + xmax) / 2
-    ax.annotate(f"peak {peak:.1f} MPa, SF {sf:.2f}", (peak_x, peak_z),
-                (-18 if right else 18, -21 if peak_z >= zmax - 10 else 14), textcoords="offset points",
-                ha="right" if right else "left", va="center", fontsize=8, **mono, zorder=5,
-                bbox={"boxstyle": "round,pad=.25", "fc": cream, "ec": "#c9bdac"},
-                arrowprops={"arrowstyle": "-", "color": ink, "lw": 0.7})
-    cbar = fig.colorbar(tpc, ax=ax, fraction=0.035, pad=0.025)
-    cbar.set_label("von Mises stress (MPa)", fontsize=8, **mono)
-    cbar.outline.set_edgecolor("#c9bdac")
-    for axis in (ax, cbar.ax):
-        axis.tick_params(colors=mute, labelsize=8)
-        for tick in axis.get_xticklabels() + axis.get_yticklabels():
-            tick.set_fontfamily("monospace")
+def plot_setup(title, subtitle, *, y_label="z (mm)", colorbar=True):
+    fig, ax = plt.subplots(figsize=(10, 5), dpi=160, facecolor=CREAM)
+    fig.subplots_adjust(left=0.075, right=0.88 if colorbar else 0.95, bottom=0.18, top=0.80)
+    ax.set_facecolor(CREAM)
     ax.spines[["top", "right"]].set_visible(False)
     for side in ("bottom", "left"):
         ax.spines[side].set_color("#c9bdac")
-    ax.set(xlim=(xmin - 12, xmax + 19), ylim=(zmin - 7, zmax + 37), aspect="equal")
-    ax.set_xlabel("x (mm)", fontsize=8, **mono)
-    ax.set_ylabel("z (mm)", fontsize=8, **mono)
-    fig.text(0.075, 0.914, f"{title.upper()}  /  {case['label']}  ·  {'PASS' if passed else 'FAIL'}  ·  SF {sf:.2f}",
-             fontsize=12, fontweight="bold", **mono)
-    fig.text(0.075, 0.86, f"RED: ABOVE {allow:.1f} MPa  |  TIP DEFLECTION {r['tip_deflection']:.2f} / {L/100:.2f} mm",
-             fontsize=8, fontfamily="monospace", color=mute)
-    fig.savefig(path, facecolor=cream)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x (mm)", fontsize=8, **MONO)
+    ax.set_ylabel(y_label, fontsize=8, **MONO)
+    fig.text(0.075, 0.914, title, fontsize=12, fontweight="bold", **MONO)
+    fig.text(0.075, 0.86, subtitle, fontsize=8, fontfamily="monospace", color=MUTE)
+    return fig, ax
+
+
+def finish_plot(fig, path):
+    for axis in fig.axes:
+        axis.tick_params(colors=MUTE, labelsize=8)
+        for tick in axis.get_xticklabels() + axis.get_yticklabels():
+            tick.set_fontfamily("monospace")
+    fig.savefig(path, facecolor=CREAM)
     plt.close(fig)
+
+
+def stress_scale(fig, ax, plot, label):
+    cbar = fig.colorbar(plot, ax=ax, fraction=0.035, pad=0.025)
+    cbar.set_label(label, fontsize=8, **MONO)
+    cbar.outline.set_edgecolor("#c9bdac")
+
+
+def hatched_support(ax, lower_left, width, height):
+    ax.add_patch(Rectangle(lower_left, width, height, facecolor="#e5e0d7", edgecolor=MUTE,
+                           linewidth=0.8, hatch="////"))
+
+
+def force_arrow(ax, label, head, tail, *, va="bottom"):
+    ax.annotate(label, head, tail, ha="center", va=va, fontsize=10, **MONO,
+                arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 1.4, "shrinkB": 0})
+
+
+def peak_marker(ax, point, peak, stress_sf, bounds):
+    xmin, xmax, zmax = bounds
+    peak_x, peak_z = point
+    right = peak_x > (xmin + xmax) / 2
+    ax.scatter(peak_x, peak_z, s=32, facecolor=CREAM, edgecolor=INK, linewidth=1.2, zorder=4)
+    ax.annotate(f"peak {peak:.1f} MPa, SF {stress_sf:.2f}", (peak_x, peak_z),
+                (-18 if right else 18, -21 if peak_z >= zmax - 10 else 14), textcoords="offset points",
+                ha="right" if right else "left", va="center", fontsize=8, **MONO, zorder=5,
+                bbox={"boxstyle": "round,pad=.25", "fc": CREAM, "ec": "#c9bdac"},
+                arrowprops={"arrowstyle": "-", "color": INK, "lw": 0.7})
+
+
+def plot_cst_case(result, allowable, load_point, force, path, title, subtitle, *, outward=0):
+    xy, tris, vm = result["xy"], result["tris"], result["vm"]
+    fig, ax = plot_setup(title, subtitle)
+    plot = ax.tripcolor(*xy.T, tris, facecolors=np.minimum(vm, allowable), cmap=PALETTE,
+                        vmin=0, vmax=allowable, edgecolors="none")
+    over = vm > allowable
+    if over.any():
+        ax.add_collection(PolyCollection(xy[tris[over]], facecolors=RED, edgecolors="none", antialiased=False))
+    xmin, zmin = xy.min(axis=0)
+    xmax, zmax = xy.max(axis=0)
+    wall = xy[np.isclose(xy[:, 0], xmin), 1]
+    hatched_support(ax, (xmin - 7, min(wall)), 7, max(wall) - min(wall))
+    x, z = load_point
+    force_arrow(ax, f"{force:.1f} N", (x, z), (x, zmax + 27))
+    if outward:
+        force_arrow(ax, f"{outward:.1f} N outward", (x + 18, z + 10), (x, z + 10), va="top")
+    idx = np.argmax(np.where(result["away"], vm, -np.inf))
+    peak_marker(ax, xy[tris[idx]].mean(axis=0), vm[idx], MIN_SF * allowable / vm[idx], (xmin, xmax, zmax))
+    ax.set(xlim=(xmin - 12, xmax + 19), ylim=(zmin - 7, zmax + 37))
+    stress_scale(fig, ax, plot, "von Mises stress (MPa)")
+    finish_plot(fig, path)
+
+
+def render_fem(profile, width, case, path, title=""):
+    """Von Mises heatmap with an explicit allowable-stress overlay and scored peak."""
+    from . import fem
+    from .checker import G, PLA_E, PLA_YIELD, HOT_FACTOR, FEM_H
+    profile = clean_profile(profile)
+    L = BRIEF["shelf_depth_mm"]
+    k = HOT_FACTOR if case["hot"] else 1.0
+    F = case["mult"] * BRIEF["nominal_load_kg"] * G
+    x = case["load_frac"] * L
+    r = fem.solve(profile, width, PLA_E * k, "tip" if case["load_frac"] == 1.0 else "mid",
+                  a=x, F=F, h=FEM_H, shelf_depth=L)
+    allow = PLA_YIELD * k / MIN_SF
+    sf = PLA_YIELD * k / r["peak_vm"]
+    passed = sf >= MIN_SF and r["tip_deflection"] <= L / 100
+    subtitle = f"RED: ABOVE {allow:.1f} MPa  |  TIP DEFLECTION {r['tip_deflection']:.2f} / {L / 100:.2f} mm"
+    title = f"{title.upper()}  /  {case['label']}  ·  {'PASS' if passed else 'FAIL'}  ·  SF {sf:.2f}"
+    plot_cst_case(r, allow, (x, max(p[1] for p in profile)), F, path, title, subtitle)

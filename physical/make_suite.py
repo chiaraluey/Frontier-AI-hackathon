@@ -1,74 +1,102 @@
 """Regenerate suite manifests, reference measurements and case heatmaps."""
 import json
+import math
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
-from matplotlib.colors import ListedColormap, Normalize
-from matplotlib.patches import Rectangle
+from matplotlib.colors import Normalize
 import numpy as np
 
-from .checker import BRIEF, CASES
+from .checker import CASES, MIN_SF
 from .designs.suite_refs import REFERENCES
-from .suite import TASKS, evaluate
+from .render import (
+    CREAM, INK, MONO, PALETTE, RED, finish_plot, force_arrow, hatched_support,
+    peak_marker, plot_cst_case, plot_setup, stress_scale,
+)
+from .suite import ANCHOR_CAPACITY_N, TASKS, evaluate
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "physical"
-SHELF = {"brief": BRIEF["text"], "cases": CASES,
-         "rules": ["valid_watertight", "build_volume", "minimum_feature", "shelf_contact",
-                   "strength", "deflection", "thermal_derating", "layer_knockdown"]}
+
+
+def case_title(case, title, sf):
+    load = case["id"].replace("_", " ")
+    return f"{title.upper()}  /  {load}  ·  {'PASS' if case['pass'] else 'FAIL'}  ·  SF {sf}"
+
+
+def case_status(case):
+    failures = ", ".join(check.replace("_", " ") for check, ok in case["checks"].items() if not ok)
+    return f"FAILED: {failures}" if failures else "ALL CHECKS PASSED"
+
+
+def stress_captions(task, case, title):
+    allow = case["allowable_mpa"]
+    yield_sf = allow * MIN_SF / case["peak_mpa"]
+    if task == "wall_hook":
+        other_sf, other_rule = ANCHOR_CAPACITY_N / case["anchor_tension_n"], "anchor pullout"
+    else:
+        other_sf = case["buckling_sf"] if case["buckling_sf"] is not None else math.inf
+        other_rule = "buckling"
+    sf, rule = (other_sf, other_rule) if other_sf < yield_sf else (yield_sf, "yield")
+    subtitle = f"RED: ABOVE {allow:.1f} MPa  |  SF: {rule}  |  {case_status(case)}"
+    return case_title(case, title, f"{sf:.2f}"), subtitle
 
 
 def plot_stress(task, field, case, path, title):
-    fig, ax = plt.subplots(figsize=(5.8, 2.8), dpi=110)
+    heading, subtitle = stress_captions(task, case, title)
     allow = case["allowable_mpa"]
-    norm = Normalize(0, allow)
-    xy = field["xy"]
     if task == "wall_hook":
-        tris, vm = field["tris"], field["vm"]
-        plot = ax.tripcolor(*xy.T, tris, facecolors=np.minimum(vm, allow), cmap="viridis", norm=norm)
-        over = vm > allow
-        if over.any():
-            ax.tripcolor(*xy.T, tris[over], facecolors=np.ones(over.sum()), cmap=ListedColormap(["#d0402b"]))
+        plot_cst_case(field, allow, (60, 0), case["force_n"], path, heading, subtitle,
+                      outward=case.get("outward_n", 0))
+        return
+
+    fig, ax = plot_setup(heading, subtitle)
+    xy, stress = field["xy"], field["stress"]
+    bars = xy[field["members"]]
+    lines = LineCollection(bars, cmap=PALETTE, norm=Normalize(0, allow), linewidths=4, capstyle="round")
+    lines.set_array(stress)
+    ax.add_collection(lines)
+    over = stress > allow
+    if over.any():
+        ax.add_collection(LineCollection(bars[over], colors=RED, linewidths=4, capstyle="round"))
+    for i, marker in ((0, "^"), (200, "o")):
+        hatched_support(ax, (i - 6, -11), 12, 5)
+        ax.scatter(i, -3, marker=marker, s=45, facecolor=CREAM, edgecolor=INK, zorder=3)
+    peak_idx = int(np.argmax(stress))
+    top = float(xy[:, 1].max())
+    peak_marker(ax, bars[peak_idx].mean(0), stress[peak_idx],
+                allow * MIN_SF / stress[peak_idx], (0, 200, top))
+    force = case["force_n"]
+    force_arrow(ax, f"{'±' if case.get('cyclic') else ''}{force:.1f} N", (100, 0), (100, top + 12))
+    ax.set(xlim=(-14, 214), ylim=(min(-14, float(xy[:, 1].min())), top + 22))
+    stress_scale(fig, ax, lines, "Absolute axial stress (MPa)")
+    finish_plot(fig, path)
+
+
+def plot_stand(case, path, title):
+    xmin, xmax, ymin, ymax = case["support_mm"]
+    cx, cy = case["com_mm"]
+    rx, ry = case["reaction_mm"]
+    tap = math.hypot(case["force_n"], case.get("side_n", 0))
+    subtitle = f"TOP VIEW  |  SUPPORT POLYGON  |  FLOOR REACTION MARGIN {case['tap_margin_mm']:+.1f} mm  |  {case_status(case)}"
+    fig, ax = plot_setup(case_title(case, title, "n/a"), subtitle, y_label="y (mm)", colorbar=False)
+    hatched_support(ax, (xmin, ymin), xmax - xmin, ymax - ymin)
+    ax.scatter(cx, cy, marker="+", color=INK, s=69, zorder=3)
+    ax.annotate("COM projection" if tap else "COM / floor reaction", (cx, cy), (-7, -12),
+                textcoords="offset points", ha="right", fontsize=8, **MONO)
+    if tap:
+        ax.annotate("", (rx, ry), (cx, cy), arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 1.3})
+        ax.scatter(rx, ry, color=INK if case["checks"]["tap_tipping"] else RED, s=36, zorder=4)
+        ax.annotate(f"floor reaction · {tap:.2f} N tap", (rx, ry), (5, 9), textcoords="offset points",
+                    ha="left" if rx < (xmin + xmax) / 2 else "right", fontsize=8, **MONO)
     else:
-        vm = field["stress"]
-        plot = LineCollection(xy[field["members"]], cmap="viridis", norm=norm, linewidths=4)
-        plot.set_array(vm)
-        ax.add_collection(plot)
-        for ids, over in zip(field["members"], vm > allow):
-            if over:
-                ax.plot(*xy[ids].T, color="#d0402b", linewidth=4)
-        ax.autoscale()
-    ax.set_aspect("equal")
-    ax.set(xlabel="x (mm)", ylabel="z (mm)",
-           title=f"{title}: {case['id']} · {case['peak_mpa']:.2f} MPa")
-    fig.colorbar(plot, ax=ax, label="Stress (MPa); red > allowable")
-    fig.tight_layout()
-    fig.savefig(path)
-    plt.close(fig)
-
-
-def plot_stand(result, path, title):
-    fig, ax = plt.subplots(figsize=(5.8, 2.8), dpi=110)
-    xmin, xmax, ymin, ymax = result["cases"][0]["support_mm"]
-    ax.add_patch(Rectangle((xmin, ymin), xmax - xmin, ymax - ymin, fc="#e8f1ec", ec="#2f6b4f"))
-    for case in result["cases"]:
-        x, y = case["reaction_mm"]
-        ax.scatter(x, y, color="#2f6b4f" if case["pass"] else "#d0402b", zorder=2)
-        ax.annotate(case["id"], (x, y), xytext=(0, 6 if case["id"] != "light_tap" else -12),
-                    textcoords="offset points", fontsize=7, ha="center")
-    ax.autoscale()
-    ax.margins(0.12)
-    ax.set(xlabel="x (mm)", ylabel="y (mm)", title=f"{title}: required floor reaction")
-    ax.set_aspect("equal")
-    fig.tight_layout()
-    fig.savefig(path)
-    plt.close(fig)
+        ax.text(xmin + 2, ymax + 2, "0 N tap", fontsize=8, **MONO)
+    ax.set(xlim=(min(xmin, cx, rx) - 12, max(xmax, cx, rx) + 14),
+           ylim=(min(ymin, cy, ry) - 10, max(ymax, cy, ry) + 12))
+    finish_plot(fig, path)
 
 
 def main():
-    suite = {"shelf_bracket": SHELF.copy(), **{task: data.copy() for task, data in TASKS.items()}}
+    suite = {task: data.copy() for task, data in TASKS.items()}
     for task, refs in REFERENCES.items():
         suite[task]["references"] = {}
         folder = OUT / "suite" / task
@@ -78,17 +106,17 @@ def main():
             result["design"] = design
             artifacts = {}
             title = f"{task.replace('_', ' ').title()} / {name}"
-            if task == "phone_stand":
-                path = folder / f"{name}_support.png"
-                plot_stand(result, path, title)
-                artifacts["support"] = path.relative_to(OUT).as_posix()
-            else:
-                for case, field in zip(result["cases"], fields):
-                    if field is None:
-                        continue
+            for case, field in zip(result["cases"], fields):
+                if task == "phone_stand" and "support_mm" in case:
+                    tag = "support" if case["id"] == "nominal" else case["id"]
+                    path = folder / f"{name}_{tag}.png"
+                    plot_stand(case, path, title)
+                elif field is not None:
                     path = folder / f"{name}_{case['id']}.png"
                     plot_stress(task, field, case, path, title)
-                    artifacts[case["id"]] = path.relative_to(OUT).as_posix()
+                else:
+                    continue
+                artifacts[case["id"]] = path.relative_to(OUT).as_posix()
             path = folder / f"{name}.json"
             path.write_text(json.dumps(result, indent=2) + "\n")
             suite[task]["references"][name] = {"result": path.relative_to(OUT).as_posix(),

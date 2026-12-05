@@ -1,0 +1,114 @@
+solid Qwen/Qwen3-Coder-30B-A3B-Instruct
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 0.0000 0.0000
+  vertex 100.0000 0.0000 0.0000
+  vertex 100.0000 0.0000 50.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 10.0000 0.0000
+  vertex 100.0000 10.0000 50.0000
+  vertex 100.0000 10.0000 0.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 0.0000 0.0000
+  vertex 100.0000 0.0000 50.0000
+  vertex 30.0000 0.0000 50.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 10.0000 0.0000
+  vertex 30.0000 10.0000 50.0000
+  vertex 100.0000 10.0000 50.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 30.0000 0.0000 50.0000
+  vertex 0.0000 0.0000 20.0000
+  vertex 0.0000 0.0000 0.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 30.0000 10.0000 50.0000
+  vertex 0.0000 10.0000 0.0000
+  vertex 0.0000 10.0000 20.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 100.0000 0.0000 0.0000
+  vertex 100.0000 10.0000 50.0000
+  vertex 100.0000 0.0000 50.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 100.0000 0.0000 0.0000
+  vertex 100.0000 10.0000 0.0000
+  vertex 100.0000 10.0000 50.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 100.0000 0.0000 50.0000
+  vertex 30.0000 10.0000 50.0000
+  vertex 30.0000 0.0000 50.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 100.0000 0.0000 50.0000
+  vertex 100.0000 10.0000 50.0000
+  vertex 30.0000 10.0000 50.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 30.0000 0.0000 50.0000
+  vertex 0.0000 10.0000 20.0000
+  vertex 0.0000 0.0000 20.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 30.0000 0.0000 50.0000
+  vertex 30.0000 10.0000 50.0000
+  vertex 0.0000 10.0000 20.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 0.0000 20.0000
+  vertex 0.0000 10.0000 0.0000
+  vertex 0.0000 0.0000 0.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 0.0000 20.0000
+  vertex 0.0000 10.0000 20.0000
+  vertex 0.0000 10.0000 0.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 0.0000 0.0000
+  vertex 100.0000 10.0000 0.0000
+  vertex 100.0000 0.0000 0.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 0.0000 0.0000
+  vertex 0.0000 10.0000 0.0000
+  vertex 100.0000 10.0000 0.0000
+ endloop
+endfacet
+endsolid Qwen/Qwen3-Coder-30B-A3B-Instruct

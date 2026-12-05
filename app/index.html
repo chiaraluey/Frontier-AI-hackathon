@@ -121,6 +121,10 @@ a,button,.btn,.btnl,.chip,.seg button,.nav nav a,tr td{transition:color .18s eas
 .story>div{padding:16px 18px}.story>div+div{border-left:1px solid #d9d4c7}
 .story b{display:block;font-size:16px;line-height:1.35;margin:8px 0 6px}.story p{margin:0;font-size:14px;line-height:1.5;color:#55585f}
 @media (max-width:860px){.story{grid-template-columns:1fr}.story>div+div{border-left:0;border-top:1px solid #d9d4c7}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #d9d4c7;border-top:0;background:#fff}
+.stats:empty{display:none}.stats>div{padding:14px 18px}.stats>div+div{border-left:1px solid #d9d4c7}
+.stats b{display:block;font-family:Georgia,serif;font-size:34px;line-height:1;font-weight:400}.stats span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#55585f}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(3){border-left:0}.stats>div:nth-child(n+3){border-top:1px solid #d9d4c7}}
 </style></head><body>
 <div class="nav"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</a>
 <nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="#validation">Validation</a><a href="/simulator.html">Simulator</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
@@ -139,6 +143,7 @@ a,button,.btn,.btnl,.chip,.seg button,.nav nav a,tr td{transition:color .18s eas
     <div><span class="mono">2 · The test</span><b>Real life asks for more than 5 kg.</b><p>One physics simulator loads every design with the stated 5 kg, then with 5 loads the brief never mentioned: someone leaning on it, a weight mid-shelf, a hot room, a sideways tug.</p></div>
     <div><span class="mono">3 · The score</span><b>Survival = share of those unseen loads it holds.</b><p>We show where each part breaks: red on the stress map is where the plastic would give way.</p></div>
   </div>
+  <div class="stats" id="stats"></div>
   <p class="lead" id="lead" style="font-size:15px">Read the leaderboard below as: <b>higher survival = the AI designed for the real world, not just the spec.</b> Click any row to see the model's actual parts and where they failed.</p>
 </div>
 
@@ -254,6 +259,8 @@ const pf = b => b ? '<span class="pass">Pass</span>' : '<span class="fail">Fail<
 function render(d) {
   const C = d.constants, R = d.references, ms = d.models.slice().sort((a, b) => (b.survival ?? -1) - (a.survival ?? -1));
   leaderboard(d, ms);
+  const smp = ms.flatMap(m => m.samples || []), ncase = smp.reduce((n, x) => n + (x.cases || []).length, 0);
+  $('stats').innerHTML = [[ms.length, 'AI models tested'], [smp.length, 'designs generated'], [ncase, 'physics evals run'], [smp.filter(x => !x.valid).length, 'designs invalid or rejected']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
   longform(d, ms);
   const ro = R.robust, fr = R.fragile, img = n => d.images.includes(n);
   const both = c => ro && fr && img(`robust_fem_${c.id}.png`) && img(`fragile_fem_${c.id}.png`) && ro.cases.some(x => x.id === c.id) && fr.cases.some(x => x.id === c.id);

@@ -35,9 +35,11 @@ def export_static(results_dir=None, output_dir=None):
     output = Path(output_dir or ROOT / "site").expanduser()
     if not output.is_absolute():
         output = ROOT / output
-    output.mkdir(parents=True, exist_ok=True)
-    shutil.rmtree(output / "api", ignore_errors=True)
     try:
+        output.mkdir(parents=True, exist_ok=True)
+        api_dir = output / "api"
+        if api_dir.exists():
+            shutil.rmtree(api_dir)
         index = (Path(server.__file__).parent / "index.html").read_text()
         head = re.search(r"<head(?:\s[^>]*)?>", index, re.IGNORECASE)
         if not head:

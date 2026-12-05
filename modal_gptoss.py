@@ -17,7 +17,7 @@ image = (modal.Image.from_registry("nvidia/cuda:12.8.1-devel-ubuntu22.04", add_p
          .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "GPT_OSS_MODEL": MODEL}))
 hf_cache = modal.Volume.from_name("huggingface-cache", create_if_missing=True)
 vllm_cache = modal.Volume.from_name("vllm-cache", create_if_missing=True)
-app = modal.App("crash-test-gpt-oss")
+app = modal.App(os.environ.get("MODAL_APP_NAME", "crash-test-gpt-oss"))
 
 
 @app.function(image=image, gpu="H100", scaledown_window=10 * 60, timeout=30 * 60,

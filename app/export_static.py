@@ -51,6 +51,9 @@ def export_static(results_dir=None, output_dir=None):
             if not source.exists():
                 raise RuntimeError(f"missing app/{name}; run app/make_validity.py")
             shutil.copyfile(source, output / name)
+        assets = Path(server.__file__).parent / "assets"
+        if assets.exists():
+            shutil.copytree(assets, output / "assets", dirs_exist_ok=True)
 
         metadata = server.metadata()
         metadata["designs"] = [design for design in metadata["designs"] if design["kind"] != "pasted"]

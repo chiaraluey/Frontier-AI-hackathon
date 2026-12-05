@@ -120,7 +120,7 @@ def test_static_exported_index_guards_stale_result_requests(tmp_path):
 
     export_static(fixture, output)
 
-    index = (output / "index.html").read_text()
+    index = (output / "viewer.html").read_text()
     assert "const token = ++pickToken;" in index
     assert "if (token !== pickToken) return;" in index
     assert "const token = ++loadToken;" in index
@@ -133,7 +133,7 @@ def test_static_exported_index_handles_failed_result_requests(tmp_path):
 
     export_static(fixture, output)
 
-    index = (output / "index.html").read_text()
+    index = (output / "viewer.html").read_text()
     assert "async function getJSON(url)" in index
     assert "if (!response.ok) throw new Error(response.status + ' ' + url);" in index
     assert "Couldn't load this result (" in index

@@ -57,6 +57,14 @@ def designs():
     return sorted(out, key=lambda x: (order[x["kind"]], x["label"]))
 
 
+def bestofn_summaries():
+    rows = []
+    for f in sorted((ROOT / "results" / "bestofn").glob("*/summary.json")):
+        s = json.loads(f.read_text())
+        rows.append({k: v for k, v in s.items() if k != "samples"} | {"heldout_by_sample": [r["heldout"] for r in s["samples"]]})
+    return rows
+
+
 def metadata():
     return {"designs": designs(), "meaning": MEANING,
             "situation": {"sample": "the client's tidy sample", **SITUATION},
@@ -142,6 +150,10 @@ class H(BaseHTTPRequestHandler):
         if u.path.startswith("/assets/") and SAFE.match(u.path[8:].replace(".png", "")):
             f = Path(__file__).parent / "assets" / u.path[8:]
             return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)
+        if u.path == "/viewer.html":
+            return self.send((Path(__file__).parent / "viewer.html").read_bytes(), "text/html")
+        if u.path == "/bestofn.json":
+            return self.send(json.dumps(bestofn_summaries()))
         if u.path in ("/validity.html", "/validity.json"):
             f = Path(__file__).parent / u.path.lstrip("/")
             if f.exists():

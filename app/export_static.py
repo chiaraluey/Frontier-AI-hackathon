@@ -40,12 +40,14 @@ def export_static(results_dir=None, output_dir=None):
         api_dir = output / "api"
         if api_dir.exists():
             shutil.rmtree(api_dir)
-        index = (Path(server.__file__).parent / "index.html").read_text()
-        head = re.search(r"<head(?:\s[^>]*)?>", index, re.IGNORECASE)
-        if not head:
-            raise ValueError("app/index.html has no head element")
-        index = index[:head.end()] + "<script>window.STATIC=true</script>" + index[head.end():]
-        (output / "index.html").write_text(index)
+        for name in ("index.html", "viewer.html"):
+            page = (Path(server.__file__).parent / name).read_text()
+            head = re.search(r"<head(?:\s[^>]*)?>", page, re.IGNORECASE)
+            if not head:
+                raise ValueError(f"app/{name} has no head element")
+            page = page[:head.end()] + "<script>window.STATIC=true</script>" + page[head.end():]
+            (output / name).write_text(page)
+        _write_json(output / "bestofn.json", server.bestofn_summaries())
         assets = Path(server.__file__).parent / "assets"
         if assets.exists():
             shutil.copytree(assets, output / "assets", dirs_exist_ok=True)

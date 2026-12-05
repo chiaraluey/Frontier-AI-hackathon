@@ -30,17 +30,29 @@ def test_section_properties_rectangle():
 
 
 def test_hand_calc_matches_uniform_beam():
-    # uniform 45x2.5 plate: sigma = F L c / I, delta = F L^3 / (3 E I)
+    # beam cross-check on the uniform 47x2.5 plate: sigma = F L c / I, delta = F L^3 / (3 E I)
     r = evaluate(*design("fragile"))
-    F, L, I, c = 5 * 9.81, 200, 2.5 * 45 ** 3 / 12, 22.5
+    F, L, I, c = 5 * 9.81, 200, 2.5 * 47 ** 3 / 12, 23.5
     nom = case(r, "nominal")
-    assert nom["min_sf"] == pytest.approx(50 / (F * (L - 0.5) * c / I), rel=1e-3)
-    assert nom["tip_deflection_mm"] == pytest.approx(F * L ** 3 / (3 * 3500 * I), rel=0.01)
+    assert nom["beam_sf"] == pytest.approx(50 / (F * (L - 0.5) * c / I), rel=1e-3)
+    assert nom["beam_deflection_mm"] == pytest.approx(F * L ** 3 / (3 * 3500 * I), rel=0.01)
+    assert nom["method"] == "fem"
+    assert nom["min_sf"] == pytest.approx(nom["beam_sf"], rel=0.15)        # FEM agrees with beam theory
+    assert nom["tip_deflection_mm"] == pytest.approx(nom["beam_deflection_mm"], rel=0.10)
+
+
+def test_fem_matches_beam_theory_and_converges():
+    from physical.fem import cantilever_validation
+    rows = cantilever_validation()
+    assert len(rows) == 3
+    for r in rows:
+        assert abs(r["delta_err"]) < 0.10 and abs(r["sigma_err"]) < 0.15
+    assert rows[-1]["elements"] > rows[0]["elements"]
 
 
 def test_mass_and_cost():
     r = evaluate(*design("fragile"))
-    assert r["mass_g"] == pytest.approx(200 * 45 * 2.5 * 1.24e-3, rel=1e-3)
+    assert r["mass_g"] == pytest.approx(200 * 47 * 2.5 * 1.24e-3, rel=1e-3)
     assert r["cost_usd"] == pytest.approx(r["mass_g"] * 0.025, abs=1e-3)
 
 

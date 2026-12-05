@@ -100,3 +100,33 @@ def render(profile, width, result, path, title=""):
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
+
+
+def render_fem(profile, width, case, path, title=""):
+    """Von Mises heatmap for one in-plane load case; elements above sigma_allow / 2 drawn red."""
+    import numpy as np
+    from matplotlib.colors import ListedColormap
+    from . import fem
+    from .checker import BRIEF as B, G, PLA_E, PLA_YIELD, HOT_FACTOR, MIN_SF, FEM_H
+    profile = clean_profile(profile)
+    L = B["shelf_depth_mm"]
+    k = HOT_FACTOR if case["hot"] else 1.0
+    F = case["mult"] * B["nominal_load_kg"] * G
+    r = fem.solve(profile, width, PLA_E * k, "tip" if case["load_frac"] == 1.0 else "mid",
+                  a=case["load_frac"] * L, F=F, h=FEM_H)
+    allow = PLA_YIELD * k / MIN_SF
+    vm = r["vm"]
+    fig, ax = plt.subplots(figsize=(6.4, 3.4), dpi=120)
+    tpc = ax.tripcolor(r["xy"][:, 0], r["xy"][:, 1], r["tris"], facecolors=np.minimum(vm, allow),
+                       cmap="viridis", vmin=0, vmax=allow)
+    over = vm > allow
+    if over.any():
+        ax.tripcolor(r["xy"][:, 0], r["xy"][:, 1], r["tris"][over], facecolors=np.ones(over.sum()),
+                     cmap=ListedColormap(["#d0402b"]))
+    ax.axvline(min(p[0] for p in profile), color="#6b6e75", lw=3)
+    fig.colorbar(tpc, ax=ax, fraction=0.035, label="von Mises MPa (red > allowable)")
+    ax.set_aspect("equal"); ax.set_xlabel("x mm"); ax.set_ylabel("z mm")
+    peak = r["peak_vm"]
+    ax.set_title(f"{title} | {case['label']}\npeak {peak:.1f} MPa, SF {PLA_YIELD * k / peak:.2f}, "
+                 f"tip deflection {r['tip_deflection']:.2f} mm (limit {L / 100:.0f})", fontsize=8.5)
+    fig.tight_layout(); fig.savefig(path); plt.close(fig)

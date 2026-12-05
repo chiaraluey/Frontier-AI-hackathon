@@ -6,9 +6,13 @@
    "id": "nominal",
    "label": "Nominal: 5 kg at tip",
    "seen": true,
-   "min_sf": 4.31,
+   "method": "fem",
+   "min_sf": 4.72,
+   "peak_vm_mpa": 10.588,
+   "beam_sf": 4.7,
+   "beam_deflection_mm": 1.728,
    "critical_x_mm": 0.5,
-   "tip_deflection_mm": 1.969,
+   "tip_deflection_mm": 1.79,
    "deflection_limit_mm": 2.0,
    "sf_ok": true,
    "deflection_ok": true,
@@ -20,9 +24,13 @@
    "id": "lean2x",
    "label": "2x load at tip (someone leans)",
    "seen": false,
-   "min_sf": 2.16,
+   "method": "fem",
+   "min_sf": 2.36,
+   "peak_vm_mpa": 21.176,
+   "beam_sf": 2.35,
+   "beam_deflection_mm": 3.456,
    "critical_x_mm": 0.5,
-   "tip_deflection_mm": 3.937,
+   "tip_deflection_mm": 3.58,
    "deflection_limit_mm": 2.0,
    "sf_ok": true,
    "deflection_ok": false,
@@ -34,9 +42,13 @@
    "id": "lean4x",
    "label": "4x load at tip (heavy lean)",
    "seen": false,
-   "min_sf": 1.08,
+   "method": "fem",
+   "min_sf": 1.18,
+   "peak_vm_mpa": 42.352,
+   "beam_sf": 1.18,
+   "beam_deflection_mm": 6.911,
    "critical_x_mm": 0.5,
-   "tip_deflection_mm": 7.874,
+   "tip_deflection_mm": 7.159,
    "deflection_limit_mm": 2.0,
    "sf_ok": false,
    "deflection_ok": false,
@@ -124,16 +136,7 @@
     79.5,
     80.5,
     81.5,
-    82.5,
-    83.5,
-    84.5,
-    85.5,
-    86.5,
-    87.5,
-    88.5,
-    89.5,
-    90.5,
-    91.5
+    82.5
    ],
    "pass": false
   },
@@ -141,9 +144,13 @@
    "id": "mid2x",
    "label": "2x load at mid-shelf",
    "seen": false,
-   "min_sf": 4.32,
+   "method": "fem",
+   "min_sf": 4.62,
+   "peak_vm_mpa": 10.824,
+   "beam_sf": 4.71,
+   "beam_deflection_mm": 1.08,
    "critical_x_mm": 0.5,
-   "tip_deflection_mm": 1.23,
+   "tip_deflection_mm": 1.152,
    "deflection_limit_mm": 2.0,
    "sf_ok": true,
    "deflection_ok": true,
@@ -155,9 +162,13 @@
    "id": "hot40",
    "label": "Nominal load at 40 C ambient",
    "seen": false,
-   "min_sf": 2.59,
+   "method": "fem",
+   "min_sf": 2.83,
+   "peak_vm_mpa": 10.588,
+   "beam_sf": 2.82,
+   "beam_deflection_mm": 2.88,
    "critical_x_mm": 0.5,
-   "tip_deflection_mm": 3.281,
+   "tip_deflection_mm": 2.983,
    "deflection_limit_mm": 2.0,
    "sf_ok": true,
    "deflection_ok": false,
@@ -169,9 +180,13 @@
    "id": "tug",
    "label": "Sideways tug: 0.5x load across the tip",
    "seen": false,
-   "min_sf": 0.24,
+   "method": "beam",
+   "min_sf": 0.25,
+   "peak_vm_mpa": null,
+   "beam_sf": 0.25,
+   "beam_deflection_mm": 305.331,
    "critical_x_mm": 0.5,
-   "tip_deflection_mm": 318.901,
+   "tip_deflection_mm": 305.331,
    "deflection_limit_mm": 2.0,
    "sf_ok": false,
    "deflection_ok": false,
@@ -351,8 +366,7 @@
     171.5,
     172.5,
     173.5,
-    174.5,
-    175.5
+    174.5
    ],
    "pass": false
   }
@@ -360,12 +374,12 @@
  "bbox_mm": [
   200.0,
   2.5,
-  45.0
+  47.0
  ],
- "volume_mm3": 22500.0,
- "mass_g": 27.9,
- "cost_usd": 0.698,
- "print_time_h": 0.78,
+ "volume_mm3": 23500.0,
+ "mass_g": 29.14,
+ "cost_usd": 0.729,
+ "print_time_h": 0.82,
  "fits_build": true,
  "min_feature_mm": 2.5,
  "thin_ok": true,
@@ -373,13 +387,25 @@
  "mount_ok": true,
  "gap_at": [],
  "root_section": {
-  "A": 112.5,
-  "zbar": -22.5,
-  "I": 18984.38,
-  "c": 22.5,
-  "Iz": 58.59,
+  "A": 117.5,
+  "zbar": -23.5,
+  "I": 21629.79,
+  "c": 23.5,
+  "Iz": 61.2,
   "cz": 1.25,
   "prongs": 1
+ },
+ "fem": {
+  "tip": {
+   "peak_vm_per_N": 0.21586,
+   "tip_deflection_per_N": 0.03648834,
+   "elements": 8246
+  },
+  "mid": {
+   "peak_vm_per_N": 0.110335,
+   "tip_deflection_per_N": 0.0117471,
+   "elements": 8246
+  }
  },
  "nominal_pass": true,
  "survival": 0.2,
@@ -395,11 +421,11 @@
   ],
   [
    200.0,
-   -45.0
+   -47.0
   ],
   [
    0,
-   -45.0
+   -47.0
   ]
  ],
  "width": 2.5

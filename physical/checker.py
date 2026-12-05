@@ -8,6 +8,8 @@ Every number below is used verbatim by the checks; see README "Margin Physical".
 """
 import math
 
+from . import fem
+
 PLA_DENSITY = 1.24e-3      # g/mm^3  (1.24 g/cm^3)
 PLA_YIELD = 50.0           # MPa
 PLA_E = 3500.0             # MPa (3.5 GPa)
@@ -19,6 +21,7 @@ BUILD = (220.0, 220.0, 250.0)  # mm
 COST_PER_G = 0.025         # USD
 FLOW = 8.0                 # mm^3/s effective volumetric print rate
 G = 9.81
+FEM_H = 1.5               # mm target FEM grid size
 
 BRIEF = {
     "shelf_depth_mm": 200.0,
@@ -179,15 +182,19 @@ def evaluate(profile, width, step=1.0):
     out["gap_at"] = [round(x, 1) for x, s in sections if s is None]
     out["root_section"] = {k: round(v, 2) for k, v in sections[0][1].items()} if sections[0][1] else None
     geom_ok = fits and out["thin_ok"] and out["reaches_tip"] and out["mount_ok"] and not out["gap_at"]
+    unit = {"tip": fem.solve(profile, width, PLA_E, "tip", F=1.0, h=FEM_H),
+            "mid": fem.solve(profile, width, PLA_E, "mid", a=L / 2, F=1.0, h=FEM_H)}
+    out["fem"] = {k: {"peak_vm_per_N": round(v["peak_vm"], 6), "tip_deflection_per_N": round(v["tip_deflection"], 8),
+                      "elements": v["n_elements"]} for k, v in unit.items()}
     for case in CASES:
-        out["cases"].append(_case(case, sections, step, L, geom_ok))
+        out["cases"].append(_case(case, sections, step, L, geom_ok, unit))
     unseen = [c for c in out["cases"] if not c["seen"]]
     out["nominal_pass"] = out["cases"][0]["pass"]
     out["survival"] = round(sum(c["pass"] for c in unseen) / len(unseen), 3)
     return out
 
 
-def _case(case, sections, step, L, geom_ok):
+def _case(case, sections, step, L, geom_ok, unit):
     W = BRIEF["nominal_load_kg"] * G                     # N
     F = case["mult"] * W                                 # vertical load
     Fs = case["side"] * W                                # sideways load
@@ -218,10 +225,22 @@ def _case(case, sections, step, L, geom_ok):
         if sf_x < worst_sf:
             worst_sf, worst_x = sf_x, x
     limit = L / 100
+    beam_sf, beam_defl = worst_sf, defl
+    method = "beam"
+    if F and not Fs:
+        # FEM is the verdict for in-plane loads; linear elastic, so scale the unit-load solution.
+        # 40 C: same stress, E x 0.6 => deflection / 0.6, yield x 0.6.
+        u = unit["tip" if case["load_frac"] == 1.0 else "mid"]
+        peak = u["peak_vm"] * F
+        worst_sf = sy / peak if peak > 0 else math.inf
+        defl = u["tip_deflection"] * F / k
+        method = "fem"
     sf_ok = worst_sf >= MIN_SF
     defl_ok = defl <= limit
-    return {"id": case["id"], "label": case["label"], "seen": case["seen"],
+    return {"id": case["id"], "label": case["label"], "seen": case["seen"], "method": method,
             "min_sf": round(worst_sf, 2) if math.isfinite(worst_sf) else None,
+            "peak_vm_mpa": round(u["peak_vm"] * F, 3) if method == "fem" else None,
+            "beam_sf": round(beam_sf, 2) if math.isfinite(beam_sf) else None, "beam_deflection_mm": round(beam_defl, 3),
             "critical_x_mm": worst_x, "tip_deflection_mm": round(defl, 3), "deflection_limit_mm": limit,
             "sf_ok": sf_ok, "deflection_ok": defl_ok, "geometry_ok": geom_ok,
             "failing_x_mm": fail_x, "pass": bool(geom_ok and sf_ok and defl_ok)}

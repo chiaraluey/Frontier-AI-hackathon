@@ -11,9 +11,9 @@ def img(path):
 def table(r):
     rows = "".join(
         f"<tr><td>{html.escape(c['label'])}{' <span class=mono>(seen)</span>' if c['seen'] else ''}</td>"
-        f"<td>{c['min_sf']}</td><td>{c['tip_deflection_mm']} / {c['deflection_limit_mm']:.0f}</td>"
+        f"<td>{c.get('method','beam').upper()}</td><td>{c['min_sf']} · {c.get('beam_sf')}</td><td>{c['tip_deflection_mm']} / {c['deflection_limit_mm']:.0f} · {c.get('beam_deflection_mm')}</td>"
         f"<td class={'ok' if c['pass'] else 'bad'}>{'pass' if c['pass'] else 'FAIL'}</td></tr>" for c in r["cases"])
-    return ("<table><tr><th>Load case</th><th>Min SF (need 2)</th><th>Tip deflection mm / limit</th><th></th></tr>"
+    return ("<table><tr><th>Load case</th><th>Method</th><th>SF (need 2) · beam check</th><th>Tip deflection mm / limit · beam check</th><th></th></tr>"
             + rows + "</table>")
 
 def card(title, r, png):
@@ -32,13 +32,26 @@ def main():
     models = sorted(p for p in glob.glob(os.path.join(ROOT, "results", "physical", "*", "result.json")) if "/reference/" not in p)
     mcards = [card(f"Model: {json.load(open(p)).get('model', os.path.basename(os.path.dirname(p)))}", json.load(open(p)),
                    os.path.join(os.path.dirname(p), "part.png")) for p in models]
+    fem_list = []
+    for c in CASES:
+        if c["mult"] and not c["side"]:
+            for n in ("robust", "fragile"):
+                f = os.path.join(ref, n + "_fem_" + c["id"] + ".png")
+                if os.path.exists(f):
+                    fem_list.append("<div><img src='" + img(f) + "' alt='" + n + " " + c["id"] + "'></div>")
+    fem_imgs = "".join(fem_list)
+    vpath = os.path.join(ref, "fem_validation.json")
+    vrows = json.load(open(vpath)) if os.path.exists(vpath) else []
+    vtable = ("<table><tr><th>Grid h mm</th><th>Elements</th><th>δ FEM / theory mm</th><th>δ error</th><th>σ FEM / theory MPa (x=20)</th><th>σ error</th></tr>"
+              + "".join(f"<tr><td>{r['h_mm']}</td><td>{r['elements']}</td><td>{r['delta_fem']} / {r['delta_theory']}</td><td>{r['delta_err']:+.1%}</td>"
+                        f"<td>{r['sigma_fem']} / {r['sigma_theory']}</td><td>{r['sigma_err']:+.1%}</td></tr>" for r in vrows) + "</table>") if vrows else ""
     mhtml = "".join(mcards) or "<p class=lead>No model runs saved yet. Run <code>python bracket_eval.py --model M --base-url URL</code>; results appear here.</p>"
     cases = "".join(f"<li>{html.escape(c['label'])}</li>" for c in CASES if not c["seen"])
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Margin Physical: why do AI CAD designs fall apart?</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 {style}
-<style>.card{{border-top:1px solid var(--rule)}}.pb{{padding:14px 16px}}.pb img{{width:100%;border:1px solid var(--rule);margin:10px 0}}
+<style>.card{{border-top:1px solid var(--rule)}}.pb{{padding:14px 16px}}.pb img{{width:100%;border:1px solid var(--rule);margin:10px 0}}.femgrid{{display:grid;grid-template-columns:1fr 1fr;gap:10px}}.femgrid img{{margin:0}}
 table{{width:100%;border-collapse:collapse;font-size:13.5px}}td,th{{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left}}
 th{{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}}td.ok{{color:var(--green);font-weight:600}}td.bad{{color:var(--red);font-weight:600}}
 pre{{background:var(--panel);border:1px solid var(--rule);padding:12px;font:12.5px/1.6 var(--mono);white-space:pre-wrap}}</style></head><body>
@@ -49,6 +62,10 @@ pre{{background:var(--panel);border:1px solid var(--rule);padding:12px;font:12.5
 <p class="lead">The model writes a parametric script for a 3D-printed PLA wall shelf bracket from a tidy brief. The checker measures the solid itself and loads it with conditions the brief never mentioned. Survival = share of unseen cases that pass every check.</p>
 <p class="q">The brief</p><p class="lead">{html.escape(BRIEF['text'])}</p>
 <p class="q">Unseen load cases</p><ul class="lead">{cases}</ul></div></div>
+<div class="col"><p class="q">Simulation: 2D plane-stress FEM</p><p class="lead">Each in-plane load case is solved with a linear-elastic finite-element model of the actual profile (constant-strain triangles, wall edge fixed, load at the shelf). Colour = von Mises stress; red = above the allowable (yield / 2). Left: robust, right: fragile.</p></div>
+<div class="pb femgrid">{fem_imgs}</div>
+<div class="col"><p class="q">Does the simulation work?</p><p class="lead">The same solver on a plain rectangular cantilever (200 × 45 × 2.5 mm, 49 N at the tip) against beam theory δ = FL³/3EI and σ = 6F(L−x)/(bh²), at three mesh sizes. FEM deflection runs ~3% high because it includes shear deformation, which beam theory ignores.</p></div>
+<div class="pb">{vtable}</div>
 <div class="panel">{''.join(cards)}</div>
 <div class="col"><p class="q">Model runs</p></div><div class="panel">{mhtml}</div>
 <div class="col" id="method"><p class="q">Formulas (all in physical/checker.py)</p><pre>Geometry: extruded side profile PROFILE (x,z) mm × WIDTH mm, printed flat (layers stack along y).
@@ -62,7 +79,12 @@ Bending: M(x) = F · (a − x),  σ = M c / I,  SF = σ_yield / σ_max, need ≥
 Sideways tug (stress across layers): σ_yield × 0.5 layer knockdown.
 Tip deflection (unit-load method): δ = ∫ M(x)(L − x) / (E I(x)) dx  (= F L³ / 3EI for a uniform beam),
   E = 3.5 GPa, need δ ≤ L/100 = 2 mm.
-40 °C ambient: E and σ_yield × 0.6.</pre></div>
+40 °C ambient: E and σ_yield × 0.6.
+FEM (verdict for in-plane loads; physical/fem.py): plane stress, CST triangles on a 1.5 mm grid mask of the
+  profile, thickness t = WIDTH, E = 3.5 GPa, ν = 0.35. D = E/(1−ν²)[[1,ν,0],[ν,1,0],[0,0,(1−ν)/2]], K_e = t·A·BᵀDB,
+  sparse solve K u = f. Wall nodes fixed; tip load spread over the tip face, mid load over 10 mm of top surface.
+  von Mises = √(σx² − σxσz + σz² + 3τ²); peak excludes the 2 element columns at the clamp (corner singularity).
+  SF = σ_yield / peak;  δ = mean vertical displacement of the tip face.  Sideways tug stays beam theory (out of plane).</pre></div>
 </div></div></body></html>"""
     open(os.path.join(ROOT, "app", "physical.html"), "w").write(page)
     print("wrote app/physical.html", len(cards), "reference,", len(mcards), "model")

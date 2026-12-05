@@ -1,0 +1,66 @@
+{
+  "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+  "n": 3,
+  "survival_per_sample": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0
+  },
+  "mean": 0.0,
+  "valid_designs": 3,
+  "rejected_samples": [
+    {
+      "sample": 1,
+      "reasons": [
+        "does not reach shelf tip (200 mm)",
+        "missing bracket section at x = 30.5 mm (170 missing sections)"
+      ]
+    },
+    {
+      "sample": 2,
+      "reasons": [
+        "does not reach shelf tip (200 mm)",
+        "missing wall or shelf-seat contact",
+        "missing bracket section at x = 100.5 mm (100 missing sections)"
+      ]
+    },
+    {
+      "sample": 3,
+      "reasons": [
+        "does not reach shelf tip (200 mm)",
+        "missing wall or shelf-seat contact",
+        "missing bracket section at x = 3.5 mm (197 missing sections)"
+      ]
+    }
+  ],
+  "failed_unseen_load_cases": {
+    "lean2x": 0,
+    "lean4x": 0,
+    "mid2x": 0,
+    "hot40": 0,
+    "tug": 0
+  },
+  "samples": [
+    {
+      "sample": 1,
+      "valid": true,
+      "nominal_pass": false,
+      "survival": 0.0,
+      "failed_cases": []
+    },
+    {
+      "sample": 2,
+      "valid": true,
+      "nominal_pass": false,
+      "survival": 0.0,
+      "failed_cases": []
+    },
+    {
+      "sample": 3,
+      "valid": true,
+      "nominal_pass": false,
+      "survival": 0.0,
+      "failed_cases": []
+    }
+  ]
+}

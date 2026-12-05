@@ -1,0 +1,12 @@
+{
+ "valid": false,
+ "errors": [
+  "script failed: Traceback (most recent call last):\n  File \"/tmp/tmp0ocuxc9d/runner.py\", line 3, in <module>\n    d = runpy.run_path(sys.argv[1])\n  File \"/usr/lib/python3.10/runpy.py\", line 288, in run_path\n    code, fname = _get_code_from_file(run_name, path_name)\n  File \"/usr/lib/python3.10/runpy.py\", line 257, in _get_code_from_file\n    code = compile(f.read(), fname, 'exec')\n  File \"/tmp/tmp0ocuxc9d/design.py\", line 62\n    Project a 2D profile from a 3D coordinate (x, z) onto a 2D plane (x = 0, z = 0).\n              ^\nSyntaxError: invalid decimal literal\n"
+ ],
+ "survival": 0.0,
+ "nominal_pass": false,
+ "cases": [],
+ "model": "falcon3:1b",
+ "sample": 1,
+ "temperature": 1.0
+}

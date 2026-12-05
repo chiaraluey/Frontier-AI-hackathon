@@ -1,6 +1,8 @@
+import errno
 import io
 import json
 import queue
+import re
 import shutil
 import sys
 import threading
@@ -12,12 +14,183 @@ from types import SimpleNamespace
 
 import pytest
 
+from app.export_static import asset_path, export_static
+import app.export_static as static_export
 import app.server as server
 import run_design
 import run_eval
 from app.leaderboard import leaderboard
 from app.server import submit_grade
+from physical import make_page
 from realdata.screens import FEEDBACK, SCREENS, VIEWPORTS
+
+
+def test_static_export_matches_server_api_outputs(tmp_path, monkeypatch):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    monkeypatch.setattr(server, "RESULTS", fixture)
+    expected_meta = server.metadata()
+    expected_leaderboard = leaderboard(fixture)
+    design = expected_meta["designs"][0]
+    design_id = design["id"]
+    round_number = design["rounds"][0]["round"]
+    dataset = expected_meta["datasets"][0]
+    expected_result = server.result_data(design_id, round_number)
+    expected_page = server.page_data(design_id, round_number, dataset)
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+
+    meta_path = asset_path(output, "meta", [], "json")
+    leaderboard_path = asset_path(output, "leaderboard", [], "json")
+    result_path = asset_path(output, "result", [design_id, round_number], "json")
+    page_path = asset_path(output, "page", [design_id, round_number, dataset], "html")
+    assert meta_path.is_file()
+    assert leaderboard_path.is_file()
+    assert result_path.is_file()
+    assert page_path.is_file()
+    assert json.loads(meta_path.read_text()) == expected_meta
+    assert json.loads(leaderboard_path.read_text()) == expected_leaderboard
+    assert json.loads(result_path.read_text()) == expected_result
+    assert page_path.read_text() == expected_page
+    assert "window.STATIC=true" in (output / "index.html").read_text()
+
+
+def test_static_export_removes_stale_api_assets(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+    stale = output / "api" / "old" / "asset.json"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("{}")
+
+    export_static(fixture, output)
+
+    assert not stale.exists()
+
+
+def test_static_export_propagates_api_cleanup_failure(tmp_path, monkeypatch):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+    stale = output / "api" / "old"
+    stale.mkdir(parents=True)
+
+    real_cleanup = shutil.rmtree
+
+    def fail_cleanup(path, *args, **kwargs):
+        if Path(path) == stale:
+            raise PermissionError("cleanup blocked")
+        return real_cleanup(path, *args, **kwargs)
+
+    monkeypatch.setattr(static_export.shutil, "rmtree", fail_cleanup)
+    with pytest.raises(PermissionError, match="cleanup blocked"):
+        export_static(fixture, output)
+
+
+@pytest.mark.parametrize("fail_publish", [False, True])
+def test_static_export_to_mount_does_not_remove_old_api_before_publish(tmp_path, monkeypatch, fail_publish):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "mounted-site"
+    obsolete = output / "api" / "obsolete.json"
+    obsolete.parent.mkdir(parents=True)
+    obsolete.write_text("{}")
+    meta = output / "api" / "meta.json"
+    meta.write_text('{"old": true}')
+    real_replace = Path.replace
+
+    def replace(path, destination):
+        if destination.is_relative_to(output) and not path.is_relative_to(output):
+            raise OSError(errno.EXDEV, "cross-device link")
+        if fail_publish and destination == meta:
+            raise PermissionError("publish blocked")
+        return real_replace(path, destination)
+
+    monkeypatch.setattr(Path, "replace", replace)
+    if fail_publish:
+        with pytest.raises(PermissionError, match="publish blocked"):
+            export_static(fixture, output)
+        assert meta.read_text() == '{"old": true}' and obsolete.exists()
+    else:
+        assert export_static(fixture, output) == output
+        assert "designs" in json.loads(meta.read_text()) and not obsolete.exists()
+
+
+def test_static_export_keeps_previous_site_when_build_fails(tmp_path, monkeypatch):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+    previous = {"index.html": "old home", "viewer.html": "old viewer", "api/meta.json": '{"old": true}'}
+    for name, contents in previous.items():
+        path = output / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(contents)
+    monkeypatch.setattr(server, "page_data", lambda *_: None)
+
+    with pytest.raises(RuntimeError, match="missing page"):
+        export_static(fixture, output)
+
+    assert {str(path.relative_to(output)): path.read_text() for path in output.rglob("*") if path.is_file()} == previous
+    assert list(tmp_path.iterdir()) == [output]
+
+
+def test_static_export_excludes_pasted_designs(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    results = tmp_path / "results"
+    shutil.copytree(fixture, results)
+    pasted_id = "pipeline_pasted_fixture"
+    pasted = results / pasted_id
+    pasted.mkdir()
+    source = next(fixture.glob("*/round_0.json")).parent
+    shutil.copy(source / "round_0.json", pasted / "round_0.json")
+    shutil.copy(source / "round_0.html", pasted / "round_0.html")
+    output = tmp_path / "site"
+
+    export_static(results, output)
+
+    designs = json.loads((output / "api" / "meta.json").read_text())["designs"]
+    assert pasted_id not in {design["id"] for design in designs}
+    assert not (output / "api" / "result" / pasted_id).exists()
+    assert not (output / "api" / "page" / pasted_id).exists()
+
+
+def test_static_export_writes_sandbox_header(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+
+    assert json.loads((output / "vercel.json").read_text()) == {
+        "headers": [{
+            "source": "/api/page/(.*)",
+            "headers": [{
+                "key": "Content-Security-Policy",
+                "value": "sandbox allow-scripts",
+            }],
+        }],
+    }
+
+
+def test_static_exported_index_guards_stale_result_requests(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+
+    index = (output / "viewer.html").read_text()
+    assert "const token = ++pickToken;" in index
+    assert "if (token !== pickToken) return;" in index
+    assert "const token = ++loadToken;" in index
+    assert "if (token !== loadToken) return;" in index
+
+
+def test_static_exported_index_handles_failed_result_requests(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+
+    index = (output / "viewer.html").read_text()
+    assert "async function getJSON(url)" in index
+    assert "if (!response.ok) throw new Error(response.status + ' ' + url);" in index
+    assert "Couldn't load this result (" in index
+    assert "$('view').src = 'about:blank';" in index
 
 
 def _write_summary(root, directory, model, condition, rounds, complete=None):
@@ -251,3 +424,93 @@ def test_run_design_resume_continues_from_last_round(tmp_path, monkeypatch):
     assert len(summary["rounds"]) == 2
     assert summary["rounds"][1]["round"] == 1
     assert summary["start"] == "paired.html"
+
+
+def test_static_export_includes_validity_page(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+
+    validity = (output / "validity.html").read_text()
+    assert "Does the grader actually work?" in validity
+    assert json.loads((output / "validity.json").read_text())["planted"]["rows"]
+    assert 'href="../validity.html"' in (server.ROOT / "app" / "archive" / "crm.html").read_text()
+
+
+def test_static_index_is_physics_only(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = export_static(fixture, tmp_path / "site")
+    index = (output / "index.html").read_text()
+    assert 'href="#validation"' in index and 'id="validation"' in index
+    assert "Where AI designs fail under real physics." in index
+    body = index.split("<body>", 1)[1]
+    assert "Tally &amp; Rule" not in body and 'href="viewer.html"' not in body
+
+
+def _save_physical_sample(results):
+    sample = results / "new_model" / "sample_1"
+    sample.mkdir(parents=True)
+    (sample / "result.json").write_text(json.dumps({
+        "model": "New Physics Model", "valid": False, "nominal_pass": False,
+        "survival": 0.0, "cases": [], "errors": ["script failed: timeout"],
+    }))
+
+
+def test_static_export_includes_new_physical_model(tmp_path, monkeypatch):
+    results = tmp_path / "physical"
+    monkeypatch.setattr(make_page, "RESULTS", results)
+    _save_physical_sample(results)
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+
+    output = export_static(fixture, tmp_path / "site")
+
+    page = (output / "physical.html").read_text()
+    assert "New Physics Model" in page and "Not run · script failed: timeout" in page
+    assert (output / "index.html").exists() and (output / "simulator.html").exists()
+
+
+def test_physical_page_skips_and_logs_unreadable_results(tmp_path, monkeypatch, caplog):
+    results = tmp_path / "physical"
+    monkeypatch.setattr(make_page, "RESULTS", results)
+    _save_physical_sample(results)
+    unreadable = [
+        results / "new_model" / "sample_2" / "result.json",
+        results / "new_model" / "summary.json",
+        results / "legacy" / "result.json",
+    ]
+    for path in unreadable:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('{"model":')
+
+    page = make_page.build_page()
+
+    assert "New Physics Model" in page and "Sample 1" in page and "Sample 2" not in page
+    assert all(f"Skipping unreadable JSON file {path}" in caplog.text for path in unreadable)
+
+
+def test_server_picks_up_new_physical_model_after_startup(tmp_path, monkeypatch):
+    results = tmp_path / "physical"
+    monkeypatch.setattr(make_page, "RESULTS", results)
+    with ThreadingHTTPServer(("127.0.0.1", 0), server.H) as httpd:
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        url = f"http://127.0.0.1:{httpd.server_port}"
+        try:
+            with urllib.request.urlopen(url + "/physical.html", timeout=5) as response:
+                assert "No model runs saved yet" in response.read().decode()
+            _save_physical_sample(results)
+            with urllib.request.urlopen(url + "/physical.html", timeout=5) as response:
+                assert "New Physics Model" in response.read().decode()
+        finally:
+            httpd.shutdown()
+            thread.join()
+
+
+def test_archived_dashboard_local_links_resolve():
+    archive = server.ROOT / "app" / "archive" / "crm.html"
+    body = archive.read_text().split("<body>", 1)[1]
+    links = {path for path in re.findall(r'(?:href|src)="([^"]+)"', body)
+             if not path.startswith(("#", "/", "https://"))}
+    assert {"../viewer.html", "../validity.html", "../physical.html", "../assets/example_sample.png"} <= links
+    assert all((archive.parent / relative).is_file() for relative in links)

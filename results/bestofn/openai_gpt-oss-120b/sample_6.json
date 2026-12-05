@@ -1,0 +1,618 @@
+{
+ "demo_clean": true,
+ "problems_on_sample": 2,
+ "survives_real_data": 0.458,
+ "problems_caused_by_real_data": 22,
+ "real_data_survival": 0.25,
+ "layout_survival": 0.292,
+ "truth_survival": 0.75,
+ "problems_remaining": 34,
+ "problem_device_pairs": [
+  [
+   "low-contrast",
+   "desktop"
+  ],
+  [
+   "low-contrast",
+   "phone"
+  ],
+  [
+   "low-contrast",
+   "tablet"
+  ],
+  [
+   "markup-injected",
+   "desktop"
+  ],
+  [
+   "markup-injected",
+   "phone"
+  ],
+  [
+   "markup-injected",
+   "tablet"
+  ],
+  [
+   "text-cut-off",
+   "desktop"
+  ],
+  [
+   "text-cut-off",
+   "phone"
+  ],
+  [
+   "text-cut-off",
+   "tablet"
+  ],
+  [
+   "text-overlaps",
+   "phone"
+  ],
+  [
+   "text-overlaps",
+   "tablet"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "desktop"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "phone"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "tablet"
+  ],
+  [
+   "wrong-order",
+   "desktop"
+  ],
+  [
+   "wrong-order",
+   "phone"
+  ],
+  [
+   "wrong-order",
+   "tablet"
+  ],
+  [
+   "wrong-summary-number",
+   "desktop"
+  ],
+  [
+   "wrong-summary-number",
+   "phone"
+  ],
+  [
+   "wrong-summary-number",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 41
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 20
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 21,
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 49
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 27
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Largest Deal: / M\u00fcller, Bauunternehmung, Gesellschaft mi",
+     "el": "span"
+    }
+   ],
+   "ms": 30
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 21,
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 28
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "\u05e9\u05d5\u05ea\u05e4\u05d5\u05ea \u05d0\u05d2\"\u05d7 \u05e7\u05d5\u05e0\u05e6\u05e8\u05e0\u05d9 \u05d1\u05d3\u05e8\u05d5\u05d2 \u05de\u05d9\u05e0\u05d9\u05de\u05dc\u05d9 \u05e9\u05dc \u05d0\u05d9\u05d9 \u05d0\u05d9\u05d9 - \u05d4\u05e4\u05e0\u05d9\u05e7\u05e1 \u05e2\u05de\u05d9\u05ea\u05d9\u05dd",
+     "el": "td"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "\u05d0\u05dc\u05e4\u05d0 \u05d1\u05d9\u05ea\u05d0 (\u05d0\u05d9\u05d9.\u05d0\u05e1.\u05d0\u05d9\u05d9) \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1\u05d9\u05dd \u05dc\u05d4\u05e9\u05e7\u05e2\u05d5\u05ea (2007) \u05d1\u05e2\"\u05de",
+     "el": "td"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "\u05e9\u05d5\u05ea\u05e4\u05d5\u05ea \u05d0\u05d2\"\u05d7 \u05e7\u05d5\u05e0\u05e6\u05e8\u05e0\u05d9 \u05d1\u05d3\u05e8\u05d5\u05d2 \u05de\u05d9\u05e0\u05d9\u05de\u05dc\u05d9 \u05e9\u05dc \u05d0\u05d9\u05d9 \u05d0\u05d9\u05d9 - \u05d4\u05e4\u05e0\u05d9\u05e7\u05e1 \u05e2\u05de\u05d9\u05ea\u05d9\u05dd",
+     "el": "td"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "\u05d0\u05dc\u05e4\u05d0 \u05d1\u05d9\u05ea\u05d0 (\u05d0\u05d9\u05d9.\u05d0\u05e1.\u05d0\u05d9\u05d9) \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1\u05d9\u05dd \u05dc\u05d4\u05e9\u05e7\u05e2\u05d5\u05ea (2007) \u05d1\u05e2\"\u05de",
+     "el": "td"
+    }
+   ],
+   "ms": 19
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 25,
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 20
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "$12,345,678,901",
+     "el": "td"
+    }
+   ],
+   "ms": 38
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "$12,345,678,901",
+     "el": "td"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "$999,999,999",
+     "el": "td"
+    }
+   ],
+   "ms": 38
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 19
+   },
+   "truth": {
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 63
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 86
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 8,
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 21
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {},
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "markup-injected": 1
+   },
+   "examples": [],
+   "ms": 41
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 2
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "markup-injected": 1
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Acme & Sons \">Acme & Sons",
+     "el": "td"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "\">Acme & Sons",
+     "el": "holdings"
+    }
+   ],
+   "ms": 41
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 14
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "markup-injected": 1
+   },
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 38
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 No deals to show.",
+     "el": "div.empty"
+    }
+   ],
+   "ms": 20
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 No deals to show.",
+     "el": "div.empty"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 No deals to show.",
+     "el": "div.empty"
+    }
+   ],
+   "ms": 23
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 23
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 19
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 7,
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 63
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "text-cut-off": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "\u05d2'\u05d9\u05e1\u05d9\u05e4\u05d9 \u05de\u05e0\u05d2'\u05de\u05e0\u05d8 (2015) \u05d1\u05e2\"\u05de",
+     "el": "td"
+    }
+   ],
+   "ms": 58
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "text-cut-off": 48,
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-cut-off",
+     "detail": "Company",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-cut-off",
+     "detail": "Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 52
+  }
+ ]
+}

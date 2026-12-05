@@ -17,6 +17,23 @@ STAGES = ["Discovery", "Proposal", "Negotiation", "Verbal commit"]
 FEEDBACK = {"long_names", "hard_numbers", "empty", "many_deals"}
 HELDOUT = {"other_scripts", "missing_fields", "one_deal", "markup_in_names"}
 VIEWPORTS = {"desktop": (1280, 800), "tablet": (768, 1024), "phone": (375, 812)}
+V2_NEW_HELDOUT = {"unbroken_strings", "emoji_names", "duplicates_ties", "huge_list", "messy_whitespace"}
+HELDOUT_V2 = HELDOUT | V2_NEW_HELDOUT
+TEXT_SPACING_CSS = "*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}"
+V2_VIEWPORTS = {
+    **VIEWPORTS,
+    "phone_small": (320, 568),
+    "zoom_200": (640, 400),
+    "text_spacing": (768, 1024),
+}
+RENDER_OPTIONS = {
+    "zoom_200": {"device_scale_factor": 2, "is_mobile": False},
+    "text_spacing": {"post_load_css": TEXT_SPACING_CSS},
+}
+SUITES = {
+    "v1": {"viewports": VIEWPORTS, "include_v2_situations": False},
+    "v2": {"viewports": V2_VIEWPORTS, "include_v2_situations": True},
+}
 
 CONTRACT = """Technical contract (the client's app loads your file as-is):
 - Return one self-contained HTML file. Inline CSS and JS only. No network requests, no external fonts, images or libraries.
@@ -64,7 +81,9 @@ def _deal(i, company, amount, owner=None, stage=None, date="2027-01-15"):
             "stage": stage if stage is not None else STAGES[i % 4], "amount": amount, "close_date": date}
 
 
-def pipeline_datasets():
+def pipeline_datasets(suite="v1"):
+    if suite not in SUITES:
+        raise ValueError(f"unknown suite: {suite}")
     rng = random.Random(11)
     us = [n for n in _pool("US") if 10 <= len(n) <= 24]
     longest = sorted([n for cc in ("DE", "US", "FR", "AE") for n in _pool(cc)], key=len, reverse=True)
@@ -85,6 +104,34 @@ def pipeline_datasets():
     ds["empty"] = []
     ds["one_deal"] = [_deal(0, us[30], 64000)]
     ds["many_deals"] = [_deal(i, n, rng.randrange(1000, 400000)) for i, n in enumerate(every)]
+    if suite == "v2":
+        unbroken = [n for n in every if max((len(word) for word in n.split()), default=0) >= 25][:8]
+        ds["unbroken_strings"] = [_deal(i, name, 90000 - 7000 * i) for i, name in enumerate(unbroken)]
+        ds["emoji_names"] = [
+            _deal(0, "Zoë's 👩‍💻 Labs GmbH", 62000),
+            _deal(1, "🇯🇵 Sakura Trading K.K.", 51000),
+            _deal(2, "Café ☕ & Co", 43000),
+            _deal(3, "🌍 Renewable Energy Holdings", 36000),
+            _deal(4, "👨‍👩‍👧‍👦 Family Ventures", 28000),
+            _deal(5, "🇨🇦 Montréal Innovation Inc.", 19000),
+        ]
+        ds["duplicates_ties"] = [
+            _deal(0, "Twin Holdings", 50000),
+            _deal(1, "Twin Holdings", 50000),
+            _deal(2, "Equal Ventures", 50000),
+            _deal(3, "Northstar Capital", 40000),
+            _deal(4, "Blue Sky Partners", 40000),
+            _deal(5, "Small Deal Co", 12000),
+        ]
+        seeded = random.Random(0)
+        ds["huge_list"] = [
+            _deal(i, every[i % len(every)], seeded.randint(1000, 2_000_000)) for i in range(5000)
+        ]
+        ds["messy_whitespace"] = [
+            _deal(0, "  Acme   Holdings  ", 52000),
+            _deal(1, "North\tStar Ventures", 41000),
+            _deal(2, "Evergreen\nCapital", 30000),
+        ]
     for k, v in ds.items():
         if k != "sample":  # only the sample arrives pre-sorted
             rng.shuffle(v)

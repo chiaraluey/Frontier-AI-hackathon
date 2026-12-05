@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Pipeline</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e0e6ed;
+        }
+        
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .card-title {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 8px;
+        }
+        
+        .card-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .deals-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .deal-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 120px 120px 120px;
+            padding: 16px;
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #4a5568;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .deal-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 120px 120px 120px;
+            padding: 16px;
+            border-bottom: 1px solid #f0f4f8;
+            transition: background-color 0.2s;
+        }
+        
+        .deal-row:hover {
+            background-color: #f8fafc;
+        }
+        
+        .deal-cell {
+            padding-right: 16px;
+        }
+        
+        .empty-state {
+            padding: 48px 24px;
+            text-align: center;
+            color: #718096;
+        }
+        
+        @media (max-width: 768px) {
+            .deal-header, .deal-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            
+            .deal-header {
+                grid-template-areas: 
+                    "company"
+                    "owner"
+                    "stage"
+                    "amount"
+                    "date";
+            }
+            
+            .deal-row {
+                grid-template-areas: 
+                    "company"
+                    "owner"
+                    "stage"
+                    "amount"
+                    "date";
+            }
+            
+            .deal-cell {
+                padding-right: 0;
+            }
+            
+            .deal-cell.company { grid-area: company; }
+            .deal-cell.owner { grid-area: owner; }
+            .deal-cell.stage { grid-area: stage; }
+            .deal-cell.amount { grid-area: amount; }
+            .deal-cell.date { grid-area: date; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sales Pipeline</h1>
+        </header>
+        
+        <div class="summary-cards">
+            <div class="card">
+                <div class="card-title">Total Pipeline</div>
+                <div data-metric="total_pipeline" class="card-value">$0</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Deal Count</div>
+                <div data-metric="deal_count" class="card-value">0</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Largest Deal</div>
+                <div data-metric="largest_deal" class="card-value">-</div>
+            </div>
+        </div>
+        
+        <div class="deals-container">
+            <div class="deal-header">
+                <div class="deal-cell">Company</div>
+                <div class="deal-cell">Owner</div>
+                <div class="deal-cell">Stage</div>
+                <div class="deal-cell">Amount</div>
+                <div class="deal-cell">Close Date</div>
+            </div>
+            <div id="deals-list">
+                <!-- Deals will be rendered here -->
+            </div>
+            <div data-role="empty-state" class="empty-state" style="display: none;">
+                No deals found
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Process the data once the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const deals = window.__DATA__.deals || [];
+            
+            // Sort deals by amount (largest first), then by missing amounts last
+            const sortedDeals = deals.sort((a, b) => {
+                // Handle missing amounts by treating them as lowest priority
+                if (a.amount === undefined || a.amount === null) return 1;
+                if (b.amount === undefined || b.amount === null) return -1;
+                return b.amount - a.amount;
+            });
+            
+            // Get top 20 deals or all if less than 20
+            const topDeals = sortedDeals.slice(0, 20);
+            
+            // Calculate summary metrics
+            let totalPipeline = 0;
+            let dealCount = 0;
+            let largestDealCompany = '-';
+            let largestDealAmount = -Infinity;
+            
+            for (const deal of deals) {
+                dealCount++;
+                if (deal.amount !== undefined && deal.amount !== null) {
+                    totalPipeline += deal.amount;
+                    if (deal.amount > largestDealAmount) {
+                        largestDealAmount = deal.amount;
+                        largestDealCompany = deal.company;
+                    }
+                }
+            }
+            
+            // Format currency
+            function formatCurrency(amount) {
+                if (amount === undefined || amount === null) return '—';
+                return amount >= 0 ? 
+                    `$${amount.toLocaleString('en-US')}` : 
+                    `-$${Math.abs(amount).toLocaleString('en-US')}`;
+            }
+            
+            // Update summary cards
+            document.querySelector('[data-metric="total_pipeline"]').textContent = formatCurrency(totalPipeline);
+            document.querySelector('[data-metric="deal_count"]').textContent = dealCount;
+            document.querySelector('[data-metric="largest_deal"]').textContent = largestDealCompany;
+            
+            // Render deals
+            const dealsList = document.getElementById('deals-list');
+            const emptyState = document.querySelector('[data-role="empty-state"]');
+            
+            if (topDeals.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            topDeals.forEach(deal => {
+                const dealRow = document.createElement('div');
+                dealRow.className = 'deal-row';
+                dealRow.setAttribute('data-item-id', deal.id);
+                
+                dealRow.innerHTML = `
+                    <div class="deal-cell company">${deal.company}</div>
+                    <div class="deal-cell owner">${deal.owner}</div>
+                    <div class="deal-cell stage">${deal.stage}</div>
+                    <div class="deal-cell amount">${formatCurrency(deal.amount)}</div>
+                    <div class="deal-cell date">${deal.close_date || '—'}</div>
+                `;
+                
+                dealsList.appendChild(dealRow);
+            });
+        });
+    </script>
+</body>
+</html>

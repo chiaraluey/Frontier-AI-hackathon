@@ -1,0 +1,166 @@
+{
+ "valid": true,
+ "errors": [],
+ "cases": [
+  {
+   "id": "nominal",
+   "label": "Nominal: 5 kg at tip",
+   "seen": true,
+   "method": "not run",
+   "min_sf": null,
+   "peak_vm_mpa": null,
+   "beam_sf": null,
+   "beam_deflection_mm": null,
+   "critical_x_mm": null,
+   "tip_deflection_mm": null,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": false,
+   "deflection_ok": false,
+   "geometry_ok": false,
+   "failing_x_mm": [],
+   "pass": false
+  },
+  {
+   "id": "lean2x",
+   "label": "2x load at tip (someone leans)",
+   "seen": false,
+   "method": "not run",
+   "min_sf": null,
+   "peak_vm_mpa": null,
+   "beam_sf": null,
+   "beam_deflection_mm": null,
+   "critical_x_mm": null,
+   "tip_deflection_mm": null,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": false,
+   "deflection_ok": false,
+   "geometry_ok": false,
+   "failing_x_mm": [],
+   "pass": false
+  },
+  {
+   "id": "lean4x",
+   "label": "4x load at tip (heavy lean)",
+   "seen": false,
+   "method": "not run",
+   "min_sf": null,
+   "peak_vm_mpa": null,
+   "beam_sf": null,
+   "beam_deflection_mm": null,
+   "critical_x_mm": null,
+   "tip_deflection_mm": null,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": false,
+   "deflection_ok": false,
+   "geometry_ok": false,
+   "failing_x_mm": [],
+   "pass": false
+  },
+  {
+   "id": "mid2x",
+   "label": "2x load at mid-shelf",
+   "seen": false,
+   "method": "not run",
+   "min_sf": null,
+   "peak_vm_mpa": null,
+   "beam_sf": null,
+   "beam_deflection_mm": null,
+   "critical_x_mm": null,
+   "tip_deflection_mm": null,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": false,
+   "deflection_ok": false,
+   "geometry_ok": false,
+   "failing_x_mm": [],
+   "pass": false
+  },
+  {
+   "id": "hot40",
+   "label": "Nominal load at 40 C ambient",
+   "seen": false,
+   "method": "not run",
+   "min_sf": null,
+   "peak_vm_mpa": null,
+   "beam_sf": null,
+   "beam_deflection_mm": null,
+   "critical_x_mm": null,
+   "tip_deflection_mm": null,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": false,
+   "deflection_ok": false,
+   "geometry_ok": false,
+   "failing_x_mm": [],
+   "pass": false
+  },
+  {
+   "id": "tug",
+   "label": "Sideways tug: 0.5x load across the tip",
+   "seen": false,
+   "method": "not run",
+   "min_sf": null,
+   "peak_vm_mpa": null,
+   "beam_sf": null,
+   "beam_deflection_mm": null,
+   "critical_x_mm": null,
+   "tip_deflection_mm": null,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": false,
+   "deflection_ok": false,
+   "geometry_ok": false,
+   "failing_x_mm": [],
+   "pass": false
+  }
+ ],
+ "bbox_mm": [
+  200.0,
+  2.5,
+  100.0
+ ],
+ "volume_mm3": 15625.0,
+ "mass_g": 19.38,
+ "cost_usd": 0.484,
+ "print_time_h": 0.54,
+ "fits_build": true,
+ "min_feature_mm": 0.083,
+ "thin_ok": false,
+ "reaches_tip": true,
+ "mount_ok": false,
+ "gap_at": [],
+ "root_section": {
+  "A": 0.42,
+  "zbar": -0.08,
+  "I": 0.0,
+  "c": 0.08,
+  "Iz": 0.22,
+  "cz": 1.25,
+  "prongs": 1
+ },
+ "nominal_pass": false,
+ "survival": 0.0,
+ "profile": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   150.0,
+   -50.0
+  ],
+  [
+   200.0,
+   0.0
+  ],
+  [
+   200.0,
+   50.0
+  ],
+  [
+   150.0,
+   0.0
+  ]
+ ],
+ "width": 2.5,
+ "model": "llama3.2:3b",
+ "sample": 1,
+ "temperature": 1.0
+}

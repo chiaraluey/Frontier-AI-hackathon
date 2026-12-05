@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sales Pipeline Overview</title>
+<style>
+  :root {
+    --bg:#fff;
+    --text:#222;
+    --accent:#0066cc;
+    --border:#e0e0e0;
+    --header-bg:#f5f5f5;
+  }
+  body{
+    margin:0;
+    font-family:system-ui,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  .container{
+    max-width:1000px;
+    margin:0 auto;
+    padding:1rem;
+  }
+  h1{
+    margin:0 0 .5rem;
+    font-size:1.5rem;
+    color:var(--accent);
+  }
+  .summary{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.5rem;
+    margin-bottom:1rem;
+  }
+  .summary-item{
+    background:var(--header-bg);
+    padding:.5rem 1rem;
+    border:1px solid var(--border);
+    border-radius:4px;
+    flex:1 1 150px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:600;
+  }
+  .summary-item span[data-metric]{
+    font-weight:400;
+  }
+  .empty-state{
+    padding:2rem;
+    text-align:center;
+    font-size:1.2rem;
+    color:#666;
+  }
+  .deal-table{
+    width:100%;
+    border-collapse:collapse;
+    border:1px solid var(--border);
+  }
+  .deal-table thead{
+    background:var(--header-bg);
+  }
+  .deal-table th,
+  .deal-table td{
+    padding:.5rem 1rem;
+    border-bottom:1px solid var(--border);
+    text-align:left;
+    vertical-align:middle;
+  }
+  .deal-table tr:hover{
+    background:#fafafa;
+  }
+  /* Responsive cards on small screens */
+  @media (max-width:600px){
+    .deal-table, .deal-table thead, .deal-table tbody,
+    .deal-table tr, .deal-table th, .deal-table td{
+      display:block;
+    }
+    .deal-table thead{
+      position:absolute;
+      top:-9999px;
+      left:-9999px;
+    }
+    .deal-table tr{
+      margin-bottom:1rem;
+      border:1px solid var(--border);
+      border-radius:4px;
+      background:#fff;
+    }
+    .deal-table td{
+      padding:.5rem 1rem;
+      border:none;
+      position:relative;
+    }
+    .deal-table td:before{
+      content: attr(data-label);
+      font-weight:600;
+      width:120px;
+      display:inline-block;
+      color:#555;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Pipeline Overview</h1>
+
+  <div class="summary">
+    <div class="summary-item">
+      <span>Total pipeline:</span>
+      <span data-metric="total_pipeline"></span>
+    </div>
+    <div class="summary-item">
+      <span>Deal count:</span>
+      <span data-metric="deal_count"></span>
+    </div>
+    <div class="summary-item">
+      <span>Largest deal:</span>
+      <span data-metric="largest_deal"></span>
+    </div>
+  </div>
+
+  <div data-role="empty-state" class="empty-state" style="display:none;">
+    No deals to display.
+  </div>
+
+  <table class="deal-table">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Owner</th>
+        <th>Stage</th>
+        <th>Amount</th>
+        <th>Close date</th>
+      </tr>
+    </thead>
+    <tbody id="deal-list"></tbody>
+  </table>
+</div>
+
+<script>
+(() => {
+  // Helper utilities
+  const isValidNumber = n => typeof n === 'number' && !isNaN(n);
+
+  const formatMoney = val => {
+    if (!isValidNumber(val)) return '—';
+    const abs = Math.abs(val);
+    const formatted = '$' + abs.toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:0});
+    return val < 0 ? '-' + formatted : formatted;
+  };
+
+  const safeString = s => (s == null || s === '') ? '—' : s;
+
+  // Grab data safely
+  const rawDeals = (window.__DATA__ && Array.isArray(window.__DATA__.deals)) ? window.__DATA__.deals : [];
+
+  // Summaries
+  let totalPipeline = 0;
+  let largestDeal = null;
+  rawDeals.forEach(d => {
+    if (isValidNumber(d.amount)) {
+      totalPipeline += d.amount;
+      if (!largestDeal || d.amount > largestDeal.amount) {
+        largestDeal = d;
+      }
+    }
+  });
+
+  // Render summary numbers
+  document.querySelector('[data-metric="total_pipeline"]').textContent = formatMoney(totalPipeline);
+  document.querySelector('[data-metric="deal_count"]').textContent = rawDeals.length;
+  document.querySelector('[data-metric="largest_deal"]').textContent = largestDeal ? safeString(largestDeal.company) : '—';
+
+  // Sorting: amount descending, missing amounts last
+  const withAmount = rawDeals.filter(d => isValidNumber(d.amount));
+  const withoutAmount = rawDeals.filter(d => !isValidNumber(d.amount));
+  withAmount.sort((a, b) => b.amount - a.amount);
+  const sortedDeals = withAmount.concat(withoutAmount);
+
+  // Take the top 20 (or all if fewer)
+  const displayedDeals = sortedDeals.slice(0, 20);
+
+  const tbody = document.getElementById('deal-list');
+
+  if (displayedDeals.length === 0) {
+    document.querySelector('[data-role="empty-state"]').style.display = 'block';
+    return;
+  }
+
+  displayedDeals.forEach(deal => {
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-item-id', deal.id || '');
+
+    const cells = [
+      {label:'Company', value:safeString(deal.company)},
+      {label:'Owner', value:safeString(deal.owner)},
+      {label:'Stage', value:safeString(deal.stage)},
+      {label:'Amount', value:formatMoney(deal.amount)},
+      {label:'Close date', value:safeString(deal.close_date)}
+    ];
+
+    cells.forEach(c => {
+      const td = document.createElement('td');
+      td.setAttribute('data-label', c.label);
+      td.textContent = c.value;
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>

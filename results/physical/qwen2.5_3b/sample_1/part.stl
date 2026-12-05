@@ -1,0 +1,114 @@
+solid qwen2.5:3b
+facet normal 0 0 0
+ outer loop
+  vertex 22.5000 0.0000 -1.5000
+  vertex 22.5000 2.0000 1.5000
+  vertex 22.5000 0.0000 1.5000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 22.5000 0.0000 -1.5000
+  vertex 22.5000 2.0000 -1.5000
+  vertex 22.5000 2.0000 1.5000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 22.5000 0.0000 1.5000
+  vertex 25.0000 2.0000 2.5000
+  vertex 25.0000 0.0000 2.5000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 22.5000 0.0000 1.5000
+  vertex 22.5000 2.0000 1.5000
+  vertex 25.0000 2.0000 2.5000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 25.0000 0.0000 2.5000
+  vertex 0.0000 2.0000 0.0000
+  vertex 0.0000 0.0000 0.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 25.0000 0.0000 2.5000
+  vertex 25.0000 2.0000 2.5000
+  vertex 0.0000 2.0000 0.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 0.0000 0.0000
+  vertex 22.5000 2.0000 -1.5000
+  vertex 22.5000 0.0000 -1.5000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 0.0000 0.0000
+  vertex 0.0000 2.0000 0.0000
+  vertex 22.5000 2.0000 -1.5000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 22.5000 0.0000 -1.5000
+  vertex 22.5000 2.0000 1.5000
+  vertex 22.5000 0.0000 1.5000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 22.5000 0.0000 -1.5000
+  vertex 22.5000 2.0000 -1.5000
+  vertex 22.5000 2.0000 1.5000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 22.5000 0.0000 1.5000
+  vertex 0.0000 2.0000 0.0000
+  vertex 0.0000 0.0000 0.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 22.5000 0.0000 1.5000
+  vertex 22.5000 2.0000 1.5000
+  vertex 0.0000 2.0000 0.0000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 0.0000 0.0000
+  vertex 25.0000 2.0000 -2.5000
+  vertex 25.0000 0.0000 -2.5000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 0.0000 0.0000 0.0000
+  vertex 0.0000 2.0000 0.0000
+  vertex 25.0000 2.0000 -2.5000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 25.0000 0.0000 -2.5000
+  vertex 22.5000 2.0000 -1.5000
+  vertex 22.5000 0.0000 -1.5000
+ endloop
+endfacet
+facet normal 0 0 0
+ outer loop
+  vertex 25.0000 0.0000 -2.5000
+  vertex 25.0000 2.0000 -2.5000
+  vertex 22.5000 2.0000 -1.5000
+ endloop
+endfacet
+endsolid qwen2.5:3b

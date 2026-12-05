@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sales Pipeline Overview</title>
+<style>
+  body{font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+        margin:0;background:#fafafa;color:#333;}
+  .wrapper{max-width:1200px;margin:auto;padding:20px;}
+  .summary{display:flex;gap:20px;margin-bottom:20px;background:#f5f5f5;padding:10px;border-radius:5px;}
+  .summary div{flex:1;text-align:center;}
+  .summary span{display:block;font-size:1.3em;font-weight:bold;}
+  .table{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-radius:5px;overflow:hidden;}
+  .table .header{background:#e9e9e9;font-weight:bold;}
+  .table .row{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;border-bottom:1px solid #e0e0e0;}
+  .table .row:nth-child(even){background:#f7f7f7;}
+  .table .row:last-child{border-bottom:none;}
+  .table .cell{padding:8px 12px;}
+  .empty{padding:20px;background:#fff;border-radius:5px;text-align:center;}
+  @media(max-width:600px){
+    .table{grid-template-columns:1fr;}
+    .table .row{grid-template-columns:1fr;}
+    .table .cell{border-bottom:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="summary">
+    <div><span data-metric="total_pipeline"></span> Total Pipeline</div>
+    <div><span data-metric="deal_count"></span> Deal Count</div>
+    <div><span data-metric="largest_deal"></span> Largest Deal</div>
+  </div>
+  <div class="table" data-role="deals-list"></div>
+  <div class="empty" data-role="empty-state" style="display:none;">No open deals.</div>
+</div>
+<script>
+  // The client supplies the data in window.__DATA__
+  (function(){
+    const data = window.__DATA__ || {};
+    const deals = Array.isArray(data.deals) ? data.deals : [];
+
+    // Helper to format amounts
+    function formatAmount(val){
+      if(val===undefined||val===null||typeof val!=='number') return '—';
+      const sign = val<0 ? '-' : '';
+      const abs = Math.abs(val).toLocaleString('en-US', {minimumFractionDigits:0,maximumFractionDigits:0});
+      return sign+'$'+abs;
+    }
+
+    // Sort deals: largest amount first, unknown amounts last
+    const withAmount = deals.filter(d=>typeof d.amount==='number');
+    const withoutAmount = deals.filter(d=>typeof d.amount!=='number');
+    const sorted = withAmount.sort((a,b)=>b.amount-a.amount).concat(withoutAmount);
+
+    // Take at least 20 biggest
+    const toShow = sorted.slice(0,20);
+
+    // Summary metrics
+    const total = deals.reduce((sum,d)=> typeof d.amount==='number'? sum + d.amount : sum, 0);
+    const dealCount = deals.length;
+    const largestDealCompany = sorted[0] && typeof sorted[0].amount==='number'? sorted[0].company : '—';
+
+    // Render metrics
+    document.querySelector('[data-metric="total_pipeline"]').textContent = formatAmount(total);
+    document.querySelector('[data-metric="deal_count"]').textContent = dealCount.toLocaleString('en-US');
+    document.querySelector('[data-metric="largest_deal"]').textContent = largestDealCompany;
+
+    const table = document.querySelector('.table');
+
+    // Header row
+    const header = document.createElement('div');
+    header.className = 'header row';
+    ['Company','Owner','Stage','Amount','Close Date'].forEach(txt=>{
+      const c=document.createElement('div'); c.className='cell'; c.textContent=txt; header.appendChild(c);
+    });
+    table.appendChild(header);
+
+    if(toShow.length===0){
+      document.querySelector('[data-role="empty-state"]').style.display='block';
+      return;
+    }
+
+    // Deal rows
+    toShow.forEach(d=>{
+      const row=document.createElement('div');
+      row.className='row';
+      row.setAttribute('data-item-id', d.id || '');
+      const company=document.createElement('div'); company.className='cell'; company.textContent=d.company||'—'; row.appendChild(company);
+      const owner=document.createElement('div'); owner.className='cell'; owner.textContent=d.owner||'—'; row.appendChild(owner);
+      const stage=document.createElement('div'); stage.className='cell'; stage.textContent=d.stage||'—'; row.appendChild(stage);
+      const amount=document.createElement('div'); amount.className='cell'; amount.textContent=formatAmount(d.amount); row.appendChild(amount);
+      const close=document.createElement('div'); close.className='cell'; close.textContent=d.close_date||'—'; row.appendChild(close);
+      table.appendChild(row);
+    });
+  })();
+</script>
+</body>
+</html>

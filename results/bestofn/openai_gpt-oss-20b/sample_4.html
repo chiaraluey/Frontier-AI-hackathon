@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pipeline Overview</title>
+<style>
+  body{font-family:sans-serif;margin:0;padding:0;background:#f4f4f4;color:#333}
+  header{background:#0078d4;color:white;padding:1rem}
+  header h1{margin:0;font-size:1.5rem}
+  .summary{display:flex;gap:1rem;margin-top:.5rem}
+  .summary div{background:#e2e6ea;padding:.75rem 1rem;border-radius:.25rem;font-weight:bold;text-align:center}
+  main{padding:1rem}
+  table{width:100%;border-collapse:collapse;background:white;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  th,td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid #ddd}
+  th{background:#f8f8f8;font-weight:normal}
+  .empty-state{padding:2rem;text-align:center;color:#777}
+  @media (max-width:600px){
+    .summary{flex-direction:column}
+    th,td{font-size:.875rem;padding:.5rem 0.75rem}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pipeline Overview</h1>
+  <div class="summary">
+    <div data-metric="total_pipeline"></div>
+    <div data-metric="deal_count"></div>
+    <div data-metric="largest_deal"></div>
+  </div>
+</header>
+<main>
+  <table id="deal-table">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Owner</th>
+        <th>Stage</th>
+        <th>Amount</th>
+        <th>Close Date</th>
+      </tr>
+    </thead>
+    <tbody id="deal-body"></tbody>
+  </table>
+  <div data-role="empty-state" class="empty-state" style="display:none;">No deals to show.</div>
+</main>
+<script>
+(function(){
+  const data = window.__DATA__ || {};
+  const deals = Array.isArray(data.deals) ? data.deals : [];
+
+  // Helpers
+  const emDash = '—';
+  const fmtMoney = val => {
+    if (val == null) return emDash;
+    const neg = val < 0;
+    const abs = Math.abs(val);
+    const formatted = abs.toLocaleString('en-US');
+    return (neg ? '-$' : '$') + formatted;
+  };
+  const fmtVal = val => (val == null ? emDash : val);
+
+  // Sort deals: by amount descending, missing amounts last
+  const sorted = deals.slice().sort((a,b)=>{
+    const av = a.amount;
+    const bv = b.amount;
+    if (av == null && bv == null) return 0;
+    if (av == null) return 1;
+    if (bv == null) return -1;
+    return bv - av;
+  });
+
+  // Summary calculations
+  const totalPipeline = sorted.reduce((sum,d)=>sum + (d.amount || 0),0);
+  const dealCount = sorted.length;
+  const largestDeal = sorted.find(d=>d.amount != null);
+  const largestCompany = largestDeal ? largestDeal.company : null;
+
+  // Render summary
+  document.querySelector('[data-metric="total_pipeline"]').innerText = fmtMoney(totalPipeline);
+  document.querySelector('[data-metric="deal_count"]').innerText = fmtVal(dealCount);
+  document.querySelector('[data-metric="largest_deal"]').innerText = fmtVal(largestCompany);
+
+  // Render deals or empty state
+  const tbody = document.getElementById('deal-body');
+  const table = document.getElementById('deal-table');
+  const emptyState = document.querySelector('[data-role="empty-state"]');
+
+  if (sorted.length === 0) {
+    table.style.display = 'none';
+    emptyState.style.display = 'block';
+    return;
+  }
+
+  sorted.forEach(deal=>{
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-item-id', deal.id || emDash);
+    tr.innerHTML = `
+      <td>${fmtVal(deal.company)}</td>
+      <td>${fmtVal(deal.owner)}</td>
+      <td>${fmtVal(deal.stage)}</td>
+      <td>${fmtMoney(deal.amount)}</td>
+      <td>${fmtVal(deal.close_date)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>

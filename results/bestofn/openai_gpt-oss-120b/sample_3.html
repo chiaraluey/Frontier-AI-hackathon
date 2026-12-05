@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sales Pipeline Overview</title>
+<style>
+  :root {
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --bg: #f9fafb;
+    --card-bg: #fff;
+    --border: #e5e7eb;
+    --primary: #1e40af;
+    --text: #111827;
+    --muted: #6b7280;
+  }
+  body {
+    margin:0; font-family: var(--font); background: var(--bg); color: var(--text);
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  header {
+    padding:1rem; background: var(--primary); color:#fff;
+    text-align:center; font-size:1.25rem; font-weight:600;
+  }
+  main { flex:1; padding:1rem; max-width:1200px; margin:auto; }
+  .summary {
+    display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;
+  }
+  .card {
+    flex:1 1 200px; background:var(--card-bg); border:1px solid var(--border);
+    border-radius:6px; padding:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.1);
+  }
+  .card h2 {
+    margin:0 0 .5rem; font-size:1rem; color:var(--muted);
+  }
+  .card p {
+    margin:0; font-size:1.25rem; font-weight:600; word-break:break-all;
+  }
+  .deals-table {
+    width:100%; border-collapse:collapse; background:var(--card-bg);
+    box-shadow:0 1px 3px rgba(0,0,0,0.1);
+  }
+  .deals-table thead {
+    background:#f3f4f6;
+  }
+  .deals-table th,
+  .deals-table td {
+    padding:.75rem 1rem;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    font-size:.9rem;
+  }
+  .deals-table th {
+    font-weight:600; color:var(--muted);
+  }
+  .deals-table tbody tr:hover {
+    background:#e5e7eb;
+  }
+  .empty-state {
+    text-align:center; padding:2rem; color:var(--muted);
+    font-style:italic;
+  }
+  @media (max-width:600px) {
+    .summary { flex-direction:column; }
+    .deals-table th, .deals-table td { padding:.5rem; font-size:.85rem; }
+  }
+</style>
+</head>
+<body>
+<header>Sales Pipeline Overview</header>
+<main>
+  <section class="summary">
+    <div class="card">
+      <h2>Total Pipeline</h2>
+      <p data-metric="total_pipeline">—</p>
+    </div>
+    <div class="card">
+      <h2>Deal Count</h2>
+      <p data-metric="deal_count">—</p>
+    </div>
+    <div class="card">
+      <h2>Largest Deal</h2>
+      <p data-metric="largest_deal">—</p>
+    </div>
+  </section>
+
+  <section id="deals-section">
+    <table class="deals-table">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Owner</th>
+          <th>Stage</th>
+          <th>Amount</th>
+          <th>Close Date</th>
+        </tr>
+      </thead>
+      <tbody id="deals-body">
+        <!-- rows injected here -->
+      </tbody>
+    </table>
+    <div data-role="empty-state" class="empty-state" style="display:none;">
+      No open deals to display.
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const data = (window.__DATA__ && Array.isArray(window.__DATA__.deals)) ? window.__DATA__.deals : [];
+
+  // Helper: safe get field
+  const get = (obj, key) => (obj && key in obj) ? obj[key] : undefined;
+
+  // Normalise amount: return number or null
+  const parseAmount = (val) => {
+    if (val===undefined || val===null) return null;
+    const n = Number(val);
+    return isNaN(n) ? null : n;
+  };
+
+  // Sort: amount descending, nulls last
+  const sorted = data.slice().sort((a,b)=>{
+    const aAmt = parseAmount(get(a,'amount'));
+    const bAmt = parseAmount(get(b,'amount'));
+    if (aAmt===null && bAmt===null) return 0;
+    if (aAmt===null) return 1;
+    if (bAmt===null) return -1;
+    return bAmt - aAmt;
+  });
+
+  // Take top 20 (or less)
+  const displayed = sorted.slice(0,20);
+
+  // Compute metrics
+  const totalPipeline = data.reduce((sum,deal)=>{
+    const amt = parseAmount(get(deal,'amount'));
+    return sum + (amt===null?0:amt);
+  },0);
+  const dealCount = data.length;
+  const largestDeal = sorted.find(d=>parseAmount(get(d,'amount'))!==null);
+  const largestDealCompany = largestDeal ? get(largestDeal,'company') || '—' : '—';
+
+  // Formatting
+  const fmtCurrency = (num) => {
+    if (num===null) return '—';
+    const abs = Math.abs(num);
+    const formatted = new Intl.NumberFormat('en-US').format(abs);
+    return (num<0 ? '-$' : '$') + formatted;
+  };
+  const fmtField = (val)=> (val===undefined || val===null || val==='' ) ? '—' : val;
+
+  // Render metrics
+  document.querySelector('[data-metric="total_pipeline"]').textContent = fmtCurrency(totalPipeline);
+  document.querySelector('[data-metric="deal_count"]').textContent = dealCount;
+  document.querySelector('[data-metric="largest_deal"]').textContent = fmtField(largestDealCompany);
+
+  const tbody = document.getElementById('deals-body');
+
+  if (displayed.length===0){
+    document.querySelector('[data-role="empty-state"]').style.display='block';
+    document.querySelector('.deals-table').style.display='none';
+    return;
+  }
+
+  displayed.forEach(deal=>{
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-item-id', fmtField(get(deal,'id')));
+    const cells = [
+      fmtField(get(deal,'company')),
+      fmtField(get(deal,'owner')),
+      fmtField(get(deal,'stage')),
+      fmtCurrency(parseAmount(get(deal,'amount'))),
+      fmtField(get(deal,'close_date'))
+    ];
+    cells.forEach(txt=>{
+      const td = document.createElement('td');
+      td.textContent = txt;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>

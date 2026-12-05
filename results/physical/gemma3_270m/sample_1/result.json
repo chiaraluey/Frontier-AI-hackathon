@@ -1,0 +1,12 @@
+{
+ "valid": false,
+ "errors": [
+  "script failed: Traceback (most recent call last):\n  File \"/tmp/tmp9_oap11w/runner.py\", line 3, in <module>\n    d = runpy.run_path(sys.argv[1])\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/tmp/tmp9_oap11w/design.py\", line 26, in <module>\n    x, y, z = create_wall_shelf_bracket(profile, width, height)\nValueError: not enough values to unpack (expected 3, got 2)\n"
+ ],
+ "survival": 0.0,
+ "nominal_pass": false,
+ "cases": [],
+ "model": "gemma3:270m",
+ "sample": 1,
+ "temperature": 1.0
+}

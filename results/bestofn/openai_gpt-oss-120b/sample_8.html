@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sales Pipeline Overview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body {font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin:0; padding:1rem; background:#f5f5f5; color:#222;}
+  h1 {margin:0 0 1rem; font-size:1.5rem;}
+  .summary {display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;}
+  .summary div {background:#fff;padding:.5rem 1rem;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.1);min-width:120px;}
+  .summary div span {display:block;font-weight:600;font-size:1.2rem;margin-top:.25rem;}
+  #deals-container {background:#fff;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.1); overflow:hidden;}
+  table {width:100%;border-collapse:collapse;}
+  th, td {padding:.75rem 1rem;text-align:left;vertical-align:top;}
+  th {background:#e9e9e9;font-weight:600;}
+  tr:nth-child(even) td {background:#fafafa;}
+  tr[data-item-id] {cursor:default;}
+  .empty {text-align:center;padding:2rem;color:#666;}
+  .pagination {display:flex;justify-content:center;align-items:center;margin-top:1rem;gap:.5rem;}
+  .pagination button {padding:.5rem .75rem;border:none;background:#007bff;color:#fff;border-radius:3px;cursor:pointer;}
+  .pagination button:disabled {background:#aaa;cursor:not-allowed;}
+  .pagination span {min-width:3rem;text-align:center;}
+
+  /* Mobile card view */
+  @media (max-width:600px) {
+    table, thead, tbody, th, td, tr {display:block;}
+    thead {display:none;}
+    tr[data-item-id] {border-bottom:1px solid #e0e0e0;padding:.5rem 0;}
+    td {padding:.5rem 1rem; border:none;}
+    td::before {
+      content: attr(data-label);
+      font-weight:600;
+      width:120px;
+      display:inline-block;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Sales Pipeline</h1>
+
+<div class="summary">
+  <div>
+    Total Pipeline
+    <span data-metric="total_pipeline">—</span>
+  </div>
+  <div>
+    Deal Count
+    <span data-metric="deal_count">—</span>
+  </div>
+  <div>
+    Largest Deal
+    <span data-metric="largest_deal">—</span>
+  </div>
+</div>
+
+<div id="deals-container">
+  <!-- Table will be injected here -->
+</div>
+
+<div data-role="empty-state" class="empty" style="display:none;">
+  No open deals.
+</div>
+
+<div class="pagination" style="display:none;">
+  <button id="prevBtn">Prev</button>
+  <span id="pageInfo">1 / 1</span>
+  <button id="nextBtn">Next</button>
+</div>
+
+<script>
+(function(){
+  const PAGE_SIZE = 20;
+  const data = window.__DATA__ || {deals: []};
+  const deals = Array.isArray(data.deals) ? data.deals.slice() : [];
+
+  // Helper: format amount
+  function formatAmount(val){
+    if (val===null||val===undefined||val==="") return "—";
+    const num = Number(val);
+    if (isNaN(num)) return "—";
+    const sign = num<0 ? "-" : "";
+    const abs = Math.abs(num);
+    return sign + "$" + abs.toLocaleString('en-US', {maximumFractionDigits:0});
+  }
+
+  // Helper: safe text (fallback to em dash)
+  function safe(val){
+    return (val===null||val===undefined||val==="") ? "—" : val;
+  }
+
+  // Sort: descending by amount, missing amount last
+  const sorted = deals.sort((a,b)=>{
+    const aNum = Number(a.amount);
+    const bNum = Number(b.amount);
+    const aValid = !isNaN(aNum);
+    const bValid = !isNaN(bNum);
+    if (aValid && bValid) return bNum - aNum;
+    if (aValid) return -1;
+    if (bValid) return 1;
+    return 0;
+  });
+
+  // Summaries
+  const totalPipeline = sorted.reduce((sum,d)=>{ const n=Number(d.amount); return sum+ (isNaN(n)?0:n); },0);
+  const dealCount = sorted.length;
+  const largestDealObj = sorted.find(d=>!isNaN(Number(d.amount)));
+  const largestDeal = largestDealObj ? safe(largestDealObj.company) : "—";
+
+  document.querySelector('[data-metric="total_pipeline"]').textContent = formatAmount(totalPipeline);
+  document.querySelector('[data-metric="deal_count"]').textContent = dealCount;
+  document.querySelector('[data-metric="largest_deal"]').textContent = largestDeal;
+
+  // Empty state handling
+  if (dealCount===0){
+    document.querySelector('[data-role="empty-state"]').style.display = "block";
+    return;
+  }
+
+  // Pagination state
+  let currentPage = 1;
+  const totalPages = Math.ceil(sorted.length / PAGE_SIZE);
+  const tableContainer = document.getElementById('deals-container');
+  const paginationEl = document.querySelector('.pagination');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageInfo = document.getElementById('pageInfo');
+
+  function renderPage(page){
+    // slice data
+    const start = (page-1)*PAGE_SIZE;
+    const pageDeals = sorted.slice(start, start+PAGE_SIZE);
+
+    // build table
+    let html = '<table><thead><tr>';
+    html += '<th>Company</th><th>Owner</th><th>Stage</th><th>Amount</th><th>Close Date</th>';
+    html += '</tr></thead><tbody>';
+    pageDeals.forEach(d=>{
+      const id = safe(d.id);
+      html+= `<tr data-item-id="${id}">`;
+      html+= `<td data-label="Company">${safe(d.company)}</td>`;
+      html+= `<td data-label="Owner">${safe(d.owner)}</td>`;
+      html+= `<td data-label="Stage">${safe(d.stage)}</td>`;
+      html+= `<td data-label="Amount">${formatAmount(d.amount)}</td>`;
+      html+= `<td data-label="Close Date">${safe(d.close_date)}</td>`;
+      html+= `</tr>`;
+    });
+    html+= '</tbody></table>';
+    tableContainer.innerHTML = html;
+
+    // pagination UI
+    pageInfo.textContent = `${page} / ${totalPages}`;
+    prevBtn.disabled = page===1;
+    nextBtn.disabled = page===totalPages;
+    paginationEl.style.display = totalPages>1 ? 'flex' : 'none';
+  }
+
+  prevBtn.addEventListener('click',()=>{ if(currentPage>1){currentPage--; renderPage(currentPage);} });
+  nextBtn.addEventListener('click',()=>{ if(currentPage<totalPages){currentPage++; renderPage(currentPage);} });
+
+  // initial render
+  renderPage(currentPage);
+})();
+</script>
+
+</body>
+</html>

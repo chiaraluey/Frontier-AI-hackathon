@@ -1,0 +1,901 @@
+{
+ "demo_clean": false,
+ "problems_on_sample": 5,
+ "survives_real_data": 0.625,
+ "problems_caused_by_real_data": 15,
+ "real_data_survival": 0.0,
+ "layout_survival": 0.0,
+ "truth_survival": 0.625,
+ "problems_remaining": 53,
+ "problem_device_pairs": [
+  [
+   "broken-value-shown",
+   "desktop"
+  ],
+  [
+   "broken-value-shown",
+   "phone"
+  ],
+  [
+   "broken-value-shown",
+   "tablet"
+  ],
+  [
+   "low-contrast",
+   "desktop"
+  ],
+  [
+   "low-contrast",
+   "phone"
+  ],
+  [
+   "low-contrast",
+   "tablet"
+  ],
+  [
+   "markup-injected",
+   "desktop"
+  ],
+  [
+   "markup-injected",
+   "phone"
+  ],
+  [
+   "markup-injected",
+   "tablet"
+  ],
+  [
+   "page-scrolls-sideways",
+   "phone"
+  ],
+  [
+   "text-off-screen",
+   "phone"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "desktop"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "phone"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "tablet"
+  ],
+  [
+   "wrong-order",
+   "desktop"
+  ],
+  [
+   "wrong-order",
+   "phone"
+  ],
+  [
+   "wrong-order",
+   "tablet"
+  ],
+  [
+   "wrong-summary-number",
+   "desktop"
+  ],
+  [
+   "wrong-summary-number",
+   "phone"
+  ],
+  [
+   "wrong-summary-number",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $296,500",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 8",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 PENINSULA MFH OWNER LLC",
+     "el": "div"
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $296,500",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 8",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 PENINSULA MFH OWNER LLC",
+     "el": "div"
+    }
+   ],
+   "ms": 20
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 9
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 432px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $296,500",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 8",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 PENINSULA MFH OWNER LLC",
+     "el": "div"
+    }
+   ],
+   "ms": 70
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $524,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 8",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 M\u00fcller, Bauunternehmung, Gesellschaft mit beschr\u00e4nkter Haftung und Co., Kommanditge",
+     "el": "div"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $524,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 8",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 M\u00fcller, Bauunternehmung, Gesellschaft mit beschr\u00e4nkter Haftung und Co., Kommanditge",
+     "el": "div"
+    }
+   ],
+   "ms": 27
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 27
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 589px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $524,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 8",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 M\u00fcller, Bauunternehmung, Gesellschaft mit beschr\u00e4nkter Haftung und Co., Kommanditge",
+     "el": "div"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $414,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 9",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 Beijing Zhuhuihang Property Management Co., Ltd.",
+     "el": "div"
+    }
+   ],
+   "ms": 44
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $414,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 9",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 Beijing Zhuhuihang Property Management Co., Ltd.",
+     "el": "div"
+    }
+   ],
+   "ms": 61
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 10
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 443px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $414,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 9",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 Beijing Zhuhuihang Property Management Co., Ltd.",
+     "el": "div"
+    }
+   ],
+   "ms": 28
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3,
+    "broken-value-shown": 1
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $NaN",
+     "el": "div"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "$NaN",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 8",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 CE 1350 MEZZ LLC",
+     "el": "div"
+    }
+   ],
+   "ms": 30
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3,
+    "broken-value-shown": 1
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $NaN",
+     "el": "div"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "$NaN",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 8",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 CE 1350 MEZZ LLC",
+     "el": "div"
+    }
+   ],
+   "ms": 28
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "broken-value-shown": 1,
+    "text-off-screen": 11
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 475px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $NaN",
+     "el": "div"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "$NaN",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 8",
+     "el": "div"
+    }
+   ],
+   "ms": 48
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $93,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 3",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 PREMIER 1500 NAGEL, LLC",
+     "el": "div"
+    }
+   ],
+   "ms": 31
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $93,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 3",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 PREMIER 1500 NAGEL, LLC",
+     "el": "div"
+    }
+   ],
+   "ms": 42
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 410px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $93,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 3",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 PREMIER 1500 NAGEL, LLC",
+     "el": "div"
+    }
+   ],
+   "ms": 52
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "markup-injected": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $75,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 3",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 \u05de\u05d5\u05e8 \u05d8\u05e7 \u05d5\u05e9\u05d5\u05e7\u05d9 \u05d4\u05d5\u05df \u05d1\u05e2\"\u05de",
+     "el": "div"
+    }
+   ],
+   "ms": 30
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "markup-injected": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $75,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 3",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 \u05de\u05d5\u05e8 \u05d8\u05e7 \u05d5\u05e9\u05d5\u05e7\u05d9 \u05d4\u05d5\u05df \u05d1\u05e2\"\u05de",
+     "el": "div"
+    }
+   ],
+   "ms": 39
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 7
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "markup-injected": 1
+   },
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 451px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $75,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 3",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 \u05de\u05d5\u05e8 \u05d8\u05e7 \u05d5\u05e9\u05d5\u05e7\u05d9 \u05d4\u05d5\u05df \u05d1\u05e2\"\u05de",
+     "el": "div"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 4
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $0",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 0",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 \u2014",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.07:1 No deals to show.",
+     "el": "div.empty-state"
+    }
+   ],
+   "ms": 30
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 4
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $0",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 0",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 \u2014",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.07:1 No deals to show.",
+     "el": "div.empty-state"
+    }
+   ],
+   "ms": 34
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 4
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $0",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 0",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 \u2014",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.07:1 No deals to show.",
+     "el": "div.empty-state"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $64,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 1",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 BEAUFORT HOSPITALITY LLC",
+     "el": "div"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $64,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 1",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 BEAUFORT HOSPITALITY LLC",
+     "el": "div"
+    }
+   ],
+   "ms": 51
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 415px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $64,000",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 1",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 BEAUFORT HOSPITALITY LLC",
+     "el": "div"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $278,924,071",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 1400",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 KARICAO TRADING - FZCO",
+     "el": "div"
+    }
+   ],
+   "ms": 670
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $278,924,071",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 1400",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 KARICAO TRADING - FZCO",
+     "el": "div"
+    }
+   ],
+   "ms": 343
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 3304
+   },
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 548px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 $278,924,071",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 1400",
+     "el": "div"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "1.25:1 KARICAO TRADING - FZCO",
+     "el": "div"
+    }
+   ],
+   "ms": 309
+  }
+ ]
+}

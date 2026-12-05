@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pipeline Overview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:20px;background:#f9f9f9;color:#333}
+  .summary{display:flex;gap:1rem;margin-bottom:1rem}
+  .summary-item{background:#fff;padding:1rem;border-radius:4px;flex:1;text-align:center}
+  .summary-item .label{display:block;font-size:.85rem;color:#777}
+  .summary-item .value{font-weight:bold;font-size:1.2rem;margin-top:.25rem}
+  table{width:100%;border-collapse:collapse;background:#fff}
+  th,td{padding:.75rem 1rem;border-bottom:1px solid #eee;text-align:left}
+  th{background:#f0f0f0;color:#555;font-weight:normal}
+  tr:last-child td{border-bottom:none}
+  tr[data-item-id] {transition:background .2s}
+  tr:hover {background:#fafafa}
+  [data-role="empty-state"]{padding:4rem;text-align:center;color:#777}
+  @media (max-width:600px){
+    th,td{padding:.5rem .75rem;font-size:.9rem}
+    .summary-item{font-size:.9rem}
+  }
+</style>
+</head>
+<body>
+<h1>Pipeline Overview</h1>
+<div class="summary">
+  <div class="summary-item">
+    <span class="label">Total Pipeline</span>
+    <span data-metric="total_pipeline" class="value">—</span>
+  </div>
+  <div class="summary-item">
+    <span class="label">Deal Count</span>
+    <span data-metric="deal_count" class="value">—</span>
+  </div>
+  <div class="summary-item">
+    <span class="label">Largest Deal</span>
+    <span data-metric="largest_deal" class="value">—</span>
+  </div>
+</div>
+<table id="deals" aria-label="Open Deals">
+  <thead>
+    <tr>
+      <th>Company</th>
+      <th>Owner</th>
+      <th>Stage</th>
+      <th>Amount</th>
+      <th>Close Date</th>
+    </tr>
+  </thead>
+  <tbody id="deal-list"></tbody>
+</table>
+<div data-role="empty-state" style="display:none;">No open deals found.</div>
+
+<script>
+(() => {
+  const data = window.__DATA__ || {};
+  const deals = Array.isArray(data.deals) ? data.deals.slice() : [];
+  const formatter = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+  });
+
+  const formatMoney = v => typeof v === 'number' ? formatter.format(v) : '—';
+  const formatDate = d => {
+    if (!d) return '—';
+    const date = new Date(d);
+    if (isNaN(date)) return d;
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  };
+
+  // Sort deals: largest amount first, then without amount at end
+  deals.sort((a,b) => {
+    const va = typeof a.amount==='number' ? a.amount : null;
+    const vb = typeof b.amount==='number' ? b.amount : null;
+    if (va !== null && vb !== null) return vb - va;           // both have value
+    if (va !== null) return -1;                              // a has value, b doesn't
+    if (vb !== null) return 1;                               // b has value, a doesn't
+    return 0;                                                // both missing
+  });
+
+  // Summary metrics
+  const totalPipeline = deals.reduce((s,d)=> s + (typeof d.amount==='number'? d.amount:0), 0);
+  const dealCount = deals.length;
+  const largestDealObj = deals.find(d => typeof d.amount==='number');
+  const largestDealName = largestDealObj ? largestDealObj.company : '—';
+
+  document.querySelector('[data-metric="total_pipeline"]').textContent = formatMoney(totalPipeline);
+  document.querySelector('[data-metric="deal_count"]').textContent = dealCount.toString();
+  document.querySelector('[data-metric="largest_deal"]').textContent = largestDealName;
+
+  const tbody = document.getElementById('deal-list');
+  const table = document.getElementById('deals');
+  const emptyState = document.querySelector('[data-role="empty-state"]');
+
+  if (deals.length === 0) {
+    table.style.display = 'none';
+    emptyState.style.display = 'block';
+    return;
+  }
+
+  for (const d of deals) {
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-item-id', d.id || '');
+    tr.innerHTML = `
+      <td>${d.company ?? '—'}</td>
+      <td>${d.owner ?? '—'}</td>
+      <td>${d.stage ?? '—'}</td>
+      <td>${formatMoney(d.amount)}</td>
+      <td>${formatDate(d.close_date)}</td>
+    `;
+    tbody.appendChild(tr);
+  }
+})();
+</script>
+</body>
+</html>

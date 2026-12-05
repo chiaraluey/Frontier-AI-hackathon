@@ -1,0 +1,191 @@
+{
+  "cases": [
+    {
+      "id": "nominal",
+      "force_n": 30,
+      "peak_mpa": 0.19132653061224478,
+      "allowable_mpa": 25.0,
+      "deflection_mm": 0.01742514833458673,
+      "buckling_sf": 294.8950065228603,
+      "buckling_sf_down": 294.8950065228603,
+      "buckling_sf_up": null,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "euler_buckling": true
+      },
+      "pass": true
+    },
+    {
+      "id": "cargo",
+      "force_n": 90,
+      "peak_mpa": 0.5739795918367344,
+      "allowable_mpa": 25.0,
+      "deflection_mm": 0.0522754450037602,
+      "buckling_sf": 98.29833550762008,
+      "buckling_sf_down": 98.29833550762008,
+      "buckling_sf_up": null,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "euler_buckling": true
+      },
+      "pass": true
+    },
+    {
+      "id": "heavy_cargo",
+      "force_n": 160,
+      "peak_mpa": 1.0204081632653057,
+      "allowable_mpa": 25.0,
+      "deflection_mm": 0.09293412445112924,
+      "buckling_sf": 55.292813723036296,
+      "buckling_sf_down": 55.292813723036296,
+      "buckling_sf_up": null,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "euler_buckling": true
+      },
+      "pass": true
+    },
+    {
+      "id": "warm40",
+      "force_n": 90,
+      "temp_c": 40,
+      "peak_mpa": 0.5739795918367347,
+      "allowable_mpa": 15.0,
+      "deflection_mm": 0.08712574167293366,
+      "buckling_sf": 58.97900130457204,
+      "buckling_sf_down": 58.97900130457204,
+      "buckling_sf_up": null,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "euler_buckling": true
+      },
+      "pass": true
+    },
+    {
+      "id": "hot60",
+      "force_n": 60,
+      "temp_c": 60,
+      "peak_mpa": 0.38265306122448955,
+      "allowable_mpa": 6.25,
+      "deflection_mm": 0.13940118667669385,
+      "buckling_sf": 36.861875815357536,
+      "buckling_sf_down": 36.861875815357536,
+      "buckling_sf_up": null,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "euler_buckling": true
+      },
+      "pass": true
+    },
+    {
+      "id": "repeated",
+      "force_n": 120,
+      "cyclic": true,
+      "peak_mpa": 0.7653061224489791,
+      "allowable_mpa": 25.0,
+      "deflection_mm": 0.06970059333834693,
+      "buckling_sf": 73.72375163071507,
+      "buckling_sf_down": 73.72375163071507,
+      "buckling_sf_up": 147.44750326143017,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "fatigue": true,
+        "euler_buckling": true
+      },
+      "pass": true
+    },
+    {
+      "id": "cross_layer",
+      "force_n": 110,
+      "across": true,
+      "peak_mpa": 0.7015306122448975,
+      "allowable_mpa": 12.5,
+      "deflection_mm": 0.06389221056015135,
+      "buckling_sf": 80.42591086987099,
+      "buckling_sf_down": 80.42591086987099,
+      "buckling_sf_up": null,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "euler_buckling": true
+      },
+      "pass": true
+    }
+  ],
+  "nominal_pass": true,
+  "survival": 1.0,
+  "design": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        100,
+        0
+      ],
+      [
+        200,
+        0
+      ],
+      [
+        50,
+        40
+      ],
+      [
+        150,
+        40
+      ]
+    ],
+    [
+      [
+        0,
+        1,
+        14,
+        14
+      ],
+      [
+        1,
+        2,
+        14,
+        14
+      ],
+      [
+        0,
+        3,
+        14,
+        14
+      ],
+      [
+        3,
+        1,
+        14,
+        14
+      ],
+      [
+        1,
+        4,
+        14,
+        14
+      ],
+      [
+        4,
+        2,
+        14,
+        14
+      ],
+      [
+        3,
+        4,
+        14,
+        14
+      ]
+    ]
+  ]
+}

@@ -25,7 +25,8 @@ from buildquote.grader import grade_episode, summarize
 from buildquote.world import build_all
 
 PROVIDERS = {"openai": ("https://api.openai.com/v1", "OPENAI_API_KEY"),
-             "gateway": ("https://ai-gateway.vercel.sh/v1", "AI_GATEWAY_API_KEY")}
+             "gateway": ("https://ai-gateway.vercel.sh/v1", "AI_GATEWAY_API_KEY"),
+             "modal": (os.environ.get("MODAL_LLM_URL", "").rstrip("/") + "/v1", "MODAL_LLM_KEY")}
 
 
 def chat(base, key, body, retries=5):

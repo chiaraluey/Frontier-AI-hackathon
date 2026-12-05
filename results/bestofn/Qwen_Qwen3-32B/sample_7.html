@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales Pipeline</title>
+  <style>
+    :root {
+      --primary: #2d89ef;
+      --background: #f9f9fb;
+      --text: #222;
+      --accent: #ffe166;
+      --danger: #f44336;
+      --card-border: #e0e0e0;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-family);
+      color: var(--text);
+      background-color: var(--background);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
+    .container {
+      flex: 1;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric {
+      padding: 1rem;
+      border-radius: 8px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    .metric h3 {
+      margin-bottom: 0.25rem;
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .metric p {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .deals-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .deal-card {
+      padding: 1rem;
+      border-radius: 8px;
+      background-color: #fff;
+      border: 1px solid var(--card-border);
+      transition: transform 0.2s;
+    }
+
+    .deal-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .deal-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+
+    .deal-header {
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .deal-header h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .deal-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .deal-detail {
+      font-size: 0.875rem;
+    }
+
+    .deal-detail.label {
+      color: #666;
+    }
+
+    .mobile-view {
+      display: none;
+      flex-direction: column;
+    }
+
+    @media (max-width: 600px) {
+      .deal-card {
+        flex-direction: column;
+      }
+
+      .deal-details {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .deal-detail {
+        margin-bottom: 0.25rem;
+      }
+
+      .mobile-view {
+        display: flex;
+      }
+    }
+
+    [data-role="empty-state"] {
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="summary">
+      <div class="metric" data-metric="total_pipeline"></div>
+      <div class="metric" data-metric="deal_count"></div>
+      <div class="metric" data-metric="largest_deal"></div>
+    </div>
+    
+    <div class="deals-list" id="dealsList">
+      <!-- Deals will be injected here -->
+    </div>
+    
+    <div data-role="empty-state">
+      No open deals found in the pipeline.
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const data = window.__DATA__;
+      const dealsList = document.getElementById('dealsList');
+      const emptyState = document.querySelector('[data-role="empty-state"]');
+      const metrics = {
+        totalPipeline: document.querySelector('[data-metric="total_pipeline"]'),
+        dealCount: document.querySelector('[data-metric="deal_count"]'),
+        largestDeal: document.querySelector('[data-metric="largest_deal"]')
+      };
+
+      if (!data || !data.deals) {
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      let allDeals = Array.isArray(data.deals) ? data.deals : [];
+      const validDeals = allDeals.filter(d => d.stage !== 'Closed');
+
+      // Sort by amount descending, with nulls/0s last
+      validDeals.sort((a, b) => {
+        const aAmount = a.amount ? parseFloat(a.amount) : 0;
+        const bAmount = b.amount ? parseFloat(b.amount) : 0;
+        if (aAmount === 0) return 1;
+        if (bAmount === 0) return -1;
+        return bAmount - aAmount;
+      });
+
+      // Calculate metrics
+      const totalPipeline = validDeals.reduce((sum, deal) => {
+        const amount = deal.amount ? parseFloat(deal.amount) : 0;
+        return sum + amount;
+      }, 0);
+      
+      metrics.totalPipeline.innerHTML = `
+        <h3>Total Pipeline</h3>
+        <p>${formatMoney(totalPipeline)}</p>
+      `;
+      
+      metrics.dealCount.innerHTML = `
+        <h3>Deal Count</h3>
+        <p>${validDeals.length}</p>
+      `;
+
+      let largestDeal = 'No large deals';
+      if (validDeals.length > 0) {
+        const largest = validDeals[0];
+        largestDeal = `${largest.company} (${formatMoney(largest.amount)})`;
+      }
+      metrics.largestDeal.innerHTML = `
+        <h3>Largest Deal</h3>
+        <p>${largestDeal}</p>
+      `;
+
+      // Show top 20 deals
+      const topDeals = validDeals.slice(0, 20);
+
+      if (topDeals.length === 0) {
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      // Generate deal cards
+      topDeals.forEach(deal => {
+        const card = document.createElement('div');
+        card.className = 'deal-card';
+        card.setAttribute('data-item-id', deal.id);
+
+        // Format data
+        const company = deal.company || 'N/A';
+        const owner = deal.owner || 'Unassigned';
+        const stage = deal.stage || 'Unknown';
+        const amount = deal.amount ? parseFloat(deal.amount) : null;
+        const closeDate = deal.close_date ? new Date(deal.close_date).toLocaleDateString() : '—';
+
+        card.innerHTML = `
+          <div class="deal-header">
+            <div class="mobile-view">
+              <span class="deal-detail label">Company:</span>
+              <span class="deal-detail">${company}</span>
+            </div>
+            <h2 class="deal-title">${company}</h2>
+          </div>
+          <div class="deal-details">
+            <div class="deal-detail">
+              <span class="label">Owner:</span> ${owner}
+            </div>
+            <div class="deal-detail">
+              <span class="label">Stage:</span> ${stage}
+            </div>
+            <div class="deal-detail">
+              <span class="label">Amount:</span> ${formatMoney(amount)}
+            </div>
+            <div class="deal-detail">
+              <span class="label">Close Date:</span> ${closeDate}
+            </div>
+          </div>
+        `;
+
+        dealsList.appendChild(card);
+      });
+
+      emptyState.style.display = 'none';
+    });
+
+    function formatMoney(value) {
+      if (value === null || value === undefined) return '—';
+      if (value === 0) return '$0';
+      
+      const formatter = new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0,
+        minimumFractionDigits: 0
+      });
+      
+      const formatted = formatter.format(Math.abs(value));
+      return value < 0 ? `-${formatted}` : formatted;
+    }
+  </script>
+</body>
+</html>

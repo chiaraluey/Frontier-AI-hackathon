@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 from realdata.grader import audit_cell, grade_page, score_predictions, truth_problems
 from realdata.screens import SCREENS, has_amount
 
-PAGE = '<!doctype html><html><head><meta charset="utf-8"><style>body{{margin:20px;font:16px Arial;color:#111;background:#fff}}{css}</style></head><body>{body}</body></html>'
+PAGE = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{{margin:20px;font:16px Arial;color:#111;background:#fff}}{css}</style></head><body>{body}</body></html>'
 LONG = "Müller, Bauunternehmung, Gesellschaft mit beschränkter Haftung und Co., Kommanditgesellschaft"
 # rule -> (css+body with the problem, css+body of the clean twin)
 TWINS = {
@@ -118,3 +118,13 @@ def test_value_behind_inner_sideways_scroll_is_not_readable(browser):
     assert "$84,000" in wide and LONG in wide
     plain = item_text(browser, "", '<ul><li data-item-id="d1">Acme <b>$84,000</b></li></ul>', (375, 812))
     assert plain == "Acme $84,000"
+
+
+def test_page_without_viewport_meta_shrinks_on_phones(browser):
+    """Top failure in WebCompat (Guo et al. 2026): AI pages that render at desktop width and shrink to fit on phones."""
+    bare = PAGE.replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '').format(css="", body="<p>Total pipeline</p>")
+    ok = PAGE.format(css="", body="<p>Total pipeline</p>")
+    rules_of = lambda html, size: {d["rule"] for d in audit_cell(browser, html, {"deals": []}, size)["defects"]}
+    assert "page-shrunk-to-fit" in rules_of(bare, (375, 812))
+    assert "page-shrunk-to-fit" not in rules_of(ok, (375, 812))
+    assert "page-shrunk-to-fit" not in rules_of(bare, (1280, 800))

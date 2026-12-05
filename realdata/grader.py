@@ -11,7 +11,7 @@ from .screens import SCREENS, VIEWPORTS, has_amount, norm
 
 AUDIT_JS = (Path(__file__).parent / "audit.js").read_text()
 LAYOUT_RULES = ["page-scrolls-sideways", "text-cut-off", "text-spills-out-of-box", "text-off-screen", "text-overlaps",
-                "text-too-small", "low-contrast", "broken-value-shown", "script-error", "too-slow"]
+                "text-too-small", "low-contrast", "broken-value-shown", "script-error", "too-slow", "page-shrunk-to-fit"]
 TRUTH_RULES = ["missing-row", "wrong-or-hidden-value", "wrong-order", "wrong-summary-number", "no-empty-state",
                "markup-injected"]
 PROBLEMS = LAYOUT_RULES + TRUTH_RULES
@@ -70,7 +70,9 @@ def inject(html, data):
 
 
 def audit_cell(browser, html, data, size):
-    ctx = browser.new_context(viewport={"width": size[0], "height": size[1]})
+    # phones and tablets honour <meta name="viewport"> like real devices; a page without one renders 980px wide and shrinks
+    mobile = size[0] < 1024
+    ctx = browser.new_context(viewport={"width": size[0], "height": size[1]}, is_mobile=mobile, has_touch=mobile)
     ctx.route("**/*", lambda r: r.abort() if r.request.url.startswith("http") else r.continue_())
     page = ctx.new_page()
     errors = []

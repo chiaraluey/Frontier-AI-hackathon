@@ -1,6 +1,7 @@
 // Runs inside the page. Returns layout defects and what is actually readable on screen.
 () => {
-  const vw = window.innerWidth, out = [];
+  // layout viewport: on a phone that zooms out to fit overflow, innerWidth grows but this stays the device width
+  const vw = document.documentElement.clientWidth || window.innerWidth, out = [];
   const add = (rule, el, detail) => out.push({rule, detail: (detail || '').slice(0, 90),
     el: el ? (el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : '')) : ''});
   const vis = el => { const s = getComputedStyle(el), r = el.getBoundingClientRect();
@@ -36,6 +37,8 @@
       const c = rgba(s.backgroundColor); if (c && c[3] >= 0.99) return c; if (c && c[3] > 0.01) return null; }
     return [255, 255, 255, 1]; };
 
+  if (vw > screen.width + 1)
+    add('page-shrunk-to-fit', document.documentElement, 'laid out ' + vw + 'px wide on a ' + screen.width + 'px screen');
   if (document.documentElement.scrollWidth > vw + 1)
     add('page-scrolls-sideways', document.documentElement, 'page is ' + document.documentElement.scrollWidth + 'px wide in a ' + vw + 'px window');
 

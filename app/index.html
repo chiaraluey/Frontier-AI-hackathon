@@ -213,7 +213,7 @@ function render(d) {
     $('crosscheck').hidden = false;
     const ex = X.example;
     $('cc-lead').innerHTML = `Beam theory (σ = Mc/I) and 2D FEA agree on <b>${X.agree} of ${X.verdicts}</b> in-plane verdicts across ${X.designs} designs. All ${X.beam_pass_fea_fail} disagreements go one way: beam theory passes a bracket that FEA fails${X.fea_pass_beam_fail ? ` (${X.fea_pass_beam_fail} the other way)` : ''}.`
-      + (ex ? ` The worst case is ${esc(ex.family)}: they pass beam theory but bend separately. <code>${esc(ex.design)}</code> deflects ${ex.beam_mm} mm by beam theory and ${ex.fea_mm} mm in FEA${ex.family_median_ratio ? `; that family's median is ${ex.family_median_ratio.toFixed(0)}× beam theory` : ''}.` : '');
+      + (ex ? ` The worst case is ${esc(ex.family)}: they pass beam theory but bend separately. <code>${esc(ex.design)}</code> deflects ${(+ex.beam_mm).toPrecision(3)} mm by beam theory and ${(+ex.fea_mm).toPrecision(3)} mm in FEA${ex.family_median_ratio ? `; that family's median is ${ex.family_median_ratio.toFixed(0)}× beam theory` : ''}.` : '');
     if (X.table.length) {
       $('cc-table').tHead.innerHTML = '<tr>' + X.table[0].map(c => `<th>${esc(c)}</th>`).join('') + '</tr>';
       $('cc-table').tBodies[0].innerHTML = X.table.slice(1).map(r => '<tr>' + r.map((c, i) => `<td${i ? ' class="num"' : ''}>${esc(c)}</td>`).join('') + '</tr>').join('');

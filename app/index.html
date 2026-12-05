@@ -77,6 +77,54 @@ textarea{width:100%;height:260px;font:12px ui-monospace,Menlo,monospace;border:1
 .rank .track{background:#eeede8;border-radius:5px;height:18px;position:relative;overflow:hidden}
 .rank .track i{position:absolute;left:0;top:0;bottom:0;background:var(--bad);border-radius:5px}
 .rank .track i.after{background:var(--ok);opacity:.85}
+/* Margin theme */
+:root{--ink:#0e1116;--mute:#5b6372;--line:#e3e5ea;--bg:#f7f7f5;--card:#fff;--bad:#e5383b;--badbg:#fff1f1;--ok:#1f8a4c;--okbg:#ebf7f0;--accent:#e5383b}
+body{font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:rgba(14,17,22,.96);backdrop-filter:blur(8px);border-bottom:1px solid #1e232c;padding:12px 28px;align-items:center}
+header h1{color:#fff;font-size:18px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+header h1::before{content:"";width:18px;height:18px;border:2px solid #fff;border-right:2px dashed var(--accent);border-radius:3px;display:inline-block}
+header p{color:#9aa3b2;font-size:13px}
+.tabs{background:#1a1f28;border-radius:10px;padding:3px;gap:2px}
+.tabs .btn{background:transparent;border:0;color:#aab2c0;border-radius:8px;padding:6px 14px;font-weight:500;font-size:13px}
+.tabs .btn:hover{color:#fff}
+.tabs .btn[aria-selected="true"]{background:#fff;color:var(--ink)}
+.hero{max-width:none;padding:0;margin:0}
+.hero>h2,.hero>.sub{max-width:1400px;margin-left:auto;margin-right:auto;padding:0 28px}
+.hero>h2:first-child{padding-top:44px;font-size:34px;line-height:1.15;letter-spacing:-.03em;font-weight:750;max-width:1400px}
+.hero>.sub{font-size:16px;margin-bottom:26px}
+.hero .pair,.hero .verdictrow,.hero .rank,.hero .note,.hero>h2:not(:first-child){max-width:1344px;margin-left:auto;margin-right:auto}
+.hero>h2:not(:first-child){padding:0;margin-top:34px!important;font-size:13px!important;text-transform:uppercase!important;letter-spacing:.08em!important;color:var(--mute)!important}
+.hero .note{padding-bottom:40px}
+.shot{border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);background-image:radial-gradient(#e6e7eb 1px,transparent 1px);background-size:14px 14px}
+.shot .tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.shot img{border-radius:8px;box-shadow:0 4px 18px rgba(16,24,40,.12)}
+.shot.bad{border-color:#f3b4b5}
+.callout{border-width:2px;right:14px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,56,59,.35)}50%{box-shadow:0 0 0 8px rgba(229,56,59,0)}}
+.verdictrow div{border-radius:12px;padding:14px 16px;font-size:15px}
+.verdictrow .fail{background:var(--ink);border-color:var(--ink);color:#fff}
+.verdictrow .fail b{color:#ff8a8c}
+.rank{border-radius:14px;padding:18px 20px}
+.rank .r{grid-template-columns:200px 1fr 70px;margin:10px 0}
+.rank .track{height:12px;border-radius:99px}.rank .track i{border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.panel{border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.layout{padding:24px 28px;gap:20px;max-width:1500px;margin:0 auto}
+.stage{background:#eceef2;background-image:radial-gradient(#d5d8de 1px,transparent 1px);background-size:16px 16px;border-radius:14px;padding:18px}
+.frame{border-radius:10px;box-shadow:0 10px 30px rgba(16,24,40,.14);border-color:#cfd3da}
+.btn{border-radius:8px;transition:background .15s,color .15s}
+.btn.on{background:var(--ink)}
+.design{border-radius:10px;padding:10px}
+.design.on{background:#fff;border-color:var(--ink);box-shadow:0 2px 8px rgba(16,24,40,.08)}
+.verdict{padding:4px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.stat div{border-radius:10px;background:#fafafa}
+.stat b{font-size:24px;letter-spacing:-.02em}
+ul.problems li{border-radius:0 8px 8px 0}
+#leaderboard-view{padding:40px 28px}
+#leaderboard-view h2{font-size:28px;letter-spacing:-.02em}
+.leaderboard-wrap{border-radius:14px}
+.bars button{max-width:56px}
+#example-view,#viewer-view,#leaderboard-view{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style></head><body>
 <header><h1>Margin</h1><p>A design looks finished on the sample data it was built around. This shows what the client's real data does to it.</p>
   <nav class="tabs" role="tablist" aria-label="Views"><button class="btn" id="example-tab" role="tab" aria-selected="true">Example</button><button class="btn" id="viewer-tab" role="tab" aria-selected="false">Viewer</button><button class="btn" id="leaderboard-tab" role="tab" aria-selected="false">Leaderboard</button></nav></header>
@@ -193,6 +241,7 @@ function selectView(view) {
   for (const v of ['example', 'viewer', 'leaderboard']) {
     $(v + '-view').hidden = v !== view; $(v + '-tab').setAttribute('aria-selected', String(v === view));
   }
+  if (view === 'viewer' && result) show();
 }
 $('example-tab').onclick = () => selectView('example');
 $('viewer-tab').onclick = () => selectView('viewer');
@@ -251,9 +300,9 @@ async function pick() {
 const cell = (ds, v) => result.cells.find(c => c.dataset === ds && c.device === v) || {layout: {}, truth: {}, examples: []};
 function show() {
   const w = meta.devices[state.device], h = state.device === 'desktop' ? 800 : state.device === 'tablet' ? 1024 : 812;
-  const avail = $('stage').clientWidth - 24, s = Math.min(1, avail / w), f = $('frame');
+  const avail = $('stage').clientWidth - 36, s = Math.min(1, avail / w), f = $('frame');
   f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = `scale(${s})`;
-  f.style.marginLeft = Math.max(0, (avail - w * s) / 2) + 'px'; $('stage').style.height = (h * s + 24) + 'px';
+  f.style.marginLeft = Math.max(0, (avail - w * s) / 2) + 'px'; $('stage').style.height = (h * s + 36) + 'px';
   $('view').src = api('page', {design: state.design, round: state.round, dataset: state.dataset});
   $('caption').textContent = `Showing: ${meta.situation[state.dataset]}, on a ${w}px-wide ${state.device}.`;
   const c = cell(state.dataset, state.device), sample = cell('sample', state.device);

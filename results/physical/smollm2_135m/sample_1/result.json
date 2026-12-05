@@ -1,0 +1,12 @@
+{
+ "valid": false,
+ "errors": [
+  "script failed: Traceback (most recent call last):\n  File \"/tmp/tmpvg7dyws8/runner.py\", line 3, in <module>\n    d = runpy.run_path(sys.argv[1])\n  File \"/usr/lib/python3.10/runpy.py\", line 288, in run_path\n    code, fname = _get_code_from_file(run_name, path_name)\n  File \"/usr/lib/python3.10/runpy.py\", line 257, in _get_code_from_file\n    code = compile(f.read(), fname, 'exec')\n  File \"/tmp/tmpvg7dyws8/design.py\", line 6\n    profile_sides = [\n                    ^\nSyntaxError: '[' was never closed\n"
+ ],
+ "survival": 0.0,
+ "nominal_pass": false,
+ "cases": [],
+ "model": "smollm2:135m",
+ "sample": 1,
+ "temperature": 1.0
+}

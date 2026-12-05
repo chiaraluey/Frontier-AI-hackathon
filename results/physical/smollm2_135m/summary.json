@@ -1,0 +1,33 @@
+{
+  "model": "smollm2:135m",
+  "n": 1,
+  "survival_per_sample": {
+    "1": 0.0
+  },
+  "mean": 0.0,
+  "valid_designs": 0,
+  "rejected_samples": [
+    {
+      "sample": 1,
+      "reasons": [
+        "script failed: Traceback (most recent call last):\n  File \"/tmp/tmpvg7dyws8/runner.py\", line 3, in <module>\n    d = runpy.run_path(sys.argv[1])\n  File \"/usr/lib/python3.10/runpy.py\", line 288, in run_path\n    code, fname = _get_code_from_file(run_name, path_name)\n  File \"/usr/lib/python3.10/runpy.py\", line 257, in _get_code_from_file\n    code = compile(f.read(), fname, 'exec')\n  File \"/tmp/tmpvg7dyws8/design.py\", line 6\n    profile_sides = [\n                    ^\nSyntaxError: '[' was never closed\n"
+      ]
+    }
+  ],
+  "failed_unseen_load_cases": {
+    "lean2x": 0,
+    "lean4x": 0,
+    "mid2x": 0,
+    "hot40": 0,
+    "tug": 0
+  },
+  "samples": [
+    {
+      "sample": 1,
+      "valid": false,
+      "nominal_pass": false,
+      "survival": 0.0,
+      "failed_cases": []
+    }
+  ]
+}

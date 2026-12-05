@@ -95,6 +95,16 @@ def crosscheck_data():
             if not set(line) <= set("|-: "):
                 table.append([c.strip() for c in line.strip("|").split("|")])
     ratio = lambda d: (d.get("nominal") or {}).get("deflection_ratio_fea_over_checker") or 0
+    if table:
+        cols = {i: f for i, h in enumerate(table[0]) for pre, f in (
+            ("Median FEA/beam tip deflection", ratio),
+            ("Median beam SF / FEA SF", lambda d: d["nominal"]["checker_sf_nominal"] / d["nominal"]["fea_sf_nominal"]))
+            if h.startswith(pre)}
+        for row in table[1:]:
+            fam = [d for d in designs if d["family"] == row[0] and d.get("nominal")]
+            for i, f in cols.items():
+                if fam:
+                    row[i] = f"{statistics.median(f(d) for d in fam):.2f}x"
     worst = next((d for d in designs if d["design"] == "slotted_t6_w6"), None) or max(designs, key=ratio, default=None)
     example = None
     if worst:

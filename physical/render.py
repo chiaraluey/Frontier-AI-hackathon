@@ -113,7 +113,7 @@ def render_fem(profile, width, case, path, title=""):
     k = HOT_FACTOR if case["hot"] else 1.0
     F = case["mult"] * B["nominal_load_kg"] * G
     r = fem.solve(profile, width, PLA_E * k, "tip" if case["load_frac"] == 1.0 else "mid",
-                  a=case["load_frac"] * L, F=F, h=FEM_H)
+                  a=case["load_frac"] * L, F=F, h=FEM_H, shelf_depth=L)
     allow = PLA_YIELD * k / MIN_SF
     vm = r["vm"]
     fig, ax = plt.subplots(figsize=(6.4, 3.4), dpi=120)

@@ -89,7 +89,7 @@ Same idea, physical design: a model writes a parametric script for a 3D-printed 
   4. Beam check at every 1 mm section from the wall to the tip, using the measured planar section: I = Σ w h_i³/12, c = max h_i/2 (disjoint prongs at a cut share curvature, not a composite section), M = F·(a − x), σ = M·c/I, SF = σ_yield/σ (σ_yield = 50 MPa; ×0.5 layer knockdown when the load pulls across layers, i.e. sideways). Need SF ≥ 2.
   5. Tip deflection by the unit-load method δ = ∫ M(x)(L − x)/(E·I(x)) dx (equals F·L³/(3EI) for a uniform beam), E = 3.5 GPa, need δ ≤ L/100 = 2 mm.
   6. Cost = mass × $0.025/g; print time = V / 8 mm³/s.
-- **Simulation (`physical/fem.py`):** 2D plane-stress linear-elastic FEM, constant-strain triangles on a 1.5 mm grid mask of the profile, thickness = WIDTH, ν = 0.35, sparse solve. Wall nodes fixed; tip load spread over the tip face, mid load over 10 mm of the top surface. Peak von Mises (excluding the two element columns at the clamp, which hold the corner singularity) gives SF = σ_yield / peak, and the mean tip-face displacement gives δ. FEM is the verdict for in-plane cases; the beam formulas above are a cross-check and remain the verdict for the out-of-plane sideways tug. Validation on a 200×45×2.5 mm cantilever with 49 N at the tip (`results/physical/reference/fem_validation.json`) is in the table below.
+- **Simulation (`physical/fem.py`):** 2D plane-stress linear-elastic FEM, constant-strain triangles on a 1.5 mm grid, thickness = WIDTH, ν = 0.35, sparse solve. Cells cut by the profile boundary are discarded, so notches are not bridged; features finer than the grid may be lost. Wall nodes are fixed. The tip load is interpolated onto the shelf seat at x = 200 mm; mid load is spread over 10 mm of the shelf seat around x = 100 mm. Both cases measure δ at the shelf tip using the same interpolation. Peak von Mises gives SF = σ_yield / peak, excluding the first two element columns at the clamp and the two-cell neighborhood of the tip point load (idealized singularities). FEM is the verdict for in-plane cases; the beam formulas above are a cross-check and remain the verdict for the out-of-plane sideways tug. Validation on a 200×45×2.5 mm cantilever with 49 N at the tip (`results/physical/reference/fem_validation.json`) is in the table below.
 - **Unseen cases:** 2× and 4× load at the tip, 2× load mid-shelf, nominal at 40 °C (E and σ_yield × 0.6), sideways tug of 0.5× load at the tip. Survival = share passing every check.
 - **References:** `physical/designs/robust.py` (tapered gusset, 250 g, survival 100%) and `fragile.py` (2.5 mm flat plate on edge, 29 g: passes nominal, survival 20%). Regenerate with `python physical/make_reference.py && python physical/make_page.py`; page at `app/physical.html`.
 - **Runner:** `OPENAI_API_KEY=... python bracket_eval.py --model M --base-url URL` asks an OpenAI-compatible `/chat/completions` endpoint for the script, runs it in a separate `python -I` process with an empty env and a 10 s timeout (not a security boundary), grades it, and writes `results/physical/<model>/{result.json,part.stl,part.png,script.py}`.
@@ -97,6 +97,6 @@ Same idea, physical design: a model writes a parametric script for a 3D-printed 
 
 | Grid h (mm) | Elements | δ FEM / theory (mm) | δ err | σ FEM / theory at x=20 (MPa) | σ err |
 |---|---|---|---|---|---|
-| 4.0 | 1100 | 1.9962 / 1.9685 | +1.4% | 10.161 / 10.464 | -2.9% |
-| 2.0 | 4400 | 2.0275 / 1.9685 | +3.0% | 9.471 / 10.464 | -9.5% |
-| 1.0 | 18000 | 2.0354 / 1.9685 | +3.4% | 10.354 / 10.464 | -1.1% |
+| 4.0 | 1100 | 2.0206 / 1.9685 | +2.6% | 10.161 / 10.464 | -2.9% |
+| 2.0 | 4400 | 2.059 / 1.9685 | +4.6% | 9.471 / 10.464 | -9.5% |
+| 1.0 | 18000 | 2.0764 / 1.9685 | +5.5% | 10.354 / 10.464 | -1.1% |

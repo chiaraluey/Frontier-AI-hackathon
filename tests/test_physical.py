@@ -1,5 +1,7 @@
 import runpy, os
+import numpy as np
 import pytest
+from physical import fem
 from physical.checker import evaluate, section_props, cut, BRIEF
 from bracket_eval import grade_script, run_sandboxed
 
@@ -87,6 +89,56 @@ def test_defect_too_flexible():
 def test_defect_short_arm():
     r = evaluate([(0, 0), (150, 0), (150, -60), (0, -60)], 14)
     assert not r["reaches_tip"] and r["survival"] == 0
+
+
+def test_defect_arm_shorter_than_mid_window_skips_fem(monkeypatch):
+    def unexpected_solve(*args, **kwargs):
+        pytest.fail("should not solve a geometry that fails the reach check")
+
+    monkeypatch.setattr(fem, "solve", unexpected_solve)
+    r = evaluate([(0, 0), (80, 0), (80, -30), (0, -30)], 12)
+    assert r["valid"] and r["survival"] == 0
+    assert not r["nominal_pass"] and not case(r, "mid2x")["geometry_ok"]
+    assert case(r, "mid2x")["method"] == "not run"
+
+
+def test_defect_no_shelf_seat_in_mid_window():
+    profile = [(0, 0), (80, 0), (80, -10), (120, -10), (120, 0), (200, 0), (200, -40), (0, -40)]
+    with pytest.raises(fem.SimulationError, match="no shelf-seat nodes in mid-load window"):
+        fem.solve(profile, 12, 3500, "mid", a=100)
+    r = evaluate(profile, 12)
+    assert not r["nominal_pass"] and "no shelf-seat nodes" in r["errors"][0]
+
+
+def test_fem_mesh_does_not_bridge_subcell_notch():
+    profile = [(0, 0), (8.1, 0), (8.1, -7.4), (8.4, -7.4), (8.4, 0), (20, 0), (20, -10), (0, -10)]
+    xy, tris, _ = fem.mesh(profile, h=2)
+    lower = xy[tris].min(axis=1)
+    upper = xy[tris].max(axis=1)
+    assert len(tris) > 0
+    assert not np.any((lower[:, 0] < 8.4) & (upper[:, 0] > 8.1) & (upper[:, 1] > -7.4))
+
+
+@pytest.mark.parametrize(("load", "a"), [("tip", None), ("mid", 100)])
+def test_fem_load_and_displacement_use_only_top_prong(load, a):
+    fork = [(0, 0), (200, 0), (200, -20), (10, -20), (10, -40), (200, -40), (200, -60), (0, -60)]
+    r = fem.solve(fork, 10, 3500, load, a=a, h=2)
+    assert np.allclose(r["xy"][r["load_nodes"], 1], 0)
+    assert np.allclose(r["xy"][r["tip_nodes"], 1], 0)
+    assert r["tip_deflection"] == pytest.approx(-r["u"][2 * r["tip_nodes"][0] + 1])
+
+
+def test_fem_load_and_displacement_use_shelf_depth_not_arm_end():
+    profile = [(0, 0), (217, 0), (217, -40), (0, -40)]
+    r = fem.solve(profile, 10, 3500, h=2)
+    assert len(r["load_nodes"]) == 2  # x = 200 falls between grid nodes
+    assert r["load_weights"] @ r["xy"][r["load_nodes"], 0] == pytest.approx(200)
+    assert r["tip_weights"] @ r["xy"][r["tip_nodes"], 0] == pytest.approx(200)
+    expected = 200 ** 3 / (3 * 3500 * (10 * 40 ** 3 / 12))
+    assert r["tip_deflection"] == pytest.approx(expected, rel=0.1)
+    notch = [(0, 0), (199.7, 0), (199.7, -2), (200.3, -2), (200.3, 0), *profile[1:]]
+    with pytest.raises(fem.SimulationError, match="no shelf-seat contact"):
+        fem.solve(notch, 10, 3500, h=2)
 
 
 def test_defect_hot_derating():

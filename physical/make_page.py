@@ -64,7 +64,7 @@ pre{{background:var(--panel);border:1px solid var(--rule);padding:12px;font:12.5
 <p class="q">Unseen load cases</p><ul class="lead">{cases}</ul></div></div>
 <div class="col"><p class="q">Simulation: 2D plane-stress FEM</p><p class="lead">Each in-plane load case is solved with a linear-elastic finite-element model of the actual profile (constant-strain triangles, wall edge fixed, load at the shelf). Colour = von Mises stress; red = above the allowable (yield / 2). Left: robust, right: fragile.</p></div>
 <div class="pb femgrid">{fem_imgs}</div>
-<div class="col"><p class="q">Does the simulation work?</p><p class="lead">The same solver on a plain rectangular cantilever (200 × 45 × 2.5 mm, 49 N at the tip) against beam theory δ = FL³/3EI and σ = 6F(L−x)/(bh²), at three mesh sizes. FEM deflection runs ~3% high because it includes shear deformation, which beam theory ignores.</p></div>
+<div class="col"><p class="q">Does the simulation work?</p><p class="lead">The same solver on a plain rectangular cantilever (200 × 45 × 2.5 mm, 49 N at the tip) against beam theory δ = FL³/3EI and σ = 6F(L−x)/(bh²), at three mesh sizes. The 2D model includes shear deformation and local effects at the load that the beam formula does not capture.</p></div>
 <div class="pb">{vtable}</div>
 <div class="panel">{''.join(cards)}</div>
 <div class="col"><p class="q">Model runs</p></div><div class="panel">{mhtml}</div>
@@ -80,11 +80,13 @@ Sideways tug (stress across layers): σ_yield × 0.5 layer knockdown.
 Tip deflection (unit-load method): δ = ∫ M(x)(L − x) / (E I(x)) dx  (= F L³ / 3EI for a uniform beam),
   E = 3.5 GPa, need δ ≤ L/100 = 2 mm.
 40 °C ambient: E and σ_yield × 0.6.
-FEM (verdict for in-plane loads; physical/fem.py): plane stress, CST triangles on a 1.5 mm grid mask of the
-  profile, thickness t = WIDTH, E = 3.5 GPa, ν = 0.35. D = E/(1−ν²)[[1,ν,0],[ν,1,0],[0,0,(1−ν)/2]], K_e = t·A·BᵀDB,
-  sparse solve K u = f. Wall nodes fixed; tip load spread over the tip face, mid load over 10 mm of top surface.
-  von Mises = √(σx² − σxσz + σz² + 3τ²); peak excludes the 2 element columns at the clamp (corner singularity).
-  SF = σ_yield / peak;  δ = mean vertical displacement of the tip face.  Sideways tug stays beam theory (out of plane).</pre></div>
+FEM (verdict for in-plane loads; physical/fem.py): plane stress, CST triangles on a 1.5 mm grid.
+  Cells cut by the profile boundary are discarded. Thickness t = WIDTH, E = 3.5 GPa, ν = 0.35.
+  D = E/(1−ν²)[[1,ν,0],[ν,1,0],[0,0,(1−ν)/2]], K_e = t·A·BᵀDB, sparse solve K u = f.
+  Wall nodes fixed; tip load interpolated onto the shelf seat at x = 200 mm, mid load over 10 mm of the seat.
+  von Mises = √(σx² − σxσz + σz² + 3τ²); peak excludes the 2 clamp columns and 2-cell neighborhood of the tip point load (singularities).
+  SF = σ_yield / peak; δ = interpolated vertical displacement of the shelf seat at x = 200 mm.
+  Sideways tug stays beam theory (out of plane).</pre></div>
 </div></div></body></html>"""
     open(os.path.join(ROOT, "app", "physical.html"), "w").write(page)
     print("wrote app/physical.html", len(cards), "reference,", len(mcards), "model")

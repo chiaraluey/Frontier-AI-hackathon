@@ -46,3 +46,24 @@ def test_demo_seek_shows_tablet_failure_and_labels_illustrative_curve():
         label = "ILLUSTRATIVE" if curve["illustrative"] else "MEASURED"
         assert page.locator("#scene-curve .pill").inner_text() == label
         assert page.locator(".status-label").inner_text() == curve["status"].upper()
+
+
+def test_demo_shows_breakpoint_when_sweep_ends_at_first_failure():
+    data = json.loads((ROOT / "video" / "data.json").read_text())
+    data["stressCurve"].update(
+        illustrative=False, status="Measured sweep",
+        points=[[10, 0], [100, 0], [132, 2]], breakAt=132,
+    )
+    with local_server() as url, sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        page.route("**/data.json", lambda route: route.fulfill(json=data))
+        page.goto(url)
+        page.wait_for_function("window.filmReady")
+
+        page.evaluate("window.seek(66)")
+        assert page.locator("#curve-value").inner_text() == "—"
+
+        page.evaluate("window.seek(68.2)")
+        assert page.locator("#curveplot g[opacity]").get_attribute("opacity") == "1"
+        assert page.locator("#curve-value").inner_text() == "132 chars"

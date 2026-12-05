@@ -164,7 +164,7 @@ function drawCurve(c, t) {
   const threshold = x(c.breakAt);
   const progress = tween(t,1.15,6.05);
   const scan = lerp(left,right,progress);
-  const marked = tween(scan,threshold-15,threshold+22);
+  const marked = tween(scan,threshold-15,Math.min(right,threshold+22));
   let grid = "";
   for (let i=0;i<=4;i++) {
     const v=maxY*i/4,yy=y(v);

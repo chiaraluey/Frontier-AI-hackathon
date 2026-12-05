@@ -10,14 +10,11 @@ from matplotlib.colors import ListedColormap, Normalize
 from matplotlib.patches import Rectangle
 import numpy as np
 
-from .checker import BRIEF, CASES
+from .checker import CASES
 from .designs.suite_refs import REFERENCES
 from .suite import TASKS, evaluate
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "physical"
-SHELF = {"brief": BRIEF["text"], "cases": CASES,
-         "rules": ["valid_watertight", "build_volume", "minimum_feature", "shelf_contact",
-                   "strength", "deflection", "thermal_derating", "layer_knockdown"]}
 
 
 def plot_stress(task, field, case, path, title):
@@ -68,7 +65,7 @@ def plot_stand(result, path, title):
 
 
 def main():
-    suite = {"shelf_bracket": SHELF.copy(), **{task: data.copy() for task, data in TASKS.items()}}
+    suite = {task: data.copy() for task, data in TASKS.items()}
     for task, refs in REFERENCES.items():
         suite[task]["references"] = {}
         folder = OUT / "suite" / task

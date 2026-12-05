@@ -1,6 +1,6 @@
-# Margin — Why do AI designs fall apart?
+# Margin Physical — Does the bracket hold?
 
-[Watch the 76-second demo](margin-demo.mp4). Four 1920×1080 stills are in [keyframes/](keyframes/).
+[Watch the 62-second physics demo](margin-demo.mp4). Four 1920×1080 stills are in [keyframes/](keyframes/).
 
 ## Render
 
@@ -16,7 +16,6 @@ The script prefers the repo's `.venv`; use `PYTHON=python ./video/render.sh` for
 
 ## Evidence
 
-- **Footage:** Chromium loads the saved model HTML in real tablet-width frames. The repo's own injector puts the sample or real data into `window.__DATA__` before the model runs. The on-screen edit swaps between those two renders of the same HTML, then zooms in. The outline and widths come from the rendered table geometry, and the rule name comes from the saved pilot result.
-- **Method and revision:** The original pilot covers three models on one dashboard task. Each saved design version is scored on eight stress datasets across three viewports; the sample is not in the survival denominator. GPT-5.2's first revision makes Amount and Close date reachable by scrolling, not visible at rest.
-- **Stress sweep:** The phone plot uses saved lengths and break flags from four runs at `6036fa7`. A sweep break is a new layout flag relative to the shortest tested name, or any data-truth flag. No break through the maximum is not proof of survival beyond the tested range or of a clean baseline.
-- **Numbers:** [`data.json`](data.json) lists the inputs. [`evidence.py`](evidence.py) reads the saved pilot rounds, stress sweeps, both Modal best-of-N summaries, and the published validity report. Best-of-N shows one pilot run per model, with selection on feedback views and results reported on held-out views.
+- **Reference comparison:** The original FEM images and case reports are copied from the physical branch at the commit recorded in [`data.json`](data.json). The thin and gusseted parts are reference designs, not AI model entries. Red on a stress map means stress above the case's allowable value; excessive deflection can fail independently.
+- **Solver check:** The validation table reads the three saved cantilever comparisons in `fem_validation.json`. This is a comparison of a linear-elastic simulation with beam theory, not a load test of a printed part.
+- **Leaderboard:** The render includes a leaderboard only when `results/physical/*/summary.json` files exist, ranked by their recorded survival. It does not rank the references or substitute other file types.

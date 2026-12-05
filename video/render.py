@@ -25,7 +25,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
-from video.evidence import load_evidence, load_footage  # noqa: E402
+from video.evidence import load_evidence, load_images  # noqa: E402
 
 FPS = 30
 SAMPLE_RATE = 24000
@@ -33,17 +33,16 @@ WIDTH, HEIGHT = 1920, 1080
 VOICE_FILES = ("kokoro-v1.0.int8.onnx", "voices-v1.0.bin")
 VOICE_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 KEYFRAMES = {
-    "01-tablet-break.png": ("demo", 10.9),
-    "02-pilot-survival.png": ("rounds", 9.2),
-    "03-checker-validity.png": ("validity", 6.9),
-    "04-best-of-n.png": ("pick", 6.7),
+    "01-stated-load.png": ("brief", 6.0),
+    "02-heavy-lean.png": ("loads", 14.0),
+    "03-hot-load.png": ("loads", 22.5),
+    "04-beam-validation.png": ("validity", 7.5),
 }
 PREVIEWS = {**KEYFRAMES, **{
     "hook.png": ("hook", 5.5),
-    "method.png": ("method", 8.6),
-    "sample.png": ("demo", 3.5),
-    "swap.png": ("demo", 5.1),
-    "stress.png": ("stress", 6.2),
+    "light-lean.png": ("loads", 4.5),
+    "heavy-lean-comparison.png": ("loads", 9.5),
+    "leaderboard.png": ("board", 4.5),
     "end.png": ("end", 3.7),
 }}
 
@@ -68,12 +67,22 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-@contextmanager
-def local_server():
+def load_film():
     config = json.loads((ROOT / "data.json").read_text())
-    routes = {"/evidence.json": ("application/json", json.dumps(load_evidence(config)).encode())}
-    routes.update({f"/model/{name}.html": ("text/html; charset=utf-8", html.encode())
-                   for name, html in load_footage(config).items()})
+    evidence = load_evidence(config)
+    if not evidence["leaderboard"]:
+        config["scenes"] = [scene for scene in config["scenes"] if scene["id"] != "board"]
+    return config, evidence
+
+
+@contextmanager
+def local_server(film=None):
+    config, evidence = film if film is not None else load_film()
+    routes = {
+        "/data.json": ("application/json", json.dumps(config).encode()),
+        "/evidence.json": ("application/json", json.dumps(evidence).encode()),
+        **load_images(config),
+    }
     handler = partial(QuietHandler, directory=ROOT, routes=routes)
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         worker = Thread(target=server.serve_forever, daemon=True)
@@ -135,8 +144,7 @@ def narration(scenes, seconds, output):
     track = bytearray(round(seconds * SAMPLE_RATE) * 2)
     for scene in scenes:
         for start, end, line in scene["cues"]:
-            spoken = line.replace("GPT-5.2", "G P T five point two").replace("Close date", "close date")
-            wav = synthesize(spoken)
+            wav = synthesize(line)
             with wave.open(io.BytesIO(wav), "rb") as source:
                 spoken_seconds = source.getnframes() / source.getframerate()
             window = end - start
@@ -184,6 +192,8 @@ def soundtrack(scenes, seconds, output):
 def capture_images(page, frames, starts, folder):
     folder.mkdir(parents=True, exist_ok=True)
     for name, (scene, offset) in frames.items():
+        if scene not in starts:
+            continue
         page.evaluate("t => window.seek(t)", starts[scene] + offset)
         page.screenshot(path=folder / name)
 
@@ -217,7 +227,8 @@ def main():
     parser.add_argument("--preview-dir", type=Path, help="Write preview PNGs and skip audio/video encoding")
     parser.add_argument("--output", default=ROOT / "margin-demo.mp4", type=Path)
     args = parser.parse_args()
-    data = json.loads((ROOT / "data.json").read_text())
+    film = load_film()
+    data, _ = film
     starts = {}
     seconds = 0
     for scene in data["scenes"]:
@@ -233,7 +244,7 @@ def main():
         if not args.preview_dir:
             narration(data["scenes"], seconds, build / "voice.wav")
             soundtrack(data["scenes"], seconds, build / "music.wav")
-        with local_server() as url, sync_playwright() as playwright:
+        with local_server(film) as url, sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             page = new_capture_page(browser)
             local_host = urlsplit(url).netloc

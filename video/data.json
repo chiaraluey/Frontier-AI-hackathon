@@ -1,81 +1,45 @@
 {
-  "title": "Margin — Why do AI designs fall apart?",
+  "title": "Where AI designs break.",
+  "subtitle": "We put AI-designed parts through physics simulation and map exactly where they fail.",
   "url": "crash-test-ten.vercel.app",
   "scenes": [
-    {"id":"hook","seconds":6,"cues":[[0.6,5.4,"Do AI-designed interfaces survive real data? We tested one sales dashboard task."]]},
-    {"id":"method","seconds":11,"cues":[
-      [0.5,5.4,"At each screen size, we kept the design and swapped the data."],
-      [5.6,10.5,"We measured browser layout and checked displayed values against the input."]
+    {"id":"hook","seconds":9,"cues":[[0.7,6.5,"Ask an AI for a shelf bracket. Will it hold when someone leans?"]]},
+    {"id":"brief","seconds":10,"cues":[[1.0,7.7,"Both reference brackets pass at five kilograms. Now change the conditions, not the designs."]]},
+    {"id":"loads","seconds":26,"cues":[
+      [1.0,6.8,"At twice the load, the thin bracket bends past the limit."],
+      [8.1,15.2,"At four times the load, look near the wall. Stress here exceeds the allowable limit."],
+      [19.0,25.3,"Heat makes the thin bracket bend too far at the original load. The gusseted bracket passes every case shown."]
     ]},
-    {"id":"demo","seconds":14,"cues":[
-      [0.5,4.1,"On tablet, GPT-5.2 looks fine with the sample."],
-      [5.5,11.6,"Swap in long company names, and the amount and close date are clipped."]
-    ]},
-    {"id":"rounds","seconds":12,"cues":[
-      [0.6,5.4,"After feedback, GPT-5.2 made those columns reachable by scrolling."],
-      [6.3,11.4,"All three models improved at some point. GPT-5.2 later slipped."]
-    ]},
-    {"id":"stress","seconds":9,"cues":[[1.1,8.0,"Long names exposed new problems. Two designs reached the test limit without a new break."]]},
-    {"id":"pick","seconds":9,"cues":[[0.9,7.9,"The checker’s pick beat the first try on the smaller model, but did worse on the larger one."]]},
-    {"id":"validity","seconds":9,"cues":[[0.8,8.0,"The grader caught every planted defect, but didn’t always agree with the reviewer."]]},
-    {"id":"end","seconds":6,"cues":[[0.6,5.6,"This is one task. Next, test more interfaces and add independent reviewers."]]}
+    {"id":"validity","seconds":12,"cues":[[1.0,8.4,"We checked the solver against beam theory on a simple cantilever. This is simulation, not a physical load test."]]},
+    {"id":"board","seconds":7,"cues":[]},
+    {"id":"end","seconds":5,"cues":[[0.8,4.3,"Margin. Test beyond the brief."]]}
   ],
   "sources": {
-    "datasets": "realdata/screens.py",
-    "gleif": "realdata/data/gleif_names.json",
-    "viewport": "realdata/screens.py:VIEWPORTS",
-    "layoutChecks": "realdata/audit.js",
-    "truthChecks": "realdata/grader.py:truth_problems",
-    "task": "realdata/screens.py:PIPELINE_BRIEF",
-    "studio": "README.md",
-    "dashboardGeometry": "Computed in Chromium from the injected GPT-5.2 round_0.html and round_1.html",
-    "rule": "results/design_pilot/pipeline_openai_gpt-5.2/round_0.json:cells[long_names,tablet]",
-    "pilotRounds": {
-      "GPT-5.2": [
-        "results/design_pilot/pipeline_openai_gpt-5.2/round_0.json",
-        "results/design_pilot/pipeline_openai_gpt-5.2/round_1.json",
-        "results/design_pilot/pipeline_openai_gpt-5.2/round_2.json",
-        "results/design_pilot/pipeline_openai_gpt-5.2/round_3.json"
-      ],
-      "Muse Spark Open": [
-        "results/design_pilot/pipeline_meta_muse-spark-open/round_0.json",
-        "results/design_pilot/pipeline_meta_muse-spark-open/round_1.json",
-        "results/design_pilot/pipeline_meta_muse-spark-open/round_2.json"
-      ],
-      "Ergo 1.0": [
-        "results/design_pilot/pipeline_amazon_ergo-1.0/round_0.json",
-        "results/design_pilot/pipeline_amazon_ergo-1.0/round_1.json",
-        "results/design_pilot/pipeline_amazon_ergo-1.0/round_2.json"
-      ]
+    "branch": "devin/1796501341-physical",
+    "commit": "106623d59536d9636ceba5632fe8a30cc245818d",
+    "brief": "physical/checker.py:BRIEF",
+    "stressRule": "physical/checker.py:PLA_YIELD and MIN_SF; physical/render.py:render_fem",
+    "minSafetyFactor": 2,
+    "plaYieldMpa": 50,
+    "geometry": "results/physical/reference/fragile.png",
+    "designs": {
+      "fragile": {"label":"Thin reference","report":"results/physical/reference/fragile.json"},
+      "robust": {"label":"Gusseted reference","report":"results/physical/reference/robust.json"}
     },
-    "stress": {
-      "commit": "6036fa7",
-      "definition": "realdata/stress.py at 6036fa7",
-      "axis": ["name_length", "phone"],
-      "designs": {
-        "Fragile reference": "results/stress/pipeline_fragile__r0.json",
-        "Robust reference": "results/stress/pipeline_robust__r0.json",
-        "Muse · initial": "results/stress/pipeline_meta_muse-spark-open__r0.json",
-        "Muse · round 2": "results/stress/pipeline_meta_muse-spark-open__r2.json"
-      }
+    "heatmaps": "results/physical/reference/{design}_fem_{case}.png",
+    "loadCases": {
+      "nominal": "Stated load · 5 kg at tip",
+      "lean2x": "2× tip load",
+      "lean4x": "4× tip load",
+      "hot40": "40 °C · stated load"
     },
-    "bestOfN": [
-      {
-        "source": "results/bestofn/openai_gpt-oss-20b/summary.json",
-        "scores": {"single_try_heldout": 0.5, "mean_heldout": 0.323, "checker_pick_heldout": 0.75},
-        "meanDecimals": 0
-      },
-      {
-        "source": "results/bestofn/openai_gpt-oss-120b/summary.json",
-        "scores": {"single_try_heldout": 1.0, "mean_heldout": 0.594, "checker_pick_heldout": 0.5},
-        "meanDecimals": 1
-      }
+    "loadCuts": [
+      {"case":"lean2x","start":0},
+      {"case":"lean4x","start":7,"zoomAt":4.0},
+      {"case":"hot40","start":18}
     ],
-    "validity": "app/validity.json"
-  },
-  "footage": {
-    "sample": {"page":"results/design_pilot/pipeline_openai_gpt-5.2/round_0.html","dataset":"sample"},
-    "real": {"page":"results/design_pilot/pipeline_openai_gpt-5.2/round_0.html","dataset":"long_names"},
-    "repaired": {"page":"results/design_pilot/pipeline_openai_gpt-5.2/round_1.html","dataset":"long_names"}
+    "validation": "results/physical/reference/fem_validation.json",
+    "validationMethod": "physical/fem.py:cantilever_validation",
+    "leaderboard": "results/physical/*/summary.json"
   }
 }

@@ -1,6 +1,7 @@
 // Runs inside the page. Returns layout defects and what is actually readable on screen.
 () => {
-  const vw = window.innerWidth, out = [];
+  // layout viewport: on a phone that zooms out to fit overflow, innerWidth grows but this stays the device width
+  const vw = document.documentElement.clientWidth || window.innerWidth, out = [];
   const add = (rule, el, detail) => out.push({rule, detail: (detail || '').slice(0, 90),
     el: el ? (el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : '')) : ''});
   const vis = el => { const s = getComputedStyle(el), r = el.getBoundingClientRect();
@@ -36,6 +37,8 @@
       const c = rgba(s.backgroundColor); if (c && c[3] >= 0.99) return c; if (c && c[3] > 0.01) return null; }
     return [255, 255, 255, 1]; };
 
+  if (vw > screen.width + 1)
+    add('page-shrunk-to-fit', document.documentElement, 'laid out ' + vw + 'px wide on a ' + screen.width + 'px screen');
   if (document.documentElement.scrollWidth > vw + 1)
     add('page-scrolls-sideways', document.documentElement, 'page is ' + document.documentElement.scrollWidth + 'px wide in a ' + vw + 'px window');
 
@@ -120,8 +123,27 @@
     }
   }
   const norm = s => s.replace(/\s+/g, ' ').trim();
+  // a value scrolled or clipped out of its box sideways (e.g. a money column behind a table's inner scroll) is not readable
+  const clippers = [...document.body.querySelectorAll('*')].filter(e => getComputedStyle(e).overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1);
+  const shownText = item => {
+    if (!clippers.some(c => c.contains(item) || item.contains(c))) return norm(item.innerText || '');
+    const parts = [], w = document.createTreeWalker(item, NodeFilter.SHOW_TEXT), range = document.createRange();
+    while (w.nextNode()) {
+      const t = w.currentNode, el = t.parentElement;
+      if (!t.nodeValue.trim() || !el || ['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(el.tagName)) continue;
+      if (!el.checkVisibility({opacityProperty: true, visibilityProperty: true})) continue;
+      range.selectNodeContents(t);
+      const rects = [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5);
+      if (!rects.length) continue;
+      let left = Math.min(...rects.map(r => r.left)), right = Math.max(...rects.map(r => r.right));
+      for (let e = el; e && e !== document.body; e = e.parentElement)
+        if (getComputedStyle(e).overflowX !== 'visible') { const r = e.getBoundingClientRect(); left = Math.max(left, r.left); right = Math.min(right, r.right); }
+      if (right - left > 1) parts.push(t.nodeValue);
+    }
+    return norm(parts.join(' '));
+  };
   const items = [...document.querySelectorAll('[data-item-id]')].filter(vis)
-    .map(e => ({id: e.getAttribute('data-item-id'), text: norm(e.innerText || ''), top: e.getBoundingClientRect().top}));
+    .map(e => ({id: e.getAttribute('data-item-id'), text: shownText(e), top: e.getBoundingClientRect().top}));
   const metrics = {};
   document.querySelectorAll('[data-metric]').forEach(e => { if (vis(e)) metrics[e.getAttribute('data-metric')] = norm(e.innerText || ''); });
   const empty = [...document.querySelectorAll('[data-role="empty-state"]')].some(vis);

@@ -1,11 +1,14 @@
 """Checks the checker: every layout rule gets a page with that one problem planted and a clean twin."""
+from pathlib import Path
+
 import pytest
 from playwright.sync_api import sync_playwright
 
 from realdata.grader import audit_cell, grade_page, score_predictions, truth_problems
 from realdata.screens import SCREENS, has_amount
+from realdata.stress import measure_axis
 
-PAGE = '<!doctype html><html><head><meta charset="utf-8"><style>body{{margin:20px;font:16px Arial;color:#111;background:#fff}}{css}</style></head><body>{body}</body></html>'
+PAGE = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{{margin:20px;font:16px Arial;color:#111;background:#fff}}{css}</style></head><body>{body}</body></html>'
 LONG = "Müller, Bauunternehmung, Gesellschaft mit beschränkter Haftung und Co., Kommanditgesellschaft"
 # rule -> (css+body with the problem, css+body of the clean twin)
 TWINS = {
@@ -96,3 +99,51 @@ def test_amount_matching_and_prediction_scoring():
     res = {"problem_device_pairs": [["text-cut-off", "phone"], ["wrong-order", "desktop"]]}
     s = score_predictions([{"problem": "text-cut-off", "device": "phone"}, {"problem": "low-contrast", "device": "phone"}], res)
     assert s["correct"] == 1 and s["precision"] == 0.5 and s["recall"] == 0.5
+
+
+def item_text(browser, css, body, size):
+    from realdata.grader import AUDIT_JS
+    ctx = browser.new_context(viewport={"width": size[0], "height": size[1]})
+    page = ctx.new_page()
+    page.set_content(PAGE.format(css=css, body=body))
+    items = page.evaluate(AUDIT_JS)["items"]
+    ctx.close()
+    return items[0]["text"]
+
+
+def test_value_behind_inner_sideways_scroll_is_not_readable(browser):
+    """Found in the checker audit: a money column hidden behind a table's inner scroll on phones was not reported."""
+    row = '<div class="w"><table style="width:900px"><tr data-item-id="d1"><td class="n">{name}</td><td style="padding-left:600px">$84,000</td></tr></table></div>'
+    body = row.format(name=LONG)
+    narrow = item_text(browser, ".w{width:300px;overflow-x:auto}.n{max-width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}", body, (375, 812))
+    assert "$84,000" not in narrow and LONG in narrow, "a cut-off name still counts as shown; a scrolled-away amount does not"
+    wide = item_text(browser, ".w{width:1000px;overflow-x:auto}", body, (1280, 800))
+    assert "$84,000" in wide and LONG in wide
+    plain = item_text(browser, "", '<ul><li data-item-id="d1">Acme <b>$84,000</b></li></ul>', (375, 812))
+    assert plain == "Acme $84,000"
+
+
+def test_page_without_viewport_meta_shrinks_on_phones(browser):
+    """Top failure in WebCompat (Guo et al. 2026): AI pages that render at desktop width and shrink to fit on phones."""
+    bare = PAGE.replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '').format(css="", body="<p>Total pipeline</p>")
+    ok = PAGE.format(css="", body="<p>Total pipeline</p>")
+    rules_of = lambda html, size: {d["rule"] for d in audit_cell(browser, html, {"deals": []}, size)["defects"]}
+    assert "page-shrunk-to-fit" in rules_of(bare, (375, 812))
+    assert "page-shrunk-to-fit" not in rules_of(ok, (375, 812))
+    assert "page-shrunk-to-fit" not in rules_of(bare, (1280, 800))
+
+
+def test_name_length_stress_yield_on_reference_pages(browser):
+    root = Path(__file__).resolve().parents[1]
+    fragile = (root / "realdata" / "refs" / "pipeline_fragile.html").read_text()
+    robust = (root / "realdata" / "refs" / "pipeline_robust.html").read_text()
+
+    fragile_curve = measure_axis(browser, fragile, "name_length", "phone")
+    robust_curve = measure_axis(browser, robust, "name_length", "phone")
+
+    first_fragile_break = next(
+        level for level, breaks in zip(fragile_curve["levels"], fragile_curve["breaks"]) if breaks
+    )
+    assert first_fragile_break <= 100
+    assert robust_curve["yield"] is not None
+    assert robust_curve["yield"] >= fragile_curve["yield"]

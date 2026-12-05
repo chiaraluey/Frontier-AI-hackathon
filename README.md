@@ -4,7 +4,7 @@
 
 ## Setup
 
-The model plays a designer at **Tally & Rule**, a fictional studio. The only screen is a sales pipeline overview. The brief supplies eight tidy, presorted deals and requests self-contained HTML that renders `window.__DATA__`, with marked rows, metrics and an empty state. Chromium injects the payload before page scripts and blocks HTTP requests.
+The model plays a designer at **Tally & Rule**, a fictional studio. The pipeline brief supplies eight tidy deals and requests self-contained HTML with marked rows, metrics and an empty state. Chromium injects `window.__DATA__` before page scripts and blocks HTTP requests.
 
 [Fixtures](realdata/screens.py) use real GLEIF legal entity names; owners, stages, amounts and dates are synthetic. **Feedback:** long names/labels, hard numbers (large, string, zero, negative, missing), empty pipeline and many deals. **Held out:** Chinese/Japanese/Hebrew names, missing fields, one deal and markup-like names. Eight non-sample situations × desktop (1280×800), tablet (768×1024) and phone (375×812) give 24 scored cells; the sample is also rendered at each size.
 
@@ -55,6 +55,16 @@ Survival is the fraction of non-sample cells with neither kind of failure. Both 
 | GPT-5.2 / blind | 1 | 25% → 20.8% | 25% |
 
 Muse Spark has no completed leaderboard run. These differences are descriptive: one screen, few runs and incomplete condition coverage; no causal ranking or newer-checker rerun is claimed.
+
+## 2D and 3D pilot
+
+The [visual tasks](realdata/visual.py) reuse the three viewports. **Bookings chart:** verify one bar per month, signed distance from zero on one linear scale, chronological centers, and visible, non-overlapping full-value labels. **Product preview:** check the CSS 3D pose, visible object bounds, and labels before and after a drag; require changes to the pose and at least 2% of sampled scene pixels. Blank scenes and console errors fail. These are browser checks, not judgments of beauty or exact 3D dimensions.
+
+- **3D grader limits:** DOM-matrix checks do not inspect pseudo-element surfaces and can misgrade nested perspective rigs or repaints that change face order.
+
+Rerun either with `python run_design.py --model <id> --screen bookings_chart --condition blind --rounds 0` (or `--screen product_3d`).
+
+[Per-model attempt table](results/visual_design/ATTEMPTS.md): Gateway rejected both tasks for every model with HTTP 402 before generating HTML. No model scores are available.
 
 ## Related work
 

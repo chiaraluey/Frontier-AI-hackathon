@@ -297,7 +297,7 @@ def render(d):
              '<p class="q">Two hand-made reference pages look the same on the tidy sample data. One was built to handle real data; the other '
              'was built the way rushed pages often are. A useful score must pull them far apart.</p>'
              f'<p class="ans">Robust page: <b>{rob_n}/24</b> real-data views clean. Fragile page: <b>{fra_n}/24</b>. '
-             f'Both look clean on the sample: {pill(rob["demo_clean"] and fra["demo_clean"])}.</p><div class="two">'
+             f'Both look clean on the sample at desktop size: {pill(rob["demo_clean"] and fra["demo_clean"])}.</p><div class="two">'
              f'<div><b style="display:block;margin-bottom:4px">Robust reference</b>{grid_svg(rob["cells"], ref_color, "robust reference grid")}</div>'
              f'<div><b style="display:block;margin-bottom:4px">Fragile reference</b>{grid_svg(fra["cells"], ref_color, "fragile reference grid")}</div></div>'
              f'<div class="legend"><span><i style="background:{OK}"></i>no problem</span><span><i style="background:{BAD}"></i>problem (hover for which)</span></div>'

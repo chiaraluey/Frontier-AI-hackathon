@@ -8,6 +8,7 @@ import argparse, json, os, re, subprocess, sys, tempfile
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from uuid import uuid4
 
 from physical.checker import BRIEF, evaluate
 from physical.model_results import SAMPLE_DIR, read_samples, summarize
@@ -66,16 +67,15 @@ def run_sandboxed(script, timeout=10):
 
 
 def write_json_atomically(path, data, *, indent, end=""):
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
-                                     prefix=f".{path.name}.", delete=False) as file:
-        temp_path = Path(file.name)
-        try:
+    temp_path = path.with_name(f".{path.name}.{uuid4().hex}")
+    file = temp_path.open("x", encoding="utf-8")
+    try:
+        with file:
             json.dump(data, file, indent=indent)
             file.write(end)
-            file.close()
-            os.replace(temp_path, path)
-        finally:
-            temp_path.unlink(missing_ok=True)
+        os.replace(temp_path, path)
+    finally:
+        temp_path.unlink(missing_ok=True)
 
 
 def grade_script(script, outdir, name, sample=None, temperature=None):

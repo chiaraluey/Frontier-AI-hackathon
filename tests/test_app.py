@@ -1,3 +1,4 @@
+import errno
 import io
 import json
 import queue
@@ -69,18 +70,47 @@ def test_static_export_removes_stale_api_assets(tmp_path):
 def test_static_export_propagates_api_cleanup_failure(tmp_path, monkeypatch):
     fixture = Path(__file__).parent / "fixtures" / "leaderboard"
     output = tmp_path / "site"
-    (output / "api").mkdir(parents=True)
+    stale = output / "api" / "old"
+    stale.mkdir(parents=True)
 
     real_cleanup = shutil.rmtree
 
     def fail_cleanup(path, *args, **kwargs):
-        if Path(path) == output / "api":
+        if Path(path) == stale:
             raise PermissionError("cleanup blocked")
         return real_cleanup(path, *args, **kwargs)
 
     monkeypatch.setattr(static_export.shutil, "rmtree", fail_cleanup)
     with pytest.raises(PermissionError, match="cleanup blocked"):
         export_static(fixture, output)
+
+
+@pytest.mark.parametrize("fail_publish", [False, True])
+def test_static_export_to_mount_does_not_remove_old_api_before_publish(tmp_path, monkeypatch, fail_publish):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "mounted-site"
+    obsolete = output / "api" / "obsolete.json"
+    obsolete.parent.mkdir(parents=True)
+    obsolete.write_text("{}")
+    meta = output / "api" / "meta.json"
+    meta.write_text('{"old": true}')
+    real_replace = Path.replace
+
+    def replace(path, destination):
+        if destination.is_relative_to(output) and not path.is_relative_to(output):
+            raise OSError(errno.EXDEV, "cross-device link")
+        if fail_publish and destination == meta:
+            raise PermissionError("publish blocked")
+        return real_replace(path, destination)
+
+    monkeypatch.setattr(Path, "replace", replace)
+    if fail_publish:
+        with pytest.raises(PermissionError, match="publish blocked"):
+            export_static(fixture, output)
+        assert meta.read_text() == '{"old": true}' and obsolete.exists()
+    else:
+        assert export_static(fixture, output) == output
+        assert "designs" in json.loads(meta.read_text()) and not obsolete.exists()
 
 
 def test_static_export_keeps_previous_site_when_build_fails(tmp_path, monkeypatch):

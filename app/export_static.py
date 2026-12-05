@@ -6,8 +6,8 @@ import json
 import re
 import shutil
 import sys
-from tempfile import TemporaryDirectory
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,23 +38,34 @@ def export_static(results_dir=None, output_dir=None):
     if not target.is_absolute():
         target = ROOT / target
     try:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory(prefix=".site-build-", dir=target.parent) as staging:
+        target.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(prefix=".site-build-", dir=target) as staging:
             output = Path(staging)
             _build_site(output)
-            target.mkdir(exist_ok=True)
-            api_dir = target / "api"
-            if api_dir.exists():
-                shutil.rmtree(api_dir)
-            (output / "api").replace(api_dir)
-            for path in output.iterdir():
-                if path.is_dir():
-                    shutil.copytree(path, target / path.name, dirs_exist_ok=True)
+            stale = list(_stale_api_paths(target / "api", output / "api"))
+            for path in output.rglob("*"):
+                if not path.is_dir():
+                    destination = target / path.relative_to(output)
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    path.replace(destination)
+            for path in stale:
+                if path.is_dir() and not path.is_symlink():
+                    shutil.rmtree(path)
                 else:
-                    path.replace(target / path.name)
+                    path.unlink()
     finally:
         server.RESULTS = original_results
     return target
+
+
+def _stale_api_paths(current, staged):
+    if current.is_dir():
+        for path in current.iterdir():
+            replacement = staged / path.name
+            if not replacement.exists():
+                yield path
+            elif path.is_dir() and replacement.is_dir() and not path.is_symlink():
+                yield from _stale_api_paths(path, replacement)
 
 
 def _build_site(output):

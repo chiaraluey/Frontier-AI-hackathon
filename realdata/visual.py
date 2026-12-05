@@ -91,6 +91,7 @@ def _dollars(text, amount):
     spellings = {expected}
     if amount < 0:
         spellings.update({"−" + expected[1:], f"({expected[1:]})"})
+    spellings |= {s[:-1] + ".00)" if s.endswith(")") else s + ".00" for s in spellings}
     return norm(text) in spellings
 
 

@@ -159,6 +159,12 @@ def test_chart_currency_is_exact(browser, attr, amount):
     assert "chart-wrong-label" in problems(browser, "bookings_chart", "desktop", mutation=mutation)
 
 
+def test_chart_currency_accepts_exact_zero_cents(browser):
+    mutation = """document.querySelector('[data-chart-value]').textContent='$12,000.00';
+                  document.querySelector('[data-chart-origin]').textContent='$0.00';"""
+    assert "chart-wrong-label" not in problems(browser, "bookings_chart", "desktop", mutation=mutation)
+
+
 @pytest.mark.parametrize("screen", ["bookings_chart", "product_3d"])
 def test_stress_cases_and_model_brief(browser, screen):
     assert "data-item-id" not in brief_text(screen)

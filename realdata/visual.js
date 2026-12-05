@@ -58,7 +58,9 @@
       : parts[0] === 'x' ? [1,0,0] : parts[0] === 'y' ? [0,1,0] : [0,0,1];
     const r = Number.isFinite(radians) ? new DOMMatrix().rotateAxisAngle(...axis, radians) : new DOMMatrix();
     const depth = [m,r].some(q => [q.m13,q.m23,q.m31,q.m32].some(n => Math.abs(n) > 0.002));
-    return depth ? [[...orientation(m), ...orientation(r)]] : [];
+    if (!depth || !e.checkVisibility({opacityProperty:true, visibilityProperty:true, contentVisibilityAuto:true})) return [];
+    const {width,height} = e.getBoundingClientRect();
+    return width > 0.5 && height > 0.5 ? [[...orientation(m), ...orientation(r)]] : [];
   };
   const pose = scene && [...scene.querySelectorAll('[data-object-id]')].flatMap(object => {
     const orientations = [];

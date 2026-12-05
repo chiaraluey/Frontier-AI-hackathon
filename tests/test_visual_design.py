@@ -120,6 +120,12 @@ CASES = [(screen, rule, css, mutation) for screen, twins in
          (("bookings_chart", CHART_TWINS), ("product_3d", PRODUCT_TWINS))
          for rule, (css, mutation) in twins.items()]
 
+TAG_PRODUCT_WRAPPER = """for (const box of rig.children) {
+  const face = box.querySelector('[data-object-id]');
+  box.dataset.objectId = face.dataset.objectId;
+  delete face.dataset.objectId;
+}"""
+
 
 @pytest.mark.parametrize("screen,rule,css,mutation", CASES)
 def test_visual_planted_defect_and_clean_twin(browser, screen, rule, css, mutation):
@@ -156,16 +162,19 @@ def test_dismissing_drag_hint_is_not_product_rotation(browser):
 
 def test_product_wrapper_can_contain_the_rotating_geometry(browser):
     css = ".box{transform:none!important}.face{transform:rotateY(-23deg)}.side{transform:none}"
-    wrap = """for (const box of rig.children) {
-      const face = box.querySelector('[data-object-id]');
-      box.dataset.objectId = face.dataset.objectId;
-      delete face.dataset.objectId;
-    }"""
     rotate = """scene.addEventListener('pointermove', () => {
       for (const face of rig.querySelectorAll('.face')) face.style.transform = 'rotateY(17deg)';
     });"""
-    assert not {"scene-no-depth", "scene-no-rotation"} & problems(browser, "product_3d", "desktop", css, wrap + rotate)
-    assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", css, wrap)
+    assert not {"scene-no-depth", "scene-no-rotation"} & problems(
+        browser, "product_3d", "desktop", css, TAG_PRODUCT_WRAPPER + rotate)
+    assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", css, TAG_PRODUCT_WRAPPER)
+
+
+@pytest.mark.parametrize("hidden", ["display:none", "visibility:hidden", "opacity:0", "width:0;height:0"])
+def test_hidden_face_does_not_supply_depth(browser, hidden):
+    css = ".box,.face{transform:none!important}.side{transform:rotateY(35deg)}"
+    assert "scene-no-depth" not in problems(browser, "product_3d", "phone", css, TAG_PRODUCT_WRAPPER)
+    assert "scene-no-depth" in problems(browser, "product_3d", "phone", css + f".side{{{hidden}}}", TAG_PRODUCT_WRAPPER)
 
 
 @pytest.mark.parametrize("style", ["display:none", "visibility:hidden", "opacity:0"])

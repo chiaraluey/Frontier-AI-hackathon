@@ -65,6 +65,19 @@ def run_sandboxed(script, timeout=10):
     return None, (p.stderr or p.stdout)[-2000:]
 
 
+def write_json_atomically(path, data, *, indent, end=""):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     prefix=f".{path.name}.", delete=False) as file:
+        temp_path = Path(file.name)
+        try:
+            json.dump(data, file, indent=indent)
+            file.write(end)
+            file.close()
+            os.replace(temp_path, path)
+        finally:
+            temp_path.unlink(missing_ok=True)
+
+
 def grade_script(script, outdir, name, sample=None, temperature=None):
     os.makedirs(outdir, exist_ok=True)
     open(os.path.join(outdir, "script.py"), "w").write(script)
@@ -92,10 +105,10 @@ def grade_script(script, outdir, name, sample=None, temperature=None):
     if temperature is not None:
         res["temperature"] = temperature
     folder = Path(outdir)
-    (folder / "result.json").write_text(json.dumps(res, indent=1))
+    write_json_atomically(folder / "result.json", res, indent=1)
     if SAMPLE_DIR.fullmatch(folder.name):
         summary = summarize(name, read_samples(folder.parent))
-        (folder.parent / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+        write_json_atomically(folder.parent / "summary.json", summary, indent=2, end="\n")
     return res
 
 

@@ -71,12 +71,33 @@ def test_static_export_propagates_api_cleanup_failure(tmp_path, monkeypatch):
     output = tmp_path / "site"
     (output / "api").mkdir(parents=True)
 
-    def fail_cleanup(path):
-        raise PermissionError("cleanup blocked")
+    real_cleanup = shutil.rmtree
+
+    def fail_cleanup(path, *args, **kwargs):
+        if Path(path) == output / "api":
+            raise PermissionError("cleanup blocked")
+        return real_cleanup(path, *args, **kwargs)
 
     monkeypatch.setattr(static_export.shutil, "rmtree", fail_cleanup)
     with pytest.raises(PermissionError, match="cleanup blocked"):
         export_static(fixture, output)
+
+
+def test_static_export_keeps_previous_site_when_build_fails(tmp_path, monkeypatch):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+    previous = {"index.html": "old home", "viewer.html": "old viewer", "api/meta.json": '{"old": true}'}
+    for name, contents in previous.items():
+        path = output / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(contents)
+    monkeypatch.setattr(server, "page_data", lambda *_: None)
+
+    with pytest.raises(RuntimeError, match="missing page"):
+        export_static(fixture, output)
+
+    assert {str(path.relative_to(output)): path.read_text() for path in output.rglob("*") if path.is_file()} == previous
+    assert list(tmp_path.iterdir()) == [output]
 
 
 def test_static_export_excludes_pasted_designs(tmp_path):
@@ -417,6 +438,25 @@ def test_static_export_includes_new_physical_model(tmp_path, monkeypatch):
     for name in ("index.html", "physical.html"):
         page = (output / name).read_text()
         assert "New Physics Model" in page and "Not run · script failed: timeout" in page
+
+
+def test_physical_page_skips_and_logs_unreadable_results(tmp_path, monkeypatch, caplog):
+    results = tmp_path / "physical"
+    monkeypatch.setattr(make_page, "RESULTS", results)
+    _save_physical_sample(results)
+    unreadable = [
+        results / "new_model" / "sample_2" / "result.json",
+        results / "new_model" / "summary.json",
+        results / "legacy" / "result.json",
+    ]
+    for path in unreadable:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('{"model":')
+
+    page = make_page.build_page()
+
+    assert "New Physics Model" in page and "Sample 1" in page and "Sample 2" not in page
+    assert all(f"Skipping unreadable JSON file {path}" in caplog.text for path in unreadable)
 
 
 def test_server_picks_up_new_physical_model_after_startup(tmp_path, monkeypatch):

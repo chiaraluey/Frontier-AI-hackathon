@@ -1,12 +1,12 @@
 """Build app/physical.html (Margin Physical) from files that exist under results/physical/."""
-import base64, html, json, os, re
+import base64, html, os, re
 from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = Path(ROOT) / "results" / "physical"
 import sys; sys.path.insert(0, ROOT)
 from physical.checker import BRIEF, CASES
-from physical.model_results import evaluated_cases, read_samples, rejection_reasons, summarize
+from physical.model_results import evaluated_cases, read_samples, read_saved_json, rejection_reasons, summarize
 
 def img(path):
     return "data:image/png;base64," + base64.b64encode(open(path, "rb").read()).decode() if os.path.exists(path) else ""
@@ -34,17 +34,15 @@ def model_cards(out):
             continue
         samples = read_samples(folder)
         if not samples:
-            legacy = folder / "result.json"
-            if legacy.is_file():
-                result = json.loads(legacy.read_text())
+            result = read_saved_json(folder / "result.json")
+            if result is not None:
                 cases = evaluated_cases(result)
                 if not cases:
                     result["errors"] = ["Not run · " + "; ".join(rejection_reasons(result))]
                 result["cases"] = cases
                 cards.append(card(f"Model: {result.get('model', folder.name)}", result, folder / "part.png"))
             continue
-        summary_path = folder / "summary.json"
-        saved = json.loads(summary_path.read_text()) if summary_path.is_file() else {}
+        saved = read_saved_json(folder / "summary.json") or {}
         model = html.escape(saved.get("model") or samples[0][2].get("model", folder.name))
         summary = summarize(model, samples)
         rejected = {row["sample"]: row["reasons"] for row in summary["rejected_samples"]}
@@ -67,10 +65,9 @@ def model_cards(out):
 
 
 def suite_section(out):
-    manifest = os.path.join(out, "suite.json")
-    if not os.path.exists(manifest):
+    data = read_saved_json(os.path.join(out, "suite.json"))
+    if data is None:
         return ""
-    data = json.load(open(manifest))
     counts = data["counts"]
     blocks = []
     for task, info in data["tasks"].items():
@@ -78,9 +75,9 @@ def suite_section(out):
             continue
         refs = {}
         for name, paths in info["references"].items():
-            path = os.path.join(out, paths["result"])
-            if os.path.exists(path):
-                refs[name] = (json.load(open(path)), paths["artifacts"])
+            result = read_saved_json(os.path.join(out, paths["result"]))
+            if result is not None:
+                refs[name] = (result, paths["artifacts"])
         names = list(refs)
         heading = "".join(f"<th>{name} · {refs[name][0]['survival']:.0%} survival</th>" for name in names)
         rows, plots = [], []
@@ -110,9 +107,9 @@ def suite_section(out):
 
 
 def validation_table(path, probe):
-    if not os.path.exists(path):
+    rows = read_saved_json(path)
+    if rows is None:
         return ""
-    rows = json.load(open(path))
     return (f"<table><tr><th>Grid h mm</th><th>Elements</th><th>δ FEM / theory mm</th><th>δ error</th>"
             f"<th>σ FEM / theory MPa ({probe})</th><th>σ error</th></tr>"
             + "".join(f"<tr><td>{r['h_mm']}</td><td>{r['elements']}</td><td>{r['delta_fem']} / {r['delta_theory']}</td><td>{r['delta_err']:+.1%}</td>"
@@ -124,8 +121,9 @@ def build_page():
     style = re.search(r"<style>.*?</style>", index, re.S).group(0)
     out = RESULTS
     ref = os.path.join(out, "reference")
-    cards = [card(f"Reference: {n}", json.load(open(os.path.join(ref, f"{n}.json"))), os.path.join(ref, f"{n}.png"))
-             for n in ("robust", "fragile") if os.path.exists(os.path.join(ref, f"{n}.json"))]
+    cards = [card(f"Reference: {n}", result, os.path.join(ref, f"{n}.png"))
+             for n in ("robust", "fragile")
+             if (result := read_saved_json(os.path.join(ref, f"{n}.json"))) is not None]
     mcards = model_cards(out)
     fem_list = []
     for c in CASES:

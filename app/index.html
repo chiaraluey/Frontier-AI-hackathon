@@ -76,6 +76,7 @@ p{margin:0 0 14px;color:#33363c}
 .steps b{display:block;font:500 11px var(--mono);color:var(--red);margin-bottom:6px}
 .formula{font:13px var(--mono);background:var(--panel);padding:2px 6px;white-space:nowrap}
 .tbl{border:1px solid var(--rule);margin:16px 0 8px}.tbl td,.tbl th{padding:10px 14px}
+#cc-table td,#cc-table th{padding:8px 8px}
 .tag2{font:10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border:1px solid}
 .tag2.fb{color:var(--green);border-color:#bcd5c8;background:var(--greenbg)}.tag2.ho{color:#7a4b12;border-color:#e6cfa8;background:#fbf2e1}
 pre{font:12.5px/1.55 var(--mono);background:var(--panel);border:1px solid var(--rule);padding:16px;overflow:auto}
@@ -124,8 +125,8 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <div class="col">
 <section class="s" id="crosscheck" hidden><h2>Where the textbook formula fails</h2>
 <p id="cc-lead"></p>
-<div style="overflow-x:auto"><table class="tbl" id="cc-table"><thead></thead><tbody></tbody></table></div>
-<img id="cc-img" alt="Von Mises stress from 2D FEA for three brackets, including two thin arms joined only at the tip" style="width:100%;border:1px solid var(--rule);margin:14px 0 6px;display:none">
+<div style="overflow-x:auto"><table class="tbl" id="cc-table" style="font-size:12.5px"><thead></thead><tbody></tbody></table></div>
+<div id="cc-crop" style="display:none;overflow:hidden;aspect-ratio:1040/669;border:1px solid var(--rule);margin:14px 0 6px"><img id="cc-img" alt="Von Mises stress from 2D FEA: two thin arms joined only at the tip, and an L-bracket" style="width:100%;display:block;margin-top:-33.2%"></div>
 <p class="note">Crosscheck by Audrey Wan · <a href="https://github.com/audreyywan/margin-physical">audreyywan/margin-physical</a></p>
 </section>
 
@@ -215,10 +216,12 @@ function render(d) {
     $('cc-lead').innerHTML = `Beam theory (σ = Mc/I) and 2D FEA agree on <b>${X.agree} of ${X.verdicts}</b> in-plane verdicts across ${X.designs} designs. All ${X.beam_pass_fea_fail} disagreements go one way: beam theory passes a bracket that FEA fails${X.fea_pass_beam_fail ? ` (${X.fea_pass_beam_fail} the other way)` : ''}.`
       + (ex ? ` The worst case is ${esc(ex.family)}: they pass beam theory but bend separately. <code>${esc(ex.design)}</code> deflects ${(+ex.beam_mm).toPrecision(3)} mm by beam theory and ${(+ex.fea_mm).toPrecision(3)} mm in FEA${ex.family_median_ratio ? `; that family's median is ${ex.family_median_ratio.toFixed(0)}× beam theory` : ''}.` : '');
     if (X.table.length) {
-      $('cc-table').tHead.innerHTML = '<tr>' + X.table[0].map(c => `<th>${esc(c)}</th>`).join('') + '</tr>';
+      const SHORT = [[/^median fea\/beam tip deflection/i, 'FEA ÷ beam deflection'], [/^median beam sf \/ fea sf/i, 'Beam SF ÷ FEA SF'], [/^beam nominal pass/i, 'Beam nominal pass'], [/^fea nominal pass/i, 'FEA nominal pass'], [/^beam survival = 100%/i, 'Beam all pass'], [/^fea survival = 100%/i, 'FEA all pass']];
+      const short = c => (SHORT.find(([re]) => re.test(c)) || [0, c])[1];
+      $('cc-table').tHead.innerHTML = '<tr>' + X.table[0].map((c, i) => `<th title="${esc(c)}" style="white-space:normal${i ? '' : ';min-width:180px'}">${esc(short(c))}</th>`).join('') + '</tr>';
       $('cc-table').tBodies[0].innerHTML = X.table.slice(1).map(r => '<tr>' + r.map((c, i) => `<td${i ? ' class="num"' : ''}>${esc(c)}</td>`).join('') + '</tr>').join('');
     } else $('cc-table').hidden = true;
-    if (X.image) { $('cc-img').src = 'crosscheck/' + X.image; $('cc-img').style.display = 'block'; }
+    if (X.image) { $('cc-img').src = 'crosscheck/' + X.image; $('cc-crop').style.display = 'block'; }
   }
   const B = d.brief;
   $('brief').innerHTML = `The brief: ${esc(B.text)} It states one load, ${B.nominal_load_kg} kg at the tip. The checker adds load cases the model never sees.`;

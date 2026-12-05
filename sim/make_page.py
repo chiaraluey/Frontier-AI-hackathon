@@ -33,7 +33,7 @@ def card(path, result):
 
 
 def main():
-    index = (ROOT / "app" / "index.html").read_text()
+    index = (ROOT / "app" / "archive" / "crm.html").read_text()
     style = re.search(r"<style>.*?</style>", index, re.S).group()
     cards = {True: [], False: []}
     for path in sorted((ROOT / "results" / "sim").glob("*/result.json")):
@@ -47,12 +47,13 @@ def main():
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 {style}
 <style>
+.nav nav a[href="index.html"],.nav nav a[href="sim.html"]{{display:inline!important}}
 .pb{{padding:14px 16px}}.pb img{{width:100%;border:1px solid var(--rule);margin:10px 0}}
 table{{width:100%;border-collapse:collapse;text-align:left;font-size:13.5px}}
 td,th{{padding:7px;border-bottom:1px solid var(--rule)}}.ok{{color:var(--green)}}.bad{{color:var(--red)}}
 .brief{{white-space:pre-line}}.section{{padding-bottom:24px}}
 </style></head><body>
-<div class="nav"><a class="logo" href="index.html">MARGIN</a><nav><a href="index.html">Benchmark</a><a href="physical.html">Physical</a><a class="cur" href="sim.html" aria-current="page">Sim</a><a href="viewer.html">Viewer</a><a href="validity.html">Validity</a></nav></div>
+<div class="nav"><a class="logo" href="index.html">MARGIN</a><nav><a href="index.html">Physical</a><a class="cur" href="sim.html" aria-current="page">Sim</a></nav></div>
 <main class="frame"><div class="crumbs"><span>Margin</span><span>Sim</span><span>2D game physics</span></div><div class="wrap">
 <div class="col"><div class="hero"><div class="mono">Margin Sim</div><div class="badge"><i></i>Deterministic physics checker</div>
 <h1>Can you jump without going through the wall?</h1>

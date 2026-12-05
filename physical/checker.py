@@ -182,10 +182,17 @@ def evaluate(profile, width, step=1.0):
     out["gap_at"] = [round(x, 1) for x, s in sections if s is None]
     out["root_section"] = {k: round(v, 2) for k, v in sections[0][1].items()} if sections[0][1] else None
     geom_ok = fits and out["thin_ok"] and out["reaches_tip"] and out["mount_ok"] and not out["gap_at"]
-    unit = {"tip": fem.solve(profile, width, PLA_E, "tip", F=1.0, h=FEM_H),
-            "mid": fem.solve(profile, width, PLA_E, "mid", a=L / 2, F=1.0, h=FEM_H)}
-    out["fem"] = {k: {"peak_vm_per_N": round(v["peak_vm"], 6), "tip_deflection_per_N": round(v["tip_deflection"], 8),
-                      "elements": v["n_elements"]} for k, v in unit.items()}
+    unit = {}
+    if geom_ok:
+        try:
+            unit = {load: fem.solve(profile, width, PLA_E, load, a=L / 2, h=FEM_H, shelf_depth=L)
+                    for load in ("tip", "mid")}
+        except fem.SimulationError as exc:
+            geom_ok = False
+            out["errors"].append(f"FEM: {exc}")
+    if unit:
+        out["fem"] = {k: {"peak_vm_per_N": round(v["peak_vm"], 6), "tip_deflection_per_N": round(v["tip_deflection"], 8),
+                          "elements": v["n_elements"]} for k, v in unit.items()}
     for case in CASES:
         out["cases"].append(_case(case, sections, step, L, geom_ok, unit))
     unseen = [c for c in out["cases"] if not c["seen"]]
@@ -195,6 +202,11 @@ def evaluate(profile, width, step=1.0):
 
 
 def _case(case, sections, step, L, geom_ok, unit):
+    if not geom_ok:
+        return {"id": case["id"], "label": case["label"], "seen": case["seen"], "method": "not run",
+                "min_sf": None, "peak_vm_mpa": None, "beam_sf": None, "beam_deflection_mm": None,
+                "critical_x_mm": None, "tip_deflection_mm": None, "deflection_limit_mm": L / 100,
+                "sf_ok": False, "deflection_ok": False, "geometry_ok": False, "failing_x_mm": [], "pass": False}
     W = BRIEF["nominal_load_kg"] * G                     # N
     F = case["mult"] * W                                 # vertical load
     Fs = case["side"] * W                                # sideways load

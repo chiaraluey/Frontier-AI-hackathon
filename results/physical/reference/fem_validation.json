@@ -2,9 +2,9 @@
  {
   "h_mm": 4.0,
   "elements": 1100,
-  "delta_fem": 1.9962,
+  "delta_fem": 2.0206,
   "delta_theory": 1.9685,
-  "delta_err": 0.014,
+  "delta_err": 0.0264,
   "sigma_fem": 10.161,
   "sigma_theory": 10.464,
   "sigma_err": -0.029
@@ -12,9 +12,9 @@
  {
   "h_mm": 2.0,
   "elements": 4400,
-  "delta_fem": 2.0275,
+  "delta_fem": 2.059,
   "delta_theory": 1.9685,
-  "delta_err": 0.0299,
+  "delta_err": 0.0459,
   "sigma_fem": 9.471,
   "sigma_theory": 10.464,
   "sigma_err": -0.0949
@@ -22,9 +22,9 @@
  {
   "h_mm": 1.0,
   "elements": 18000,
-  "delta_fem": 2.0354,
+  "delta_fem": 2.0764,
   "delta_theory": 1.9685,
-  "delta_err": 0.034,
+  "delta_err": 0.0548,
   "sigma_fem": 10.354,
   "sigma_theory": 10.464,
   "sigma_err": -0.0105

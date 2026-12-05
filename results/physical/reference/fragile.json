@@ -12,7 +12,7 @@
    "beam_sf": 4.7,
    "beam_deflection_mm": 1.728,
    "critical_x_mm": 0.5,
-   "tip_deflection_mm": 1.79,
+   "tip_deflection_mm": 1.825,
    "deflection_limit_mm": 2.0,
    "sf_ok": true,
    "deflection_ok": true,
@@ -30,7 +30,7 @@
    "beam_sf": 2.35,
    "beam_deflection_mm": 3.456,
    "critical_x_mm": 0.5,
-   "tip_deflection_mm": 3.58,
+   "tip_deflection_mm": 3.65,
    "deflection_limit_mm": 2.0,
    "sf_ok": true,
    "deflection_ok": false,
@@ -48,7 +48,7 @@
    "beam_sf": 1.18,
    "beam_deflection_mm": 6.911,
    "critical_x_mm": 0.5,
-   "tip_deflection_mm": 7.159,
+   "tip_deflection_mm": 7.301,
    "deflection_limit_mm": 2.0,
    "sf_ok": false,
    "deflection_ok": false,
@@ -168,7 +168,7 @@
    "beam_sf": 2.82,
    "beam_deflection_mm": 2.88,
    "critical_x_mm": 0.5,
-   "tip_deflection_mm": 2.983,
+   "tip_deflection_mm": 3.042,
    "deflection_limit_mm": 2.0,
    "sf_ok": true,
    "deflection_ok": false,
@@ -398,12 +398,12 @@
  "fem": {
   "tip": {
    "peak_vm_per_N": 0.21586,
-   "tip_deflection_per_N": 0.03648834,
+   "tip_deflection_per_N": 0.03721163,
    "elements": 8246
   },
   "mid": {
    "peak_vm_per_N": 0.110335,
-   "tip_deflection_per_N": 0.0117471,
+   "tip_deflection_per_N": 0.01174711,
    "elements": 8246
   }
  },

@@ -210,7 +210,7 @@ def run_sweep(html_paths, output_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("html", nargs="+", type=Path)
-    parser.add_argument("--out", type=Path, default=Path("results/stress"))
+    parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     run_sweep(args.html, args.out)
 

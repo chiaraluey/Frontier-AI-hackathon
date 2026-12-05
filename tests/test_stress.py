@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 
 import pytest
 from playwright.sync_api import sync_playwright
@@ -11,6 +12,14 @@ def test_sweep_rejects_duplicate_output_rounds(tmp_path):
     with pytest.raises(ValueError, match="distinct parent directory name and round number"):
         stress.run_sweep([tmp_path / "round_1.html", tmp_path / "round_01.html"], output)
     assert not output.exists()
+
+
+def test_cli_requires_explicit_output(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["stress", "round_0.html"])
+    with pytest.raises(SystemExit) as exc:
+        stress.main()
+    assert exc.value.code == 2
+    assert "the following arguments are required: --out" in capsys.readouterr().err
 
 
 def test_breaks_compare_to_axis_base_but_never_excuse_truth_errors():

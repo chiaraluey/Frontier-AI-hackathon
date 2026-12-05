@@ -26,7 +26,8 @@ def sim_designs(physical=PHYSICAL):
                     continue
                 try:
                     pts = [[float(x), float(z)] for x, z in profile]
-                except (TypeError, ValueError):
+                    width = float(width)
+                except (TypeError, ValueError, OverflowError):
                     continue
                 if not math.isfinite(width) or not all(math.isfinite(v) for q in pts for v in q):
                     continue

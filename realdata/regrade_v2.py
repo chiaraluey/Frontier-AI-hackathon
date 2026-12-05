@@ -7,7 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from .grader import grade_page
-from .screens import FEEDBACK, HELDOUT, V2_NEW_HELDOUT
+from .screens import FEEDBACK, HELDOUT, SCREENS, V2_NEW_HELDOUT
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "v2"
@@ -80,7 +80,9 @@ def _inputs():
     paths = set(ROOT.glob("results/design*/**/round_*.html"))
     paths.update(ROOT.glob("results/bestofn/*/sample_*.html"))
     paths.update(ROOT.glob("realdata/refs/pipeline_*.html"))
-    return sorted(path.relative_to(ROOT) for path in paths if path.is_file())
+    prefixes = tuple(f"{screen}_" for screen in SCREENS if screen != "pipeline")
+    return sorted(path.relative_to(ROOT) for path in paths
+                  if path.is_file() and not path.parent.name.startswith(prefixes))
 
 
 def _clean(cell):

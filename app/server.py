@@ -61,6 +61,8 @@ def bestofn_summaries():
     rows = []
     for f in sorted((ROOT / "results" / "bestofn").glob("*/summary.json")):
         s = json.loads(f.read_text())
+        if s.get("screen", "pipeline") != "pipeline":
+            continue
         rows.append({k: v for k, v in s.items() if k != "samples"} | {"heldout_by_sample": [r["heldout"] for r in s["samples"]]})
     return rows
 

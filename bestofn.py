@@ -46,14 +46,15 @@ def main():
     ap.add_argument("--n", type=int, default=8)
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--screen", default="pipeline")
-    ap.add_argument("--out", default="results/bestofn")
+    ap.add_argument("--out")
     ap.add_argument("--generate-only", action="store_true")
     a = ap.parse_args()
     base, var = PROVIDERS[a.provider]
     if not os.environ.get(var):
         sys.exit(f"{var} is not set")
     prefix = "" if a.screen == "pipeline" else f"{a.screen}_"
-    out = Path(a.out) / (prefix + a.model.replace("/", "_") + ("" if a.temperature == 1.0 else f"_t{a.temperature:g}"))
+    root = a.out or ("results/bestofn" if a.screen == "pipeline" else "results/visual_bestofn")
+    out = Path(root) / (prefix + a.model.replace("/", "_") + ("" if a.temperature == 1.0 else f"_t{a.temperature:g}"))
     out.mkdir(parents=True, exist_ok=True)
     prompt = brief_text(a.screen) + "\n\nReturn the complete HTML file in one ```html block."
 
@@ -93,7 +94,7 @@ def main():
         browser.close()
 
     pick = max(rows, key=lambda r: (r["feedback"], r["sample_clean"], -r["selection_problems"], -r["sample"]))
-    summary = {"model": a.model, "n": a.n, "temperature": a.temperature, "samples": rows,
+    summary = {"model": a.model, "screen": a.screen, "n": a.n, "temperature": a.temperature, "samples": rows,
                "single_try_heldout": rows[0]["heldout"],
                "mean_heldout": round(sum(r["heldout"] for r in rows) / len(rows), 3),
                "checker_pick": pick["sample"], "checker_pick_heldout": pick["heldout"],

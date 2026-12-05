@@ -120,7 +120,7 @@ def test_static_exported_index_guards_stale_result_requests(tmp_path):
 
     export_static(fixture, output)
 
-    index = (output / "index.html").read_text()
+    index = (output / "viewer.html").read_text()
     assert "const token = ++pickToken;" in index
     assert "if (token !== pickToken) return;" in index
     assert "const token = ++loadToken;" in index
@@ -133,7 +133,7 @@ def test_static_exported_index_handles_failed_result_requests(tmp_path):
 
     export_static(fixture, output)
 
-    index = (output / "index.html").read_text()
+    index = (output / "viewer.html").read_text()
     assert "async function getJSON(url)" in index
     assert "if (!response.ok) throw new Error(response.status + ' ' + url);" in index
     assert "Couldn't load this result (" in index
@@ -371,3 +371,15 @@ def test_run_design_resume_continues_from_last_round(tmp_path, monkeypatch):
     assert len(summary["rounds"]) == 2
     assert summary["rounds"][1]["round"] == 1
     assert summary["start"] == "paired.html"
+
+
+def test_static_export_includes_validity_page(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+
+    validity = (output / "validity.html").read_text()
+    assert "Does the grader actually work?" in validity
+    assert json.loads((output / "validity.json").read_text())["planted"]["rows"]
+    assert 'href="validity.html"' in (output / "index.html").read_text()

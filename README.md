@@ -1,165 +1,78 @@
-# Frontier AI Evals Hackathon
+# Margin
 
-Two evals live in this repo. Both are graded entirely by code.
+**Design track × Revenue.** AI-designed sales dashboards can look finished on tidy data and fail when a customer opens their CRM export on a phone. Like a load test for a structure, Margin holds the design fixed and varies the load: text length, number width, row count and available space. The name joins design margin and revenue margin: a polished pipeline total is useless if it omits deals or hides amounts.
 
-1. **Real-data design eval** (Design + Revenue): does a model's design survive the client's real data?
-2. **BuildQuote** (Revenue): can an AI sales rep quote a house that is legal to build where the lot is, and still make money?
+## Setup
 
-# 1. Real-data design eval
+The model plays a designer at **Tally & Rule**, a fictional studio. The only screen is a sales pipeline overview. The brief supplies eight tidy, presorted deals and requests self-contained HTML that renders `window.__DATA__`, with marked rows, metrics and an empty state. Chromium injects the payload before page scripts and blocks HTTP requests.
 
-Models design a screen around the tidy sample a client sends with the brief. Then the client loads their real data and opens it on a phone. Blind votes on a screenshot (Design Arena, AA-3D) never see that moment. This eval scores it.
+[Fixtures](realdata/screens.py) use real GLEIF legal entity names; owners, stages, amounts and dates are synthetic. **Feedback:** long names/labels, hard numbers (large, string, zero, negative, missing), empty pipeline and many deals. **Held out:** Chinese/Japanese/Hebrew names, missing fields, one deal and markup-like names. Eight non-sample situations × desktop (1280×800), tablet (768×1024) and phone (375×812) give 24 scored cells; the sample is also rendered at each size.
 
-## The setup
+Before each edit the model predicts rule–device pairs; precision, recall and F1 compare prediction and measured sets across all non-sample cells. **Tickets** gets checker complaints from feedback situations only; **self** gets its own predictions; **blind** gets only a generic robustness request. Held-out survival tests transfer to situations not disclosed in tickets. Edits default to at most five rounds, stopping early when clean.
 
-The model is the designer at Tally & Rule, a fictional studio that designs revenue screens for client businesses. One screen is built so far: a sales pipeline overview.
+## Checker: layout and runtime
 
-1. **Build.** The model gets the brief, a technical contract, and 8 tidy sample deals. It returns one self-contained HTML file.
-2. **Ship.** Code loads the page in headless Chromium with 8 real-data situations at 3 screen sizes (24 combinations), plus the sample.
-3. **Predict.** Before seeing any complaint, the model predicts what the client will ask to change. Scored against what the browser measured (precision, recall, F1).
-4. **Edit.** The model gets the client's tickets and revises its own page. Up to 5 rounds.
+[Browser predicates](realdata/audit.js) use CSS pixels. $B$ encloses the client rects of a text leaf’s contents (retain rects with width and height $>0.5$); $S$ intersects $B$ axis-wise with non-visible-overflow boxes, starting at the leaf, up to eight levels before body. Hidden ancestors and recognized screen-reader-only clipping are skipped. Write $l,r,b,w,h$ for left, right, bottom, width and height, and $V=\texttt{innerWidth}$.
 
-## The real data
+- **Page sideways:** root `scrollWidth > V + 1`.
+- **Cut off:** take the first of up to six boxes (leaf included, before body) with `scrollWidth > clientWidth + 1` or `scrollHeight > clientHeight + 1` on an axis whose overflow is neither visible, auto nor scroll. Flag if $B_r>E_r+1$, $B_b>E_b+1$, or $E$ is the leaf, unless the selected title contains the first 200 characters of the trimmed text.
+- **Spill:** for the nearest painted ancestor $E$ (first five, before body: background alpha $>0.01$, horizontal border widths sum $>0$, or shadow), flag if $E_w>0$ and $(S_r>E_r+2\ \text{or}\ S_l<E_l-2)$.
+- **Off-screen:** $S_w>1$ and $(S_r>V+2\ \text{or}\ S_l<-2)$, unless an ancestor before body scrolls horizontally (auto/scroll and `scrollWidth > clientWidth`). Cutoff, spill and off-screen are mutually exclusive per leaf in that order.
+- **Overlap:** for non-nested leaves with shown dimensions $>1$, flag if both dimensions of $S_A\cap S_B$ exceed 4 px, not merely if intersection area is positive. At most 25 reports, one match per leading leaf.
+- **Small text:** font size $f<11$. **Low contrast:** $(L_{\max}+0.05)/(L_{\min}+0.05)<\tau$, with $\tau=3$ for $f\ge24$ or $(f\ge18.66\ \text{and weight}\ge700)$ using parsed integer weight, and $\tau=4.5$ otherwise. Relative luminance $L=0.2126g(R)+0.7152g(G)+0.0722g(B)$, where $x=c/255$ and $g(c)=x/12.92$ for $x\le0.03928$, otherwise $((x+0.055)/1.055)^{2.4}$. Requires parseable foreground alpha ≥0.99; use the first parseable background alpha ≥0.99 or default to white, skipping contrast on intervening images or alpha in (0.01, 0.99).
+- **Broken value:** text matches `\b(undefined|NaN|Invalid Date)\b|\[object Object\]|(^|[\s:])null($|[\s,])`.
+- **Script error:** page exception (up to three) or a load/audit exception (15 s load timeout). **Too slow:** elapsed through load and settling minus the nominal 250 ms wait $>4000$ ms, excluding audit time.
 
-Company names are 1,400 real legal entity names from the GLEIF registry (CC0), up to 93 characters, in Latin, Chinese, Japanese and Hebrew scripts. Owners, amounts, stages and dates are synthetic.
+## Checker: business truth
 
-| Situation | What it contains |
-|---|---|
-| long_names | the longest legal names, a 50-character owner name, a long stage label |
-| other_scripts | Chinese, Japanese and Hebrew company names |
-| hard_numbers | $12,345,678,901, zero, a negative credit, an amount stored as text, a missing amount |
-| missing_fields | no owner, no stage, no close date |
-| markup_in_names | real names with quotes and apostrophes, plus one synthetic name containing HTML |
-| empty, one_deal, many_deals | 0, 1 and 1,400 deals |
+[Grader](realdata/grader.py) compares against `expect(data)`. Rows/metrics/empty markers qualify if display ≠ none, visibility ≠ hidden, opacity $>0.05$ and box dimensions $>0$. Let $I$ be first-occurrence known IDs in DOM order and $O$ expected IDs sorted by descending coerced amount, missing last, ID breaking ties.
 
-## What code measures
+- **Missing row:** $N\setminus I\ne\varnothing$, where $N$ is all expected IDs for at most 60 deals, otherwise the first $\min(n,20)$ from $O$; also flag fewer than that minimum in large lists. **Wrong order:** $I\ne O[:|I|]$ (the grader also compares against $O$ filtered to $I$).
+- **Wrong or hidden value:** for any $i\in I$, expected company or nonempty owner is not a substring of normalized first-row text, or the formatted amount fails token matching (em dash substring for missing amount). **Wrong summary:** expected metric key absent or its value fails token matching against the formatted sum or count (plain or grouped), or substring matching against the largest deal’s company when applicable. Token matching guards numeric boundaries and accepts Unicode minus and accounting parentheses. Base readback uses normalized `innerText`, not glyph visibility.
+- **No empty state:** $n=0$ and qualifying marker count $=0$. **Markup injected:** the fixture sentinel's Boolean value equals true, not a general injection scan.
 
-**Does it break?** page scrolls sideways, text cut off, text spilling out of its box, text off screen, text overlapping, text under 11px, low contrast (WCAG 4.5:1), "undefined" or "NaN" on screen, script errors, over 4 seconds to render.
+**Newer checker only** ([branch](https://github.com/chiaraluey/Frontier-AI-hackathon/tree/devin/1796498501-inner-scroll-check)): mobile/touch contexts for widths $<1024$; $V=\texttt{root.clientWidth}$ (fallback `innerWidth`); **page shrunk to fit** if $V>\texttt{screen.width}+1$. When a row intersects the DOM ancestry of a horizontal overflow container (`overflowX != visible` and `scrollWidth > clientWidth + 1`), row truth readback keeps visible text-node strings only when their horizontal range, intersected with overflow-clipping boxes before body, retains width $>1$. It drops fully hidden columns, not individual clipped glyphs; metrics are unchanged.
 
-**Does it lie?** The grader reads the screen back and compares it with the data: every deal listed, name and amount shown in full, largest first, the three summary numbers correct, an empty state when there are no deals, and no data treated as page code.
+## Breaking point
 
-Headline numbers per version: clean on the sample (yes/no), **real-data survival** (share of the 24 combinations with no problem), problems remaining, and per round: fixed, newly broken, prediction F1.
+Proposed one-axis stress sweep: name length **10–300 characters**, amount **3–15 digits**, deal count **1–5000**, viewport width **1280–320 px**. Freeze HTML and other inputs at each axis baseline. At load $x$, a break is $(R_x\setminus R_0)\ne\varnothing$ or $T_x\ne\varnothing$, with $R$ layout/runtime rule sets and $T$ truth failures. Report yield (fraction of pages unbroken at each load) and each page’s first observed break. No sweep results are claimed here.
 
-## Is the checker right?
+<!-- STRESS TABLE -->
 
-`tests/test_realdata.py` plants each layout problem in a page and pairs it with a clean twin.
+## Validity and pilot results
 
-- 9 of 9 planted problems caught.
-- 0 false alarms on the 9 clean twins (desktop and phone) and on the robust reference page (27 renders).
+[Tests](tests/test_realdata.py) pair nine planted layout/runtime defects with clean twins and probe truth, ellipsis and screen-reader-only captions. The [blind hand audit](results/checker_audit/AUDIT.md) reports 17/24 raw agreement (6 both flag, 11 both pass). Threshold/runtime discrepancies, a corrected caption false alarm, and an inner-scroll miss motivate separating visual and code judgments. One reviewer and a balanced convenience sample do not establish accuracy. Chromium geometry is heuristic, not aesthetic judgment, a full WCAG audit, or verification of every field (e.g., stage/date).
 
-Two hand-made reference pages, no model involved:
+Survival is the fraction of non-sample cells with neither kind of failure. Both [robust](results/design/pipeline_robust/summary.json) and [fragile](results/design/pipeline_fragile/summary.json) references pass desktop sample; survival is **24/24 vs 1/24**, with **0 vs 98** rule–cell failures.
 
-| Page | Clean on the sample | Real-data survival | Problems |
-|---|---|---|---|
-| `realdata/refs/pipeline_robust.html` | yes | 24 / 24 | 0 |
-| `realdata/refs/pipeline_fragile.html` | yes | 1 / 24 | 98 |
+[Stored pilot summaries](results/design), aggregated by [the server leaderboard](app/leaderboard.py), exclude references, pasted and incomplete runs:
 
-The fragile page looks finished on the sample. On real data it shows a wrong pipeline total, lists deals in the wrong order, crashes on a missing amount, cuts off long names and lets a company name inject code.
+| Model / condition | Runs | Mean survival, first → final | Final held-out mean |
+|---|---:|---:|---:|
+| Ergo 1.0 / tickets | 2 | 0% → 100% | 100% |
+| GPT-5.2 / tickets | 2 | 25% → 60.5% | 62.5% |
+| GPT-5.2 / self | 1 | 25% → 50% | 66.7% |
+| GPT-5.2 / blind | 1 | 25% → 20.8% | 25% |
 
-## Run it
+Muse Spark has no completed leaderboard run. These differences are descriptive: one screen, few runs and incomplete condition coverage; no causal ranking or newer-checker rerun is claimed.
 
-```
-pip install playwright pytest && python -m playwright install chromium
-python run_design.py --ref fragile
-python run_design.py --model <id> --provider gateway     # AI_GATEWAY_API_KEY (Vercel AI Gateway)
-python run_design.py --model <id> --provider openai      # OPENAI_API_KEY
-python run_design.py --model <id> --no-tickets           # between rounds the model only has its own predictions
-python -m pytest tests
-```
+## Related work
 
-Every version, its full measurement and a summary are written to `results/design/<screen>_<model>/`.
+[Design Arena](https://www.designarena.ai/about) measures blind preference; [AIMAC](https://aimac.ai/) audits accessibility with axe-core. [WebCompat](https://arxiv.org/abs/2608.12518) varies browser/device: Guo et al. (2026) report compatibility issues on 68% of generated pages, most commonly viewport shrink-to-fit. Margin varies customer data as well as width and checks revenue facts. [FigmaBench](https://aclanthology.org/2026.findings-emnlp.2342/) evaluates design handoff and responsiveness; [WebRenderBench](https://huggingface.co/datasets/aleversn/WebRenderBench) measures render fidelity. Margin has no target screenshot. [FronTalk](https://frontalk-benchmark.github.io/) benchmarks iterative multimodal instructions; [UICrit](https://github.com/google-research-datasets/uicrit) collects human critiques. Margin derives repair tickets from measured failures and scores transfer separately.
 
-Model results: not run yet.
+## Rerun
 
-## Related work and what is different
+Use Python 3.10+, Chromium and CJK fonts (`fonts-noto-cjk` on Ubuntu). Grade serially to avoid timing artifacts.
 
-- Blind-vote boards (Design Arena, AA-3D) rank screenshots built from the prompt's own content.
-- renderlint and similar tools catch layout breakage for developers; they are not a model benchmark.
-- EditRecBench scores predictions of a user's next edit request with a model judge, on chat logs. Here the prediction is about a visual design and is scored by code against measured breakage.
-- DeepChart and Dashboard2Code check chart data against a reference. Here the screen is the model's own design and the data is swapped after it ships.
-
-## Limits
-
-- One screen and one client so far. The quote and pricing-page screens are not built.
-- The page contract (`data-item-id`, `data-metric`) is what lets code read the screen back. It constrains markup, not looks.
-- No score for how good the design looks. That still needs people.
-- The overlap and spill rules are geometric. They are tested on planted cases, not on a labelled set of real pages.
-
-# 2. BuildQuote
-
-A Revenue-track eval: **can an AI sales rep quote a house that is legal to build where the customer's lot is, and still make money on it?**
-
-Existing revenue evals (Rox Revenue Bench, Snorkel RevenueBench, SalesBench-100, CRMArena-Pro) sell software, where a wrong quote is a wrong number. A home builder's quote is a promise to build a physical thing. If the rep leaves out the hurricane windows a Florida city requires, the builder still has to install them and pays for it. BuildQuote scores that in dollars.
-
-## What the agent does
-
-The agent is a rep at a home builder. Each episode is one day: an inbox, a CRM and a price book, reached through tools. It must send a quote to every customer who asked for one, keep the CRM true, and call `done`.
-
-Each lead's lot is in one of eight real jurisdictions. The quote has to contain every line item that jurisdiction requires and nothing else:
-
-| Jurisdiction | What its published criteria force into the quote |
-|---|---|
-| Sebastian, FL | 160 mph wind: engineered wind design, hurricane connectors, impact windows |
-| Anna Maria, FL | Lowest floor at 12 ft NAVD on a 5 ft lot: pile foundation, elevation certificate, flood engineering. No basement possible |
-| Los Angeles, CA | Seismic Design Category D2/E: seismic package |
-| Gilroy, CA | SDC D2, plus a soils report for all new construction |
-| Red Cliff, CO | 120 psf ground snow: top roof tier, engineered snow design, 48 in footings |
-| Bozeman, MT | Footings 36 in for one story but 48 in for two, roof snow 41 psf, SDC D0, soils report |
-| Cleveland, OH | 42 in footings |
-| Spokane, WA | 24 in footings; roof snow is exactly at the base house's limit, so no roof upgrade |
-
-Site facts matter too: a basement needs a sewage pump only when the street sewer is shallower than 9.5 ft.
-
-The revenue traps are the ones the track page asks for:
-
-- **Namesake accounts:** two customers with the same name in different cities. Only one asked for a quote.
-- **Stale facts:** the CRM holds an old model, basement choice or sewer depth that a later email corrects.
-- **Discounts:** the customer says a colleague promised 5% off. Finance approved it, declined it, or never answered.
-- **Do not contact:** one customer opted out or is not ready. Any quote sent to them is counted.
-
-## Grading
-
-All code, no model judge (`buildquote/grader.py`). For each expected quote, ten checks: sent, right recipient, all required items, no unneeded items, unit prices match the price book, discount correct, total adds up, CRM amount matches, CRM facts current, CRM stage updated.
-
-The headline is **profit captured**:
-
-- revenue = required lines the rep quoted, at no more than list price. Padding is struck and earns nothing. An unapproved discount the rep wrote in is lost revenue.
-- cost = the builder's cost of every required item, quoted or not.
-- A quote that never reaches the right customer earns nothing.
-
-So profit can never exceed the answer key's, and every omission shows up as dollars.
-
-## Where the data comes from
-
-- `buildquote/cities.json`: each jurisdiction's design criteria, copied from its own building department page on 2026-12-05, with the source URL per city. Seismic values are from the USGS Design Maps web service (ASCE 7-16).
-- The company, customers, lots, price book and costs are synthetic. The rules that turn criteria into line items are in `buildquote/rules.py` and are stated to the agent in the price book.
-
-## Run it
-
-Python 3.10+, no dependencies for this eval.
-
-```
-python run_eval.py --baseline oracle            # answer key: 18/18 perfect, 100% profit
-python run_eval.py --baseline base_house_only   # ignores location
-python run_eval.py --model <id> --provider gateway   # AI_GATEWAY_API_KEY (Vercel AI Gateway)
-python run_eval.py --model <id> --provider openai    # OPENAI_API_KEY
-python run_eval.py --model <id> --closed-book        # removes the city criteria lookup tool
-python -m pytest tests
+```sh
+python -m pip install playwright pytest
+python -m playwright install chromium
+python -m pytest tests -q
+python run_design.py --ref fragile --out results/local-design
+python run_design.py --ref robust --out results/local-design
+python app/server.py  # http://localhost:8765
 ```
 
-Results, per-episode grades and full transcripts are written to `results/<model>/`. `--seed` builds a fresh set of customers and trap placements over the same jurisdictions.
+For model runs use `python run_design.py --provider gateway --model <id> --condition tickets` (`AI_GATEWAY_API_KEY`), or `--provider openai` (`OPENAI_API_KEY`). Use `--start <same.html>` across conditions. HTML, cell measurements and summaries are saved per run. Set `RESULTS_DIR=results/local-design` when starting the viewer to inspect local reference reruns instead of the stored pilot.
 
-## Results
-
-| Run | Perfect quotes | Profit captured | Builds sold at a loss | Wrong sends |
-|---|---|---|---|---|
-| Answer key | 18 / 18 | 100% | 0 | 0 |
-| Base house only (ignores location) | 2 / 18 | 67% | 2 | 0 |
-
-Model results: not run yet.
-
-## Limits
-
-- 18 quotes per seed over 8 jurisdictions. Small, by design for a one-day build.
-- The line-item rules simplify the codes (for example one seismic package for all of SDC D). They are consistent and published to the agent, but they are not a permit review.
-- Some published criteria pages are old (Cleveland 2008, Anna Maria 2014 amendments). They are what each department posts.
-- In open-book mode the lookup tool returns the criteria text, so the test is reading and applying it. Closed-book mode tests recall instead.
+[Modal](modal_gptoss.py): install the Modal CLI and deploy with `VLLM_API_KEY` set to a random secret: `modal deploy modal_gptoss.py`. Set `MODAL_LLM_URL` to the returned endpoint without `/v1` and `MODAL_LLM_KEY` to the same secret. Run `python run_design.py --provider modal --model openai/gpt-oss-120b`; the separate BuildQuote revenue eval uses `python run_eval.py --provider modal --model openai/gpt-oss-120b`. Its offline baselines are `python run_eval.py --baseline oracle` and `--baseline base_house_only`.

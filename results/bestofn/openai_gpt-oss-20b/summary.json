@@ -1,0 +1,85 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "n": 8,
+ "temperature": 1.0,
+ "samples": [
+  {
+   "sample": 1,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.5,
+   "heldout": 0.5,
+   "problems": 18,
+   "selection_problems": 10
+  },
+  {
+   "sample": 2,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.333,
+   "heldout": 0.5,
+   "problems": 26,
+   "selection_problems": 14
+  },
+  {
+   "sample": 3,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.0,
+   "heldout": 0.083,
+   "problems": 47,
+   "selection_problems": 25
+  },
+  {
+   "sample": 4,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.0,
+   "heldout": 0.0,
+   "problems": 53,
+   "selection_problems": 32
+  },
+  {
+   "sample": 5,
+   "valid_html": true,
+   "sample_clean": true,
+   "feedback": 0.833,
+   "heldout": 0.75,
+   "problems": 9,
+   "selection_problems": 3
+  },
+  {
+   "sample": 6,
+   "valid_html": true,
+   "sample_clean": true,
+   "feedback": 0.25,
+   "heldout": 0.5,
+   "problems": 33,
+   "selection_problems": 21
+  },
+  {
+   "sample": 7,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.0,
+   "heldout": 0.0,
+   "problems": 56,
+   "selection_problems": 35
+  },
+  {
+   "sample": 8,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.25,
+   "heldout": 0.25,
+   "problems": 31,
+   "selection_problems": 24
+  }
+ ],
+ "single_try_heldout": 0.5,
+ "mean_heldout": 0.323,
+ "checker_pick": 5,
+ "checker_pick_heldout": 0.75,
+ "best_possible_heldout": 0.75,
+ "valid_html": 8
+}

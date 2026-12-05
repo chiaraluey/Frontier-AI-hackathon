@@ -40,8 +40,8 @@ def export_static(results_dir=None, output_dir=None):
         api_dir = output / "api"
         if api_dir.exists():
             shutil.rmtree(api_dir)
-        for name in ("index.html", "viewer.html"):
-            page = (Path(server.__file__).parent / name).read_text()
+        for name, source in (("index.html", "physical.html"), ("viewer.html", "viewer.html")):
+            page = (Path(server.__file__).parent / source).read_text()
             head = re.search(r"<head(?:\s[^>]*)?>", page, re.IGNORECASE)
             if not head:
                 raise ValueError(f"app/{name} has no head element")

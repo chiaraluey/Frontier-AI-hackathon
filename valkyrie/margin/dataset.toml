@@ -1,0 +1,64 @@
+[dataset]
+name = "margin/pipeline"
+version = "1.0.0"
+description = "Margin v0.2 held-out dashboard evaluation."
+authors = []
+keywords = [ "margin", "dashboard", "accessibility",]
+
+[[tasks]]
+name = "margin/pipeline-duplicates_ties"
+digest = "sha256:2917f8d5a776a6ed4fb8df911b8bb9d1389051c2b910803e96e5a9a72a118f46"
+
+[[tasks]]
+name = "margin/pipeline-emoji_names"
+digest = "sha256:52d632874ba61d4b34b4bb693f332b60dd9b2202adc99b29c82e16fefcbf0b7c"
+
+[[tasks]]
+name = "margin/pipeline-empty"
+digest = "sha256:f4bc3aea32a4cb9d190c4c6750599910b7b710ca7669d9635591a76bde5dccc9"
+
+[[tasks]]
+name = "margin/pipeline-hard_numbers"
+digest = "sha256:5153ac0d5a4a90a7f0ebdbc8b6ad82219957ac80ee738be2743aa29130d17ead"
+
+[[tasks]]
+name = "margin/pipeline-huge_list"
+digest = "sha256:907e641e1bb5fd3b48f7b31e1ba3bca769871ebfc7da2a9e154d928d41c78afb"
+
+[[tasks]]
+name = "margin/pipeline-long_names"
+digest = "sha256:a3b8c4ab680d9507602c8bf0d4d39c78e9f56d7a677677d23f1bb3b0de454d58"
+
+[[tasks]]
+name = "margin/pipeline-many_deals"
+digest = "sha256:a9bb60785ab94e45534e9b7df84794acfb596ee6d7b4aca4601726ea3c27c491"
+
+[[tasks]]
+name = "margin/pipeline-markup_in_names"
+digest = "sha256:713137f04867a57dc92396d38cead94c7f215af23524f83d9763a8d30b4dd1c2"
+
+[[tasks]]
+name = "margin/pipeline-messy_whitespace"
+digest = "sha256:11f7dd99280056dda09a65aac33ef6ed9b7b0c04abd331acdd4ce512f16ee173"
+
+[[tasks]]
+name = "margin/pipeline-missing_fields"
+digest = "sha256:b3c3e1a3ffbb793a0e0384edb4f242c0737437d04def72db5f37e5d8c385c903"
+
+[[tasks]]
+name = "margin/pipeline-one_deal"
+digest = "sha256:f89d7269ad44379d3735ae75b2be460245ed75486fe3de50d7986a7d707b4974"
+
+[[tasks]]
+name = "margin/pipeline-other_scripts"
+digest = "sha256:8899033f2cf7d14eb41acb37329554c95168dd80fb7923b87bdd01cc165d1082"
+
+[[tasks]]
+name = "margin/pipeline-unbroken_strings"
+digest = "sha256:66b01459de462ace7b5bd6ac76ef0bf7b759b23c7881e3a0ce5dd198cd6bfff1"
+
+
+[[files]]
+path = "metric.py"
+digest = "sha256:dc4f4402ec8a43f38b0a82b6c74ff053ce40e3d19df6004b686ba53470c5974d"
+

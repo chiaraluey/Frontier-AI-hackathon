@@ -98,12 +98,11 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <div class="crumbs"><span>&lt;&gt; Design × Physics</span><span>Margin Physical</span></div>
 <div class="wrap">
 <div class="col hero">
-  <div class="mono">Benchmarks / Physical design</div>
+  <div class="mono">Margin Physical · Benchmarks / Physical design</div>
   <div class="badge"><i></i>Open · Pilot</div>
-  <h1>Margin Physical</h1>
+  <h1>Where AI designs break.</h1>
   <div class="meta"><span class="mono">PLA wall shelf bracket</span><span class="sep"></span><span class="mono">2D FEM + beam theory</span></div>
   <a class="btnl" href="https://github.com/chiaraluey/Frontier-AI-hackathon#margin-physical-cad-extension">▤ Read the write-up ↗</a>
-  <div class="q">Where AI designs break.</div>
   <p class="lead"><b>We put AI-designed parts through physics simulation and map exactly where they fail.</b></p>
   <p class="lead" id="lead">An AI designs a physical part: the side profile of a 3D-printed shelf bracket. It looks fine on the one load the brief states. A finite-element simulation then loads it the way real life does and shows where it breaks.</p>
 </div>
@@ -116,9 +115,9 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 
 <div class="wide">
 <section class="s" style="padding-top:40px"><div class="col" style="padding:0;margin:0;max-width:700px"><h2>Example: same brief, two brackets</h2>
-<p id="ex-text">Both hand-made reference brackets pass the load the brief states. Here they carry a load the brief never mentioned. Colour is von Mises stress from the simulation; red is overstressed.</p></div>
-<div class="pair" id="ex-pair"></div>
-<div class="verdict" id="ex-verdict"></div>
+<p id="ex-text">Both hand-made reference brackets pass the load the brief states. Here they carry loads the brief never mentioned: the case where the fragile bracket fails hardest, and a hot room. Colour is von Mises stress from the simulation; red is overstressed.</p></div>
+<div id="ex-pair"></div>
+<div class="verdict" id="ex-verdict" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
 </section>
 </div>
 
@@ -192,13 +191,15 @@ function render(d) {
   $('nsys').textContent = `Models (${ms.length})`;
   $('lb-note').textContent = ms.length ? `Pilot: n = ${[...new Set(ms.map(m => m.n ?? 1))].join('/')} design${ms.some(m => (m.n ?? 1) > 1) ? 's' : ''} per model. Unseen load cases: ${d.cases.filter(c => !c.seen).length}.` : '';
   const ro = R.robust, fr = R.fragile, img = n => d.images.includes(n);
-  const pick = ro && fr && d.cases.find(c => { const a = ro.cases.find(x => x.id === c.id), b = fr.cases.find(x => x.id === c.id);
-    return a && b && a.pass && !b.pass && img(`robust_fem_${c.id}.png`) && img(`fragile_fem_${c.id}.png`); });
-  if (pick) {
-    const a = ro.cases.find(x => x.id === pick.id), b = fr.cases.find(x => x.id === pick.id);
-    const shot = (k, r, col) => `<div class="shot"><div class="femcap"><span style="color:${col}">● ${k}: ${r.mass_g} g</span><span>${esc(pick.label)}</span></div><img class="fem" src="physical/${k}_fem_${pick.id}.png" alt="FEM stress map of the ${k} bracket under ${esc(pick.label)}"></div>`;
-    $('ex-pair').innerHTML = shot('robust', ro, 'var(--green)') + shot('fragile', fr, 'var(--red)');
-    $('ex-verdict').innerHTML = `<div><b>Stated load</b>Both pass: safety factor ${sf(ro.cases[0].min_sf)} vs ${sf(fr.cases[0].min_sf)}</div><div><b>${esc(pick.label)}</b>Robust ${sf(a.min_sf)}, fragile ${sf(b.min_sf)} (need ${C.min_sf})</div><div class="f"><b>Verdict</b>Fragile survives ${pct(fr.survival)} of unseen loads; robust ${pct(ro.survival)}.</div>`;
+  const both = c => ro && fr && img(`robust_fem_${c.id}.png`) && img(`fragile_fem_${c.id}.png`) && ro.cases.some(x => x.id === c.id) && fr.cases.some(x => x.id === c.id);
+  const fc = id => fr.cases.find(x => x.id === id), rc = id => ro.cases.find(x => x.id === id);
+  const avail = d.cases.filter(both), worst = avail.slice().sort((a, b) => (fc(a.id).min_sf ?? Infinity) - (fc(b.id).min_sf ?? Infinity))[0];
+  const picks = worst ? [worst, ...avail.filter(c => c.hot && c.id !== worst.id).slice(0, 1)] : [];
+  if (picks.length) {
+    const shot = (k, r, c) => `<div class="shot"><div class="femcap"><span>${k}: ${r.mass_g} g · ${esc(c.label)}</span><span class="${c2(k, c).pass ? 'pass' : 'fail'}">SF ${sf(c2(k, c).min_sf)} · ${c2(k, c).pass ? 'Pass' : 'Fail'}</span></div><img class="fem" src="physical/${k}_fem_${c.id}.png" alt="FEM stress map of the ${k} bracket under ${esc(c.label)}"></div>`;
+    const c2 = (k, c) => (k === 'robust' ? rc : fc)(c.id);
+    $('ex-pair').innerHTML = picks.map(c => `<div class="pair" style="margin-bottom:14px">${shot('robust', ro, c)}${shot('fragile', fr, c)}</div>`).join('');
+    $('ex-verdict').innerHTML = `<div><b>Stated load</b>Both pass: safety factor ${sf(ro.cases[0].min_sf)} vs ${sf(fr.cases[0].min_sf)}</div>` + picks.map(c => `<div><b>${esc(c.label)}</b>Robust ${sf(rc(c.id).min_sf)}, fragile ${sf(fc(c.id).min_sf)} (need ${C.min_sf})</div>`).join('') + `<div class="f"><b>Verdict</b>Fragile survives ${pct(fr.survival)} of unseen loads; robust ${pct(ro.survival)}.</div>`;
   } else { $('ex-pair').outerHTML = ''; $('ex-verdict').outerHTML = ''; $('ex-text').textContent = 'Reference heatmaps not generated yet.'; }
   const B = d.brief;
   $('brief').innerHTML = `The brief: ${esc(B.text)} It states one load, ${B.nominal_load_kg} kg at the tip. The checker adds load cases the model never sees.`;

@@ -222,6 +222,14 @@ def test_parent_stretch_does_not_count_as_rotation(browser):
     assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", still, stretch)
 
 
+@pytest.mark.parametrize("flatten", ["transform-style:flat", "overflow:hidden", "opacity:.9", "filter:brightness(.9)"])
+def test_flattening_wrapper_does_not_supply_depth(browser, flatten):
+    css = ".box{transform:none!important}.face{transform:translateZ(24px)}.side{transform:none}"
+    assert "scene-no-depth" not in problems(browser, "product_3d", "desktop", css, TAG_PRODUCT_WRAPPER)
+    assert "scene-no-depth" in problems(
+        browser, "product_3d", "desktop", css + f".box{{{flatten}}}", TAG_PRODUCT_WRAPPER)
+
+
 @pytest.mark.parametrize("style", ["display:none", "visibility:hidden", "opacity:0"])
 def test_hidden_label_suffix_is_not_readable(browser, style):
     suffix = f'Cou<span style="{style}">nter</span>'

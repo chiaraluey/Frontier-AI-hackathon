@@ -84,10 +84,22 @@
       || s.backgroundImage !== 'none' || s.backgroundColor !== 'rgba(0, 0, 0, 0)'
       || ['Top','Right','Bottom','Left'].some(side => parseFloat(s['border'+side+'Width']) > 0);
   };
+  const preserves3D = s => s.transformStyle === 'preserve-3d'
+    && [s.overflowX,s.overflowY].every(value => value === 'visible' || value === 'clip')
+    && +s.opacity === 1 && s.filter === 'none' && s.clip === 'auto'
+    && s.clipPath === 'none' && s.isolation === 'auto' && s.mixBlendMode === 'normal'
+    && s.maskImage === 'none' && (!s.maskBorderSource || s.maskBorderSource === 'none')
+    && !/\b(paint|strict|content)\b/.test(s.contain) && s.contentVisibility === 'visible';
   const pose = {};
   let depth = false;
   if (scene) {
     const cache = new WeakMap();
+    const chain = new WeakMap();
+    const preservesDepth = parent => {
+      if (parent === scene) return true;
+      if (!chain.has(parent)) chain.set(parent, preserves3D(getComputedStyle(parent)) && preservesDepth(parent.parentElement));
+      return chain.get(parent);
+    };
     const composed = e => {
       if (!cache.has(e)) {
         const local = localTransform(e);
@@ -107,6 +119,7 @@
         const key = JSON.stringify([object.dataset.objectId, faces.length, index, e.localName]);
         const rotation = rotationOf(matrix);
         if (rotation) pose[key] = rotation;
+        if (!preservesDepth(e.parentElement)) continue;
         depths.push(matrix.m43);
         depth ||= [basis[0][2],basis[1][2],basis[2][0],basis[2][1]].some(n => Math.abs(n) > 0.002);
       }

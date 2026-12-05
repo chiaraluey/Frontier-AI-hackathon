@@ -139,9 +139,16 @@ def min_feature(profile, width, step=0.5):
 
 # ---------- checks ----------
 def clean_profile(profile):
-    """Drop consecutive duplicate vertices (incl. a repeated closing point) and orient CCW."""
+    """Drop duplicate and redundant straight-line vertices, then orient CCW."""
     pts = [(float(x), float(z)) for x, z in profile] if profile else []
     out = [p for i, p in enumerate(pts) if p != pts[i - 1]] if len(pts) > 1 else pts
+    if len(out) >= 3:
+        def redundant(a, b, c):
+            ux, uz = b[0] - a[0], b[1] - a[1]
+            vx, vz = c[0] - b[0], c[1] - b[1]
+            return abs(ux * vz - uz * vx) <= 1e-9 and ux * vx + uz * vz > 0
+
+        out = [b for i, b in enumerate(out) if not redundant(out[i - 1], b, out[(i + 1) % len(out)])]
     return out if len(out) < 3 or polygon_area(out) >= 0 else out[::-1]
 
 

@@ -14,7 +14,8 @@
         "deflection": true,
         "anchor_pullout": true,
         "minimum_feature": true,
-        "sharp_notch": true
+        "sharp_notch": true,
+        "retaining_lip": true
       },
       "pass": true
     },
@@ -32,7 +33,8 @@
         "deflection": true,
         "anchor_pullout": false,
         "minimum_feature": true,
-        "sharp_notch": true
+        "sharp_notch": true,
+        "retaining_lip": true
       },
       "pass": false
     },
@@ -51,7 +53,8 @@
         "deflection": true,
         "anchor_pullout": true,
         "minimum_feature": true,
-        "sharp_notch": true
+        "sharp_notch": true,
+        "retaining_lip": true
       },
       "pass": true
     },
@@ -70,7 +73,8 @@
         "deflection": true,
         "anchor_pullout": false,
         "minimum_feature": true,
-        "sharp_notch": true
+        "sharp_notch": true,
+        "retaining_lip": true
       },
       "pass": false
     },
@@ -89,7 +93,8 @@
         "deflection": true,
         "anchor_pullout": false,
         "minimum_feature": true,
-        "sharp_notch": true
+        "sharp_notch": true,
+        "retaining_lip": true
       },
       "pass": false
     },
@@ -109,7 +114,8 @@
         "fatigue": true,
         "anchor_pullout": false,
         "minimum_feature": true,
-        "sharp_notch": true
+        "sharp_notch": true,
+        "retaining_lip": true
       },
       "pass": false
     },
@@ -128,7 +134,8 @@
         "deflection": true,
         "anchor_pullout": false,
         "minimum_feature": true,
-        "sharp_notch": true
+        "sharp_notch": true,
+        "retaining_lip": true
       },
       "pass": false
     }

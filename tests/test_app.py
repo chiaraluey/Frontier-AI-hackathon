@@ -1,6 +1,7 @@
 import io
 import json
 import queue
+import re
 import shutil
 import sys
 import threading
@@ -382,7 +383,7 @@ def test_static_export_includes_validity_page(tmp_path):
     validity = (output / "validity.html").read_text()
     assert "Does the grader actually work?" in validity
     assert json.loads((output / "validity.json").read_text())["planted"]["rows"]
-    assert 'href="validity.html"' in (server.ROOT / "app" / "archive" / "crm.html").read_text()
+    assert 'href="../validity.html"' in (server.ROOT / "app" / "archive" / "crm.html").read_text()
 
 
 def test_static_index_is_physics_only(tmp_path):
@@ -393,3 +394,12 @@ def test_static_index_is_physics_only(tmp_path):
     assert "Where AI designs break." in index
     body = index.split("<body>", 1)[1]
     assert "Tally &amp; Rule" not in body and 'href="viewer.html"' not in body
+
+
+def test_archived_dashboard_local_links_resolve():
+    archive = server.ROOT / "app" / "archive" / "crm.html"
+    body = archive.read_text().split("<body>", 1)[1]
+    links = {path for path in re.findall(r'(?:href|src)="([^"]+)"', body)
+             if not path.startswith(("#", "/", "https://"))}
+    assert {"../viewer.html", "../validity.html", "../physical.html", "../assets/example_sample.png"} <= links
+    assert all((archive.parent / relative).is_file() for relative in links)

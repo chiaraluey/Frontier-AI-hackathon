@@ -98,7 +98,9 @@ def inject(html, data):
     return tag + html
 
 
-def audit_cell(browser, html, data, size, *, device_scale_factor=1, is_mobile=None, post_load_css=None):
+def audit_cell(browser, html, data, size, *, device_scale_factor=1, is_mobile=None, post_load_css=None, screen="pipeline"):
+    if screen != "pipeline":
+        from .visual import visual_problems
     # phones and tablets honour <meta name="viewport"> like real devices; a page without one renders 980px wide and shrinks
     mobile = size[0] < 1024 if is_mobile is None else is_mobile
     ctx = browser.new_context(viewport={"width": size[0], "height": size[1]},
@@ -107,6 +109,8 @@ def audit_cell(browser, html, data, size, *, device_scale_factor=1, is_mobile=No
     page = ctx.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)[:120]))
+    if screen != "pipeline":
+        page.on("console", lambda msg: errors.append(msg.text[:120]) if msg.type == "error" else None)
     html = inject(html, data)
     t0 = time.time()
     try:
@@ -116,6 +120,12 @@ def audit_cell(browser, html, data, size, *, device_scale_factor=1, is_mobile=No
             page.add_style_tag(content=post_load_css)
         ms = (time.time() - t0) * 1000 - 250
         seen = page.evaluate(AUDIT_JS)
+        if screen != "pipeline":
+            layout, truth = visual_problems(page, screen, data, size, SLOW_MS)
+            seen["truth"] = truth
+            seen["defects"].extend({"rule": rule, "detail": "", "el": ""} for rule in layout)
+            if seen["pwned"]:
+                truth["markup-injected"] = 1
     except Exception as e:  # page hung or crashed
         ctx.close()
         return {"defects": [{"rule": "script-error", "detail": str(e)[:120], "el": ""}], "items": [], "metrics": {},
@@ -141,14 +151,16 @@ def grade_page(html, screen="pipeline", browser=None, suite="v1"):
     cells = []
     try:
         for dname, data in sc["datasets"](suite=suite).items():
-            exp = sc["expect"](data, suite=suite)
+            exp = sc["expect"](data, suite=suite) if "expect" in sc else None
             for vname, size in suite_config["viewports"].items():
-                seen = audit_cell(browser, html, data, size, **RENDER_OPTIONS.get(vname, {}))
+                seen = audit_cell(browser, html, data, size, screen=screen if exp is None else "pipeline",
+                                  **RENDER_OPTIONS.get(vname, {}))
                 layout = {}
                 defects = _summary_defects(seen["defects"], suite)
                 for d in defects:
                     layout[d["rule"]] = layout.get(d["rule"], 0) + 1
-                cells.append({"dataset": dname, "device": vname, "layout": layout, "truth": truth_problems(seen, exp),
+                truth = truth_problems(seen, exp) if exp is not None else seen.get("truth", {})
+                cells.append({"dataset": dname, "device": vname, "layout": layout, "truth": truth,
                               "examples": defects[:4], "ms": seen["ms"]})
     finally:
         if own:

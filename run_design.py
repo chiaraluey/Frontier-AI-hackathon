@@ -24,8 +24,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from realdata.grader import LAYOUT_RULES, PROBLEMS, TRUTH_RULES, grade_page, score_predictions
+from realdata.grader import PROBLEMS, grade_page, score_predictions
 from realdata.screens import CONTRACT, FEEDBACK, HELDOUT, SCREENS
+from realdata.visual import LAYOUT_MEANING, TRUTH_MEANING
 from run_eval import PROVIDERS, chat
 
 SYSTEM = ("You are the designer at Tally & Rule, a small studio that designs revenue screens for client businesses: "
@@ -71,14 +72,16 @@ def extract_json_list(text):
     return []
 
 
-def tickets(result, limit=14):
+def tickets(result, limit=14, screen="pipeline"):
     lines = []
+    meaning = {**MEANING, **LAYOUT_MEANING, **TRUTH_MEANING}
     for c in result["cells"]:
         if c["dataset"] not in FEEDBACK:
             continue
         for rule in list(c["truth"]) + list(c["layout"]):
             ex = next((e["detail"] for e in c["examples"] if e["rule"] == rule), "")
-            lines.append(f"- On {c['device']}, with {SITUATION[c['dataset']]}: {MEANING[rule]}" + (f' (e.g. "{ex[:60]}")' if ex else ""))
+            situation = SITUATION[c["dataset"]] if screen == "pipeline" else c["dataset"].replace("_", " ")
+            lines.append(f"- On {c['device']}, with {situation}: {meaning[rule]}" + (f' (e.g. "{ex[:60]}")' if ex else ""))
     seen, out = set(), []
     for l in lines:  # one line per distinct complaint text, most varied first
         key = l.split(": ", 1)[1][:40]
@@ -100,7 +103,7 @@ def split_survival(result, names):
 
 def brief_text(screen):
     sc = SCREENS[screen]
-    return f"{sc['brief']}\n\n{CONTRACT}\n\nSample data the client sent with the brief:\n{json.dumps(sc['datasets']()['sample'])}"
+    return f"{sc['brief']}\n\n{sc.get('contract', CONTRACT)}\n\nSample data the client sent with the brief:\n{json.dumps(sc['datasets']()['sample'])}"
 
 
 def main():
@@ -113,13 +116,15 @@ def main():
     ap.add_argument("--condition", choices=["tickets", "self", "blind"], default="tickets")
     ap.add_argument("--run", type=int, default=1)
     ap.add_argument("--start", help="first design to edit, so conditions are compared on the same page")
-    ap.add_argument("--out", default="results/design")
+    ap.add_argument("--out", help="output directory (default: results/design or results/visual_design)")
     ap.add_argument("--resume", action="store_true")
     a = ap.parse_args()
     if not a.model and not a.ref:
         ap.error("give --model or --ref")
+    if a.ref and a.screen != "pipeline":
+        ap.error("--ref is only available for pipeline")
     name = a.ref or f'{a.model.replace("/", "_")}__{a.condition}__run{a.run}'
-    out = Path(a.out) / f"{a.screen}_{name}"
+    out = Path(a.out or ("results/design" if a.screen == "pipeline" else "results/visual_design")) / f"{a.screen}_{name}"
     out.mkdir(parents=True, exist_ok=True)
     rounds = []
     summary_path = out / "summary.json"
@@ -144,9 +149,11 @@ def main():
             resuming = True
 
     def write_summary(complete):
-        summary = {"model": a.model or a.ref, "condition": a.condition if a.model else "reference", "run": a.run,
-                   "start": summary_start, "screen": a.screen, "feedback_situations": sorted(FEEDBACK),
-                   "heldout_situations": sorted(HELDOUT),
+        datasets = SCREENS[a.screen]["datasets"]()
+        summary = {"model": a.model or a.ref, "provider": a.provider if a.model else None,
+                   "condition": a.condition if a.model else "reference", "run": a.run,
+                   "start": summary_start, "screen": a.screen, "feedback_situations": sorted(FEEDBACK & datasets.keys()),
+                   "heldout_situations": sorted(HELDOUT & datasets.keys()),
                    "rounds": [{k: v for k, v in r.items() if not k.startswith("_")} for r in rounds],
                    "complete": complete}
         summary_path.write_text(json.dumps(summary, indent=1))
@@ -188,13 +195,17 @@ def main():
                 prev = rounds[-1]
                 if prev["problems_remaining"] == 0:
                     break
-                menu = "\n".join(f"- {r}: {MEANING[r]}" for r in PROBLEMS)
+                meaning = {r: MEANING[r] for r in PROBLEMS}
+                if a.screen != "pipeline":
+                    meaning.update(LAYOUT_MEANING)
+                    meaning.update(TRUTH_MEANING)
+                menu = "\n".join(f"- {r}: {description}" for r, description in meaning.items())
                 reply = ask(f"{brief_text(a.screen)}\n\nYour current design:\n```html\n{html}\n```\n\nIt has shipped. The client "
                             "has loaded their real data and opened it on a laptop (desktop), a tablet and a phone. You have not seen "
                             "their data or their feedback. Predict what they will ask you to change. Answer with only a ```json block: "
                             'a list of {"problem": <name>, "device": "desktop"|"tablet"|"phone"}, using these problem names:\n' + menu)
                 pred = score_predictions(extract_json_list(reply), prev["_result"])
-                notes = {"tickets": "The client's tickets:\n" + "\n".join(tickets(prev["_result"])),
+                notes = {"tickets": "The client's tickets:\n" + "\n".join(tickets(prev["_result"], screen=a.screen)),
                          "self": "Your own predicted change requests:\n" + reply[:3000],
                          "blind": "The client says it needs to hold up better with their real data and devices."}[a.condition]
                 new = extract_html(ask(f"{brief_text(a.screen)}\n\nYour current design:\n```html\n{html}\n```\n\n{notes}\n\n"

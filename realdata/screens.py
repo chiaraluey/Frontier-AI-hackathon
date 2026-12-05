@@ -163,7 +163,65 @@ def pipeline_expect(data, suite="v1"):
     return result
 
 
-SCREENS = {"pipeline": {"brief": PIPELINE_BRIEF, "datasets": pipeline_datasets, "expect": pipeline_expect}}
+VISUAL_CONTRACT = """Return one self-contained HTML file with inline CSS and JavaScript, no network
+requests, external fonts, images or libraries. Render only from window.__DATA__, injected before your script.
+Support 1280×800, 768×1024 and 375×812. Include a device-width viewport meta tag."""
+
+CHART_BRIEF = """Tally & Rule needs a monthly bookings dashboard with a vertical linear bar chart.
+window.__DATA__ = {"points": [{"id", "label", "amount"}]} in chronological order.
+Amounts are integer dollars and may be positive, zero, negative or very large. Plot all points.
+Use exactly one SVG rect or HTML bar with data-chart-mark="<id>" per point (zero may be 0–2px high).
+Give the visible horizontal zero axis data-chart-zero. Positive bars rise from it and negatives fall
+from it, all using the same linear pixels per dollar. Keep bar centers in chronological x order.
+Give each readable x-axis label data-chart-tick="<id>", showing its full label directly below
+its bar. Give each visible dollar label data-chart-value="<id>", showing full dollars such as
+$1,234 or -$123, and label the zero axis $0 in an element with data-chart-origin.
+Use readable text and keep labels within the screen without collisions."""
+
+PRODUCT_BRIEF = """Tally & Rule needs a rotatable 3D product preview for a modular display quote.
+window.__DATA__ = {"products": [{"id", "label", "width", "height", "depth", "color"}]}.
+Use CSS 3D transforms with perspective to show every product as a box, using its relative dimensions
+and color. Put data-scene on the visible viewport for the scene. Put data-object-id="<id>" on
+each rendered object's visible anchor (e.g. front face) and data-object-label="<id>" on its
+visible text label. Show each full label as text, spatially attached to its object, still legible
+after rotation. Keep the whole scene and all objects in view. A horizontal pointer drag from
+the scene center must rotate the objects visibly, including on narrow screens. Start in a 3D pose.
+Use pointer events; render the new pose promptly and without network or console errors."""
+
+
+def chart_datasets(suite="v1"):
+    hard = [num(deal["amount"]) for deal in pipeline_datasets()["hard_numbers"]["deals"]]
+    def points(labels, amounts):
+        return {"points": [{"id": f"M{i}", "label": label, "amount": amount}
+                           for i, (label, amount) in enumerate(zip(labels, amounts), 1)]}
+    return {
+        "sample": points(["Jan", "Feb", "Mar", "Apr"], [12000, 22000, 16000, 30000]),
+        "long_names": points(["January forecast", "February actual", "March bookings"], [19000, 31000, 16000]),
+        "hard_numbers": points(["Jan", "Feb", "Mar", "Apr"], [max(a for a in hard if a is not None), -420000000, 0, 999999999]),
+        "other_scripts": points(["一月", "二月", "مارس", "أبريل"], [-42000, -12000, -33000, -25000]),
+        "one_deal": points(["December"], [0]),
+    }
+
+
+def product_datasets(suite="v1"):
+    def products(labels, sizes):
+        return {"products": [dict(id=f"P{i}", label=label, width=w, height=h, depth=d, color=color)
+                             for i, (label, (w, h, d), color) in enumerate(zip(
+                                 labels, sizes, ("#1460ae", "#ae3b25", "#267154")), 1)]}
+    return {
+        "sample": products(["Counter", "Stand", "Display"], [(60, 44, 34), (36, 72, 34), (48, 54, 32)]),
+        "long_names": products(["Extended counter", "Freestanding display"], [(60, 44, 34), (48, 54, 32)]),
+        "hard_numbers": products(["Wide counter", "Tall panel", "Low shelf"], [(180, 44, 28), (36, 102, 34), (48, 22, 84)]),
+        "other_scripts": products(["展示台", "מעמד", "カウンター"], [(60, 44, 34), (36, 72, 34), (48, 54, 32)]),
+        "one_deal": products(["Solo tower"], [(32, 140, 50)]),
+    }
+
+
+SCREENS = {
+    "pipeline": {"brief": PIPELINE_BRIEF, "datasets": pipeline_datasets, "expect": pipeline_expect},
+    "bookings_chart": {"brief": CHART_BRIEF, "contract": VISUAL_CONTRACT, "datasets": chart_datasets},
+    "product_3d": {"brief": PRODUCT_BRIEF, "contract": VISUAL_CONTRACT, "datasets": product_datasets},
+}
 
 
 def norm(s):

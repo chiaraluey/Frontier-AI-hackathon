@@ -291,9 +291,10 @@ class H(BaseHTTPRequestHandler):
             return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)
         if u.path == "/physical.json":
             return self.send(json.dumps(physical_data()))
-        if u.path.startswith("/physical/m/") and u.path.endswith(".png") and ".." not in u.path:
-            f = PHYSICAL / u.path[12:]
-            return self.send(f.read_bytes(), "image/png") if f.is_file() else self.send("not found", "text/plain", 404)
+        if u.path.startswith("/physical/m/") and u.path.endswith(".png"):
+            f = (PHYSICAL / u.path[12:].lstrip("/")).resolve()
+            ok = f.is_relative_to(PHYSICAL.resolve()) and f.name.startswith("part_fem_") and f.is_file()
+            return self.send(f.read_bytes(), "image/png") if ok else self.send("not found", "text/plain", 404)
         if u.path.startswith("/physical/") and SAFE.match(u.path[10:]) and u.path.endswith(".png"):
             f = PHYSICAL / "reference" / u.path[10:]
             return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)

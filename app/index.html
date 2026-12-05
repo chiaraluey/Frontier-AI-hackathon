@@ -117,6 +117,10 @@ a,button,.btn,.btnl,.chip,.seg button,.nav nav a,tr td{transition:color .18s eas
 .samp,.cards>div,.shot{transition:transform .2s ease,box-shadow .2s ease}
 .samp:hover,.shot:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(23,25,30,.08)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #d9d4c7;background:#fffdf8;margin:22px 0 6px}
+.story>div{padding:16px 18px}.story>div+div{border-left:1px solid #d9d4c7}
+.story b{display:block;font-size:16px;line-height:1.35;margin:8px 0 6px}.story p{margin:0;font-size:14px;line-height:1.5;color:#55585f}
+@media (max-width:860px){.story{grid-template-columns:1fr}.story>div+div{border-left:0;border-top:1px solid #d9d4c7}}
 </style></head><body>
 <div class="nav"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</a>
 <nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="#validation">Validation</a><a href="/simulator.html">Simulator</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
@@ -129,8 +133,13 @@ a,button,.btn,.btnl,.chip,.seg button,.nav nav a,tr td{transition:color .18s eas
   <h1>Where AI designs fail under real physics.</h1>
   <div class="meta"><span class="mono">PLA wall shelf bracket</span><span class="sep"></span><span class="mono">2D FEM + beam theory</span></div>
   <a class="btnl" href="https://github.com/chiaraluey/Frontier-AI-hackathon#margin-physical-cad-extension">▤ Read the write-up ↗</a>
-  <p class="lead"><b>We put AI-designed parts through physics simulation and map exactly where they fail.</b></p>
-  <p class="lead" id="lead">An AI designs a physical part: the side profile of a 3D-printed shelf bracket. It looks fine on the one load the brief states. A finite-element simulation then loads it the way real life does and shows where it breaks.</p>
+  <p class="lead"><b>AI models are starting to design real parts. A part can meet the spec it was given and still break in someone's home. This benchmark measures that gap.</b></p>
+  <div class="story">
+    <div><span class="mono">1 · The brief</span><b>"Design a 3D-printed shelf bracket that holds 5 kg."</b><p>Every model gets the same one-line spec and returns the bracket's shape.</p></div>
+    <div><span class="mono">2 · The test</span><b>Real life asks for more than 5 kg.</b><p>One physics simulator loads every design with the stated 5 kg, then with 5 loads the brief never mentioned: someone leaning on it, a weight mid-shelf, a hot room, a sideways tug.</p></div>
+    <div><span class="mono">3 · The score</span><b>Survival = share of those unseen loads it holds.</b><p>We show where each part breaks: red on the stress map is where the plastic would give way.</p></div>
+  </div>
+  <p class="lead" id="lead" style="font-size:15px">Read the leaderboard below as: <b>higher survival = the AI designed for the real world, not just the spec.</b> Click any row to see the model's actual parts and where they failed.</p>
 </div>
 
 <div class="panel" id="results">

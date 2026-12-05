@@ -5,7 +5,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from .screens import has_amount, money, norm
+from .screens import money, norm
 
 AUDIT = (Path(__file__).parent / "visual.js").read_text()
 PIXELS = """async images => {
@@ -86,6 +86,14 @@ def _indexed(items, ids):
     return {item["id"]: item for item in items} if Counter(item["id"] for item in items) == Counter(ids) else {}
 
 
+def _dollars(text, amount):
+    expected = money(amount)
+    spellings = {expected}
+    if amount < 0:
+        spellings.update({"−" + expected[1:], f"({expected[1:]})"})
+    return norm(text) in spellings
+
+
 def _chart(seen, data, bounds):
     layout, truth = {}, {}
     points = data["points"]
@@ -118,9 +126,9 @@ def _chart(seen, data, bounds):
         if any(b - a <= 1 for a, b in zip(positions, positions[1:])):
             truth["chart-wrong-order"] = 1
     ticks, values, origin = _indexed(seen["ticks"], ids), _indexed(seen["values"], ids), seen["origin"]
-    if (not ticks or not values or len(origin) != 1 or not has_amount(origin[0]["content"], "$0")
+    if (not ticks or not values or len(origin) != 1 or not _dollars(origin[0]["content"], 0)
             or any(norm(ticks[p["id"]]["content"]) != norm(p["label"])
-                   or not has_amount(values[p["id"]]["content"], money(p["amount"])) for p in points)):
+                   or not _dollars(values[p["id"]]["content"], p["amount"]) for p in points)):
         truth["chart-wrong-label"] = 1
     elif good_marks and any(
         abs(_center(ticks[i]["b"], "left", "right") - _center(marks[i]["b"], "left", "right"))

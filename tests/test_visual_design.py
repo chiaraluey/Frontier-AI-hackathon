@@ -152,6 +152,13 @@ def test_hidden_label_suffix_is_not_readable(browser, style):
     assert "scene-wrong-object" in problems(browser, "product_3d", "desktop", mutation=mutation)
 
 
+@pytest.mark.parametrize("attr,amount", [("value", "($12,000)"), ("value", "$12,000.50"), ("origin", "$0.50")])
+def test_chart_currency_is_exact(browser, attr, amount):
+    mutation = f"document.querySelector('[data-chart-{attr}]').textContent={amount!r}"
+    assert "chart-wrong-label" not in problems(browser, "bookings_chart", "desktop")
+    assert "chart-wrong-label" in problems(browser, "bookings_chart", "desktop", mutation=mutation)
+
+
 @pytest.mark.parametrize("screen", ["bookings_chart", "product_3d"])
 def test_stress_cases_and_model_brief(browser, screen):
     assert "data-item-id" not in brief_text(screen)

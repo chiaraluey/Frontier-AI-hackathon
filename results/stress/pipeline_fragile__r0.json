@@ -1,1317 +1,1252 @@
 {
   "design": "pipeline_fragile",
   "round": 0,
+  "source": "results/design/pipeline_fragile/round_0.html",
+  "sha256": "e3b00caed85a4d0ae32da709f218490c00cbccf14630f1cb77febb244ae26431",
   "axes": {
     "name_length": {
       "phone": {
-        "levels": [
-          10,
-          20,
-          30,
-          40,
-          60,
-          80,
-          100,
-          140,
-          200,
-          300
-        ],
-        "rules": [
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          3,
-          3,
-          3,
-          4,
-          4,
-          4,
-          4,
-          4,
-          4,
-          4
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ]
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": 30
+        "base": 10,
+        "first_break": 40,
+        "unbroken": 3,
+        "yield": 0.3,
+        "points": [
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 23,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 20,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 14,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 30,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 30,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 40,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 16,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-cut-off": 2,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 60,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 40,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-cut-off": 2,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 80,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 14,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-cut-off": 2,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 100,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 15,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-cut-off": 2,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 140,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 15,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-cut-off": 2,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 200,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 15,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-cut-off": 2,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 300,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 35,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-cut-off": 2,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          10,
-          20,
-          30,
-          40,
-          60,
-          80,
-          100,
-          140,
-          200,
-          300
-        ],
-        "rules": [
-          [],
-          [],
-          [],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ]
-        ],
-        "layout_rules": [
-          [],
-          [],
-          [],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          0,
-          0,
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ]
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": 30
+        "base": 10,
+        "first_break": 40,
+        "unbroken": 3,
+        "yield": 0.3,
+        "points": [
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 20,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 30,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 40,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 17,
+            "layout": {
+              "text-cut-off": 2
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 60,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 16,
+            "layout": {
+              "text-cut-off": 2
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 80,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 14,
+            "layout": {
+              "text-cut-off": 2
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 100,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 16,
+            "layout": {
+              "text-cut-off": 2
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 140,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 19,
+            "layout": {
+              "text-cut-off": 2
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 200,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 14,
+            "layout": {
+              "text-cut-off": 2
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 300,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {
+              "text-cut-off": 2
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          }
+        ]
       }
     },
     "amount_digits": {
       "phone": {
-        "levels": [
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "rules": [
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ]
-        ],
-        "truth_problems": [
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          5,
-          5,
-          5,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          4,
-          4,
-          4,
-          4
-        ],
-        "new_rules": [
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ]
-        ],
-        "breaks": [
-          true,
-          true,
-          true,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": null
+        "base": 3,
+        "first_break": 3,
+        "unbroken": 6,
+        "yield": 0.46153846153846156,
+        "points": [
+          {
+            "value": 3,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 17,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {
+              "wrong-order": 1,
+              "wrong-summary-number": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 4,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 18,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {
+              "wrong-order": 1,
+              "wrong-summary-number": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 5,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 15,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {
+              "wrong-order": 1,
+              "wrong-summary-number": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 6,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 20,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 7,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 16,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 21,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 9,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 20,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 15,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 11,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 40,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 12,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 17,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9,
+              "text-cut-off": 1
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 13,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 16,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9,
+              "text-cut-off": 1
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 14,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 17,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9,
+              "text-cut-off": 1
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 15,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 17,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9,
+              "text-cut-off": 1
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "rules": [
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ]
-        ],
-        "layout_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ]
-        ],
-        "truth_problems": [
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          2,
-          2,
-          2,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          1,
-          1,
-          1
-        ],
-        "new_rules": [
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ]
-        ],
-        "breaks": [
-          true,
-          true,
-          true,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": null
+        "base": 3,
+        "first_break": 3,
+        "unbroken": 6,
+        "yield": 0.46153846153846156,
+        "points": [
+          {
+            "value": 3,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 16,
+            "layout": {},
+            "truth": {
+              "wrong-order": 1,
+              "wrong-summary-number": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 4,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 20,
+            "layout": {},
+            "truth": {
+              "wrong-order": 1,
+              "wrong-summary-number": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 5,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {},
+            "truth": {
+              "wrong-order": 1,
+              "wrong-summary-number": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 6,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 14,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 7,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 16,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 9,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 11,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 23,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 12,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 14,
+            "layout": {
+              "text-cut-off": 1
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 13,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 16,
+            "layout": {
+              "text-cut-off": 1
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 14,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 27,
+            "layout": {
+              "text-cut-off": 1
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 15,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 16,
+            "layout": {
+              "text-cut-off": 1
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          }
+        ]
       }
     },
     "deal_count": {
       "phone": {
-        "levels": [
-          1,
-          2,
-          5,
-          8,
-          10,
-          50,
-          200,
-          1000,
-          5000
-        ],
-        "rules": [
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen",
-            "wrong-order",
-            "wrong-summary-number"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-cut-off",
-            "text-off-screen"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ]
-        ],
-        "problems": [
-          4,
-          4,
-          6,
-          3,
-          6,
-          6,
-          6,
-          6,
-          6
-        ],
-        "new_rules": [
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ]
-        ],
-        "breaks": [
-          true,
-          true,
-          true,
-          false,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": null
+        "base": 1,
+        "first_break": 10,
+        "unbroken": 4,
+        "yield": 0.4444444444444444,
+        "points": [
+          {
+            "value": 1,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 23,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 2,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 17,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 3
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 16,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 6
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 15,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 20,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 11
+            },
+            "truth": {
+              "wrong-order": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 50,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 25,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 51
+            },
+            "truth": {
+              "wrong-order": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 200,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 21,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 201
+            },
+            "truth": {
+              "wrong-order": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 1000,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 43,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 1001
+            },
+            "truth": {
+              "wrong-order": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 5000,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 1150,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 1199
+            },
+            "truth": {
+              "wrong-order": 1
+            },
+            "new_layout": [],
+            "break": true
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          1,
-          2,
-          5,
-          8,
-          10,
-          50,
-          200,
-          1000,
-          5000
-        ],
-        "rules": [
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "wrong-order",
-            "wrong-summary-number"
-          ]
-        ],
-        "problems": [
-          1,
-          1,
-          3,
-          0,
-          3,
-          3,
-          3,
-          3,
-          3
-        ],
-        "new_rules": [
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ],
-          [
-            "text-cut-off",
-            "wrong-order",
-            "wrong-summary-number"
-          ]
-        ],
-        "breaks": [
-          true,
-          true,
-          true,
-          false,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": null
+        "base": 1,
+        "first_break": 10,
+        "unbroken": 4,
+        "yield": 0.4444444444444444,
+        "points": [
+          {
+            "value": 1,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 2,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 19,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 24,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 14,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {},
+            "truth": {
+              "wrong-order": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 50,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 26,
+            "layout": {},
+            "truth": {
+              "wrong-order": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 200,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 48,
+            "layout": {},
+            "truth": {
+              "wrong-order": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 1000,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 101,
+            "layout": {},
+            "truth": {
+              "wrong-order": 1
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 5000,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 436,
+            "layout": {},
+            "truth": {
+              "wrong-order": 1
+            },
+            "new_layout": [],
+            "break": true
+          }
+        ]
       }
     },
     "width": {
       "any": {
-        "levels": [
-          1280,
-          1024,
-          900,
-          768,
-          600,
-          480,
-          414,
-          375,
-          320
-        ],
-        "rules": [
-          [],
-          [
-            "page-scrolls-sideways",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ]
-        ],
-        "layout_rules": [
-          [],
-          [
-            "page-scrolls-sideways",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          0,
-          2,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3
-        ],
-        "new_rules": [
-          [],
-          [
-            "page-scrolls-sideways",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ],
-          [
-            "page-scrolls-sideways",
-            "page-shrunk-to-fit",
-            "text-off-screen"
-          ]
-        ],
-        "breaks": [
-          false,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": 1280
+        "base": 1280,
+        "first_break": 1024,
+        "unbroken": 1,
+        "yield": 0.1111111111111111,
+        "points": [
+          {
+            "value": 1280,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 36,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 1024,
+            "viewport": [
+              1024,
+              800
+            ],
+            "ms": 37,
+            "layout": {
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 8
+            },
+            "truth": {},
+            "new_layout": [
+              "page-scrolls-sideways",
+              "text-off-screen"
+            ],
+            "break": true
+          },
+          {
+            "value": 900,
+            "viewport": [
+              900,
+              800
+            ],
+            "ms": 15,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "page-scrolls-sideways",
+              "page-shrunk-to-fit",
+              "text-off-screen"
+            ],
+            "break": true
+          },
+          {
+            "value": 768,
+            "viewport": [
+              768,
+              800
+            ],
+            "ms": 16,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "page-scrolls-sideways",
+              "page-shrunk-to-fit",
+              "text-off-screen"
+            ],
+            "break": true
+          },
+          {
+            "value": 600,
+            "viewport": [
+              600,
+              800
+            ],
+            "ms": 19,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "page-scrolls-sideways",
+              "page-shrunk-to-fit",
+              "text-off-screen"
+            ],
+            "break": true
+          },
+          {
+            "value": 480,
+            "viewport": [
+              480,
+              800
+            ],
+            "ms": 17,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "page-scrolls-sideways",
+              "page-shrunk-to-fit",
+              "text-off-screen"
+            ],
+            "break": true
+          },
+          {
+            "value": 414,
+            "viewport": [
+              414,
+              800
+            ],
+            "ms": 21,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "page-scrolls-sideways",
+              "page-shrunk-to-fit",
+              "text-off-screen"
+            ],
+            "break": true
+          },
+          {
+            "value": 375,
+            "viewport": [
+              375,
+              800
+            ],
+            "ms": 16,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "page-scrolls-sideways",
+              "page-shrunk-to-fit",
+              "text-off-screen"
+            ],
+            "break": true
+          },
+          {
+            "value": 320,
+            "viewport": [
+              320,
+              800
+            ],
+            "ms": 18,
+            "layout": {
+              "page-shrunk-to-fit": 1,
+              "page-scrolls-sideways": 1,
+              "text-off-screen": 9
+            },
+            "truth": {},
+            "new_layout": [
+              "page-scrolls-sideways",
+              "page-shrunk-to-fit",
+              "text-off-screen"
+            ],
+            "break": true
+          }
+        ]
       }
     }
   }

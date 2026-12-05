@@ -1,1081 +1,1166 @@
 {
   "design": "pipeline_amazon_ergo-1.0__tickets__run1",
   "round": 0,
+  "source": "results/design/pipeline_amazon_ergo-1.0__tickets__run1/round_0.html",
+  "sha256": "f94cbbb9cbf0c6928fb5044c18d5e9067cd1a86f85f60d2df95a18f01e780e87",
   "axes": {
     "name_length": {
       "phone": {
-        "levels": [
-          10,
-          20,
-          30,
-          40,
-          60,
-          80,
-          100,
-          140,
-          200,
-          300
-        ],
-        "rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 300
+        "base": 10,
+        "first_break": null,
+        "unbroken": 10,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 23,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 20,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 53,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 30,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 23,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 40,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 28,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 60,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 52,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 80,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 36,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 100,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 37,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 140,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 40,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 200,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 23,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 300,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 25,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          10,
-          20,
-          30,
-          40,
-          60,
-          80,
-          100,
-          140,
-          200,
-          300
-        ],
-        "rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 300
+        "base": 10,
+        "first_break": null,
+        "unbroken": 10,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 23,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 20,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 58,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 30,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 76,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 40,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 80,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 60,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 52,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 80,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 62,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 100,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 64,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 140,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 49,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 200,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 108,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 300,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 79,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       }
     },
     "amount_digits": {
       "phone": {
-        "levels": [
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 15
+        "base": 3,
+        "first_break": null,
+        "unbroken": 13,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 3,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 39,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 4,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 25,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 31,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 6,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 24,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 7,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 35,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 23,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 9,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 21,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 31,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 11,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 59,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 12,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 25,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 13,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 43,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 14,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 22,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 15,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 30,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 15
+        "base": 3,
+        "first_break": null,
+        "unbroken": 13,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 3,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 25,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 4,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 35,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 31,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 6,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 31,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 7,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 22,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 23,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 9,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 61,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 47,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 11,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 60,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 12,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 45,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 13,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 95,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 14,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 68,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 15,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 44,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       }
     },
     "deal_count": {
       "phone": {
-        "levels": [
-          1,
-          2,
-          5,
-          8,
-          10,
-          50,
-          200,
-          1000,
-          5000
-        ],
-        "rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 5000
+        "base": 1,
+        "first_break": null,
+        "unbroken": 9,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 1,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 33,
+            "layout": {
+              "text-too-small": 9,
+              "low-contrast": 4
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 2,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 52,
+            "layout": {
+              "text-too-small": 12,
+              "low-contrast": 6
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 57,
+            "layout": {
+              "text-too-small": 21,
+              "low-contrast": 12
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 23,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 25,
+            "layout": {
+              "text-too-small": 36,
+              "low-contrast": 22
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 50,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 39,
+            "layout": {
+              "text-too-small": 156,
+              "low-contrast": 102
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 200,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 67,
+            "layout": {
+              "text-too-small": 606,
+              "low-contrast": 402
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 1000,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 229,
+            "layout": {
+              "text-too-small": 1998,
+              "low-contrast": 1331
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5000,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 925,
+            "layout": {
+              "text-too-small": 1998,
+              "low-contrast": 1331
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          1,
-          2,
-          5,
-          8,
-          10,
-          50,
-          200,
-          1000,
-          5000
-        ],
-        "rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 5000
+        "base": 1,
+        "first_break": null,
+        "unbroken": 9,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 1,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 23,
+            "layout": {
+              "low-contrast": 6,
+              "text-too-small": 8
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 2,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 22,
+            "layout": {
+              "low-contrast": 8,
+              "text-too-small": 11
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 26,
+            "layout": {
+              "low-contrast": 14,
+              "text-too-small": 20
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 30,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 45,
+            "layout": {
+              "low-contrast": 24,
+              "text-too-small": 35
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 50,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 45,
+            "layout": {
+              "low-contrast": 104,
+              "text-too-small": 155
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 200,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 64,
+            "layout": {
+              "low-contrast": 404,
+              "text-too-small": 605
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 1000,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 224,
+            "layout": {
+              "low-contrast": 1330,
+              "text-too-small": 1997
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5000,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 1002,
+            "layout": {
+              "low-contrast": 1330,
+              "text-too-small": 1997
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       }
     },
     "width": {
       "any": {
-        "levels": [
-          1280,
-          1024,
-          900,
-          768,
-          600,
-          480,
-          414,
-          375,
-          320
-        ],
-        "rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ],
-          [
-            "low-contrast",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 1280
+        "base": 1280,
+        "first_break": null,
+        "unbroken": 9,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 1280,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 37,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 1024,
+            "viewport": [
+              1024,
+              800
+            ],
+            "ms": 23,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 29
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 900,
+            "viewport": [
+              900,
+              800
+            ],
+            "ms": 37,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 21
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 768,
+            "viewport": [
+              768,
+              800
+            ],
+            "ms": 30,
+            "layout": {
+              "low-contrast": 20,
+              "text-too-small": 21
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 600,
+            "viewport": [
+              600,
+              800
+            ],
+            "ms": 34,
+            "layout": {
+              "low-contrast": 18,
+              "text-too-small": 27
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 480,
+            "viewport": [
+              480,
+              800
+            ],
+            "ms": 36,
+            "layout": {
+              "low-contrast": 18,
+              "text-too-small": 27
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 414,
+            "viewport": [
+              414,
+              800
+            ],
+            "ms": 32,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 375,
+            "viewport": [
+              375,
+              800
+            ],
+            "ms": 23,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 320,
+            "viewport": [
+              320,
+              800
+            ],
+            "ms": 34,
+            "layout": {
+              "text-too-small": 30,
+              "low-contrast": 18
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       }
     }
   }

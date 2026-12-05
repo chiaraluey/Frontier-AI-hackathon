@@ -1,1960 +1,1534 @@
 {
   "design": "pipeline_amazon_ergo-1.0",
   "round": 0,
+  "source": "results/design_pilot/pipeline_amazon_ergo-1.0/round_0.html",
+  "sha256": "d43e898ae028491f9134f8ac543bf7740cc2b7487e5414f62701555a0076e952",
   "axes": {
     "name_length": {
       "phone": {
-        "levels": [
-          10,
-          20,
-          30,
-          40,
-          60,
-          80,
-          100,
-          140,
-          200,
-          300
-        ],
-        "rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "problems": [
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6
-        ],
-        "new_rules": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "breaks": [
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": null
+        "base": 10,
+        "first_break": 10,
+        "unbroken": 0,
+        "yield": 0.0,
+        "points": [
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 20,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 30,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 40,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 60,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 12,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 80,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 100,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 140,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 200,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 300,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          10,
-          20,
-          30,
-          40,
-          60,
-          80,
-          100,
-          140,
-          200,
-          300
-        ],
-        "rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "problems": [
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6
-        ],
-        "new_rules": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "breaks": [
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": null
+        "base": 10,
+        "first_break": 10,
+        "unbroken": 0,
+        "yield": 0.0,
+        "points": [
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 20,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 13,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 30,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 9,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 40,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 60,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 80,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 100,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 140,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 200,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 300,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          }
+        ]
       }
     },
     "amount_digits": {
       "phone": {
-        "levels": [
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "problems": [
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6
-        ],
-        "new_rules": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "breaks": [
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": null
+        "base": 3,
+        "first_break": 3,
+        "unbroken": 0,
+        "yield": 0.0,
+        "points": [
+          {
+            "value": 3,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 13,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 4,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 13,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 5,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 6,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 7,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 15,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 8,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 6,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 9,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 11,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 12,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 11,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 12,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 13,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 14,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 15,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "problems": [
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6
-        ],
-        "new_rules": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "breaks": [
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": null
+        "base": 3,
+        "first_break": 3,
+        "unbroken": 0,
+        "yield": 0.0,
+        "points": [
+          {
+            "value": 3,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 19,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 4,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 5,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 13,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 6,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 7,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 8,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 9,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 14,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 14,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 11,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 12,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 12,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 13,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 13,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 9,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 14,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 15,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          }
+        ]
       }
     },
     "deal_count": {
       "phone": {
-        "levels": [
-          1,
-          2,
-          5,
-          8,
-          10,
-          50,
-          200,
-          1000,
-          5000
-        ],
-        "rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "problems": [
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6
-        ],
-        "new_rules": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "breaks": [
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": null
+        "base": 1,
+        "first_break": 1,
+        "unbroken": 0,
+        "yield": 0.0,
+        "points": [
+          {
+            "value": 1,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 11,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 1,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 2,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 2,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 5,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 5,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 8,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 13,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 11,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 10,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 50,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 50,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 200,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 9,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 20,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 1000,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 22,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 20,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 5000,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 79,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 20,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          1,
-          2,
-          5,
-          8,
-          10,
-          50,
-          200,
-          1000,
-          5000
-        ],
-        "rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "problems": [
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6
-        ],
-        "new_rules": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "breaks": [
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": null
+        "base": 1,
+        "first_break": 1,
+        "unbroken": 0,
+        "yield": 0.0,
+        "points": [
+          {
+            "value": 1,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 1,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 2,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 2,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 5,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 5,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 8,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 10,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 50,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 15,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 50,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 200,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 14,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 20,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 1000,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 31,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 20,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 5000,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 77,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 20,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          }
+        ]
       }
     },
     "width": {
       "any": {
-        "levels": [
-          1280,
-          1024,
-          900,
-          768,
-          600,
-          480,
-          414,
-          375,
-          320
-        ],
-        "rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-off-screen",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "missing-row",
-            "script-error",
-            "text-too-small",
-            "wrong-summary-number"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-off-screen",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ],
-          [
-            "broken-value-shown",
-            "low-contrast",
-            "script-error",
-            "text-too-small"
-          ]
-        ],
-        "truth_problems": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "problems": [
-          6,
-          6,
-          6,
-          7,
-          6,
-          6,
-          6,
-          6,
-          6
-        ],
-        "new_rules": [
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "text-off-screen",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ],
-          [
-            "missing-row",
-            "wrong-summary-number"
-          ]
-        ],
-        "breaks": [
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true,
-          true
-        ],
-        "yield": null
+        "base": 1280,
+        "first_break": 1280,
+        "unbroken": 0,
+        "yield": 0.0,
+        "points": [
+          {
+            "value": 1280,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 1024,
+            "viewport": [
+              1024,
+              800
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 900,
+            "viewport": [
+              900,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 768,
+            "viewport": [
+              768,
+              800
+            ],
+            "ms": 7,
+            "layout": {
+              "text-too-small": 5,
+              "low-contrast": 2,
+              "text-off-screen": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [
+              "text-off-screen"
+            ],
+            "break": true
+          },
+          {
+            "value": 600,
+            "viewport": [
+              600,
+              800
+            ],
+            "ms": 12,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 480,
+            "viewport": [
+              480,
+              800
+            ],
+            "ms": 17,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 414,
+            "viewport": [
+              414,
+              800
+            ],
+            "ms": 11,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 375,
+            "viewport": [
+              375,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          },
+          {
+            "value": 320,
+            "viewport": [
+              320,
+              800
+            ],
+            "ms": 8,
+            "layout": {
+              "text-too-small": 4,
+              "low-contrast": 1,
+              "broken-value-shown": 1,
+              "script-error": 1
+            },
+            "truth": {
+              "missing-row": 8,
+              "wrong-summary-number": 3
+            },
+            "new_layout": [],
+            "break": true
+          }
+        ]
       }
     }
   }

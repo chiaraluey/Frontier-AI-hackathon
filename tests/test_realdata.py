@@ -292,9 +292,7 @@ def test_name_length_stress_yield_on_reference_pages(browser):
     fragile_curve = measure_axis(browser, fragile, "name_length", "phone")
     robust_curve = measure_axis(browser, robust, "name_length", "phone")
 
-    first_fragile_break = next(
-        level for level, breaks in zip(fragile_curve["levels"], fragile_curve["breaks"]) if breaks
-    )
-    assert first_fragile_break <= 100
-    assert robust_curve["yield"] is not None
+    first_fragile_break = fragile_curve["first_break"]
+    assert first_fragile_break is not None and first_fragile_break <= 100
+    assert robust_curve["unbroken"] > 0
     assert robust_curve["yield"] >= fragile_curve["yield"]

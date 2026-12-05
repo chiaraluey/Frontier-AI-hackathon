@@ -1,49 +1,30 @@
 # Breaking-point stress sweep
 
-| Design | Model | Run | Round | Name length · phone | Name length · desktop | Amount digits · phone | Amount digits · desktop | Deal count · phone | Deal count · desktop | Width · any |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| pipeline_robust | robust | reference | 0 | 300 | 300 | 15 | 15 | 5000 | 5000 | 1280 |
-| pipeline_fragile | fragile | reference | 0 | 30 | 30 | — | — | — | — | 1280 |
-| pipeline_amazon_ergo-1.0__tickets__run1 | amazon/ergo-1.0 | run1 | 0 | 300 | 300 | 15 | 15 | 5000 | 5000 | 1280 |
-| pipeline_amazon_ergo-1.0__tickets__run1 | amazon/ergo-1.0 | run1 | 1 | 300 | 300 | 15 | 15 | 5000 | 5000 | 1280 |
-| pipeline_amazon_ergo-1.0__tickets__run2 | amazon/ergo-1.0 | run2 | 0 | 300 | 300 | 15 | 15 | 5000 | 5000 | 1280 |
-| pipeline_amazon_ergo-1.0__tickets__run2 | amazon/ergo-1.0 | run2 | 1 | 300 | 300 | 15 | 15 | 5000 | 5000 | 1280 |
-| pipeline_meta_muse-spark-open__tickets__run1 | meta/muse-spark-open | run1 | 0 | 300 | 300 | 15 | 15 | 5000 | 5000 | 900 |
-| pipeline_meta_muse-spark-open__tickets__run1 | meta/muse-spark-open | run1 | 1 | 300 | 300 | 15 | 15 | 5000 | 5000 | 1280 |
-| pipeline_meta_muse-spark-open__tickets__run2 | meta/muse-spark-open | run2 | 0 | 300 | 300 | 15 | 15 | 5000 | 5000 | 900 |
-| pipeline_meta_muse-spark-open__tickets__run2 | meta/muse-spark-open | run2 | 1 | 300 | 300 | 15 | 15 | 5000 | 5000 | 1280 |
-| pipeline_openai_gpt-5.2__tickets__run1 | openai/gpt-5.2 | run1 | 0 | 300 | 300 | 15 | 15 | 10 | 10 | 900 |
-| pipeline_openai_gpt-5.2__tickets__run1 | openai/gpt-5.2 | run1 | 2 | 300 | 300 | 15 | 12 | 10 | 10 | 1280 |
-| pipeline_openai_gpt-5.2__tickets__run2 | openai/gpt-5.2 | run2 | 0 | 300 | 20 | 15 | 5 | 5000 | 5000 | 1280 |
-| pipeline_openai_gpt-5.2__tickets__run2 | openai/gpt-5.2 | run2 | 2 | 300 | 20 | 15 | 5 | 5000 | 5000 | 1280 |
-| pipeline_amazon_ergo-1.0 | amazon/ergo-1.0 | pilot | 0 | — | — | — | — | — | — | — |
-| pipeline_amazon_ergo-1.0 | amazon/ergo-1.0 | pilot | 2 | 300 | 300 | 15 | 15 | 5000 | 5000 | 1280 |
-| pipeline_meta_muse-spark-open | meta/muse-spark-open | pilot | 0 | 60 | 60 | 15 | 15 | 5000 | 5000 | 1280 |
-| pipeline_meta_muse-spark-open | meta/muse-spark-open | pilot | 2 | 300 | 300 | 15 | 15 | 5000 | 5000 | 1280 |
-| pipeline_openai_gpt-5.2 | openai/gpt-5.2 | pilot | 0 | 300 | 300 | 15 | 15 | 5000 | 5000 | 1280 |
-| pipeline_openai_gpt-5.2 | openai/gpt-5.2 | pilot | 3 | 300 | 300 | 15 | 15 | 5000 | 5000 | 900 |
+20 HTML versions, Chromium 159.0.8154.6, measured serially in 540.8 s.
+Cells show first failing tested level and yield (unbroken levels / all levels).
+— means no failure was observed. Baseline layout failures alone do not count as breaks.
 
-## Notable curves
+| Design | Name length · phone | Name length · desktop | Amount digits · phone | Amount digits · desktop | Deal count · phone | Deal count · desktop | Width |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [robust r0](pipeline_robust__r0.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [fragile r0](pipeline_fragile__r0.json) | 40 · 3/10 | 40 · 3/10 | 3 · 6/13 | 3 · 6/13 | 10 · 4/9 | 10 · 4/9 | 1024 · 1/9 |
+| [amazon_ergo-1.0__tickets__run1 r0](pipeline_amazon_ergo-1.0__tickets__run1__r0.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [amazon_ergo-1.0__tickets__run1 r1](pipeline_amazon_ergo-1.0__tickets__run1__r1.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [amazon_ergo-1.0__tickets__run2 r0](pipeline_amazon_ergo-1.0__tickets__run2__r0.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [amazon_ergo-1.0__tickets__run2 r1](pipeline_amazon_ergo-1.0__tickets__run2__r1.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [meta_muse-spark-open__tickets__run1 r0](pipeline_meta_muse-spark-open__tickets__run1__r0.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | 768 · 8/9 |
+| [meta_muse-spark-open__tickets__run1 r1](pipeline_meta_muse-spark-open__tickets__run1__r1.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [meta_muse-spark-open__tickets__run2 r0](pipeline_meta_muse-spark-open__tickets__run2__r0.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | 768 · 8/9 |
+| [meta_muse-spark-open__tickets__run2 r1](pipeline_meta_muse-spark-open__tickets__run2__r1.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [openai_gpt-5.2__tickets__run1 r0](pipeline_openai_gpt-5.2__tickets__run1__r0.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | 50 · 8/9 | 50 · 8/9 | 900 · 2/9 |
+| [openai_gpt-5.2__tickets__run1 r2](pipeline_openai_gpt-5.2__tickets__run1__r2.json) | — · 10/10 | — · 10/10 | — · 13/13 | 13 · 10/13 | 50 · 8/9 | 50 · 8/9 | 900 · 2/9 |
+| [openai_gpt-5.2__tickets__run2 r0](pipeline_openai_gpt-5.2__tickets__run2__r0.json) | — · 10/10 | 30 · 2/10 | — · 13/13 | 6 · 3/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [openai_gpt-5.2__tickets__run2 r2](pipeline_openai_gpt-5.2__tickets__run2__r2.json) | — · 10/10 | 30 · 2/10 | — · 13/13 | 6 · 3/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [amazon_ergo-1.0 r0](pipeline_amazon_ergo-1.0__r0.json) | 10 · 0/10 | 10 · 0/10 | 3 · 0/13 | 3 · 0/13 | 1 · 0/9 | 1 · 0/9 | 1280 · 0/9 |
+| [amazon_ergo-1.0 r2](pipeline_amazon_ergo-1.0__r2.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [meta_muse-spark-open r0](pipeline_meta_muse-spark-open__r0.json) | 80 · 5/10 | 80 · 5/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [meta_muse-spark-open r2](pipeline_meta_muse-spark-open__r2.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [openai_gpt-5.2 r0](pipeline_openai_gpt-5.2__r0.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | — · 9/9 | — · 9/9 | — · 9/9 |
+| [openai_gpt-5.2 r3](pipeline_openai_gpt-5.2__r3.json) | — · 10/10 | — · 10/10 | — · 13/13 | — · 13/13 | 5 · 4/9 | — · 9/9 | 768 · 3/9 |
 
-- pipeline_fragile round 0 amount_digits/phone breaks at its base level
-- pipeline_fragile round 0 amount_digits/phone has a non-monotone break curve
-- pipeline_fragile round 0 amount_digits/desktop breaks at its base level
-- pipeline_fragile round 0 amount_digits/desktop has a non-monotone break curve
-- pipeline_fragile round 0 deal_count/phone breaks at its base level
-- pipeline_fragile round 0 deal_count/phone has a non-monotone break curve
-- pipeline_fragile round 0 deal_count/desktop breaks at its base level
-- pipeline_fragile round 0 deal_count/desktop has a non-monotone break curve
-- pipeline_meta_muse-spark-open__tickets__run1 round 0 width/any has a non-monotone break curve
-- pipeline_meta_muse-spark-open__tickets__run2 round 0 width/any has a non-monotone break curve
-- pipeline_openai_gpt-5.2__tickets__run1 round 0 deal_count/phone has a non-monotone break curve
-- pipeline_openai_gpt-5.2__tickets__run1 round 0 deal_count/desktop has a non-monotone break curve
-- pipeline_openai_gpt-5.2__tickets__run1 round 2 deal_count/phone has a non-monotone break curve
-- pipeline_openai_gpt-5.2__tickets__run1 round 2 deal_count/desktop has a non-monotone break curve
-- pipeline_amazon_ergo-1.0 round 0 name_length/phone breaks at its base level
-- pipeline_amazon_ergo-1.0 round 0 name_length/desktop breaks at its base level
-- pipeline_amazon_ergo-1.0 round 0 amount_digits/phone breaks at its base level
-- pipeline_amazon_ergo-1.0 round 0 amount_digits/desktop breaks at its base level
-- pipeline_amazon_ergo-1.0 round 0 deal_count/phone breaks at its base level
-- pipeline_amazon_ergo-1.0 round 0 deal_count/desktop breaks at its base level
-- pipeline_amazon_ergo-1.0 round 0 width/any breaks at its base level
-- pipeline_openai_gpt-5.2 round 3 width/any has a non-monotone break curve
+See [yield.json](yield.json) for the fraction of versions unbroken at each load.

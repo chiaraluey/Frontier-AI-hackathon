@@ -12,9 +12,10 @@ Before each edit the model predicts rule–device pairs; precision, recall and F
 
 ## Checker: layout and runtime
 
-[Browser predicates](realdata/audit.js) use CSS pixels. $B$ encloses the client rects of a text leaf’s contents (retain rects with width and height $>0.5$); $S$ intersects $B$ axis-wise with non-visible-overflow boxes, starting at the leaf, up to eight levels before body. Hidden ancestors and recognized screen-reader-only clipping are skipped. Write $l,r,b,w,h$ for left, right, bottom, width and height, and $V=\texttt{innerWidth}$.
+[Browser predicates](realdata/audit.js) use CSS pixels. $B$ encloses text client rects with both dimensions $>0.5$; $S$ clips $B$ axis-wise at up to eight non-visible-overflow levels, starting at the leaf. Hidden ancestors and screen-reader-only clipping are skipped. Subscripts $l,r,b,w,h$ denote left, right, bottom, width, height. $V$ is root `clientWidth` (fallback `innerWidth`).
 
 - **Page sideways:** root `scrollWidth > V + 1`.
+- **Shrink-to-fit:** $V>\texttt{screen.width}+1$. Contexts with requested width $<1024$ default to mobile/touch.
 - **Cut off:** take the first of up to six boxes (leaf included, before body) with `scrollWidth > clientWidth + 1` or `scrollHeight > clientHeight + 1` on an axis whose overflow is neither visible, auto nor scroll. Flag if $B_r>E_r+1$, $B_b>E_b+1$, or $E$ is the leaf, unless the selected title contains the first 200 characters of the trimmed text.
 - **Spill:** for the nearest painted ancestor $E$ (first five, before body: background alpha $>0.01$, horizontal border widths sum $>0$, or shadow), flag if $E_w>0$ and $(S_r>E_r+2\ \text{or}\ S_l<E_l-2)$.
 - **Off-screen:** $S_w>1$ and $(S_r>V+2\ \text{or}\ S_l<-2)$, unless an ancestor before body scrolls horizontally (auto/scroll and `scrollWidth > clientWidth`). Cutoff, spill and off-screen are mutually exclusive per leaf in that order.
@@ -22,28 +23,40 @@ Before each edit the model predicts rule–device pairs; precision, recall and F
 - **Small text:** font size $f<11$. **Low contrast:** $(L_{\max}+0.05)/(L_{\min}+0.05)<\tau$, with $\tau=3$ for $f\ge24$ or $(f\ge18.66\ \text{and weight}\ge700)$ using parsed integer weight, and $\tau=4.5$ otherwise. Relative luminance $L=0.2126g(R)+0.7152g(G)+0.0722g(B)$, where $x=c/255$ and $g(c)=x/12.92$ for $x\le0.03928$, otherwise $((x+0.055)/1.055)^{2.4}$. Requires parseable foreground alpha ≥0.99; use the first parseable background alpha ≥0.99 or default to white, skipping contrast on intervening images or alpha in (0.01, 0.99).
 - **Broken value:** text matches `\b(undefined|NaN|Invalid Date)\b|\[object Object\]|(^|[\s:])null($|[\s,])`.
 - **Script error:** page exception (up to three) or a load/audit exception (15 s load timeout). **Too slow:** elapsed through load and settling minus the nominal 250 ms wait $>4000$ ms, excluding audit time.
+- **Small tap target:** $V<1024$ and width or height $<24$ for visible controls or non-inline links. **Missing accessible name:** visible control without label, title, referenced label text, text content, or input placeholder.
 
 ## Checker: business truth
 
 [Grader](realdata/grader.py) compares against `expect(data)`. Rows/metrics/empty markers qualify if display ≠ none, visibility ≠ hidden, opacity $>0.05$ and box dimensions $>0$. Let $I$ be first-occurrence known IDs in DOM order and $O$ expected IDs sorted by descending coerced amount, missing last, ID breaking ties.
 
 - **Missing row:** $N\setminus I\ne\varnothing$, where $N$ is all expected IDs for at most 60 deals, otherwise the first $\min(n,20)$ from $O$; also flag fewer than that minimum in large lists. **Wrong order:** $I\ne O[:|I|]$ (the grader also compares against $O$ filtered to $I$).
-- **Wrong or hidden value:** for any $i\in I$, expected company or nonempty owner is not a substring of normalized first-row text, or the formatted amount fails token matching (em dash substring for missing amount). **Wrong summary:** expected metric key absent or its value fails token matching against the formatted sum or count (plain or grouped), or substring matching against the largest deal’s company when applicable. Token matching guards numeric boundaries and accepts Unicode minus and accounting parentheses. Base readback uses normalized `innerText`, not glyph visibility.
+- **Wrong or hidden value:** expected company/owner substring or amount token absent from the first matching row (em dash for missing amount). **Wrong summary:** metric absent or totals/count fail token matching or largest company fails substring matching. Tokens guard numeric boundaries and accept Unicode minus and accounting parentheses.
 - **No empty state:** $n=0$ and qualifying marker count $=0$. **Markup injected:** the fixture sentinel's Boolean value equals true, not a general injection scan.
 
-**Newer checker only** ([branch](https://github.com/chiaraluey/Frontier-AI-hackathon/tree/devin/1796498501-inner-scroll-check)): mobile/touch contexts for widths $<1024$; $V=\texttt{root.clientWidth}$ (fallback `innerWidth`); **page shrunk to fit** if $V>\texttt{screen.width}+1$. When a row intersects the DOM ancestry of a horizontal overflow container (`overflowX != visible` and `scrollWidth > clientWidth + 1`), row truth readback keeps visible text-node strings only when their horizontal range, intersected with overflow-clipping boxes before body, retains width $>1$. It drops fully hidden columns, not individual clipped glyphs; metrics are unchanged.
+Rows normally use normalized `innerText`. Within or containing horizontal overflow (`overflowX != visible`, `scrollWidth > clientWidth + 1`), readback keeps visible text nodes with $>1$ px width after horizontal ancestor clipping. This drops hidden columns, not individual clipped glyphs; metrics are unchanged.
 
 ## Breaking point
 
-Proposed one-axis stress sweep: name length **10–300 characters**, amount **3–15 digits**, deal count **1–5000**, viewport width **1280–320 px**. Freeze HTML and other inputs at each axis baseline. At load $x$, a break is $(R_x\setminus R_0)\ne\varnothing$ or $T_x\ne\varnothing$, with $R$ layout/runtime rule sets and $T$ truth failures. Report yield (fraction of pages unbroken at each load) and each page’s first observed break. No sweep results are claimed here.
+We swept **name length (10–300 characters), amount (3–15 digits), deal count (1–5000), and width (1280–320 px)**. HTML stayed fixed. Counts reuse a stable row prefix; name and amount alter one row. Data axes ran on desktop and phone; width used 800 px height. Break at $x$ iff $(R_x\setminus R_0)\ne\varnothing$ or $T_x\ne\varnothing$: a new layout/runtime rule versus baseline or any truth failure.
 
 <!-- STRESS TABLE -->
+
+Desktop excerpt: first break (unbroken/tested levels); — means none observed.
+
+| Design | Name chars | Amount digits | Deals | Width (px) |
+|---|---:|---:|---:|---:|
+| Robust reference | — (10/10) | — (13/13) | — (9/9) | — (9/9) |
+| Fragile reference | 40 (3/10) | 3 (6/13) | 10 (4/9) | 1024 (1/9) |
+| GPT-5.2 run 1, first | — (10/10) | — (13/13) | 50 (8/9) | 900 (2/9) |
+| GPT-5.2 run 1, final | — (10/10) | 13 (10/13) | 50 (8/9) | 900 (2/9) |
+
+[Full results](results/stress/SUMMARY.md): 20 versions, phone results and per-load yield. Breaks can be nonmonotonic. At 50 deals, the grader demands all rows although the brief permits shortening to the top 20.
 
 ## Validity and pilot results
 
 [Tests](tests/test_realdata.py) pair nine planted layout/runtime defects with clean twins and probe truth, ellipsis and screen-reader-only captions. The [blind hand audit](results/checker_audit/AUDIT.md) reports 17/24 raw agreement (6 both flag, 11 both pass). Threshold/runtime discrepancies, a corrected caption false alarm, and an inner-scroll miss motivate separating visual and code judgments. One reviewer and a balanced convenience sample do not establish accuracy. Chromium geometry is heuristic, not aesthetic judgment, a full WCAG audit, or verification of every field (e.g., stage/date).
 
-Survival is the fraction of non-sample cells with neither kind of failure. Both [robust](results/design/pipeline_robust/summary.json) and [fragile](results/design/pipeline_fragile/summary.json) references pass desktop sample; survival is **24/24 vs 1/24**, with **0 vs 98** rule–cell failures.
+Survival is the fraction of non-sample cells with neither kind of failure. With the original checker, [robust](results/design/pipeline_robust/summary.json) and [fragile](results/design/pipeline_fragile/summary.json) pass desktop sample; survival is **24/24 vs 1/24**, with **0 vs 98** rule–cell failures.
 
 [Stored pilot summaries](results/design), aggregated by [the server leaderboard](app/leaderboard.py), exclude references, pasted and incomplete runs:
 
@@ -54,7 +67,7 @@ Survival is the fraction of non-sample cells with neither kind of failure. Both 
 | GPT-5.2 / self | 1 | 25% → 50% | 66.7% |
 | GPT-5.2 / blind | 1 | 25% → 20.8% | 25% |
 
-Muse Spark has no completed leaderboard run. These differences are descriptive: one screen, few runs and incomplete condition coverage; no causal ranking or newer-checker rerun is claimed.
+Muse Spark has no completed leaderboard run. These historical pilot scores are descriptive: one screen, few runs and incomplete coverage. The table uses the original checker.
 
 ## Related work
 
@@ -70,6 +83,7 @@ python -m playwright install chromium
 python -m pytest tests -q
 python run_design.py --ref fragile --out results/local-design
 python run_design.py --ref robust --out results/local-design
+python -m realdata.stress results/design/pipeline_{robust,fragile}/round_0.html --out results/local-stress
 python app/server.py  # http://localhost:8765
 ```
 

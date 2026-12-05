@@ -1,923 +1,1088 @@
 {
   "design": "pipeline_meta_muse-spark-open__tickets__run1",
   "round": 0,
+  "source": "results/design/pipeline_meta_muse-spark-open__tickets__run1/round_0.html",
+  "sha256": "25be20c78b380b50d33dd25097ad86d62ff02cd7857874695dd781040aec7d92",
   "axes": {
     "name_length": {
       "phone": {
-        "levels": [
-          10,
-          20,
-          30,
-          40,
-          60,
-          80,
-          100,
-          140,
-          200,
-          300
-        ],
-        "rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 300
+        "base": 10,
+        "first_break": null,
+        "unbroken": 10,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 20,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 20,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 11,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 30,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 17,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 40,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 60,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 19,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 80,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 15,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 100,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 140,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 12,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 200,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 11,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 300,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 13,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          10,
-          20,
-          30,
-          40,
-          60,
-          80,
-          100,
-          140,
-          200,
-          300
-        ],
-        "rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 300
+        "base": 10,
+        "first_break": null,
+        "unbroken": 10,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 9,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 20,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 11,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 30,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 11,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 40,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 60,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 11,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 80,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 9,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 100,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 9,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 140,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 11,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 200,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 18,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 300,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 16,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       }
     },
     "amount_digits": {
       "phone": {
-        "levels": [
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 15
+        "base": 3,
+        "first_break": null,
+        "unbroken": 13,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 3,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 62,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 4,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 13,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 13,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 6,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 21,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 7,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 9,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 9,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 11,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 12,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 16,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 13,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 16,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 14,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 15,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 15
+        "base": 3,
+        "first_break": null,
+        "unbroken": 13,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 3,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 26,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 4,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 14,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 16,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 6,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 7,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 9,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 9,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 11,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 11,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 12,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 13,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 14,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 9,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 15,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 11,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       }
     },
     "deal_count": {
       "phone": {
-        "levels": [
-          1,
-          2,
-          5,
-          8,
-          10,
-          50,
-          200,
-          1000,
-          5000
-        ],
-        "rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [],
-          []
-        ],
-        "layout_rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [],
-          []
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 5000
+        "base": 1,
+        "first_break": null,
+        "unbroken": 9,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 1,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 2,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 9,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 9,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 19,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 50,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 13,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 200,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 48,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 1000,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 248,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5000,
+            "viewport": [
+              375,
+              812
+            ],
+            "ms": 928,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       },
       "desktop": {
-        "levels": [
-          1,
-          2,
-          5,
-          8,
-          10,
-          50,
-          200,
-          1000,
-          5000
-        ],
-        "rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [],
-          []
-        ],
-        "layout_rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [],
-          []
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 5000
+        "base": 1,
+        "first_break": null,
+        "unbroken": 9,
+        "yield": 1.0,
+        "points": [
+          {
+            "value": 1,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 24,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 2,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 12,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 10,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 8,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 11,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 10,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 12,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 50,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 20,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 200,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 43,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 1000,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 325,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 5000,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 620,
+            "layout": {},
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       }
     },
     "width": {
       "any": {
-        "levels": [
-          1280,
-          1024,
-          900,
-          768,
-          600,
-          480,
-          414,
-          375,
-          320
-        ],
-        "rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast",
-            "text-cut-off"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ]
-        ],
-        "layout_rules": [
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast",
-            "text-cut-off"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ],
-          [
-            "low-contrast"
-          ]
-        ],
-        "truth_problems": [
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "problems": [
-          1,
-          1,
-          1,
-          2,
-          1,
-          1,
-          1,
-          1,
-          1
-        ],
-        "new_rules": [
-          [],
-          [],
-          [],
-          [
-            "text-cut-off"
-          ],
-          [],
-          [],
-          [],
-          [],
-          []
-        ],
-        "breaks": [
-          false,
-          false,
-          false,
-          true,
-          false,
-          false,
-          false,
-          false,
-          false
-        ],
-        "yield": 900
+        "base": 1280,
+        "first_break": 768,
+        "unbroken": 8,
+        "yield": 0.8888888888888888,
+        "points": [
+          {
+            "value": 1280,
+            "viewport": [
+              1280,
+              800
+            ],
+            "ms": 12,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 1024,
+            "viewport": [
+              1024,
+              800
+            ],
+            "ms": 11,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 900,
+            "viewport": [
+              900,
+              800
+            ],
+            "ms": 21,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 768,
+            "viewport": [
+              768,
+              800
+            ],
+            "ms": 14,
+            "layout": {
+              "text-cut-off": 7,
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [
+              "text-cut-off"
+            ],
+            "break": true
+          },
+          {
+            "value": 600,
+            "viewport": [
+              600,
+              800
+            ],
+            "ms": 20,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 480,
+            "viewport": [
+              480,
+              800
+            ],
+            "ms": 23,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 414,
+            "viewport": [
+              414,
+              800
+            ],
+            "ms": 16,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 375,
+            "viewport": [
+              375,
+              800
+            ],
+            "ms": 11,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          },
+          {
+            "value": 320,
+            "viewport": [
+              320,
+              800
+            ],
+            "ms": 16,
+            "layout": {
+              "low-contrast": 2
+            },
+            "truth": {},
+            "new_layout": [],
+            "break": false
+          }
+        ]
       }
     }
   }

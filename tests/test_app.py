@@ -385,6 +385,21 @@ def test_static_export_includes_validity_page(tmp_path):
     assert 'href="validity.html"' in (server.ROOT / "app" / "archive" / "crm.html").read_text()
 
 
+def test_sim_physical_nav_resolves_on_live_server():
+    with ThreadingHTTPServer(("127.0.0.1", 0), server.H) as httpd:
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        url = f"http://127.0.0.1:{httpd.server_port}"
+        try:
+            with urllib.request.urlopen(url + "/sim.html", timeout=5) as page:
+                assert '<a href="index.html">Physical</a>' in page.read().decode()
+            with urllib.request.urlopen(url + "/index.html", timeout=5) as page:
+                assert page.read() == (Path(server.__file__).parent / "physical.html").read_bytes()
+        finally:
+            httpd.shutdown()
+            thread.join()
+
+
 def test_static_index_is_physics_only(tmp_path):
     fixture = Path(__file__).parent / "fixtures" / "leaderboard"
     output = export_static(fixture, tmp_path / "site")
@@ -393,3 +408,5 @@ def test_static_index_is_physics_only(tmp_path):
     assert "Does an AI design survive outside the brief?" in index
     body = index.split("<body>", 1)[1]
     assert "Tally &amp; Rule" not in body and 'href="viewer.html"' not in body
+    assert 'href="sim.html"' in body
+    assert '<title>Margin Sim:' in (output / "sim.html").read_text()

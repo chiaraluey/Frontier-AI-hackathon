@@ -85,7 +85,9 @@ def test_runner_rejects_http_even_on_localhost():
 
 
 def test_model_output_names_cannot_escape_or_overwrite_references():
-    for name in ("", ".", "..", "../nested/model", "naive", "robust"):
-        path = model_directory(name)
+    names = ("", ".", "..", "../nested/model", "naive", "robust", "org/model", "org_model", "org%2Fmodel")
+    paths = {model_directory(name) for name in names}
+    assert len(paths) == len(names)
+    for path in paths:
         assert path.parent.name == "sim"
         assert path.name not in ("", ".", "..", "naive", "robust")

@@ -66,9 +66,9 @@ def model_replays(script, timeout=10):
 
 
 def model_directory(model):
-    safe = re.sub(r"[^A-Za-z0-9._-]", "_", model)
-    if safe in ("", ".", "..", "naive", "robust"):
-        safe = "model-" + safe
+    safe = urllib.parse.quote(model, safe="") or "%"
+    if safe in (".", "..", "naive", "robust"):
+        safe = f"%{ord(safe[0]):02X}{safe[1:]}"
     return ROOT / "results" / "sim" / safe
 
 

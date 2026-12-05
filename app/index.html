@@ -106,11 +106,16 @@ function api(route, params = {}) {
   const query = new URLSearchParams(params).toString();
   return `/api/${route}${query ? '?' + query : ''}`;
 }
+async function getJSON(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(response.status + ' ' + url);
+  return response.json();
+}
 if (window.STATIC === true) { $('paste-entry').hidden = true; $('readonly-note').hidden = false; }
 async function load(keep) {
   const token = ++loadToken;
   ++pickToken;
-  const nextMeta = await (await fetch(api('meta'))).json();
+  const nextMeta = await getJSON(api('meta'));
   if (token !== loadToken) return;
   meta = nextMeta;
   loadLeaderboard();
@@ -118,7 +123,7 @@ async function load(keep) {
   drawDesigns(); drawControls(); await pick();
 }
 async function loadLeaderboard() {
-  const rows = await (await fetch(api('leaderboard'))).json();
+  const rows = await getJSON(api('leaderboard'));
   const headers = ['Model', 'Condition', 'Runs', 'First design', 'Final survival', 'Feedback survival', 'Held-out survival', 'Held-out gain', 'Mean prediction F1', 'Newly broken'];
   $('leaderboard').innerHTML = '<thead><tr>' + headers.map(h => `<th scope="col">${h}</th>`).join('') + '</tr></thead><tbody>' +
     rows.map(r => `<tr><td>${esc(r.model)}</td><td>${esc(r.condition)}</td><td>${r.n_runs}</td>${[
@@ -162,9 +167,24 @@ function drawControls() {
   $('devices').querySelectorAll('button').forEach(b => b.onclick = () => { state.device = b.dataset.v; drawControls(); show(); });
 }
 async function pick() {
-  if (!state.design) return;
   const token = ++pickToken;
-  const nextResult = await (await fetch(api('result', {design: state.design, round: state.round}))).json();
+  if (!state.design) return;
+  let nextResult;
+  try {
+    nextResult = await getJSON(api('result', {design: state.design, round: state.round}));
+  } catch (error) {
+    if (token !== pickToken) return;
+    result = null;
+    const status = String(error.message).match(/^\d+/);
+    $('view').src = 'about:blank';
+    $('caption').textContent = '';
+    $('bars').innerHTML = '';
+    $('s-surv').textContent = '—'; $('s-caused').textContent = '—'; $('s-sample').textContent = '—';
+    $('grid').innerHTML = '';
+    $('verdict').innerHTML = '<span class="verdict bad">Result unavailable</span>';
+    $('problems').innerHTML = `<li>${esc(`Couldn't load this result (${status ? status[0] : 'network error'}).`)}</li>`;
+    return;
+  }
   if (token !== pickToken) return;
   result = nextResult;
   const d = meta.designs.find(x => x.id === state.design), max = Math.max(1, ...d.rounds.map(r => r.problems));

@@ -13,6 +13,7 @@ from types import SimpleNamespace
 import pytest
 
 from app.export_static import asset_path, export_static
+import app.export_static as static_export
 import app.server as server
 import run_design
 import run_eval
@@ -63,6 +64,19 @@ def test_static_export_removes_stale_api_assets(tmp_path):
     assert not stale.exists()
 
 
+def test_static_export_propagates_api_cleanup_failure(tmp_path, monkeypatch):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+    (output / "api").mkdir(parents=True)
+
+    def fail_cleanup(path):
+        raise PermissionError("cleanup blocked")
+
+    monkeypatch.setattr(static_export.shutil, "rmtree", fail_cleanup)
+    with pytest.raises(PermissionError, match="cleanup blocked"):
+        export_static(fixture, output)
+
+
 def test_static_export_excludes_pasted_designs(tmp_path):
     fixture = Path(__file__).parent / "fixtures" / "leaderboard"
     results = tmp_path / "results"
@@ -98,6 +112,32 @@ def test_static_export_writes_sandbox_header(tmp_path):
             }],
         }],
     }
+
+
+def test_static_exported_index_guards_stale_result_requests(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+
+    index = (output / "index.html").read_text()
+    assert "const token = ++pickToken;" in index
+    assert "if (token !== pickToken) return;" in index
+    assert "const token = ++loadToken;" in index
+    assert "if (token !== loadToken) return;" in index
+
+
+def test_static_exported_index_handles_failed_result_requests(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+
+    index = (output / "index.html").read_text()
+    assert "async function getJSON(url)" in index
+    assert "if (!response.ok) throw new Error(response.status + ' ' + url);" in index
+    assert "Couldn't load this result (" in index
+    assert "$('view').src = 'about:blank';" in index
 
 
 def _write_summary(root, directory, model, condition, rounds, complete=None):

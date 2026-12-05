@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from app import server  # noqa: E402
+from app.make_sim_manifest import sim_designs  # noqa: E402
 
 
 def asset_path(output_dir, route, params, extension):
@@ -64,7 +65,8 @@ def export_static(results_dir=None, output_dir=None):
         assets = Path(server.__file__).parent / "assets"
         if assets.exists():
             shutil.copytree(assets, output / "assets", dirs_exist_ok=True)
-        for name in ("validity.html", "validity.json", "physical.html"):
+        _write_json(output / "sim_designs.json", sim_designs(server.PHYSICAL))
+        for name in ("validity.html", "validity.json", "physical.html", "simulator.html"):
             source = Path(server.__file__).parent / name
             if not source.exists():
                 raise RuntimeError(f"missing app/{name}; run app/make_validity.py")

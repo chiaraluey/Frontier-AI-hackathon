@@ -4,3 +4,4 @@ __pycache__/
 research/
 results/checker_audit/*.png
 /site/
+app/sim_designs.json

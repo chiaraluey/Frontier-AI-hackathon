@@ -1,0 +1,564 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margin Simulator: break a shelf bracket</title>
+<meta name="description" content="Drag the profile of a 3D-printed PLA shelf bracket and watch a live finite-element simulation show where it breaks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf6;--white:#fff;--ink:#17191e;--mute:#6b6e75;--faint:#9a9ca1;--rule:#e3e0d6;--panel:#f4f2eb;--red:#d23c2c;--redbg:#fbeae6;--green:#2f6b4f;--greenbg:#e8f1ec;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;text-decoration:none;font-size:15px}
+.nav nav{display:flex;gap:26px;font-size:13.5px}
+.nav nav a{text-decoration:none;color:#33363c}.nav nav a:hover{color:var(--red)}
+.nav nav a.cur::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin:0 8px 2px 0}
+.frame{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-bottom:0;border-radius:14px 14px 0 0;background:var(--white)}
+.crumbs{display:flex;border-bottom:1px solid var(--rule);font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.crumbs span{padding:11px 18px;border-right:1px solid var(--rule);background:var(--panel);color:#40434a}
+.crumbs span:first-child{border-radius:14px 0 0 0}
+.mono{font:12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.hero{padding:34px 28px 22px;max-width:820px}
+h1{font:400 48px/1.05 var(--serif);letter-spacing:-.01em;margin:8px 0 12px}
+.lead{color:#3c3f46;margin:0}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1px solid var(--rule)}
+.stage{border-right:1px solid var(--rule);min-width:0}
+.ptools{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;padding:9px 16px;border-bottom:1px solid var(--rule);background:#fbfaf7;font:11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#4a4d54}
+.ptools .sp{flex:1}
+.chart{background:#fcfbf8;background-image:radial-gradient(#dedbd2 .8px,transparent .8px);background-size:12px 12px;padding:10px;position:relative}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+.legend{display:flex;align-items:center;gap:10px;padding:8px 16px;border-top:1px solid var(--rule);font:11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);flex-wrap:wrap}
+.legend .bar{width:140px;height:10px;background:linear-gradient(90deg,#f7efd9,#f0cf8a,#e29a3a,#b9621e)}
+.legend .rd{width:14px;height:10px;background:var(--red)}
+.btn{font:11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--rule);background:var(--white);padding:6px 10px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.ai{border-style:dashed}
+.side{padding:0;min-width:0}
+.blk{padding:14px 16px;border-bottom:1px solid var(--rule)}
+.blk h3{font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;margin:4px 0}
+.row b{font-weight:600;font-variant-numeric:tabular-nums}
+label.sl{display:block;font-size:13px;margin:10px 0 2px}
+label.sl span{float:right;font:12px var(--mono)}
+input[type=range]{width:100%;accent-color:#17191e}
+.seg{display:flex;gap:0;margin-top:4px}.seg .btn{flex:1}.seg .btn+.btn{border-left:0}
+.verdict{padding:16px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:14px}
+.verdict .big{font:400 46px/1 var(--serif)}
+.verdict.pass{background:var(--greenbg)}.verdict.pass .big{color:var(--green)}
+.verdict.fail{background:var(--ink);color:#fff}.verdict.fail .big{color:#ff9b8a}
+.verdict .why{font-size:13px;line-height:1.4}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);margin-top:6px}
+.vs>div{padding:8px 10px}.vs>div+div{border-left:1px solid var(--rule)}
+.vs .l{font:10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.vs .n{font:400 28px/1.1 var(--serif)}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font:11px var(--mono);letter-spacing:.04em;padding:4px 8px;border:1px solid}
+.chip.p{color:var(--green);border-color:#bcd5c8;background:var(--greenbg)}.chip.f{color:var(--red);border-color:#efc2b9;background:var(--redbg)}
+.surv{font:400 30px/1 var(--serif);margin-top:10px}
+.note{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.warn{color:var(--red);font-size:13px;min-height:0}
+footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;background:var(--white);padding:22px 28px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:12px var(--mono);color:var(--mute);letter-spacing:.05em;text-transform:uppercase}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--rule)}.nav{padding:12px 16px}.nav nav{gap:14px}.nav nav a.hide-sm{display:none}.frame{border-radius:0;border-left:0;border-right:0}.hero{padding:24px 16px 16px}h1{font-size:38px}footer{padding:18px 16px}}
+</style></head><body>
+<div class="nav"><a class="logo" href="index.html"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</a>
+<nav><a href="index.html">Benchmark</a><a class="hide-sm" href="index.html#results">Results</a><a class="cur" href="simulator.html">Simulator</a><a class="hide-sm" href="index.html#method">Methodology</a></nav></div>
+<div class="frame">
+<div class="crumbs"><span>&lt;&gt; Design × Physics</span><span>Simulator</span></div>
+<div class="hero">
+  <div class="mono">Margin Physical · Live FEM · PLA wall shelf bracket</div>
+  <h1>Where AI designs break.</h1>
+  <p class="lead">Drag the corners of the bracket's side profile. Every change re-runs a 2D finite-element simulation in your browser. Red is where PLA would yield.</p>
+</div>
+<div class="app">
+ <div class="stage">
+  <div class="ptools"><span>Presets</span><div class="presets" id="presets"></div></div>
+  <div class="chart"><canvas id="cv"></canvas></div>
+  <div class="legend"><span>Von Mises / allowable</span><span>0</span><span class="bar"></span><span>1</span><span class="rd"></span><span>over allowable</span><span style="flex:1"></span><label style="cursor:pointer"><input type="checkbox" id="defl" checked> deflected shape</label></div>
+  <div class="ptools" style="border-top:1px solid var(--rule);border-bottom:0"><span id="hint">Drag a corner · double-click an edge to add one · double-click a corner to delete it</span><span class="sp"></span><span id="exag"></span><span id="perf"></span></div>
+ </div>
+ <div class="side">
+  <div class="verdict" id="verdict"><div class="big" id="vbig">–</div><div class="why" id="vwhy"></div></div>
+  <div class="blk"><h3>Safety factor (need ≥ 2)</h3>
+   <div class="vs"><div><div class="l">FEM (2D)</div><div class="n" id="sf-fem">–</div></div><div><div class="l">Beam theory, wall</div><div class="n" id="sf-beam">–</div></div></div>
+   <p class="note" id="sf-note"></p>
+   <div class="row"><span>Peak von Mises</span><b id="peak">–</b></div>
+   <div class="row"><span>Allowable (yield × derate / 2)</span><b id="allow">–</b></div>
+   <div class="row"><span>Tip deflection / limit L/100</span><b id="dfl">–</b></div>
+   <div class="row"><span>Mass · PLA cost</span><b id="mass">–</b></div>
+  </div>
+  <div class="blk"><h3>Loads &amp; material</h3>
+   <label class="sl">Load on shelf <span id="kg-v"></span></label><input type="range" id="kg" min="0" max="30" step="0.5" value="5">
+   <label class="sl">Load position</label><div class="seg" id="pos"><button class="btn on" data-v="tip">Tip (200 mm)</button><button class="btn" data-v="mid">Mid (100 mm)</button></div>
+   <label class="sl">Room temperature</label><div class="seg" id="temp"><button class="btn on" data-v="1">20 °C</button><button class="btn" data-v="0.6">40 °C</button><button class="btn" data-v="0.35">60 °C</button></div>
+   <label class="sl">Thickness (extrusion) <span id="t-v"></span></label><input type="range" id="t" min="1" max="30" step="0.5" value="14">
+   <p class="note">PLA: E = 3.5 GPa, ν = 0.36, yield 50 MPa, 1.24 g/cm³, $0.025/g. Warm rooms scale E and yield by ×0.6 (40 °C) and ×0.35 (60 °C).</p>
+  </div>
+  <div class="blk"><h3>Benchmark: 5 unseen real loads</h3>
+   <button class="btn" id="runall">Run all real loads</button>
+   <div class="chips" id="chips"></div><div class="surv" id="surv"></div>
+   <p class="note">Based on the 5 kg brief: 2× and 4× at the tip, 2× at mid-shelf, 40 °C room, and a sideways tug (beam check, layers at ×0.5 strength).</p>
+  </div>
+  <div class="blk"><div class="warn" id="warn"></div><div class="mono" id="mesh"></div></div>
+ </div>
+</div>
+</div>
+<footer><span>Margin Physical · Simulator</span><span>Linear-elastic plane stress · Q4 elements · 2 mm grid</span></footer>
+
+<script id="fem">
+// 2D plane-stress linear-elastic FEM of the bracket side profile (port of physical/fem.py).
+// Structured 2 mm grid; a cell is material if its centre is inside the profile and it is edge-connected
+// to the wall. Bilinear Q4 elements, wall nodes (x = 0) clamped, banded (envelope) Cholesky.
+// Solved once per geometry with E = t = F = 1; results scale linearly: u ~ F/(E t), stress ~ F/t.
+(function (G) {
+  const NU = 0.36, H = 2.0, L = 200, W_KG = 5, GRAV = 9.81;
+  const PLA = {E: 3500, yield: 50, density: 1.24e-3, cost: 0.025, minSF: 2, knock: 0.5};
+
+  function inside(P, x, z) {
+    let c = false;
+    for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+      const [xi, zi] = P[i], [xj, zj] = P[j];
+      if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c;
+    }
+    return c;
+  }
+  function area(P) { let a = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; }
+  function segX(a, b, c, d) {
+    const o = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    return o(c, d, a) * o(c, d, b) < 0 && o(a, b, c) * o(a, b, d) < 0;
+  }
+  function validate(P) {
+    if (P.length < 3) return "need at least 3 corners";
+    if (Math.abs(area(P)) < 1) return "zero area";
+    const n = P.length;
+    for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) {
+      if (i === 0 && j === n - 1) continue;
+      if (segX(P[i], P[(i + 1) % n], P[j], P[(j + 1) % n])) return "profile edges cross each other";
+    }
+    return null;
+  }
+  // Sorted material intervals of the vertical cut x = v (checker.cut).
+  function cut(P, v) {
+    const hits = [];
+    for (let i = 0; i < P.length; i++) {
+      const a = P[i], b = P[(i + 1) % P.length];
+      if ((a[0] <= v && v < b[0]) || (b[0] <= v && v < a[0])) hits.push(a[1] + (v - a[0]) / (b[0] - a[0]) * (b[1] - a[1]));
+    }
+    hits.sort((p, q) => p - q);
+    const segs = [];
+    for (let k = 0; k + 1 < hits.length; k += 2) {
+      if (segs.length && hits[k] - segs[segs.length - 1][1] <= 1e-9) segs[segs.length - 1][1] = hits[k + 1];
+      else segs.push([hits[k], hits[k + 1]]);
+    }
+    return segs;
+  }
+  // Section at a cut: separate prongs share curvature (checker.section_props).
+  function section(segs, t) {
+    if (!segs.length) return null;
+    let I = 0, c = 0, Iz = 0;
+    for (const [lo, hi] of segs) { const h = hi - lo; I += t * h ** 3 / 12; c = Math.max(c, h / 2); Iz += h * t ** 3 / 12; }
+    return {I, c, Iz, cz: t / 2};
+  }
+
+  function keQ4(h) {
+    const k = 1 / (1 - NU * NU), D = [[k, k * NU, 0], [k * NU, k, 0], [0, 0, k * (1 - NU) / 2]];
+    const xi = [-1, 1, 1, -1], et = [-1, -1, 1, 1], g = 1 / Math.sqrt(3), K = new Float64Array(64);
+    for (const gx of [-g, g]) for (const gz of [-g, g]) {
+      const B = [new Float64Array(8), new Float64Array(8), new Float64Array(8)];
+      for (let a = 0; a < 4; a++) {
+        const nx = xi[a] * (1 + et[a] * gz) / 4 * 2 / h, nz = et[a] * (1 + xi[a] * gx) / 4 * 2 / h;
+        B[0][2 * a] = nx; B[1][2 * a + 1] = nz; B[2][2 * a] = nz; B[2][2 * a + 1] = nx;
+      }
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
+        let s = 0;
+        for (let p = 0; p < 3; p++) for (let q = 0; q < 3; q++) s += B[p][i] * D[p][q] * B[q][j];
+        K[i * 8 + j] += s * h * h / 4;
+      }
+    }
+    const Bc = [new Float64Array(8), new Float64Array(8), new Float64Array(8)];
+    for (let a = 0; a < 4; a++) { const nx = xi[a] / (2 * h), nz = et[a] / (2 * h); Bc[0][2 * a] = nx; Bc[1][2 * a + 1] = nz; Bc[2][2 * a] = nz; Bc[2][2 * a + 1] = nx; }
+    const DB = D.map(r => { const o = new Float64Array(8); for (let j = 0; j < 8; j++) o[j] = r[0] * Bc[0][j] + r[1] * Bc[1][j] + r[2] * Bc[2][j]; return o; });
+    return {K, DB};
+  }
+  const KE = keQ4(H);
+
+  // Mesh + factorise. Returns unit-load solutions for the tip and mid load cases.
+  function analyze(P, h = H) {
+    const t0 = (typeof performance !== "undefined" ? performance : Date).now();
+    const err = validate(P);
+    if (err) return {error: err};
+    const ke = h === H ? KE : keQ4(h);
+    let maxX = 0, minZ = 0, maxZ = -Infinity;
+    for (const [x, z] of P) { maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z); }
+    // mounting contact, as checker.mount_ok: flush on the wall face, seat at z = 0
+    if (!cut(P, 0.25).length) return {error: "bracket does not touch the wall (x = 0)"};
+    if (maxZ > 0.5) return {error: "bracket rises above the shelf seat (z = 0)"};
+    if (maxZ < -0.5) return {error: "bracket does not reach the shelf seat (z = 0)"};
+    const nx = Math.ceil(maxX / h - 1e-9), nz = Math.ceil(-minZ / h - 1e-9);
+    const cell = new Uint8Array(nx * nz);
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) cell[i * nz + j] = inside(P, (i + .5) * h, -(j + .5) * h) ? 1 : 0;
+    // keep cells edge-connected to the wall
+    const keep = new Uint8Array(nx * nz), st = [];
+    for (let j = 0; j < nz; j++) if (cell[j]) { keep[j] = 1; st.push(j); }
+    while (st.length) {
+      const c = st.pop(), i = (c / nz) | 0, j = c % nz;
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const a = i + di, b = j + dj;
+        if (a < 0 || b < 0 || a >= nx || b >= nz) continue;
+        const d = a * nz + b;
+        if (cell[d] && !keep[d]) { keep[d] = 1; st.push(d); }
+      }
+    }
+    const els = [];
+    let floating = 0;
+    for (let c = 0; c < nx * nz; c++) { if (keep[c]) els.push(c); else if (cell[c]) floating++; }
+    if (!els.length) return {error: "no material touches the wall"};
+    const NZ = nz + 1, nid = (i, j) => i * NZ + j;
+    const used = new Uint8Array((nx + 1) * NZ);
+    const conn = new Int32Array(els.length * 4);
+    els.forEach((c, e) => {
+      const i = (c / nz) | 0, j = c % nz;
+      const n = [nid(i, j + 1), nid(i + 1, j + 1), nid(i + 1, j), nid(i, j)];
+      for (let a = 0; a < 4; a++) { conn[e * 4 + a] = n[a]; used[n[a]] = 1; }
+    });
+    const eq = new Int32Array((nx + 1) * NZ).fill(-1);
+    let n = 0;
+    for (let i = 1; i <= nx; i++) for (let j = 0; j <= nz; j++) { const k = nid(i, j); if (used[k]) { eq[k] = n; n += 2; } }
+    if (!n) return {error: "nothing to solve"};
+    const first = new Int32Array(n).fill(n);
+    let b = 0;
+    const edof = new Int32Array(els.length * 8);
+    for (let e = 0; e < els.length; e++) {
+      let lo = n, hi = -1;
+      for (let a = 0; a < 4; a++) {
+        const q = eq[conn[e * 4 + a]];
+        edof[e * 8 + 2 * a] = q < 0 ? -1 : q; edof[e * 8 + 2 * a + 1] = q < 0 ? -1 : q + 1;
+        if (q >= 0) { lo = Math.min(lo, q); hi = Math.max(hi, q + 1); }
+      }
+      if (hi < 0) continue;
+      b = Math.max(b, hi - lo);
+      for (let a = 0; a < 8; a++) { const d = edof[e * 8 + a]; if (d >= 0 && lo < first[d]) first[d] = lo; }
+    }
+    const w = b + 1, A = new Float64Array(n * w);
+    for (let e = 0; e < els.length; e++) for (let p = 0; p < 8; p++) {
+      const r = edof[e * 8 + p]; if (r < 0) continue;
+      for (let q = 0; q < 8; q++) { const c = edof[e * 8 + q]; if (c < 0 || c > r) continue; A[r * w + r - c] += ke.K[p * 8 + q]; }
+    }
+    // envelope Cholesky, row-major lower band: L(r,c) = A[r*w + r-c]
+    for (let r = 0; r < n; r++) {
+      const fr = first[r], rw = r * w;
+      for (let c = fr; c <= r; c++) {
+        const cw = c * w, k0 = Math.max(fr, first[c]);
+        let s = A[rw + r - c];
+        for (let k = k0; k < c; k++) s -= A[rw + r - k] * A[cw + c - k];
+        if (c === r) { if (!(s > 1e-10)) return {error: "part is a mechanism (singular stiffness)"}; A[rw] = Math.sqrt(s); }
+        else A[rw + r - c] = s / A[cw];
+      }
+    }
+    const solve = f => {
+      const x = Float64Array.from(f);
+      for (let r = 0; r < n; r++) { let s = x[r]; const rw = r * w; for (let k = first[r]; k < r; k++) s -= A[rw + r - k] * x[k]; x[r] = s / A[rw]; }
+      for (let r = n - 1; r >= 0; r--) { const rw = r * w; x[r] /= A[rw]; const v = x[r]; for (let k = first[r]; k < r; k++) x[k] -= A[rw + r - k] * v; }
+      return x;
+    };
+    const top = i => { if (i < 0 || i > nx) return -1; for (let j = 0; j <= nz; j++) if (used[nid(i, j)]) return j; return -1; };
+    const geo = {P, h, nx, nz, els, conn, eq, n, band: b, floating, ke};
+    const cases = {};
+    for (const pos of ["tip", "mid"]) {
+      const a = pos === "tip" ? L : L / 2, nodes = [];
+      // the shelf only bears on material at the seat line z = 0
+      if (pos === "tip") { const i = Math.round(a / h); if (top(i) === 0) nodes.push(nid(i, 0)); }
+      else for (let i = Math.ceil((a - 5) / h); i * h <= a + 5 + 1e-9; i++) if (top(i) === 0) nodes.push(nid(i, 0));
+      if (!nodes.length || nodes.some(k => eq[k] < 0)) { cases[pos] = {error: pos === "tip" ? "bracket does not touch the shelf at its tip (x = 200 mm, z = 0)" : "bracket does not touch the shelf at mid-shelf (z = 0)"}; continue; }
+      const f = new Float64Array(n);
+      for (const k of nodes) f[eq[k] + 1] = -1 / nodes.length;
+      const u = solve(f);
+      const tipI = Math.round(L / h), tipJ = top(tipI), tipNode = tipJ >= 0 ? nid(tipI, tipJ) : -1;
+      const tipDefl = tipNode >= 0 && eq[tipNode] >= 0 ? -u[eq[tipNode] + 1] : Infinity;
+      const vm = new Float64Array(els.length), away = new Uint8Array(els.length);
+      const lz = -(nodes[0] % NZ) * h;
+      let peak = 0, pe = -1;
+      for (let e = 0; e < els.length; e++) {
+        const ue = new Float64Array(8);
+        for (let p = 0; p < 8; p++) { const d = edof[e * 8 + p]; ue[p] = d < 0 ? 0 : u[d]; }
+        let sx = 0, sz = 0, tx = 0;
+        for (let p = 0; p < 8; p++) { sx += ke.DB[0][p] * ue[p]; sz += ke.DB[1][p] * ue[p]; tx += ke.DB[2][p] * ue[p]; }
+        vm[e] = Math.sqrt(sx * sx - sx * sz + sz * sz + 3 * tx * tx);
+        const c = els[e], cx = (((c / nz) | 0) + .5) * h, cz = -((c % nz) + .5) * h;
+        let ok = cx >= 2 * h;
+        if (pos === "tip") ok = ok && ((cx - a) / h) ** 2 + ((cz - lz) / h) ** 2 >= 4;
+        away[e] = ok ? 1 : 0;
+        if (ok && vm[e] > peak) { peak = vm[e]; pe = e; }
+      }
+      cases[pos] = {u, vm, away, peak, peakEl: pe, tipDefl, loadNodes: nodes, a};
+    }
+    geo.cases = cases;
+    geo.ms = (typeof performance !== "undefined" ? performance : Date).now() - t0;
+    return geo;
+  }
+
+  // Beam theory at the wall section: sigma = M c / I with M = F a.
+  function beamWall(P, t, F, a, sy) {
+    const s = section(cut(P, 0.5), t);
+    if (!s) return {sf: 0, sigma: Infinity};
+    const sigma = F * a * s.c / s.I;
+    return {sf: sigma > 0 ? sy / sigma : Infinity, sigma};
+  }
+
+  // One load state: kg on the shelf at 'tip' or 'mid', temperature factor k, thickness t (mm).
+  function evaluate(geo, P, o) {
+    const F = o.kg * GRAV, E = PLA.E * o.k, sy = PLA.yield * o.k, allow = sy / PLA.minSF;
+    const ar = Math.abs(area(P)), mass = ar * o.t * PLA.density;
+    const out = {F, E, sy, allow, mass, cost: mass * PLA.cost, limit: L / 100};
+    if (geo.error) return {...out, error: geo.error, pass: false};
+    const c = geo.cases[o.pos];
+    if (c.error) return {...out, error: c.error, pass: false};
+    const peak = c.peak * F / o.t, defl = c.tipDefl * F / (E * o.t);
+    const sf = peak > 0 ? sy / peak : Infinity;
+    const beam = beamWall(P, o.t, F, c.a, sy);
+    out.peak = peak; out.sf = sf; out.defl = defl; out.beamSF = beam.sf;
+    out.sfOK = sf >= PLA.minSF; out.deflOK = defl <= out.limit;
+    out.pass = out.sfOK && out.deflOK;
+    out.scale = F / o.t;
+    return out;
+  }
+
+  const CASES = [
+    {id: "lean2x", label: "2× tip", mult: 2, pos: "tip", k: 1},
+    {id: "lean4x", label: "4× tip", mult: 4, pos: "tip", k: 1},
+    {id: "mid2x", label: "2× mid", mult: 2, pos: "mid", k: 1},
+    {id: "hot40", label: "40 °C", mult: 1, pos: "tip", k: 0.6},
+    {id: "tug", label: "Sideways tug", side: 0.5, k: 1},
+  ];
+  // The benchmark's unseen cases (physical/checker.CASES), all relative to the 5 kg brief.
+  function runCases(geo, P, t) {
+    return CASES.map(cs => {
+      if (cs.side) {
+        if (geo.error) return {...cs, pass: false, sf: 0};
+        const Fs = cs.side * W_KG * GRAV, sy = PLA.yield * cs.k * PLA.knock;
+        let sf = Infinity, defl = 0, gap = false;
+        for (let x = 0.5; x < L; x += 1) {
+          const s = section(cut(P, x), t);
+          if (!s) { gap = true; continue; }
+          const M = Fs * (L - x), sig = M * s.cz / s.Iz;
+          if (sig > 0) sf = Math.min(sf, sy / sig);
+          defl += M * (L - x) / (PLA.E * cs.k * s.Iz);
+        }
+        return {...cs, sf, defl, pass: !gap && sf >= PLA.minSF && defl <= L / 100};
+      }
+      const r = evaluate(geo, P, {kg: cs.mult * W_KG, pos: cs.pos, k: cs.k, t});
+      return {...cs, sf: r.sf || 0, defl: r.defl, pass: r.pass};
+    });
+  }
+
+  G.FEM = {analyze, evaluate, runCases, beamWall, cut, section, area, validate, PLA, NU, H, L, CASES};
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+const PRESETS = [
+  {name: "Robust gusset", t: 14, P: [[0, 0], [200, 0], [200, -20], [8, -120], [0, -120]]},
+  {name: "Fragile plate", t: 2.5, P: [[0, 0], [200, 0], [200, -47], [0, -47]]},
+  {name: "Slotted two-arm", t: 10, P: [[0, 0], [200, 0], [200, -6], [40, -6], [40, -34], [200, -34], [200, -40], [0, -40]]},
+];
+const $ = id => document.getElementById(id);
+const S = {P: PRESETS[0].P.map(p => p.slice()), t: 14, kg: 5, pos: "tip", k: 1, showDefl: true, geo: null, drag: -1, preset: 0};
+const cv = $("cv"), ctx = cv.getContext("2d");
+let view = {x0: -16, x1: 226, z0: 12, z1: -140}, px = 1, dpr = 1;
+
+function fitView() {
+  let minZ = 0, maxZ = 0, maxX = 0;
+  for (const p of S.P) { minZ = Math.min(minZ, p[1]); maxZ = Math.max(maxZ, p[1]); maxX = Math.max(maxX, p[0]); }
+  view.z1 = Math.min(-80, minZ - 18); view.z0 = Math.max(12, maxZ + 14); view.x1 = Math.max(226, maxX + 16);
+}
+function resize() {
+  const w = cv.parentElement.clientWidth - 20;
+  px = w / (view.x1 - view.x0);
+  const h = Math.max(220, (view.z0 - view.z1) * px);
+  dpr = window.devicePixelRatio || 1;
+  cv.style.height = h + "px"; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  draw();
+}
+const X = x => (x - view.x0) * px, Z = z => (view.z0 - z) * px;
+const toWorld = (sx, sz) => [sx / px + view.x0, view.z0 - sz / px];
+
+function color(r) {
+  if (r > 1) return "#d23c2c";
+  const stops = [[247, 239, 217], [240, 207, 138], [226, 154, 58], [185, 98, 30]];
+  const f = Math.max(0, r) * 3, i = Math.min(2, Math.floor(f)), u = f - i, a = stops[i], b = stops[i + 1];
+  return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * u)).join(",")})`;
+}
+
+function draw() {
+  const W = cv.width / dpr, Hh = cv.height / dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, Hh);
+  // wall + shelf
+  ctx.fillStyle = "#e9e5da"; ctx.fillRect(0, 0, X(0), Hh);
+  ctx.strokeStyle = "#c9c4b6"; ctx.lineWidth = 1;
+  for (let y = -W; y < Hh; y += 9) { ctx.beginPath(); ctx.moveTo(0, y + X(0)); ctx.lineTo(X(0), y); ctx.stroke(); }
+  ctx.strokeStyle = "#17191e"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), Hh); ctx.stroke();
+  ctx.fillStyle = "rgba(23,25,30,.08)"; ctx.fillRect(X(0), Z(8), X(206) - X(0), Z(0) - Z(8));
+  ctx.font = "10.5px 'IBM Plex Mono',monospace"; ctx.fillStyle = "#6b6e75";
+  ctx.fillText("SHELF · 200 MM", X(4), Z(8) - 4);
+  ctx.save(); ctx.translate(X(0) - 6, Z(-60)); ctx.rotate(-Math.PI / 2); ctx.fillText("WALL (CLAMPED)", 0, 0); ctx.restore();
+  const g = S.geo, r = S.res;
+  const c = g && !g.error ? g.cases[S.pos] : null;
+  if (c && !c.error) {
+    const h = g.h, NZ = g.nz + 1, eqs = g.eq;
+    let umax = 0;
+    for (let k = 0; k < c.u.length; k++) umax = Math.max(umax, Math.abs(c.u[k]));
+    const uReal = umax * r.F / (r.E * S.t);
+    const ex = S.showDefl && uReal > 1e-9 ? 10 / uReal : 0;
+    S.exag = ex;
+    $("exag").textContent = ex ? `shape ×${ex >= 10 ? ex.toFixed(0) : ex.toFixed(ex < 1 ? 2 : 1)}` : "";
+    const uf = r.F / (r.E * S.t) * ex;
+    const pos = k => { const i = (k / NZ) | 0, j = k % NZ, q = eqs[k]; let x = i * h, z = -j * h; if (q >= 0 && ex) { x += c.u[q] * uf; z += c.u[q + 1] * uf; } return [X(x), Z(z)]; };
+    for (let e = 0; e < g.els.length; e++) {
+      const ratio = c.vm[e] * r.scale / r.allow;
+      ctx.fillStyle = color(ratio); ctx.beginPath();
+      for (let a = 0; a < 4; a++) { const [sx, sz] = pos(g.conn[e * 4 + a]); a ? ctx.lineTo(sx, sz) : ctx.moveTo(sx, sz); }
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = .6; ctx.stroke();
+    }
+    // load arrow
+    const [lx, lz] = pos(c.loadNodes[(c.loadNodes.length / 2) | 0]);
+    ctx.strokeStyle = "#17191e"; ctx.fillStyle = "#17191e"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(lx, lz - 46); ctx.lineTo(lx, lz - 8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(lx - 6, lz - 14); ctx.lineTo(lx, lz - 4); ctx.lineTo(lx + 6, lz - 14); ctx.fill();
+    ctx.font = "600 12px Inter,sans-serif"; ctx.textAlign = lx > W - 80 ? "right" : "left";
+    ctx.fillText(`${S.kg} kg`, lx + (ctx.textAlign === "right" ? -9 : 9), lz - 34); ctx.textAlign = "left";
+    // peak marker
+    if (c.peakEl >= 0) {
+      const ce = g.els[c.peakEl], i = (ce / g.nz) | 0, j = ce % g.nz;
+      const k0 = g.conn[c.peakEl * 4], k2 = g.conn[c.peakEl * 4 + 2];
+      const [ax, az] = pos(k0), [bx, bz] = pos(k2), mx = (ax + bx) / 2, mz = (az + bz) / 2;
+      ctx.strokeStyle = "#17191e"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mx, mz, 7, 0, 7); ctx.stroke();
+      const txt = `PEAK ${r.peak.toFixed(1)} MPa`;
+      ctx.font = "500 11px 'IBM Plex Mono',monospace";
+      const tw = ctx.measureText(txt).width + 12, tx = Math.min(Math.max(mx + 12, 4), W - tw - 4), tz = Math.min(mz + 14, Hh - 24);
+      ctx.fillStyle = r.sfOK ? "#17191e" : "#d23c2c"; ctx.fillRect(tx, tz, tw, 20);
+      ctx.fillStyle = "#fff"; ctx.fillText(txt, tx + 6, tz + 14);
+    }
+  }
+  // outline + handles
+  ctx.strokeStyle = "rgba(23,25,30,.75)"; ctx.lineWidth = 1.2; ctx.setLineDash(c && S.showDefl ? [4, 3] : []);
+  ctx.beginPath(); S.P.forEach(([x, z], i) => i ? ctx.lineTo(X(x), Z(z)) : ctx.moveTo(X(x), Z(z))); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+  S.P.forEach(([x, z], i) => {
+    ctx.beginPath(); ctx.arc(X(x), Z(z), i === S.drag ? 7 : 5, 0, 7);
+    ctx.fillStyle = i === S.drag ? "#d23c2c" : "#fff"; ctx.fill(); ctx.strokeStyle = "#17191e"; ctx.lineWidth = 1.5; ctx.stroke();
+  });
+  if (S.drag >= 0) {
+    const [x, z] = S.P[S.drag];
+    ctx.font = "11px 'IBM Plex Mono',monospace"; ctx.fillStyle = "#17191e";
+    ctx.fillText(`x ${x} · z ${z} mm`, Math.min(X(x) + 10, W - 120), Math.max(Z(z) - 10, 12));
+  }
+}
+
+const fmt = (v, d = 1) => !isFinite(v) ? "∞" : v >= 100 ? v.toFixed(0) : v.toFixed(d);
+function readout() {
+  const r = S.res = FEM.evaluate(S.geo, S.P, S);
+  $("kg-v").textContent = `${S.kg} kg · ${(r.F).toFixed(0)} N`;
+  $("t-v").textContent = `${S.t} mm`;
+  $("allow").textContent = `${r.allow.toFixed(1)} MPa`;
+  $("mass").textContent = `${r.mass.toFixed(0)} g · $${r.cost.toFixed(2)}`;
+  const v = $("verdict");
+  if (r.error) {
+    v.className = "verdict fail"; $("vbig").textContent = "FAIL"; $("vwhy").textContent = r.error;
+    ["sf-fem", "sf-beam", "peak", "dfl"].forEach(id => $(id).textContent = "–"); $("sf-note").textContent = "";
+    $("warn").textContent = r.error; return;
+  }
+  $("warn").textContent = S.geo.floating ? `${S.geo.floating} cells are not attached to the wall and carry no load.` : "";
+  $("sf-fem").textContent = fmt(r.sf); $("sf-fem").className = "n " + (r.sfOK ? "ok" : "bad");
+  $("sf-beam").textContent = fmt(r.beamSF); $("sf-beam").className = "n " + (r.beamSF >= 2 ? "ok" : "bad");
+  $("sf-note").textContent = r.beamSF >= 2 && !r.sfOK ? "Beam theory at the wall says this passes. The simulation says it breaks." :
+    r.beamSF < 2 && r.sfOK ? "Beam theory is more cautious than the simulation here." : "";
+  $("peak").textContent = `${r.peak.toFixed(1)} MPa`;
+  $("dfl").innerHTML = `<span class="${r.deflOK ? "ok" : "bad"}">${fmt(r.defl, 2)}</span> / ${r.limit.toFixed(0)} mm`;
+  v.className = "verdict " + (r.pass ? "pass" : "fail");
+  $("vbig").textContent = r.pass ? "PASS" : "FAIL";
+  $("vwhy").textContent = r.pass ? `Holds ${S.kg} kg with safety factor ${fmt(r.sf)} and ${fmt(r.defl, 2)} mm sag.` :
+    !r.sfOK ? `Overstressed: peak ${r.peak.toFixed(1)} MPa > allowable ${r.allow.toFixed(1)} MPa.` : `Sags ${fmt(r.defl, 2)} mm, more than L/100 = 2 mm.`;
+  $("mesh").textContent = `${S.geo.els.length} elements · ${S.geo.n} DOF · band ${S.geo.band}`;
+}
+function solve() {
+  S.geo = FEM.analyze(S.P);
+  $("perf").textContent = S.geo.ms ? `solve ${S.geo.ms.toFixed(0)} ms` : "";
+  readout(); draw();
+  if ($("chips").childElementCount) runAll();
+}
+let tmr = 0;
+function solveSoon() { clearTimeout(tmr); tmr = setTimeout(solve, 40); }
+
+function runAll() {
+  const rs = FEM.runCases(S.geo, S.P, S.t);
+  $("chips").innerHTML = rs.map(c => `<span class="chip ${c.pass ? "p" : "f"}" title="SF ${fmt(c.sf)}">${c.pass ? "✓" : "✕"} ${c.label} · SF ${fmt(c.sf)}</span>`).join("");
+  const n = rs.filter(c => c.pass).length;
+  $("surv").innerHTML = `${Math.round(100 * n / rs.length)}% <span class="mono">survival · ${n}/${rs.length}</span>`;
+}
+
+function loadPreset(p, i) {
+  S.P = p.P.map(q => [+q[0], +q[1]]); S.t = +p.t; S.preset = i;
+  $("t").value = S.t;
+  document.querySelectorAll("#presets .btn").forEach((b, k) => b.classList.toggle("on", k === i));
+  fitView(); resize(); solve();
+}
+function addPresetButtons(list, ai) {
+  for (const p of list) {
+    const b = document.createElement("button"); b.className = "btn" + (ai ? " ai" : ""); b.textContent = p.name;
+    const i = PRESETS.indexOf(p); b.onclick = () => loadPreset(p, i); $("presets").appendChild(b);
+  }
+}
+addPresetButtons(PRESETS, false);
+fetch("sim_designs.json").then(r => r.ok ? r.json() : []).then(ds => {
+  const list = (ds || []).filter(d => Array.isArray(d.profile) && d.profile.length >= 3 && d.width > 0)
+    .map(d => ({name: d.name, t: d.width, P: d.profile, ai: true}));
+  PRESETS.push(...list); addPresetButtons(list, true);
+}).catch(() => {});
+
+// pointer editing
+function hit(e) {
+  const b = cv.getBoundingClientRect(), sx = e.clientX - b.left, sz = e.clientY - b.top;
+  let best = -1, bd = 14;
+  S.P.forEach(([x, z], i) => { const d = Math.hypot(X(x) - sx, Z(z) - sz); if (d < bd) { bd = d; best = i; } });
+  return {best, sx, sz};
+}
+cv.addEventListener("pointerdown", e => { const h = hit(e); if (h.best >= 0) { S.drag = h.best; cv.setPointerCapture(e.pointerId); draw(); } });
+cv.addEventListener("pointermove", e => {
+  if (S.drag < 0) { cv.style.cursor = hit(e).best >= 0 ? "grab" : "crosshair"; return; }
+  const {sx, sz} = hit(e); let [x, z] = toWorld(sx, sz);
+  x = Math.round(Math.min(220, Math.max(0, x))); z = Math.round(Math.min(0, Math.max(-180, z)));
+  S.P[S.drag] = [x, z]; draw(); solveSoon();
+});
+const end = () => { if (S.drag >= 0) { S.drag = -1; fitView(); resize(); solve(); } };
+cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+cv.addEventListener("dblclick", e => {
+  const h = hit(e);
+  if (h.best >= 0) { if (S.P.length > 3) { S.P.splice(h.best, 1); solve(); } return; }
+  let bi = -1, bd = 12;
+  for (let i = 0; i < S.P.length; i++) {
+    const a = S.P[i], b = S.P[(i + 1) % S.P.length], ax = X(a[0]), az = Z(a[1]), bx = X(b[0]), bz = Z(b[1]);
+    const L2 = (bx - ax) ** 2 + (bz - az) ** 2, u = L2 ? Math.max(0, Math.min(1, ((h.sx - ax) * (bx - ax) + (h.sz - az) * (bz - az)) / L2)) : 0;
+    const d = Math.hypot(ax + u * (bx - ax) - h.sx, az + u * (bz - az) - h.sz);
+    if (d < bd) { bd = d; bi = i; }
+  }
+  if (bi >= 0) { const [x, z] = toWorld(h.sx, h.sz); S.P.splice(bi + 1, 0, [Math.round(x), Math.min(0, Math.round(z))]); solve(); }
+});
+
+$("kg").oninput = e => { S.kg = +e.target.value; readout(); draw(); };
+$("t").oninput = e => { S.t = +e.target.value; readout(); draw(); if ($("chips").childElementCount) runAll(); };
+$("defl").onchange = e => { S.showDefl = e.target.checked; draw(); };
+$("runall").onclick = runAll;
+for (const [id, key, num] of [["pos", "pos", false], ["temp", "k", true]]) {
+  $(id).querySelectorAll(".btn").forEach(b => b.onclick = () => {
+    $(id).querySelectorAll(".btn").forEach(x => x.classList.toggle("on", x === b));
+    S[key] = num ? +b.dataset.v : b.dataset.v; readout(); draw();
+  });
+}
+const qs = new URLSearchParams(location.search);
+if (qs.get("kg")) { S.kg = +qs.get("kg"); $("kg").value = S.kg; }
+window.addEventListener("resize", resize);
+loadPreset(PRESETS[Math.min(2, Math.max(0, +(qs.get("preset") || 0)))], Math.min(2, Math.max(0, +(qs.get("preset") || 0))));
+</script>
+</body></html>

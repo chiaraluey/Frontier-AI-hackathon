@@ -23,10 +23,52 @@ def card(title, r, png):
     im = f"<img src='{img(png)}' alt='{html.escape(title)} render'>" if os.path.exists(png) else ""
     return f"<div class=card><div class=phead><span class=t>{html.escape(title)}</span></div><div class=pb><p class=lead>{facts}</p>{im}{table(r) if r.get('cases') else '<p>'+html.escape('; '.join(r.get('errors',[])))+'</p>'}</div></div>"
 
+
+def suite_section(out):
+    manifest = os.path.join(out, "suite.json")
+    if not os.path.exists(manifest):
+        return ""
+    data = json.load(open(manifest))
+    counts = data["counts"]
+    blocks = []
+    for task, info in data["tasks"].items():
+        if task == "shelf_bracket":
+            continue
+        refs = {}
+        for name, paths in info["references"].items():
+            path = os.path.join(out, paths["result"])
+            if os.path.exists(path):
+                refs[name] = (json.load(open(path)), paths["artifacts"])
+        names = list(refs)
+        heading = "".join(f"<th>{name} · {refs[name][0]['survival']:.0%} survival</th>" for name in names)
+        rows, plots = [], []
+        for i, case in enumerate(info["cases"]):
+            cid = case["id"]
+            cells = []
+            for name in names:
+                r = next(c for c in refs[name][0]["cases"] if c["id"] == cid)
+                failures = ", ".join(k.replace("_", " ") for k, ok in r["checks"].items() if not ok)
+                cell = "pass" if r["pass"] else "FAIL · " + (failures or r.get("error", "unavailable"))
+                cells.append(f"<td class={'ok' if r['pass'] else 'bad'}>{html.escape(cell)}</td>")
+            rows.append(f"<tr><td>{cid.replace('_', ' ')}{' (seen)' if i == 0 else ''}</td>{''.join(cells)}</tr>")
+            for name in names:
+                path = refs[name][1].get(cid) or (refs[name][1].get("support") if i == 0 else None)
+                if path and (src := img(os.path.join(out, path))):
+                    plots.append(f"<img loading='lazy' src='{src}' alt='{task} {name} {cid} simulation plot'>")
+        title = task.replace("_", " ").title()
+        blocks.append(f"<div class=card><div class=phead><span class=t>{title}</span></div><div class=pb>"
+                      f"<p class=lead>{html.escape(info['brief'])}</p><table><tr><th>Load case</th>{heading}</tr>"
+                      f"{''.join(rows)}</table><details><summary>View simulation plots</summary>"
+                      f"<div class=femgrid>{''.join(plots)}</div></details></div></div>")
+    summary = f"{counts['tasks']} tasks · {counts['load_cases']} load cases ({counts['held_out_cases']} held out) · {counts['rules']} rules"
+    return f"<div class=col id=suite><p class=q>Simulation suite</p><p class=lead>{summary}</p></div><div class=panel>{''.join(blocks)}</div>"
+
+
 def main():
     index = open(os.path.join(ROOT, "app", "index.html")).read()
     style = re.search(r"<style>.*?</style>", index, re.S).group(0)
-    ref = os.path.join(ROOT, "results", "physical", "reference")
+    out = os.path.join(ROOT, "results", "physical")
+    ref = os.path.join(out, "reference")
     cards = [card(f"Reference: {n}", json.load(open(os.path.join(ref, f"{n}.json"))), os.path.join(ref, f"{n}.png"))
              for n in ("robust", "fragile") if os.path.exists(os.path.join(ref, f"{n}.json"))]
     models = sorted(p for p in glob.glob(os.path.join(ROOT, "results", "physical", "*", "result.json")) if "/reference/" not in p)
@@ -61,7 +103,8 @@ pre{{background:var(--panel);border:1px solid var(--rule);padding:12px;font:12.5
 <h1>Does the AI's bracket hold when someone leans on it?</h1>
 <p class="lead">The model writes a parametric script for a 3D-printed PLA wall shelf bracket from a tidy brief. The checker measures the solid itself and loads it with conditions the brief never mentioned. Survival = share of unseen cases that pass every check.</p>
 <p class="q">The brief</p><p class="lead">{html.escape(BRIEF['text'])}</p>
-<p class="q">Unseen load cases</p><ul class="lead">{cases}</ul></div></div>
+<p class="q">Unseen shelf-bracket load cases</p><ul class="lead">{cases}</ul></div></div>
+{suite_section(out)}
 <div class="col"><p class="q">Simulation: 2D plane-stress FEM</p><p class="lead">Each in-plane load case is solved with a linear-elastic finite-element model of the actual profile (constant-strain triangles, wall edge fixed, load at the shelf). Colour = von Mises stress; red = above the allowable (yield / 2). Left: robust, right: fragile.</p></div>
 <div class="pb femgrid">{fem_imgs}</div>
 <div class="col"><p class="q">Does the simulation work?</p><p class="lead">The same solver on a plain rectangular cantilever (200 × 45 × 2.5 mm, 49 N at the tip) against beam theory δ = FL³/3EI and σ = 6F(L−x)/(bh²), at three mesh sizes. The 2D model includes shear deformation and local effects at the load that the beam formula does not capture.</p></div>

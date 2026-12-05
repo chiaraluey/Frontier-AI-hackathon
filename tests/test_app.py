@@ -383,3 +383,18 @@ def test_static_export_includes_validity_page(tmp_path):
     assert "Does the grader actually work?" in validity
     assert json.loads((output / "validity.json").read_text())["planted"]["rows"]
     assert 'href="validity.html"' in (output / "index.html").read_text()
+
+
+def test_sim_benchmark_link_resolves_on_live_server():
+    with ThreadingHTTPServer(("127.0.0.1", 0), server.H) as httpd:
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        url = f"http://127.0.0.1:{httpd.server_port}"
+        try:
+            with urllib.request.urlopen(url + "/sim.html", timeout=5) as page:
+                assert '<a href="index.html">Benchmark</a>' in page.read().decode()
+            with urllib.request.urlopen(url + "/index.html", timeout=5) as page:
+                assert page.read() == (Path(server.__file__).parent / "index.html").read_bytes()
+        finally:
+            httpd.shutdown()
+            thread.join()

@@ -145,7 +145,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         q = parse_qs(u.query)
-        if u.path == "/":
+        if u.path in ("/", "/index.html"):
             return self.send((Path(__file__).parent / "index.html").read_bytes(), "text/html")
         if u.path.startswith("/assets/") and SAFE.match(u.path[8:].replace(".png", "")):
             f = Path(__file__).parent / "assets" / u.path[8:]

@@ -215,6 +215,20 @@ def test_rerendered_faces_keep_their_identity_during_rotation(browser):
     assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", still, rerender)
 
 
+def test_replaced_product_nodes_with_extra_markup_can_rotate(browser):
+    rerender = """scene.addEventListener('pointermove', () => {
+      rig.replaceChildren(...[...rig.children].map(box => {
+        const next = box.cloneNode(true);
+        next.prepend(document.createElement('div'));
+        return next;
+      }));
+    });"""
+    still = ".box{transform:rotateX(-7deg) rotateY(-23deg)!important}"
+    mutation = TAG_PRODUCT_WRAPPER + rerender
+    assert "scene-no-rotation" not in problems(browser, "product_3d", "desktop", mutation=mutation)
+    assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", still, mutation)
+
+
 def test_parent_stretch_does_not_count_as_rotation(browser):
     stretch = "scene.addEventListener('pointermove', () => rig.style.scale='1.4 1 1');"
     still = ".box{transform:rotateX(-7deg) rotateY(-23deg)!important}"

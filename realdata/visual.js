@@ -75,14 +75,16 @@
     const [x=1,y=x,z=1] = s.scale === 'none' ? [] : s.scale.split(' ').map(Number);
     return r.scale(x,y,z).multiply(m);
   };
-  const visibleFace = (e, object) => {
-    if (!e.checkVisibility({opacityProperty:true, visibilityProperty:true, contentVisibilityAuto:true})) return false;
-    const {width,height} = e.getBoundingClientRect();
-    if (width <= 0.5 || height <= 0.5) return false;
+  const isFace = (e, object) => {
     const s = getComputedStyle(e);
     return e === object || e instanceof SVGElement || e.matches('canvas,img')
       || s.backgroundImage !== 'none' || s.backgroundColor !== 'rgba(0, 0, 0, 0)'
       || ['Top','Right','Bottom','Left'].some(side => parseFloat(s['border'+side+'Width']) > 0);
+  };
+  const visibleFace = e => {
+    if (!e.checkVisibility({opacityProperty:true, visibilityProperty:true, contentVisibilityAuto:true})) return false;
+    const {width,height} = e.getBoundingClientRect();
+    return width > 0.5 && height > 0.5;
   };
   const allows3D = s => [s.overflowX,s.overflowY].every(value => value === 'visible' || value === 'clip')
     && +s.opacity === 1 && s.filter === 'none' && s.clip === 'auto'
@@ -116,13 +118,14 @@
     for (const object of scene.querySelectorAll('[data-object-id]')) {
       const depths = new Map();
       const faces = [object, ...object.querySelectorAll('*')].filter(e =>
-        e.closest('[data-object-id]') === object && !e.closest('[data-object-label]'));
+        e.closest('[data-object-id]') === object && !e.closest('[data-object-label]') && isFace(e, object));
       for (const [index,e] of faces.entries()) {
-        if (!visibleFace(e, object)) continue;
+        if (!visibleFace(e)) continue;
         const matrix = composed(e);
         const basis = axes(matrix);
         if (basis.some(axis => !axis.some(Boolean))) continue;
-        const key = JSON.stringify([object.dataset.objectId, faces.length, index, e.localName]);
+        const key = JSON.stringify(e === object ? [object.dataset.objectId]
+          : [object.dataset.objectId, faces.length, index, e.localName]);
         const rotation = rotationOf(matrix);
         if (rotation) pose[key] = rotation;
         const root = depthContext(e.parentElement);

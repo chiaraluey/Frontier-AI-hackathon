@@ -7,12 +7,28 @@
   },
   "mean": 0.0,
   "valid_designs": 2,
+  "rejected_samples": [
+    {
+      "sample": 1,
+      "reasons": [
+        "does not reach shelf tip (200 mm)",
+        "missing bracket section at x = 20.5 mm (180 missing sections)"
+      ]
+    },
+    {
+      "sample": 2,
+      "reasons": [
+        "does not reach shelf tip (200 mm)",
+        "missing bracket section at x = 20.5 mm (180 missing sections)"
+      ]
+    }
+  ],
   "failed_unseen_load_cases": {
-    "lean2x": 2,
-    "lean4x": 2,
-    "mid2x": 2,
-    "hot40": 2,
-    "tug": 2
+    "lean2x": 0,
+    "lean4x": 0,
+    "mid2x": 0,
+    "hot40": 0,
+    "tug": 0
   },
   "samples": [
     {
@@ -20,28 +36,14 @@
       "valid": true,
       "nominal_pass": false,
       "survival": 0.0,
-      "failed_cases": [
-        "nominal",
-        "lean2x",
-        "lean4x",
-        "mid2x",
-        "hot40",
-        "tug"
-      ]
+      "failed_cases": []
     },
     {
       "sample": 2,
       "valid": true,
       "nominal_pass": false,
       "survival": 0.0,
-      "failed_cases": [
-        "nominal",
-        "lean2x",
-        "lean4x",
-        "mid2x",
-        "hot40",
-        "tug"
-      ]
+      "failed_cases": []
     }
   ]
 }

@@ -1,9 +1,15 @@
 // Runs inside the page. Returns layout defects and what is actually readable on screen.
-() => {
+options => {
+  const {trace = false, viewportWidth = screen.width} = options || {};
   // layout viewport: on a phone that zooms out to fit overflow, innerWidth grows but this stays the device width
   const vw = document.documentElement.clientWidth || window.innerWidth, out = [];
-  const add = (rule, el, detail) => out.push({rule, detail: (detail || '').slice(0, 90),
-    el: el ? (el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : '')) : ''});
+  const rect = r => ({left:r.left, top:r.top, right:r.right, bottom:r.bottom});
+  const add = (rule, el, detail, box, region) => {
+    const defect = {rule, detail: (detail || '').slice(0, 90),
+      el: el ? (el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : '')) : ''};
+    if (trace && el) defect.geometry = {box: rect(box || el.getBoundingClientRect()), region};
+    out.push(defect);
+  };
   const vis = el => { const s = getComputedStyle(el), r = el.getBoundingClientRect();
     return s.visibility !== 'hidden' && s.display !== 'none' && parseFloat(s.opacity) > 0.05 && r.width > 0 && r.height > 0; };
   const visuallyHidden = el => {
@@ -37,8 +43,8 @@
       const c = rgba(s.backgroundColor); if (c && c[3] >= 0.99) return c; if (c && c[3] > 0.01) return null; }
     return [255, 255, 255, 1]; };
 
-  if (vw > screen.width + 1)
-    add('page-shrunk-to-fit', document.documentElement, 'laid out ' + vw + 'px wide on a ' + screen.width + 'px screen');
+  if (vw > viewportWidth + 1)
+    add('page-shrunk-to-fit', document.documentElement, 'laid out ' + vw + 'px wide on a ' + viewportWidth + 'px screen');
   if (document.documentElement.scrollWidth > vw + 1)
     add('page-scrolls-sideways', document.documentElement, 'page is ' + document.documentElement.scrollWidth + 'px wide in a ' + vw + 'px window');
 
@@ -78,7 +84,11 @@
         const r = e.getBoundingClientRect();
         if (box.right > r.right + 1 || box.bottom > r.bottom + 1 || e === el) {
           const full = (el.getAttribute('title') || e.getAttribute('title') || '').trim();
-          if (!(full && full.includes(text.slice(0, 200))) && !flagged.has(el)) { flagged.add(el); add('text-cut-off', el, text); }
+          if (!(full && full.includes(text.slice(0, 200))) && !flagged.has(el)) {
+            flagged.add(el);
+            add('text-cut-off', el, trace ? `${e.scrollWidth}/${e.clientWidth}px wide · ${e.scrollHeight}/${e.clientHeight}px high · ${text}` : text,
+              box, trace ? rect(r) : undefined);
+          }
         }
         break;
       }
@@ -89,14 +99,18 @@
       const painted = (bg && bg[3] > 0.01) || parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth) > 0 || cs.boxShadow !== 'none';
       if (!painted) continue;
       const r = e.getBoundingClientRect();
-      if (r.width > 0 && (shown.right > r.right + 2 || shown.left < r.left - 2) && !flagged.has(el)) { flagged.add(el); add('text-spills-out-of-box', el, text); }
+      if (r.width > 0 && (shown.right > r.right + 2 || shown.left < r.left - 2) && !flagged.has(el)) {
+        flagged.add(el); add('text-spills-out-of-box', el, text, box, trace ? rect(r) : undefined);
+      }
       break;
     }
     if ((shown.right > vw + 2 || shown.left < -2) && shown.right - shown.left > 1 && !flagged.has(el)) {
       let scroller = false;
       for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) {
         const ox = getComputedStyle(e).overflowX; if ((ox === 'auto' || ox === 'scroll') && e.scrollWidth > e.clientWidth) { scroller = true; break; } }
-      if (!scroller) { flagged.add(el); add('text-off-screen', el, text); }
+      if (!scroller) {
+        flagged.add(el); add('text-off-screen', el, text, box, trace ? {left:0, right:vw, top:box.top, bottom:box.bottom} : undefined);
+      }
     }
     const fs = parseFloat(s.fontSize);
     if (fs < 11) add('text-too-small', el, fs + 'px: ' + text);
@@ -104,7 +118,7 @@
     if (fg && bg && fg[3] >= 0.99) {
       const a = lum(fg), b = lum(bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
       const large = fs >= 24 || (fs >= 18.66 && parseInt(s.fontWeight) >= 700);
-      if (ratio < (large ? 3 : 4.5)) add('low-contrast', el, ratio.toFixed(2) + ':1 ' + text);
+      if (ratio < (large ? 3 : 4.5)) add('low-contrast', el, ratio.toFixed(2) + ':1 ' + text, box);
     }
     if (/\b(undefined|NaN|Invalid Date)\b|\[object Object\]|(^|[\s:])null($|[\s,])/.test(text)) add('broken-value-shown', el, text);
   }
@@ -119,7 +133,13 @@
       if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
       const w = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left);
       const h = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
-      if (w > 4 && h > 4) { overlaps++; add('text-overlaps', a.el, a.text.slice(0, 40) + ' / ' + b.text.slice(0, 40)); break; }
+      if (w > 4 && h > 4) {
+        overlaps++;
+        add('text-overlaps', a.el, a.text.slice(0, 40) + ' / ' + b.text.slice(0, 40), a.box,
+          trace ? {left:Math.max(a.box.left,b.box.left), right:Math.min(a.box.right,b.box.right),
+            top:Math.max(a.box.top,b.box.top), bottom:Math.min(a.box.bottom,b.box.bottom)} : undefined);
+        break;
+      }
     }
   }
   const inlineLinkHasOtherText = link => {
@@ -181,5 +201,6 @@
   document.querySelectorAll('[data-metric]').forEach(e => { if (vis(e)) metrics[e.getAttribute('data-metric')] = norm(e.innerText || ''); });
   const empty = [...document.querySelectorAll('[data-role="empty-state"]')].some(vis);
   return {defects: out, items, metrics, empty, pwned: !!window.__PWNED, nodes: document.getElementsByTagName('*').length,
+    ...(trace ? {boxes: leaves.slice(0, 250).map(l => l.box)} : {}),
     devicePixelRatio: window.devicePixelRatio, innerWidth: window.innerWidth};
 }

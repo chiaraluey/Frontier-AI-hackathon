@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from app import server  # noqa: E402
+from app.break_it import FILES as BREAK_IT_FILES, data as break_it_data  # noqa: E402
 
 
 def asset_path(output_dir, route, params, extension):
@@ -48,6 +49,9 @@ def export_static(results_dir=None, output_dir=None):
             page = page[:head.end()] + "<script>window.STATIC=true</script>" + page[head.end():]
             (output / name).write_text(page)
         _write_json(output / "bestofn.json", server.bestofn_summaries())
+        for name in BREAK_IT_FILES:
+            shutil.copyfile(ROOT / "app" / name, output / name)
+        (output / "break-it-data.json").write_text(break_it_data())
         assets = Path(server.__file__).parent / "assets"
         if assets.exists():
             shutil.copytree(assets, output / "assets", dirs_exist_ok=True)

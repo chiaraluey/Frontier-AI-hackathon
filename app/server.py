@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from realdata.grader import grade_page, inject, summarize  # noqa: E402
 from realdata.screens import SCREENS, VIEWPORTS  # noqa: E402
+from app.break_it import FILES as BREAK_IT_FILES, data as break_it_data  # noqa: E402
 from run_design import MEANING, SITUATION  # noqa: E402
 from app.leaderboard import leaderboard  # noqa: E402
 
@@ -145,6 +146,11 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         q = parse_qs(u.query)
+        name = u.path.removeprefix("/")
+        if name in BREAK_IT_FILES:
+            return self.send((Path(__file__).parent / name).read_bytes(), BREAK_IT_FILES[name])
+        if name == "break-it-data.json":
+            return self.send(break_it_data())
         if u.path == "/":
             return self.send((Path(__file__).parent / "index.html").read_bytes(), "text/html")
         if u.path.startswith("/assets/") and SAFE.match(u.path[8:].replace(".png", "")):

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f14">
+<title>Break It — Margin</title>
+<link rel="stylesheet" href="break-it.css">
+<script src="break-it.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><span>◩</span> MARGIN</a><span>DESIGN × REVENUE</span><a href="./">Back to benchmark ↗</a></header>
+<main>
+  <section class="hero">
+    <div class="eyebrow"><i></i> LIVE STRESS LAB <span>01 / PIPELINE</span></div>
+    <h1>Looks done.<br><em>Until it breaks.</em></h1>
+    <p>Real customer data is a load test. Push the same sales pipeline through two designs and watch the checker find the failure, in pixels.</p>
+    <div class="actions">
+      <button id="play" disabled>▶ &nbsp; Run stress sweep</button>
+      <button id="reset" class="secondary" disabled>↺ &nbsp; Reset to sample</button>
+    </div>
+  </section>
+  <section class="controls" aria-label="Stress controls">
+    <div class="section-head"><h2>01 — Apply load</h2><span id="phase" role="status">Loading fixtures…</span></div>
+    <div class="sliders">
+      <label><span>Company name <output>Sample</output></span><input type="range" id="name" min="10" max="300" value="10" disabled><small>10 chars <b>300 chars</b></small></label>
+      <label><span>Amount size <output>Sample</output></span><input type="range" id="amount" min="3" max="15" value="5" disabled><small>3 digits <b>15 digits</b></small></label>
+      <label><span>Deal count <output>8 deals</output></span><input type="range" id="count" min="1" max="5000" value="8" disabled><small>1 deal <b>5,000 deals</b></small></label>
+      <label><span>Viewport width <output>1280 px</output></span><input type="range" id="width" min="320" max="1280" value="1280" disabled><small>320 px <b>1280 px</b></small></label>
+    </div>
+  </section>
+  <section class="arena" aria-label="Side-by-side results">
+    <div class="section-head"><h2>02 — Compare the damage</h2><label class="toggle"><input id="overlay" type="checkbox" checked> Geometry overlay</label></div>
+    <div class="cards" id="cards"></div>
+    <div class="legend"><span class="edge">Element bounds</span><span class="overlap">Overlap / clipped</span><span class="contrast">Low contrast</span></div>
+    <p class="footnote">Both designs receive identical data. “Break at” is the first observed new layout rule or any truth failure after reset, not a published threshold. Live browser results can differ from the headless sweep’s device emulation.</p>
+  </section>
+  <template id="card">
+    <article class="card">
+      <div class="card-head"><div><span class="lane"></span><select></select></div><p class="score"><strong>—</strong> <span>failures</span></p></div>
+      <div class="stage"><iframe sandbox="allow-scripts" title="Stress-tested dashboard"></iframe></div>
+      <div class="meter"><div class="track"><i></i></div><span>BREAK AT <strong>—</strong></span></div>
+      <ul class="findings" aria-label="Checker findings"></ul>
+    </article>
+  </template>
+</main>
+</body>
+</html>

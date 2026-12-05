@@ -391,7 +391,7 @@ def test_static_index_is_physics_only(tmp_path):
     output = export_static(fixture, tmp_path / "site")
     index = (output / "index.html").read_text()
     assert 'href="#validation"' in index and 'id="validation"' in index
-    assert "Where AI designs break." in index
+    assert "Where AI designs fail under real physics." in index
     body = index.split("<body>", 1)[1]
     assert "Tally &amp; Rule" not in body and 'href="viewer.html"' not in body
 

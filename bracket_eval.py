@@ -1,0 +1,87 @@
+"""Margin Physical runner: ask a model for a bracket script, run it sandboxed, grade it.
+
+  OPENAI_API_KEY=... python bracket_eval.py --model M --base-url https://host/v1
+Writes results/physical/<model>/{result.json, part.stl, part.png, script.py}.
+"""
+import argparse, json, os, re, subprocess, sys, tempfile
+import urllib.request
+
+from physical.checker import BRIEF, evaluate
+from physical.render import render, write_stl
+
+PROMPT = BRIEF["text"] + """
+
+Write a self-contained Python 3 script (standard library only, no input, no file or network access)
+that defines the bracket parametrically as an extruded side profile:
+  PROFILE = [(x, z), ...]   # simple polygon in mm, x >= 0 out from the wall, top edge at z = 0
+  WIDTH = ...               # extrusion thickness in mm (printed lying flat on this face)
+Return only the script in one ```python block."""
+
+RUNNER = r"""
+import json, runpy, sys
+d = runpy.run_path(sys.argv[1])
+print("@@RESULT@@" + json.dumps({"PROFILE": [list(map(float, p)) for p in d["PROFILE"]], "WIDTH": float(d["WIDTH"])}))
+"""
+
+
+def ask(model, base_url, key):
+    body = json.dumps({"model": model, "messages": [{"role": "user", "content": PROMPT}], "temperature": 0}).encode()
+    req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", body,
+                                 {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return json.load(r)["choices"][0]["message"]["content"]
+
+
+def extract(text):
+    m = re.search(r"```(?:python)?\n(.*?)```", text, re.S)
+    return m.group(1) if m else text
+
+
+def run_sandboxed(script, timeout=10):
+    """Separate python -I process, empty env, temp cwd, wall-clock timeout. Not a security boundary."""
+    with tempfile.TemporaryDirectory() as d:
+        sp, rp = os.path.join(d, "design.py"), os.path.join(d, "runner.py")
+        open(sp, "w").write(script); open(rp, "w").write(RUNNER)
+        p = subprocess.run([sys.executable, "-I", rp, sp], cwd=d, env={}, capture_output=True, text=True, timeout=timeout)
+    for line in p.stdout.splitlines():
+        if line.startswith("@@RESULT@@"):
+            return json.loads(line[len("@@RESULT@@"):]), None
+    return None, (p.stderr or p.stdout)[-2000:]
+
+
+def grade_script(script, outdir, name):
+    os.makedirs(outdir, exist_ok=True)
+    open(os.path.join(outdir, "script.py"), "w").write(script)
+    try:
+        d, err = run_sandboxed(script)
+    except subprocess.TimeoutExpired:
+        d, err = None, "timeout"
+    if d is None:
+        res = {"valid": False, "errors": [f"script failed: {err}"], "survival": 0.0, "nominal_pass": False, "cases": []}
+    else:
+        res = evaluate(d["PROFILE"], d["WIDTH"])
+        res["profile"], res["width"] = d["PROFILE"], d["WIDTH"]
+        if res["valid"]:
+            write_stl(d["PROFILE"], d["WIDTH"], os.path.join(outdir, "part.stl"), name)
+            render(d["PROFILE"], d["WIDTH"], res, os.path.join(outdir, "part.png"), name)
+    res["model"] = name
+    json.dump(res, open(os.path.join(outdir, "result.json"), "w"), indent=1)
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--base-url", required=True)
+    a = ap.parse_args()
+    key = os.environ.get("OPENAI_API_KEY")
+    if not key:
+        sys.exit("set OPENAI_API_KEY")
+    text = ask(a.model, a.base_url, key)
+    safe = re.sub(r"[^A-Za-z0-9._-]", "_", a.model)
+    res = grade_script(extract(text), os.path.join("results", "physical", safe), a.model)
+    print(json.dumps({k: res.get(k) for k in ("valid", "errors", "nominal_pass", "survival", "mass_g", "cost_usd")}))
+
+
+if __name__ == "__main__":
+    main()

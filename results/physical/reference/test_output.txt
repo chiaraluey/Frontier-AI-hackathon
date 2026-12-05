@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/ubuntu/repos/Frontier-AI-hackathon/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ubuntu/repos/Frontier-AI-hackathon
+collecting ... collected 13 items
+
+tests/test_physical.py::test_robust_vs_fragile_separated PASSED          [  7%]
+tests/test_physical.py::test_section_properties_rectangle PASSED         [ 15%]
+tests/test_physical.py::test_hand_calc_matches_uniform_beam PASSED       [ 23%]
+tests/test_physical.py::test_mass_and_cost PASSED                        [ 30%]
+tests/test_physical.py::test_defect_invalid_self_intersecting PASSED     [ 38%]
+tests/test_physical.py::test_defect_build_volume PASSED                  [ 46%]
+tests/test_physical.py::test_defect_thin_wall PASSED                     [ 53%]
+tests/test_physical.py::test_defect_weak_section PASSED                  [ 61%]
+tests/test_physical.py::test_defect_too_flexible PASSED                  [ 69%]
+tests/test_physical.py::test_defect_short_arm PASSED                     [ 76%]
+tests/test_physical.py::test_defect_hot_derating PASSED                  [ 84%]
+tests/test_physical.py::test_runner_sandbox PASSED                       [ 92%]
+tests/test_physical.py::test_runner_timeout PASSED                       [100%]
+
+============================== 13 passed in 1.69s ==============================

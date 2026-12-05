@@ -76,3 +76,20 @@ python app/server.py  # http://localhost:8765
 For model runs use `python run_design.py --provider gateway --model <id> --condition tickets` (`AI_GATEWAY_API_KEY`), or `--provider openai` (`OPENAI_API_KEY`). Use `--start <same.html>` across conditions. HTML, cell measurements and summaries are saved per run. Set `RESULTS_DIR=results/local-design` when starting the viewer to inspect local reference reruns instead of the stored pilot.
 
 [Modal](modal_gptoss.py): install the Modal CLI and deploy with `VLLM_API_KEY` set to a random secret: `modal deploy modal_gptoss.py`. Set `MODAL_LLM_URL` to the returned endpoint without `/v1` and `MODAL_LLM_KEY` to the same secret. Run `python run_design.py --provider modal --model openai/gpt-oss-120b`; the separate BuildQuote revenue eval uses `python run_eval.py --provider modal --model openai/gpt-oss-120b`. Its offline baselines are `python run_eval.py --baseline oracle` and `--baseline base_house_only`.
+
+## Margin Physical (CAD extension)
+
+Same idea, physical design: a model writes a parametric script for a 3D-printed PLA wall shelf bracket from a tidy brief (5 kg at the tip of a 200 mm shelf). A deterministic checker measures the resulting solid and loads it with cases the brief never mentioned.
+
+- **Design format:** pure-Python script defining `PROFILE` (simple polygon of (x, z) mm; wall face x = 0, shelf seat z = 0) and `WIDTH` (extrusion, mm). The part prints lying flat, so layers stack along y. CadQuery was not used (pure-Python geometry keeps the checker dependency-free and exact for extruded profiles).
+- **Checks** (`physical/checker.py`):
+  1. Valid/watertight: simple polygon, area > 0, WIDTH > 0. Volume V = |area|·WIDTH, mass = V·1.24 g/cm³.
+  2. Fits 220×220×250 mm (sorted bbox ≤ sorted build volume).
+  3. Min feature ≥ 1.2 mm: shortest material interval over x- and z-cuts every 0.5 mm, and WIDTH.
+  4. Beam check at every 1 mm section from the wall to the tip, using the measured planar section: I = Σ[w h³/12 + w h (z_i − z̄)²], c = max|z − z̄|, M = F·(a − x), σ = M·c/I, SF = σ_yield/σ (σ_yield = 50 MPa; ×0.5 layer knockdown when the load pulls across layers, i.e. sideways). Need SF ≥ 2.
+  5. Tip deflection by the unit-load method δ = ∫ M(x)(L − x)/(E·I(x)) dx (equals F·L³/(3EI) for a uniform beam), E = 3.5 GPa, need δ ≤ L/100 = 2 mm.
+  6. Cost = mass × $0.025/g; print time = V / 8 mm³/s.
+- **Unseen cases:** 2× and 4× load at the tip, 2× load mid-shelf, nominal at 40 °C (E and σ_yield × 0.6), sideways tug of 0.5× load at the tip. Survival = share passing every check.
+- **References:** `physical/designs/robust.py` (tapered gusset, 250 g, survival 100%) and `fragile.py` (2.5 mm flat plate on edge, 28 g: passes nominal, survival 20%). Regenerate with `python physical/make_reference.py && python physical/make_page.py`; page at `app/physical.html`.
+- **Runner:** `OPENAI_API_KEY=... python bracket_eval.py --model M --base-url URL` asks an OpenAI-compatible `/chat/completions` endpoint for the script, runs it in a separate `python -I` process with an empty env and a 10 s timeout (not a security boundary), grades it, and writes `results/physical/<model>/{result.json,part.stl,part.png,script.py}`.
+- **Tests:** `pytest tests/test_physical.py` (robust vs fragile separation, hand-calc checks, one planted defect per rule, sandbox timeout).

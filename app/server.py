@@ -134,20 +134,70 @@ def physical_data():
         r = read(ref / f"{name}.json")
         if r:
             refs[name] = {k: r.get(k) for k in ("survival", "nominal_pass", "mass_g", "cost_usd", "print_time_h", "min_feature_mm", "cases")}
+    depth = checker.BRIEF.get("shelf_depth_mm", 200)
+
+    def where(x):
+        if x is None:
+            return None
+        return "wall root" if x < depth / 3 else "tip" if x > 2 * depth / 3 else "mid-span"
+
+    def sample(r, folder, script=None):
+        cases = [{k: c.get(k) for k in ("id", "pass", "min_sf", "critical_x_mm", "sf_ok", "deflection_ok", "geometry_ok")}
+                 for c in r.get("cases") or []]
+        for c in cases:
+            c["where"] = None if c["pass"] else ("print/geometry" if c["geometry_ok"] is False else where(c["critical_x_mm"]))
+        fails = [c for c in cases if c["pass"] is False]
+        worst = min(fails, key=lambda c: c["min_sf"] if c["min_sf"] is not None else 1e9) if fails else None
+        heat = None
+        if folder is not None and worst:
+            f = folder / f"part_fem_{worst['id']}.png"
+            heat = f.relative_to(PHYSICAL).as_posix() if f.is_file() else None
+        if script is None and folder is not None and (folder / "script.py").is_file():
+            script = (folder / "script.py").read_text()[:20000]
+        return {"valid": bool(r.get("valid")), "errors": (r.get("errors") or [])[:3], "survival": r.get("survival") or 0.0,
+                "nominal_pass": bool(r.get("nominal_pass")), "mass_g": r.get("mass_g"), "cost_usd": r.get("cost_usd"),
+                "profile": r.get("profile"), "cases": cases, "worst": worst and worst["id"], "heatmap": heat, "script": script,
+                "tokens": r.get("tokens") or (r.get("usage") or {}).get("total_tokens"), "time_s": r.get("elapsed_s") or r.get("time_s"),
+                "api_cost_usd": r.get("api_cost_usd")}
+
+    def row(model, samples, summary=None, reference=False):
+        s = summary or {}
+        surv = [x["survival"] for x in samples]
+        valid = [x for x in samples if x["valid"]]
+        mean = lambda xs: round(sum(xs) / len(xs), 3) if xs else None
+        tot = lambda k: sum(x[k] for x in samples) if samples and all(x[k] is not None for x in samples) else None
+        return {"model": model, "reference": reference, "harness": s.get("harness") or ("hand-written" if reference else "bracket_eval.py"),
+                "n": len(samples), "valid": len(valid), "survival": mean(surv), "survival_min": min(surv, default=None),
+                "survival_max": max(surv, default=None), "nominal_pass": sum(x["nominal_pass"] for x in samples),
+                "mass_g": mean([x["mass_g"] for x in valid if x["mass_g"] is not None]),
+                "cost_usd": mean([x["cost_usd"] for x in valid if x["cost_usd"] is not None]),
+                "tokens": s.get("tokens") or tot("tokens"), "time_s": s.get("time_s") or tot("time_s"),
+                "run_cost_usd": s.get("run_cost_usd") or tot("api_cost_usd"), "samples": samples}
+
+    for name in ("robust", "fragile"):
+        r = read(ref / f"{name}.json")
+        if r:
+            src = ROOT / "physical" / "designs" / f"{name}.py"
+            refs[name]["row"] = row(f"Hand-made: {name}", [sample(r, None, src.read_text() if src.is_file() else None)], reference=True)
     models = []
     for d in sorted(p for p in PHYSICAL.iterdir() if p.is_dir() and p.name not in ("reference", "crosscheck", "suite")) if PHYSICAL.exists() else []:
-        s = read(d / "summary.json")
-        if s is None:
-            r = read(d / "result.json")
-            if r is None:
-                continue
-            s = {"model": r.get("model"), "n": 1, "survival": r.get("survival"), "nominal_pass": r.get("nominal_pass"),
-                 "valid": r.get("valid"), "mass_g": r.get("mass_g"), "cost_usd": r.get("cost_usd")}
-        s.setdefault("model", d.name)
-        models.append(s)
+        files = sorted({*d.glob("result*.json"), *d.glob("*/result*.json")})
+        samples = []
+        for f in files:
+            r = read(f)
+            if isinstance(r, dict) and "cases" in r:
+                samples.append((r.get("model"), sample(r, f.parent)))
+        summary = read(d / "summary.json")
+        if not samples and not summary:
+            continue
+        model = (summary or {}).get("model") or next((m for m, _ in samples if m), d.name)
+        m = row(model, [x for _, x in samples], summary)
+        if not samples and summary:
+            m.update({k: summary.get(k) for k in ("n", "survival", "nominal_pass", "mass_g", "cost_usd") if summary.get(k) is not None})
+        models.append(m)
     images = sorted(f.name for f in ref.glob("*_fem_*.png")) if ref.exists() else []
     crosscheck = crosscheck_data()
-    return {"references": refs, "models": models, "validation": read(ref / "fem_validation.json") or [],
+    return {"references": refs, "models": models, "validation": read(ref / "fem_validation.json") or [], "validation_ss": read(ref / "simply_supported_validation.json") or [],
             "images": images, "crosscheck": crosscheck, "cases": checker.CASES, "brief": checker.BRIEF,
             "constants": {"yield_mpa": checker.PLA_YIELD, "e_mpa": checker.PLA_E, "min_sf": checker.MIN_SF,
                           "min_feature_mm": checker.MIN_FEATURE, "hot_factor": checker.HOT_FACTOR,
@@ -241,6 +291,9 @@ class H(BaseHTTPRequestHandler):
             return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)
         if u.path == "/physical.json":
             return self.send(json.dumps(physical_data()))
+        if u.path.startswith("/physical/m/") and u.path.endswith(".png") and ".." not in u.path:
+            f = PHYSICAL / u.path[12:]
+            return self.send(f.read_bytes(), "image/png") if f.is_file() else self.send("not found", "text/plain", 404)
         if u.path.startswith("/physical/") and SAFE.match(u.path[10:]) and u.path.endswith(".png"):
             f = PHYSICAL / "reference" / u.path[10:]
             return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)

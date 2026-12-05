@@ -53,6 +53,11 @@ def export_static(results_dir=None, output_dir=None):
         (output / "physical").mkdir(exist_ok=True)
         for name in physical["images"]:
             shutil.copyfile(server.PHYSICAL / "reference" / name, output / "physical" / name)
+        for m in physical["models"]:
+            for x in m["samples"]:
+                if x["heatmap"]:
+                    (output / "physical" / "m" / x["heatmap"]).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(server.PHYSICAL / x["heatmap"], output / "physical" / "m" / x["heatmap"])
         if physical["crosscheck"] and physical["crosscheck"]["image"]:
             (output / "crosscheck").mkdir(exist_ok=True)
             shutil.copyfile(server.PHYSICAL / "crosscheck" / "fea_stress.png", output / "crosscheck" / "fea_stress.png")

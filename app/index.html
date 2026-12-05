@@ -91,10 +91,20 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 
 .femcap{font:11px var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
 .shot img.fem{aspect-ratio:auto;object-fit:contain}
+.seg{display:flex;border:1px solid var(--rule)}.seg button{font:11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:0;background:var(--white);padding:6px 12px;cursor:pointer;color:#33363c}.seg button+button{border-left:1px solid var(--rule)}.seg button.on{background:var(--ink);color:#fff}
+#lb tbody tr.r{cursor:pointer}#lb tbody tr.r td{white-space:nowrap}#lb tbody tr.open td{background:#f6f4ee}.rng{position:absolute;top:-3px;bottom:-3px;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.detail{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:6px 0}
+.samp{border:1px solid var(--rule);background:var(--white);padding:12px;font-size:13px;min-width:0}.samp svg{width:100%;height:110px;display:block;background:#fcfbf8;border:1px solid #efede6}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.chip{font:10.5px var(--mono);padding:2px 6px;border:1px solid}.chip.p{color:var(--green);border-color:#bcd5c8;background:var(--greenbg)}.chip.f{color:var(--red);border-color:#efc2b9;background:#fbeeea}
+.samp img{width:100%;border:1px solid var(--rule);margin-top:6px}.samp pre{max-height:240px;font-size:11px;margin:6px 0 0}
+.waf td,.waf th{padding:6px 8px;text-align:center}.waf td:first-child,.waf th:first-child{text-align:left}.sq{display:inline-block;width:14px;height:14px;margin:1px}.sq.p{background:var(--green)}.sq.f{background:var(--red)}.sq.i{background:#c9c6bd}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:10px 0 18px}.task{border:1px solid var(--rule);background:#fcfbf8;padding:12px 14px;font:12px/1.55 var(--mono)}.task b{font:600 13.5px var(--sans);display:block;margin-bottom:6px}.task .k{color:var(--mute)}
+.doc{display:grid;grid-template-columns:200px minmax(0,1fr)}.toc{position:sticky;top:16px;align-self:start;padding:56px 12px 0 24px;font-size:13px}.toc a{display:block;text-decoration:none;color:#4a4d54;padding:4px 0;border-left:2px solid transparent;padding-left:10px}.toc a:hover{color:var(--red);border-left-color:var(--red)}
+@media (max-width:1100px){.doc{display:block}.toc{display:none}}
 .pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
 </style></head><body>
 <div class="nav"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</a>
-<nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="#validation">Simulator</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
+<nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="#validation">Validation</a><a href="/simulator.html">Simulator</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
 <div class="frame">
 <div class="crumbs"><span>&lt;&gt; Design × Physics</span><span>Margin Physical</span></div>
 <div class="wrap">
@@ -109,28 +119,20 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 </div>
 
 <div class="panel" id="results">
-  <div class="phead"><div><span class="t">Margin Physical leaderboard</span><span class="s">Share of unseen load cases survived</span></div><span class="mono" id="nsys"></span></div>
-  <div style="overflow-x:auto"><table id="lb"><thead><tr><th>#</th><th>Model</th><th>n</th><th>Survival</th><th>Stated load</th><th>Mass</th><th>PLA cost</th></tr></thead><tbody></tbody></table></div>
+  <div class="phead"><div><span class="t">Margin Physical leaderboard</span><span class="s">Survival on unseen load cases</span></div><div class="seg" id="views"><button data-v="table" class="on">Table</button><button data-v="pareto">Pareto</button><button data-v="waffle">Waffle</button></div></div>
+  <div class="ptools"><span id="vhint">Model leaderboard. Select a row to view details.</span><span class="sp"></span><span id="nsys"></span></div>
+  <div id="v-table" style="overflow-x:auto"><table id="lb"><thead><tr><th>Rank</th><th>Model</th><th>Harness</th><th>Survival</th><th>Valid</th><th>Stated load</th><th>Mass</th><th>PLA / part</th><th>Tokens</th><th>Time</th><th>Cost / run</th></tr></thead><tbody></tbody></table></div>
+  <div id="v-pareto" hidden><div class="ptools"><label>X axis <select id="px"><option value="mass_g">PLA mass (g)</option><option value="cost_usd">PLA cost / part ($)</option></select></label></div><div class="chart" id="pchart"></div></div>
+  <div id="v-waffle" hidden style="overflow-x:auto;padding:16px"></div>
   <p class="note" id="lb-note" style="padding:10px 16px;margin:0"></p>
 </div>
 
-<div class="wide">
-<section class="s" style="padding-top:40px"><div class="col" style="padding:0;margin:0;max-width:700px"><h2>Example: same brief, two brackets</h2>
-<p id="ex-text">Both hand-made reference brackets pass the load the brief states. Here they carry loads the brief never mentioned: the case where the fragile bracket fails hardest, and a hot room. Colour is von Mises stress from the simulation; red is overstressed.</p></div>
-<div id="ex-pair"></div>
-<div class="verdict" id="ex-verdict" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
-</section>
-</div>
-
+<div class="doc"><aside class="toc"><div class="mono" style="margin-bottom:10px">Contents</div><a href="#overview">Overview &amp; motivation</a><a href="#tasks">Tasks</a><a href="#setup">Experimental setup</a><a href="#res">Results</a><a href="#fails">Where designs fail</a><a href="#crosscheck">Where the textbook formula fails</a><a href="#validation">Is the simulator right?</a><a href="#limits">Limitations</a></aside><div class="docmain">
 <div class="col">
-<section class="s" id="crosscheck" hidden><h2>Where the textbook formula fails</h2>
-<p id="cc-lead"></p>
-<div style="overflow-x:auto"><table class="tbl" id="cc-table" style="font-size:12.5px"><thead></thead><tbody></tbody></table></div>
-<div id="cc-crop" style="display:none;overflow:hidden;aspect-ratio:1040/669;border:1px solid var(--rule);margin:14px 0 6px"><img id="cc-img" alt="Von Mises stress from 2D FEA: two thin arms joined only at the tip, and an L-bracket" style="width:100%;display:block;margin-top:-33.2%"></div>
-<p class="note">Crosscheck by Audrey Wan · <a href="https://github.com/audreyywan/margin-physical">audreyywan/margin-physical</a></p>
-</section>
-
-<section class="s" id="arena"><h2>Design Arena vs Margin</h2>
+<section class="s" id="overview"><h2>Overview &amp; motivation</h2>
+<p>A model can write a part that satisfies the one number in its brief and still be a bad part. Real brackets get leaned on, loaded in the middle, warmed by the sun and tugged sideways. None of that is in the prompt, so none of it is in a demo.</p>
+<p>Margin Physical asks a model for a parametric CAD script, runs it in a sandbox, and puts the resulting part through the same deterministic simulator for every model: 2D finite elements for in-plane loads, beam theory for the rest, plus printability checks. The score is the share of unseen load cases the part survives.</p>
+<h3>Design Arena vs Margin</h3>
 <p><a href="https://www.designarena.ai/leaderboard">Design Arena</a> ranks models by human pairwise votes on how a design looks. A bracket can look solid in a render and still snap. Margin judges it with simulated physics under real loads.</p>
 <table class="tbl"><thead><tr><th></th><th>Design Arena</th><th>Margin Physical</th></tr></thead><tbody>
 <tr><td><b>Judge</b></td><td>Human votes on looks</td><td>Deterministic FEM and beam checks: reproducible, zero voters</td></tr>
@@ -138,32 +140,65 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <tr><td><b>Measures</b></td><td>Looks</td><td>Safety factor, deflection, printability, mass and cost</td></tr>
 <tr><td><b>Use</b></td><td>A ranking</td><td>A ranking and a reward signal for best-of-N and training</td></tr>
 </tbody></table>
-</section>
 
-<section class="s" id="loads"><h2>Load cases</h2>
+</section>
+<section class="s" id="tasks"><h2>Tasks</h2>
 <p id="brief"></p>
+<p class="mono" style="margin:18px 0 0">View the tasks</p>
+<div class="tasks" id="taskcards"></div>
+<h3>Reference results per load case</h3>
+
 <div style="overflow-x:auto"><table class="tbl" id="cases"><thead><tr><th>Load case</th><th>In brief?</th><th>Robust ref.</th><th>Fragile ref.</th></tr></thead><tbody></tbody></table></div>
 <p class="note">Cells show the lowest safety factor along the bracket. Survival is the share of the unseen cases a design passes.</p>
-</section>
 
-<section class="s" id="method"><h2>Checker rules</h2>
+<h3 id="method">Checker rules</h3>
 <p>For a vertical cut at distance x from the wall, with load F at distance a, section height h and width w:</p>
 <div style="overflow-x:auto"><table class="tbl" id="rules"><thead><tr><th>Rule</th><th>Fails when</th></tr></thead><tbody></tbody></table></div>
-</section>
 
-<section class="s" id="validation"><h2>Does the simulator work?</h2>
+</section>
+<section class="s" id="setup"><h2>Experimental setup</h2>
+<h3>Brief (verbatim, the only load the model is told about)</h3>
+<pre id="briefv" style="white-space:pre-wrap"></pre>
+<ul class="lim">
+<li><b>Output:</b> a self-contained Python 3 script (standard library only) that defines the bracket as an extruded side profile: <code>PROFILE</code> points in mm and <code>WIDTH</code>.</li>
+<li><b>Sandbox:</b> the script runs in a separate <code>python -I</code> process with an empty environment, a temporary working directory and a 10 s wall-clock timeout (<code>bracket_eval.py</code>).</li>
+<li><b>Same simulator for all models:</b> every part goes through <code>physical/checker.py</code> with identical constants, mesh size and load cases. Temperature 0.</li>
+<li><b>Samples per model:</b> <span id="spm"></span></li>
+</ul>
+</section>
+<section class="s" id="res"><h2>Results</h2>
+<p id="res-text"></p>
+<div style="overflow-x:auto"><table class="tbl" id="caserates"><thead></thead><tbody></tbody></table></div>
+</section>
+</div>
+<div class="wide"><section class="s" style="padding-top:40px"><div class="col" style="padding:0;margin:0;max-width:700px"><h2>Example: same brief, two brackets</h2>
+<p id="ex-text">Both hand-made reference brackets pass the load the brief states. Here they carry loads the brief never mentioned: the case where the fragile bracket fails hardest, and a hot room. Colour is von Mises stress from the simulation; red is overstressed.</p></div>
+<div id="ex-pair"></div>
+<div class="verdict" id="ex-verdict" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
+</section></div>
+<div class="col">
+<section class="s" id="fails"><h2>Where designs fail</h2>
+<p id="fails-text"></p>
+<div style="overflow-x:auto"><table class="tbl" id="failtab"><thead></thead><tbody></tbody></table></div>
+<p class="note">Location is where the lowest safety factor sits along the arm: wall root (first third of the shelf depth), mid-span, or tip (last third). Print/geometry means the part failed a printability check.</p>
+</section>
+<section class="s" id="crosscheck" hidden><h2>Where the textbook formula fails</h2>
+<p id="cc-lead"></p>
+<div style="overflow-x:auto"><table class="tbl" id="cc-table" style="font-size:12.5px"><thead></thead><tbody></tbody></table></div>
+<div id="cc-crop" style="display:none;overflow:hidden;aspect-ratio:1040/669;border:1px solid var(--rule);margin:14px 0 6px"><img id="cc-img" alt="Von Mises stress from 2D FEA: two thin arms joined only at the tip, and an L-bracket" style="width:100%;display:block;margin-top:-33.2%"></div>
+<p class="note">Crosscheck by Audrey Wan · <a href="https://github.com/audreyywan/margin-physical">audreyywan/margin-physical</a></p>
+</section>
+<section class="s" id="validation"><h2>Is the simulator right?</h2>
 <p>The FEM solver is checked against beam theory on a uniform cantilever, where the exact answer is known, at three grid sizes.</p>
 <div style="overflow-x:auto"><table class="tbl" id="val"><thead><tr><th>Grid</th><th>Elements</th><th>Tip deflection FEM / theory</th><th>Error</th><th>Stress FEM / theory</th><th>Error</th></tr></thead><tbody></tbody></table></div>
-<p class="note" id="val-note"></p>
+<p class="note" id="val-note"></p><h3>Second case: simply supported beam</h3><div style="overflow-x:auto"><table class="tbl" id="val2"><thead><tr><th>Grid</th><th>Elements</th><th>Deflection FEM / theory</th><th>Error</th><th>Stress FEM / theory</th><th>Error</th></tr></thead><tbody></tbody></table></div><h3>Planted defects</h3><p>The suite tests plant known print, fatigue and material defects (for example a peel defect under an outward load) and assert the simulator flags each one: <a href="https://github.com/chiaraluey/Frontier-AI-hackathon/blob/devin/1796501341-physical/tests/test_physical_suite.py">tests/test_physical_suite.py</a>.</p>
 </section>
-
-<section class="s"><h2>Limitations</h2>
+<section class="s" id="limits"><h2>Limitations</h2>
 <ul class="lim">
 <li>Pilot scale. One part (a shelf bracket), and few model runs so far.</li>
 <li>The simulation is 2D plane stress on the side profile. The sideways tug uses beam theory only.</li>
 <li>Linear elastic PLA with fixed material constants. No creep, fatigue or print defects.</li>
 </ul></section>
-
 <section class="s" style="padding-bottom:60px"><h2>Citation</h2>
 <pre>@misc{margin2026,
   title  = {Margin: Why Do AI Designs Fall Apart?},
@@ -175,6 +210,7 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <p class="note"><a href="physical.html">Full simulation suite</a></p>
 <p class="note"><a href="https://github.com/chiaraluey/Frontier-AI-hackathon/tree/devin/1796498041-static-site">Appendix: dashboard benchmark (v0.1)</a></p></section>
 </div>
+</div></div>
 </div></div>
 <footer><span>Margin Physical</span><span>Deterministic checker · Rerunnable · Open</span></footer>
 <script>
@@ -193,12 +229,8 @@ const sf = v => v == null ? '—' : (+v).toFixed(2);
 const pf = b => b ? '<span class="pass">Pass</span>' : '<span class="fail">Fail</span>';
 function render(d) {
   const C = d.constants, R = d.references, ms = d.models.slice().sort((a, b) => (b.survival ?? -1) - (a.survival ?? -1));
-  const tb = $('lb').tBodies[0];
-  const row = (rank, title, sub, n, r) => `<tr><td class="rk">${rank}</td><td><span class="lab">${esc(sub)}</span><b>${esc(title)}</b></td><td class="num">${n}</td><td><span class="score">${pct(r.survival)}</span><div class="minibar"><i style="width:${(r.survival || 0) * 100}%"></i></div></td><td>${r.nominal_pass == null ? '—' : pf(r.nominal_pass)}</td><td class="num">${r.mass_g == null ? '—' : r.mass_g + ' g'}</td><td class="num">${r.cost_usd == null ? '—' : '$' + r.cost_usd}</td></tr>`;
-  tb.innerHTML = (ms.length ? ms.map((m, i) => row(i + 1, name(String(m.model)), lab(String(m.model)), m.n ?? 1, m)).join('') : '<tr><td colspan="7" class="note">Runs in progress.</td></tr>')
-    + Object.entries(R).map(([k, r]) => row('ref', `Hand-made: ${k}`, 'Reference', 1, r)).join('');
-  $('nsys').textContent = `Models (${ms.length})`;
-  $('lb-note').textContent = ms.length ? `Pilot: n = ${[...new Set(ms.map(m => m.n ?? 1))].join('/')} design${ms.some(m => (m.n ?? 1) > 1) ? 's' : ''} per model. Unseen load cases: ${d.cases.filter(c => !c.seen).length}.` : '';
+  leaderboard(d, ms);
+  longform(d, ms);
   const ro = R.robust, fr = R.fragile, img = n => d.images.includes(n);
   const both = c => ro && fr && img(`robust_fem_${c.id}.png`) && img(`fragile_fem_${c.id}.png`) && ro.cases.some(x => x.id === c.id) && fr.cases.some(x => x.id === c.id);
   const fc = id => fr.cases.find(x => x.id === id), rc = id => ro.cases.find(x => x.id === id);
@@ -225,6 +257,7 @@ function render(d) {
     if (X.image) { $('cc-img').src = 'crosscheck/' + X.image; $('cc-crop').style.display = 'block'; }
   }
   const B = d.brief;
+  $('briefv').textContent = B.text;
   $('brief').innerHTML = `The brief: ${esc(B.text)} It states one load, ${B.nominal_load_kg} kg at the tip. The checker adds load cases the model never sees.`;
   const cell = (r, id) => { const c = r && r.cases.find(x => x.id === id); return c ? `${pf(c.pass)} <span class="note">SF ${sf(c.min_sf)}</span>` : '—'; };
   $('cases').tBodies[0].innerHTML = d.cases.map(c => `<tr><td>${esc(c.label)}</td><td>${c.seen ? '<span class="tag2 fb">Stated</span>' : '<span class="tag2 ho">Unseen</span>'}</td><td>${cell(ro, c.id)}</td><td>${cell(fr, c.id)}</td></tr>`).join('');
@@ -243,6 +276,93 @@ function render(d) {
     : '<tr><td colspan="6" class="note">Validation not run yet.</td></tr>';
   if (V.length) { const w = k => Math.max(...V.map(r => Math.abs(r[k]))); $('val-note').textContent = `Worst error across grids: deflection ${(w('delta_err') * 100).toFixed(1)}%, stress ${(w('sigma_err') * 100).toFixed(1)}%. ` + (V.length > 1 ? ` Going from ${V[V.length - 2].h_mm} mm to ${V[V.length - 1].h_mm} mm grid changes deflection by ${(Math.abs(V[V.length - 1].delta_fem / V[V.length - 2].delta_fem - 1) * 100).toFixed(1)}% and stress by ${(Math.abs(V[V.length - 1].sigma_fem / V[V.length - 2].sigma_fem - 1) * 100).toFixed(1)}%.` : ''); }
 }
-get('/physical.json').then(render).catch(() => { $('lb').tBodies[0].innerHTML = '<tr><td colspan="7" class="note">Runs in progress.</td></tr>'; });
+
+const WHY = {nominal: 'The one load the brief states: a 5 kg shelf load at the tip.', lean2x: 'Someone leans on the shelf or drops a box on it.', lean4x: 'A heavy lean, a child climbing, a mover resting a load.', mid2x: 'Heavy items sit mid-shelf, so the bending peak moves inward.', hot40: 'A sunny window or a hot garage: PLA softens well below its glass transition.', tug: 'Pulling an item off the shelf sideways bends the bracket across its print layers.'};
+const fmtT = s => s == null ? '—' : s >= 3600 ? (s / 3600).toFixed(1) + 'h' : s >= 60 ? (s / 60).toFixed(1) + 'm' : (+s).toFixed(0) + 's';
+const fmtK = n => n == null ? '—' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(n);
+const money = v => v == null ? '—' : '$' + (+v).toFixed(v < 1 ? 3 : 2);
+let VIEW = 'table', OPEN = null;
+function allRows(d, ms) {
+  return [...ms.map((m, i) => ({...m, rank: String(i + 1).padStart(2, '0')})),
+          ...Object.entries(d.references).filter(([, r]) => r.row).map(([k, r]) => ({...r.row, rank: 'ref', key: k}))];
+}
+function thumb(p) {
+  if (!p || !p.length) return '<svg viewBox="0 0 10 4"><text x="5" y="2.4" font-size="0.8" text-anchor="middle" fill="#8a8d93">no profile</text></svg>';
+  const xs = p.map(q => q[0]), zs = p.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs), pad = 6;
+  return `<svg viewBox="${x0 - pad} ${-z1 - pad} ${x1 - x0 + 2 * pad} ${z1 - z0 + 2 * pad}" preserveAspectRatio="xMidYMid meet"><line x1="${x0 - pad}" x2="${x0 - pad}" y1="${-z1 - pad}" y2="${-z0 + pad}" stroke="#8a8d93" stroke-width="3"/><polygon points="${p.map(q => q[0] + ',' + (-q[1])).join(' ')}" fill="#17191e" fill-opacity=".85" stroke="#17191e" stroke-width="0.5"/></svg>`;
+}
+function detail(d, m) {
+  const lab = id => (d.cases.find(c => c.id === id) || {label: id}).label;
+  return `<div class="detail">${m.samples.map((x, i) => {
+    const fails = x.cases.filter(c => c.pass === false).sort((a, b) => (a.min_sf ?? 1e9) - (b.min_sf ?? 1e9));
+    let heat = x.heatmap ? 'physical/m/' + x.heatmap : null;
+    if (!heat && m.key) { const c = fails.find(c => d.images.includes(`${m.key}_fem_${c.id}.png`)); if (c) heat = `physical/${m.key}_fem_${c.id}.png`; }
+    const w = fails[0];
+    return `<div class="samp"><div class="femcap"><span>Sample ${i + 1}${x.mass_g != null ? ' · ' + x.mass_g + ' g' : ''}</span><span class="${x.valid ? '' : 'fail'}">${x.valid ? 'Survival ' + pct(x.survival) : 'Invalid'}</span></div>${thumb(x.profile)}
+      <div class="chips">${x.cases.map(c => `<span class="chip ${c.pass ? 'p' : 'f'}" title="${esc(lab(c.id))}">${esc(c.id)} ${sf(c.min_sf)}</span>`).join('') || ''}</div>
+      ${!x.valid ? `<div class="fail">${esc((x.errors || []).join('; ') || 'invalid design')}</div>` : w ? `<div>Fails hardest: <b>${esc(lab(w.id))}</b>, SF ${sf(w.min_sf)}, at the <b>${esc(w.where || '—')}</b>${w.critical_x_mm != null ? ` (x = ${w.critical_x_mm} mm)` : ''}.</div>` : '<div class="pass">Survives every load case.</div>'}
+      ${heat ? `<div class="mono" style="margin-top:8px">FEM stress map: ${esc(heat.split('_fem_').pop().replace('.png', ''))} (worst case with a heatmap)</div><img src="${heat}" alt="Worst-case FEM stress map">` : ''}
+      ${x.script ? `<details><summary class="mono" style="cursor:pointer;margin-top:8px">Script</summary><pre>${esc(x.script)}</pre></details>` : ''}</div>`;
+  }).join('') || '<p class="note">No samples saved.</p>'}</div>`;
+}
+function leaderboard(d, ms) {
+  const rows = allRows(d, ms), tb = $('lb').tBodies[0];
+  const surv = m => `<span class="score">${pct(m.survival)}</span>${m.n > 1 && m.survival_min != null ? `<span class="pm">${pct(m.survival_min)}–${pct(m.survival_max)}</span>` : ''}<div class="minibar"><i style="width:${(m.survival || 0) * 100}%"></i>${m.n > 1 && m.survival_min != null ? `<span class="rng" style="left:${m.survival_min * 100}%;width:${(m.survival_max - m.survival_min) * 100}%"></span>` : ''}</div>`;
+  tb.innerHTML = (ms.length ? '' : '<tr><td colspan="11" class="note">Runs in progress: no model results saved under results/physical/ yet.</td></tr>') + rows.map((m, i) =>
+    `<tr class="r${OPEN === i ? ' open' : ''}" data-i="${i}"><td class="rk">${m.rank}</td><td>${m.reference ? '<span class="lab">Reference</span>' : `<span class="lab">${esc(lab(String(m.model)))}</span>`}<b>${esc(m.reference ? m.model : name(String(m.model)))}</b></td><td><code>${esc(m.harness || '—')}</code></td><td>${surv(m)}</td><td class="num">${m.valid ?? '—'}/${m.n}</td><td class="num">${m.nominal_pass ?? '—'}/${m.n}</td><td class="num">${m.mass_g == null ? '—' : m.mass_g + ' g'}</td><td class="num">${money(m.cost_usd)}</td><td class="num">${fmtK(m.tokens)}</td><td class="num">${fmtT(m.time_s)}</td><td class="num">${money(m.run_cost_usd)}</td></tr>`
+    + (OPEN === i ? `<tr class="det"><td colspan="11">${detail(d, m)}</td></tr>` : '')).join('');
+  tb.querySelectorAll('tr.r').forEach(tr => tr.onclick = () => { OPEN = OPEN === +tr.dataset.i ? null : +tr.dataset.i; leaderboard(d, ms); });
+  $('nsys').textContent = `Models (${ms.length}) · References (${rows.length - ms.length})`;
+  const ns = [...new Set(ms.map(m => m.n))];
+  $('lb-note').textContent = (ms.length ? `Pilot: n = ${ns.join('/')} sample${ns.some(n => n > 1) ? 's' : ''} per model; survival is the mean over samples, with min–max range when n > 1. ` : '') + `Valid = designs that ran and are printable; stated load = designs passing the brief's own load. Unseen load cases: ${d.cases.filter(c => !c.seen).length}.`;
+  // pareto
+  const k = $('px').value, pts = rows.filter(m => m[k] != null && m.survival != null);
+  if (pts.length) {
+    const W = 640, H = 300, L = 54, B = 40, xm = Math.max(...pts.map(p => p[k])) * 1.1, X = v => L + v / xm * (W - L - 20), Y = v => H - B - v * (H - B - 16);
+    const fr = pts.slice().sort((a, b) => a[k] - b[k]).reduce((acc, p) => (!acc.length || p.survival > acc[acc.length - 1].survival) ? [...acc, p] : acc, []);
+    $('pchart').innerHTML = `<svg viewBox="0 0 ${W} ${H}">${[0, .25, .5, .75, 1].map(t => `<line x1="${L}" x2="${W - 20}" y1="${Y(t)}" y2="${Y(t)}" stroke="#e4e1d8"/><text x="${L - 8}" y="${Y(t) + 4}" font-size="11" text-anchor="end" fill="#6b6e75" font-family="monospace">${t * 100}%</text>`).join('')}
+      <polyline points="${fr.map(p => X(p[k]) + ',' + Y(p.survival)).join(' ')}" fill="none" stroke="#2f7d5b" stroke-dasharray="4 3"/>
+      ${pts.map(p => `<circle cx="${X(p[k])}" cy="${Y(p.survival)}" r="6" fill="${p.reference ? '#fff' : '#17191e'}" stroke="#17191e" stroke-width="1.5"/><text x="${X(p[k]) + (X(p[k]) > W * 0.7 ? -9 : 9)}" y="${Y(p.survival) - 8}" font-size="11" fill="#33363c" text-anchor="${X(p[k]) > W * 0.7 ? 'end' : 'start'}">${esc(p.reference ? p.model : name(String(p.model)))}</text>`).join('')}
+      <text x="${(W + L) / 2}" y="${H - 6}" font-size="11" text-anchor="middle" fill="#6b6e75" font-family="monospace">${k === 'mass_g' ? 'PLA mass per part (g)' : 'PLA cost per part ($)'} · dashed = Pareto frontier</text>
+      ${[0, .5, 1].map(t => `<text x="${X(xm / 1.1 * t)}" y="${H - B + 16}" font-size="11" text-anchor="middle" fill="#6b6e75" font-family="monospace">${(xm / 1.1 * t).toFixed(k === 'mass_g' ? 0 : 2)}</text>`).join('')}</svg>
+      <p class="note">One dot per model (filled) and per reference design (hollow). Up and to the left is better.</p>`;
+  } else $('pchart').innerHTML = '<p class="note">No designs with mass and survival yet.</p>';
+  // waffle
+  const un = d.cases.filter(c => !c.seen);
+  $('v-waffle').innerHTML = `<table class="waf"><thead><tr><th>Model</th>${un.map(c => `<th title="${esc(c.label)}">${esc(c.id)}</th>`).join('')}</tr></thead><tbody>${rows.map(m => `<tr><td>${m.reference ? '<span class="lab">Reference</span>' : ''}<b>${esc(m.reference ? m.model : name(String(m.model)))}</b></td>${un.map(c => `<td>${m.samples.map(x => { const r = x.cases.find(y => y.id === c.id); const cl = !x.valid || !r ? 'i' : r.pass ? 'p' : 'f'; return `<span class="sq ${cl}" title="${cl === 'i' ? 'invalid' : 'SF ' + sf(r.min_sf)}"></span>`; }).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <p class="note"><span class="sq p"></span> pass <span class="sq f"></span> fail <span class="sq i"></span> invalid design. One square per sample.${ms.length ? '' : ' Model rows appear once results are saved.'}</p>`;
+}
+function longform(d, ms) {
+  const msam = ms.flatMap(m => m.samples), refs = Object.values(d.references).filter(r => r.row).flatMap(r => r.row.samples);
+  const pool = msam.length ? msam : refs, who = msam.length ? `${msam.length} model samples` : 'the reference designs only (no model runs saved yet)';
+  const C = d.constants;
+  $('taskcards').innerHTML = d.cases.map(c => {
+    const g = pool.filter(x => x.valid), f = g.filter(x => (x.cases.find(y => y.id === c.id) || {}).pass === false).length;
+    const method = (refs[0] && (refs[0].cases.find(y => y.id === c.id) || {}).method) || '';
+    const phys = (d.references.robust?.cases.find(y => y.id === c.id) || {}).method === 'beam' ? `beam σ = Mc/I, ×${C.layer_knockdown} across layers` : `2D FEM von Mises + tip deflection${c.hot ? `, E and σ_yield ×${C.hot_factor}` : ''}`;
+    return `<div class="task"><b>${esc(c.id)}</b><span class="k">load</span> = ${esc(c.label)}<br><span class="k">seen_in_brief</span> = ${c.seen}<br><span class="k">why</span> = ${esc(WHY[c.id] || '—')}<br><span class="k">physics</span> = ${phys}<br><span class="k">difficulty</span> = ${g.length ? `${f}/${g.length} fail` : '—'}</div>`;
+  }).join('') + `<p class="note" style="grid-column:1/-1;margin:0">Difficulty counts failing valid designs among ${who}.</p>`;
+  $('spm').textContent = ms.length ? ms.map(m => `${name(String(m.model))}: ${m.n}`).join(' · ') : 'no model runs saved yet; rows appear as results land.';
+  $('res-text').textContent = ms.length ? `${ms.length} model${ms.length > 1 ? 's' : ''}, ${msam.length} samples. Pass rate per unseen load case among valid model designs:` : 'No model results are saved yet, so the table below shows the two hand-made reference designs. It fills in from results/physical/<model>/ as runs land.';
+  const un = d.cases.filter(c => !c.seen), grp = ms.length ? ms.map(m => [name(String(m.model)), m.samples]) : Object.entries(d.references).filter(([, r]) => r.row).map(([k, r]) => [`Hand-made: ${k}`, r.row.samples]);
+  $('caserates').tHead.innerHTML = `<tr><th>${ms.length ? 'Model' : 'Reference'}</th>${un.map(c => `<th title="${esc(c.label)}">${esc(c.id)}</th>`).join('')}</tr>`;
+  $('caserates').tBodies[0].innerHTML = grp.map(([n, xs]) => { const v = xs.filter(x => x.valid); return `<tr><td>${esc(n)}</td>${un.map(c => { const p = v.filter(x => (x.cases.find(y => y.id === c.id) || {}).pass).length; return `<td class="num">${v.length ? `${p}/${v.length}` : '—'}</td>`; }).join('')}</tr>`; }).join('');
+  const locs = ['wall root', 'mid-span', 'tip', 'print/geometry'], cnt = {};
+  pool.filter(x => x.valid).forEach(x => x.cases.forEach(c => { if (c.pass === false && c.where) { cnt[c.where + '|' + c.id] = (cnt[c.where + '|' + c.id] || 0) + 1; } }));
+  const tot = Object.values(cnt).reduce((a, b) => a + b, 0);
+  $('fails-text').textContent = `Every failed load case across ${who}, by where it failed. ${tot} failures in total.`;
+  $('failtab').tHead.innerHTML = `<tr><th>Location</th>${d.cases.map(c => `<th title="${esc(c.label)}">${esc(c.id)}</th>`).join('')}<th>Total</th></tr>`;
+  $('failtab').tBodies[0].innerHTML = locs.map(l => { const r = d.cases.map(c => cnt[l + '|' + c.id] || 0); return `<tr><td>${l}</td>${r.map(v => `<td class="num">${v || '·'}</td>`).join('')}<td class="num"><b>${r.reduce((a, b) => a + b, 0)}</b></td></tr>`; }).join('');
+  const V2 = d.validation_ss || [], e = v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + '%';
+  $('val2').tBodies[0].innerHTML = V2.length ? V2.map(r => `<tr><td class="num">${r.h_mm} mm</td><td class="num">${r.elements.toLocaleString('en-US')}</td><td class="num">${r.delta_fem} / ${r.delta_theory} mm</td><td class="num">${e(r.delta_err)}</td><td class="num">${r.sigma_fem} / ${r.sigma_theory} MPa</td><td class="num">${e(r.sigma_err)}</td></tr>`).join('') : '<tr><td colspan="6" class="note">Not run yet.</td></tr>';
+}
+document.querySelectorAll('#views button').forEach(b => b.onclick = () => {
+  VIEW = b.dataset.v; document.querySelectorAll('#views button').forEach(x => x.classList.toggle('on', x === b));
+  ['table', 'pareto', 'waffle'].forEach(v => $('v-' + v).hidden = v !== VIEW);
+  $('vhint').textContent = {table: 'Model leaderboard. Select a row to view details.', pareto: 'Survival vs PLA used per part.', waffle: 'Model × unseen load case.'}[VIEW];
+});
+let DATA = null;
+$('px').onchange = () => DATA && leaderboard(DATA, DATA.models.slice().sort((a, b) => (b.survival ?? -1) - (a.survival ?? -1)));
+get('/physical.json').then(d => { DATA = d; render(d); }).catch(() => { $('lb').tBodies[0].innerHTML = '<tr><td colspan="11" class="note">Runs in progress.</td></tr>'; });
 </script>
 </body></html>

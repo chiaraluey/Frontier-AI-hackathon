@@ -3,25 +3,30 @@
   "subtitle": "We put AI-designed parts through physics simulation and map exactly where they fail.",
   "url": "crash-test-ten.vercel.app",
   "scenes": [
-    {"id":"hook","seconds":9,"cues":[[0.7,6.5,"Ask an AI for a shelf bracket. Will it hold when someone leans?"]]},
-    {"id":"brief","seconds":10,"cues":[[1.0,7.7,"Both reference brackets pass at five kilograms. Now change the conditions, not the designs."]]},
-    {"id":"loads","seconds":26,"cues":[
-      [1.0,6.8,"At twice the load, the thin bracket bends past the limit."],
-      [8.1,15.2,"At four times the load, look near the wall. Stress here exceeds the allowable limit."],
-      [19.0,25.3,"Heat makes the thin bracket bend too far at the original load. The gusseted bracket passes every case shown."]
-    ]},
-    {"id":"validity","seconds":12,"cues":[[1.0,8.4,"We checked the solver against beam theory on a simple cantilever. This is simulation, not a physical load test."]]},
+    {"id":"hook","seconds":5,"cues":[]},
+    {"id":"eval","seconds":11,"cues":[[5.0,11,"Survival = share of held-out cases that pass every applicable check."]]},
+    {"id":"brief","seconds":6,"cues":[[3.0,6,"Same two designs. Next, change the conditions."]]},
+    {"id":"loads","seconds":16,"cues":[]},
+    {"id":"suite","seconds":11,"cues":[]},
+    {"id":"validity","seconds":6,"cues":[]},
     {"id":"board","seconds":7,"cues":[]},
-    {"id":"end","seconds":5,"cues":[[0.8,4.3,"Margin. Test beyond the brief."]]}
+    {"id":"end","seconds":5,"cues":[]}
   ],
   "sources": {
     "branch": "devin/1796501341-physical",
     "commit": "106623d59536d9636ceba5632fe8a30cc245818d",
+    "suiteCommit": "3ff8b7d69074aacc1b3e8568b156e1176f83881b",
+    "suiteManifest": "results/physical/suite.json",
+    "suiteRules": "physical/suite.py:TASKS, strength_checks, hook, phone_stand, truss_bridge",
+    "examples": {
+      "wall_hook": {"label":"Wall hook","case":"heavy_bag","check":"anchor_pullout","finding":"Anchor pullout","figure":"results/physical/suite/wall_hook/fragile_heavy_bag.png"},
+      "phone_stand": {"label":"Phone stand","case":"light_tap","check":"tap_tipping","finding":"Tips under a tap","figure":"results/physical/suite/phone_stand/fragile_support.png"},
+      "truss_bridge": {"label":"Truss bridge","case":"heavy_cargo","check":"euler_buckling","finding":"Member buckling","figure":"results/physical/suite/truss_bridge/fragile_heavy_cargo.png"}
+    },
     "brief": "physical/checker.py:BRIEF",
     "stressRule": "physical/checker.py:PLA_YIELD and MIN_SF; physical/render.py:render_fem",
     "minSafetyFactor": 2,
     "plaYieldMpa": 50,
-    "geometry": "results/physical/reference/fragile.png",
     "designs": {
       "fragile": {"label":"Thin reference","report":"results/physical/reference/fragile.json"},
       "robust": {"label":"Gusseted reference","report":"results/physical/reference/robust.json"}
@@ -35,8 +40,8 @@
     },
     "loadCuts": [
       {"case":"lean2x","start":0},
-      {"case":"lean4x","start":7,"zoomAt":4.0},
-      {"case":"hot40","start":18}
+      {"case":"lean4x","start":4,"zoomAt":3},
+      {"case":"hot40","start":12}
     ],
     "validation": "results/physical/reference/fem_validation.json",
     "validationMethod": "physical/fem.py:cantilever_validation",

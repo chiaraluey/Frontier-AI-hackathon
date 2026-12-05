@@ -29,6 +29,8 @@ def test_physics_evidence_comes_from_saved_simulations():
     assert all(case["pass"] for case in gusseted.values())
     assert [r["delta_err"] for r in data["validation"]] == [.0264, .0459, .0548]
     assert [r["sigma_err"] for r in data["validation"]] == [-.029, -.0949, -.0105]
+    assert data["suiteCounts"]["tasks"] == 4 and data["suiteCounts"]["held_out_cases"] == 21
+    assert all(r["nominalPass"] and not r["passed"] for r in data["examples"].values())
 
 
 def test_physics_timeline_shows_real_heatmaps_and_validation():
@@ -42,12 +44,23 @@ def test_physics_timeline_shows_real_heatmaps_and_validation():
         assert page.locator("#scene-hook").get_by_role("heading", name=goal, exact=True).is_visible()
         assert page.locator("#scene-hook").get_by_text(subline, exact=True).is_visible()
 
-        page.evaluate("window.seek(15)")
+        page.evaluate("window.seek(12)")
+        protocol = page.locator("#scene-eval")
+        assert protocol.get_by_role("heading", name="The eval.").is_visible()
+        assert protocol.locator("article").count() == 3
+        assert protocol.get_by_text("Stress ≤ allowable", exact=False).is_visible()
+        assert page.locator("#captions").inner_text() == "Survival = share of held-out cases that pass every applicable check."
+
+        page.evaluate("window.seek(20)")
         assert page.locator("#scene-brief").is_visible()
         assert page.locator("#scene-brief img").count() == 2
         assert page.locator("#scene-brief .pane-header .green").all_text_contents() == ["Pass", "Pass"]
 
-        page.evaluate("window.seek(29)")
+        page.evaluate("window.seek(26.5)")
+        scan_start = page.locator(".load-stage.active .heatmap-image").first
+        initial_clip = scan_start.evaluate("el => el.style.clipPath")
+        page.evaluate("window.seek(28.6)")
+        assert scan_start.evaluate("el => el.style.clipPath") != initial_clip
         stage = page.locator(".load-stage.active")
         assert stage.get_attribute("data-case") == "lean4x"
         thin = stage.locator('[data-design="fragile"]')
@@ -55,16 +68,22 @@ def test_physics_timeline_shows_real_heatmaps_and_validation():
         assert thin.locator(".hotspot").is_visible()
         assert thin.locator(".metrics strong").all_text_contents() == ["42.4 MPa", "1.18", "7.30 mm"]
 
-        page.evaluate("window.seek(33)")
+        page.evaluate("window.seek(31.5)")
         assert stage.locator(".failure-detail").is_visible()
         assert stage.locator(".failure-reading strong").all_text_contents() == ["42.4 MPa", "25 MPa"]
 
-        page.evaluate("window.seek(40)")
+        page.evaluate("window.seek(37)")
         assert stage.get_attribute("data-case") == "hot40"
         assert not stage.locator(".hotspot").count()
         assert stage.locator('[data-design="fragile"] .pane-header .red').inner_text() == "DEFLECTION FAILS"
 
-        page.evaluate("window.seek(50)")
+        page.evaluate("window.seek(44)")
+        assert page.locator("#scene-suite h3").all_text_contents() == [
+            "Anchor pullout", "Tips under a tap", "Member buckling"
+        ]
+        assert page.locator("#scene-suite img").count() == 3
+
+        page.evaluate("window.seek(53)")
         assert page.get_by_role("heading", name="Does FEM agree with beam theory?").is_visible()
         assert page.locator("#scene-validity tbody tr").count() == 3
 
@@ -84,7 +103,7 @@ def test_leaderboard_is_optional_and_ranked_from_summary_files(tmp_path, monkeyp
     monkeypatch.setattr(render, "load_evidence", lambda _: {"leaderboard": []})
     data, _ = render.load_film()
     assert "board" not in [scene["id"] for scene in data["scenes"]]
-    assert sum(scene["seconds"] for scene in data["scenes"]) == 62
+    assert sum(scene["seconds"] for scene in data["scenes"]) == 60
 
     monkeypatch.setattr(render, "load_evidence", lambda _: {"leaderboard": rows})
     data, _ = render.load_film()

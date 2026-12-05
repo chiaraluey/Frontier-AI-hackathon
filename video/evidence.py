@@ -1,4 +1,4 @@
-"""Read the saved bracket simulations used in the film."""
+"""Read the saved physics simulations used in the film."""
 
 import json
 from pathlib import Path
@@ -33,8 +33,20 @@ def load_evidence(config):
             raise ValueError(f"Missing FEM case in {design['report']}")
         designs[name] = {"label": design["label"], "cases": cases}
 
+    suite_path = REPO / source["suiteManifest"]
+    suite = json.loads(suite_path.read_text())
+    examples = {}
+    for part, example in source["examples"].items():
+        reference = suite["tasks"][part]["references"]["fragile"]
+        report = json.loads((suite_path.parent / reference["result"]).read_text())
+        case = next(c for c in report["cases"] if c["id"] == example["case"])
+        examples[part] = {**example, "passed": case["checks"][example["check"]],
+                          "nominalPass": report["nominal_pass"]}
+
     return {
         "designs": designs,
+        "suiteCounts": suite["counts"],
+        "examples": examples,
         "validation": load(source["validation"]),
         "leaderboard": load_leaderboard(source["leaderboard"], REPO),
     }
@@ -47,5 +59,7 @@ def load_images(config):
         for design in source["designs"]
         for case in source["loadCases"]
     }
-    paths = {"/figures/geometry.png": source["geometry"], **heatmaps}
+    paths = {**heatmaps, **{
+        f"/figures/{part}.png": example["figure"] for part, example in source["examples"].items()
+    }}
     return {url: ("image/png", (REPO / path).read_bytes()) for url, path in paths.items()}

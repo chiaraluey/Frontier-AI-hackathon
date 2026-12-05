@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Capture the deterministic film timeline in Chromium and mux a mastered voice track."""
+"""Capture the deterministic film timeline in Chromium and mux an original score."""
 
 import argparse
 import base64
 from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-import io
 import json
 import math
 import os
@@ -16,7 +15,6 @@ import sys
 import tempfile
 from threading import Thread
 from urllib.parse import urlsplit
-from urllib.request import urlretrieve
 import wave
 from array import array
 
@@ -30,18 +28,18 @@ from video.evidence import load_evidence, load_images  # noqa: E402
 FPS = 30
 SAMPLE_RATE = 24000
 WIDTH, HEIGHT = 1920, 1080
-VOICE_FILES = ("kokoro-v1.0.int8.onnx", "voices-v1.0.bin")
-VOICE_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 KEYFRAMES = {
-    "01-stated-load.png": ("brief", 6.0),
-    "02-heavy-lean.png": ("loads", 14.0),
-    "03-hot-load.png": ("loads", 22.5),
-    "04-beam-validation.png": ("validity", 7.5),
+    "01-the-eval.png": ("eval", 8.5),
+    "02-heavy-lean.png": ("loads", 9.5),
+    "03-physics-suite.png": ("suite", 8.0),
+    "04-beam-validation.png": ("validity", 4.5),
 }
 PREVIEWS = {**KEYFRAMES, **{
-    "hook.png": ("hook", 5.5),
-    "light-lean.png": ("loads", 4.5),
-    "heavy-lean-comparison.png": ("loads", 9.5),
+    "hook.png": ("hook", 3),
+    "stated-load.png": ("brief", 4),
+    "light-lean.png": ("loads", 3.5),
+    "heavy-lean-comparison.png": ("loads", 6.6),
+    "hot-load.png": ("loads", 15),
     "leaderboard.png": ("board", 4.5),
     "end.png": ("end", 3.7),
 }}
@@ -111,59 +109,6 @@ def new_capture_page(browser):
     )
 
 
-def kokoro_synthesizer():
-    try:
-        from kokoro_onnx import Kokoro
-    except ImportError as exc:
-        raise SystemExit("Install kokoro-onnx for the demo narration. See video/README.md.") from exc
-    cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "margin-demo"
-    cache.mkdir(parents=True, exist_ok=True)
-    for name in VOICE_FILES:
-        target = cache / name
-        if not target.exists():
-            print(f"Downloading Kokoro voice asset: {name}", flush=True)
-            partial_file = target.with_suffix(target.suffix + ".partial")
-            urlretrieve(VOICE_URL + name, partial_file)
-            partial_file.replace(target)
-    voice = Kokoro(*(str(cache / name) for name in VOICE_FILES))
-
-    def synthesize(line):
-        samples, rate = voice.create(line, voice="af_heart", speed=.94, sentence_pause=.19)
-        out = io.BytesIO()
-        with wave.open(out, "wb") as wav:
-            wav.setparams((1, 2, rate, 0, "NONE", "not compressed"))
-            wav.writeframes((samples.clip(-1, 1) * 32767).astype("<i2").tobytes())
-        return out.getvalue()
-
-    return synthesize
-
-
-def narration(scenes, seconds, output):
-    synthesize = kokoro_synthesizer()
-    print("Narration: Kokoro 82M v1.0 (Heart)", flush=True)
-    track = bytearray(round(seconds * SAMPLE_RATE) * 2)
-    for scene in scenes:
-        for start, end, line in scene["cues"]:
-            wav = synthesize(line)
-            with wave.open(io.BytesIO(wav), "rb") as source:
-                spoken_seconds = source.getnframes() / source.getframerate()
-            window = end - start
-            tempo = max(1, spoken_seconds / (window - 0.1))
-            if tempo > 1.05:
-                print(f"Compressed narration {tempo:.2f}× ({scene['id']}): {line}", flush=True)
-            pcm = ffmpeg(
-                "-i", "pipe:0", "-af", f"highpass=f=80,atempo={tempo:.5f},alimiter=limit=0.84:level=0",
-                "-ar", str(SAMPLE_RATE), "-ac", "1", "-f", "s16le", "pipe:1",
-                input=wav, capture_output=True,
-            ).stdout
-            pcm = pcm[:round(window * SAMPLE_RATE) * 2]
-            offset = round((scene["start"] + start) * SAMPLE_RATE) * 2
-            track[offset:offset + len(pcm)] = pcm
-    with wave.open(str(output), "wb") as wav:
-        wav.setparams((1, 2, SAMPLE_RATE, 0, "NONE", "not compressed"))
-        wav.writeframes(track)
-
-
 def soundtrack(scenes, seconds, output):
     """A quiet original piano-like bed, with short cues at editorial cuts."""
     notes = [261.626, 329.628, 293.665, 261.626, 329.628, 293.665, 261.626]
@@ -176,9 +121,12 @@ def soundtrack(scenes, seconds, output):
             scene += 1
         local = t - cuts[scene]
         phase = math.tau * notes[scene % len(notes)] * local
-        soft = .012 * (math.sin(phase/2) + .23*math.sin(phase*.75))
-        pluck = .029 * (math.sin(phase) + .32*math.sin(phase*1.502)) * (1-math.exp(-90*local))*math.exp(-2.25*local)
-        fade = min(1, 2.1*local, 2.1*(cuts[scene+1]-t))
+        beat = t % .5
+        pitch = (1., 1.5, 1.25, 2.)[int(t*2) % 4]
+        soft = .015 * (math.sin(phase/2) + .23*math.sin(phase*.75))
+        tone = math.tau * notes[scene % len(notes)] * pitch * beat
+        pluck = .05 * (math.sin(tone) + .23*math.sin(tone*2)) * (1-math.exp(-90*beat))*math.exp(-10*beat)
+        fade = min(1, 4*local, 4*(cuts[scene+1]-t))
         mid = (soft + pluck) * fade
         side = .004 * math.sin(phase*1.002) * math.exp(-1.7*local) * fade
         pcm.extend((int((mid + side) * 32767), int((mid - side) * 32767)))
@@ -242,7 +190,6 @@ def main():
     with tempfile.TemporaryDirectory(prefix=".margin-build-", dir=ROOT) as build:
         build = Path(build)
         if not args.preview_dir:
-            narration(data["scenes"], seconds, build / "voice.wav")
             soundtrack(data["scenes"], seconds, build / "music.wav")
         with local_server(film) as url, sync_playwright() as playwright:
             browser = playwright.chromium.launch()
@@ -266,9 +213,8 @@ def main():
             print(f"Preview frames: {args.preview_dir}")
             return
         ffmpeg(
-            "-i", str(build / "picture.mp4"), "-i", str(build / "voice.wav"), "-i", str(build / "music.wav"),
-            "-filter_complex", "[1:a]aformat=channel_layouts=stereo[v];[2:a][v]amix=inputs=2:normalize=0,"
-            "loudnorm=I=-17:LRA=8:TP=-1.5[a]", "-map", "0:v", "-map", "[a]",
+            "-i", str(build / "picture.mp4"), "-i", str(build / "music.wav"),
+            "-af", "loudnorm=I=-17:LRA=8:TP=-1.5", "-map", "0:v", "-map", "1:a",
             "-c:v", "copy", "-c:a", "aac", "-ar", "48000", "-b:a", "160k",
             "-t", str(seconds), "-movflags", "+faststart",
             "-metadata", "title=" + data["title"], str(args.output),

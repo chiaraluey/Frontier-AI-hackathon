@@ -158,7 +158,7 @@ def physical_data():
                 "nominal_pass": bool(r.get("nominal_pass")), "mass_g": r.get("mass_g"), "cost_usd": r.get("cost_usd"),
                 "profile": r.get("profile"), "cases": cases, "worst": worst and worst["id"], "heatmap": heat, "script": script,
                 "tokens": r.get("tokens") or (r.get("usage") or {}).get("total_tokens"), "time_s": r.get("elapsed_s") or r.get("time_s"),
-                "api_cost_usd": r.get("api_cost_usd")}
+                "api_cost_usd": r.get("api_cost_usd"), "temperature": r.get("temperature")}
 
     def row(model, samples, summary=None, reference=False):
         s = summary or {}

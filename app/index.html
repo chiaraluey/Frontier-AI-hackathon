@@ -162,7 +162,7 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <ul class="lim">
 <li><b>Output:</b> a self-contained Python 3 script (standard library only) that defines the bracket as an extruded side profile: <code>PROFILE</code> points in mm and <code>WIDTH</code>.</li>
 <li><b>Sandbox:</b> the script runs in a separate <code>python -I</code> process with an empty environment, a temporary working directory and a 10 s wall-clock timeout (<code>bracket_eval.py</code>).</li>
-<li><b>Same simulator for all models:</b> every part goes through <code>physical/checker.py</code> with identical constants, mesh size and load cases. Temperature 0.</li>
+<li><b>Same simulator for all models:</b> every part goes through <code>physical/checker.py</code> with identical constants, mesh size and load cases. <span id="temp"></span></li>
 <li><b>Samples per model:</b> <span id="spm"></span></li>
 </ul>
 </section>
@@ -307,9 +307,9 @@ function detail(d, m) {
 }
 function leaderboard(d, ms) {
   const rows = allRows(d, ms), tb = $('lb').tBodies[0];
-  const surv = m => `<span class="score">${pct(m.survival)}</span>${m.n > 1 && m.survival_min != null ? `<span class="pm">${pct(m.survival_min)}–${pct(m.survival_max)}</span>` : ''}<div class="minibar"><i style="width:${(m.survival || 0) * 100}%"></i>${m.n > 1 && m.survival_min != null ? `<span class="rng" style="left:${m.survival_min * 100}%;width:${(m.survival_max - m.survival_min) * 100}%"></span>` : ''}</div>`;
+  const surv = m => `<span class="score">${pct(m.survival)}</span>${m.n > 1 && m.survival_min != null && m.survival_min !== m.survival_max ? `<span class="pm">${pct(m.survival_min)}–${pct(m.survival_max)}</span>` : ''}<div class="minibar"><i style="width:${(m.survival || 0) * 100}%"></i>${m.n > 1 && m.survival_min != null ? `<span class="rng" style="left:${m.survival_min * 100}%;width:${(m.survival_max - m.survival_min) * 100}%"></span>` : ''}</div>`;
   tb.innerHTML = (ms.length ? '' : '<tr><td colspan="11" class="note">Runs in progress: no model results saved under results/physical/ yet.</td></tr>') + rows.map((m, i) =>
-    `<tr class="r${OPEN === i ? ' open' : ''}" data-i="${i}"><td class="rk">${m.rank}</td><td>${m.reference ? '<span class="lab">Reference</span>' : `<span class="lab">${esc(lab(String(m.model)))}</span>`}<b>${esc(m.reference ? m.model : name(String(m.model)))}</b></td><td><code>${esc(m.harness || '—')}</code></td><td>${surv(m)}</td><td class="num">${m.valid ?? '—'}/${m.n}</td><td class="num">${m.nominal_pass ?? '—'}/${m.n}</td><td class="num">${m.mass_g == null ? '—' : m.mass_g + ' g'}</td><td class="num">${money(m.cost_usd)}</td><td class="num">${fmtK(m.tokens)}</td><td class="num">${fmtT(m.time_s)}</td><td class="num">${money(m.run_cost_usd)}</td></tr>`
+    `<tr class="r${OPEN === i ? ' open' : ''}" data-i="${i}"><td class="rk">${m.rank}</td><td>${m.reference ? '<span class="lab">Reference</span>' : `<span class="lab">${esc(lab(String(m.model)))}</span>`}<b>${esc(m.reference ? m.model : name(String(m.model)))}</b></td><td><code>${esc(m.harness || '—')}</code></td><td>${surv(m)}</td><td class="num">${m.valid ?? '—'}/${m.n}</td><td class="num">${m.nominal_pass ?? '—'}/${m.n}</td><td class="num">${m.mass_g == null ? '—' : (+m.mass_g).toFixed(1) + ' g'}</td><td class="num">${money(m.cost_usd)}</td><td class="num">${fmtK(m.tokens)}</td><td class="num">${fmtT(m.time_s)}</td><td class="num">${money(m.run_cost_usd)}</td></tr>`
     + (OPEN === i ? `<tr class="det"><td colspan="11">${detail(d, m)}</td></tr>` : '')).join('');
   tb.querySelectorAll('tr.r').forEach(tr => tr.onclick = () => { OPEN = OPEN === +tr.dataset.i ? null : +tr.dataset.i; leaderboard(d, ms); });
   $('nsys').textContent = `Models (${ms.length}) · References (${rows.length - ms.length})`;
@@ -342,6 +342,8 @@ function longform(d, ms) {
     const phys = (d.references.robust?.cases.find(y => y.id === c.id) || {}).method === 'beam' ? `beam σ = Mc/I, ×${C.layer_knockdown} across layers` : `2D FEM von Mises + tip deflection${c.hot ? `, E and σ_yield ×${C.hot_factor}` : ''}`;
     return `<div class="task"><b>${esc(c.id)}</b><span class="k">load</span> = ${esc(c.label)}<br><span class="k">seen_in_brief</span> = ${c.seen}<br><span class="k">why</span> = ${esc(WHY[c.id] || '—')}<br><span class="k">physics</span> = ${phys}<br><span class="k">difficulty</span> = ${g.length ? `${f}/${g.length} fail` : '—'}</div>`;
   }).join('') + `<p class="note" style="grid-column:1/-1;margin:0">Difficulty counts failing valid designs among ${who}.</p>`;
+  const temps = [...new Set(msam.map(x => x.temperature).filter(t => t != null))];
+  $('temp').textContent = temps.length ? `Sampling temperature: ${temps.join(', ')}.` : '';
   $('spm').textContent = ms.length ? ms.map(m => `${name(String(m.model))}: ${m.n}`).join(' · ') : 'no model runs saved yet; rows appear as results land.';
   $('res-text').textContent = ms.length ? `${ms.length} model${ms.length > 1 ? 's' : ''}, ${msam.length} samples. Pass rate per unseen load case among valid model designs:` : 'No model results are saved yet, so the table below shows the two hand-made reference designs. It fills in from results/physical/<model>/ as runs land.';
   const un = d.cases.filter(c => !c.seen), grp = ms.length ? ms.map(m => [name(String(m.model)), m.samples]) : Object.entries(d.references).filter(([, r]) => r.row).map(([k, r]) => [`Hand-made: ${k}`, r.row.samples]);

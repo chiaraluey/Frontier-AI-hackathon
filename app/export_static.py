@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Export the read-only viewer and its API responses to a static site."""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from app import server  # noqa: E402
+
+
+def asset_path(output_dir, route, params, extension):
+    values = [quote(str(value), safe="") for value in params]
+    base = Path(output_dir) / "api" / route
+    if values:
+        return base.joinpath(*values[:-1], values[-1] + "." + extension)
+    return Path(output_dir) / "api" / f"{route}.{extension}"
+
+
+def _write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data))
+
+
+def export_static(results_dir=None, output_dir=None):
+    original_results = server.RESULTS
+    if results_dir is not None:
+        server.RESULTS = Path(results_dir).expanduser()
+    output = Path(output_dir or ROOT / "site").expanduser()
+    if not output.is_absolute():
+        output = ROOT / output
+    output.mkdir(parents=True, exist_ok=True)
+    try:
+        index = (Path(server.__file__).parent / "index.html").read_text()
+        head = re.search(r"<head(?:\s[^>]*)?>", index, re.IGNORECASE)
+        if not head:
+            raise ValueError("app/index.html has no head element")
+        index = index[:head.end()] + "<script>window.STATIC=true</script>" + index[head.end():]
+        (output / "index.html").write_text(index)
+
+        metadata = server.metadata()
+        _write_json(asset_path(output, "meta", [], "json"), metadata)
+        _write_json(asset_path(output, "leaderboard", [], "json"), server.leaderboard(server.RESULTS))
+        for design in metadata["designs"]:
+            design_id = design["id"]
+            for round_data in design["rounds"]:
+                round_number = round_data["round"]
+                result = server.result_data(design_id, round_number)
+                if result is None:
+                    raise RuntimeError(f"missing result for {design_id} round {round_number}")
+                _write_json(asset_path(output, "result", [design_id, round_number], "json"), result)
+                for dataset in metadata["datasets"]:
+                    page = server.page_data(design_id, round_number, dataset)
+                    if page is None:
+                        raise RuntimeError(f"missing page for {design_id} round {round_number} dataset {dataset}")
+                    path = asset_path(output, "page", [design_id, round_number, dataset], "html")
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(page)
+    finally:
+        server.RESULTS = original_results
+    return output
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--results", type=Path, help="results/design directory (defaults to RESULTS_DIR or repo results)")
+    parser.add_argument("--out", type=Path, default=ROOT / "site")
+    args = parser.parse_args()
+    output = export_static(args.results, args.out)
+    print(f"Exported static Crash Test site to {output}")
+
+
+if __name__ == "__main__":
+    main()

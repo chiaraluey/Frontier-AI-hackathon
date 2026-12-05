@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 research/
 results/checker_audit/*.png
+/site/

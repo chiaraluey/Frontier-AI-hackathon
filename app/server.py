@@ -57,6 +57,28 @@ def designs():
     return sorted(out, key=lambda x: (order[x["kind"]], x["label"]))
 
 
+def metadata():
+    return {"designs": designs(), "meaning": MEANING,
+            "situation": {"sample": "the client's tidy sample", **SITUATION},
+            "datasets": list(DATA), "devices": {k: v[0] for k, v in VIEWPORTS.items()}}
+
+
+def result_data(design, round_number):
+    d, r = str(design), str(round_number)
+    if not SAFE.match(d) or not r.isdigit():
+        return None
+    path = RESULTS / d / f"round_{r}.json"
+    return summarize(json.loads(path.read_text())["cells"]) if path.exists() else None
+
+
+def page_data(design, round_number, dataset):
+    d, r = str(design), str(round_number)
+    if not SAFE.match(d) or not r.isdigit() or dataset not in DATA:
+        return None
+    path = RESULTS / d / f"round_{r}.html"
+    return inject(path.read_text(), DATA[dataset]) if path.exists() else None
+
+
 def submit_grade(html, jobs=None, jobs_queue=None):
     jobs = JOBS if jobs is None else jobs
     jobs_queue = GRADE_QUEUE if jobs_queue is None else jobs_queue
@@ -118,19 +140,18 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/":
             return self.send((Path(__file__).parent / "index.html").read_bytes(), "text/html")
         if u.path == "/api/meta":
-            return self.send(json.dumps({"designs": designs(), "meaning": MEANING,
-                                         "situation": {"sample": "the client's tidy sample", **SITUATION},
-                                         "datasets": list(DATA), "devices": {k: v[0] for k, v in VIEWPORTS.items()}}))
+            return self.send(json.dumps(metadata()))
         if u.path == "/api/leaderboard":
             return self.send(json.dumps(leaderboard(RESULTS)))
         if u.path == "/api/result":
-            p = self.path_for(q, "json")
-            return self.send(json.dumps(summarize(json.loads(p.read_text())["cells"]))) if p else self.send("{}", code=404)
+            result = result_data(q.get("design", [""])[0], q.get("round", ["0"])[0])
+            return self.send(json.dumps(result)) if result else self.send("{}", code=404)
         if u.path == "/api/page":
-            p, ds = self.path_for(q, "html"), q.get("dataset", ["sample"])[0]
-            if not p or ds not in DATA:
+            page = page_data(q.get("design", [""])[0], q.get("round", ["0"])[0],
+                             q.get("dataset", ["sample"])[0])
+            if page is None:
                 return self.send("not found", "text/plain", 404)
-            return self.send(inject(p.read_text(), DATA[ds]), "text/html")
+            return self.send(page, "text/html")
         if u.path == "/api/job":
             job = q.get("id", [""])[0]
             with JOB_LOCK:

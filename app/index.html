@@ -61,7 +61,8 @@ textarea{width:100%;height:260px;font:12px ui-monospace,Menlo,monospace;border:1
   <nav class="tabs" role="tablist" aria-label="Views"><button class="btn" id="viewer-tab" role="tab" aria-selected="true">Viewer</button><button class="btn" id="leaderboard-tab" role="tab" aria-selected="false">Leaderboard</button></nav></header>
 <div class="layout" id="viewer-view">
   <nav class="panel" aria-label="Designs"><h2>Designs</h2><div id="designs"></div>
-    <p style="margin:12px 0 0"><button class="btn" id="paste">Crash-test your own HTML</button></p></nav>
+    <p style="margin:12px 0 0" id="paste-entry"><button class="btn" id="paste">Crash-test your own HTML</button></p>
+    <p class="note" id="readonly-note" hidden>Read-only copy. To grade your own page, run <code>python app/server.py</code> from the repo.</p></nav>
   <main>
     <div class="panel" style="margin-bottom:12px">
       <div class="row"><span class="lab">Data</span><span id="datasets"></span></div>
@@ -96,14 +97,24 @@ textarea{width:100%;height:260px;font:12px ui-monospace,Menlo,monospace;border:1
 const $ = id => document.getElementById(id);
 let meta, state = {design: null, round: 0, dataset: 'long_names', device: 'phone'}, result;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+function api(route, params = {}) {
+  const values = Object.values(params);
+  if (window.STATIC === true) {
+    const suffix = values.length ? '/' + values.map(v => encodeURIComponent(v)).join('/') : '';
+    return `/api/${route}${suffix}.${route === 'page' ? 'html' : 'json'}`;
+  }
+  const query = new URLSearchParams(params).toString();
+  return `/api/${route}${query ? '?' + query : ''}`;
+}
+if (window.STATIC === true) { $('paste-entry').hidden = true; $('readonly-note').hidden = false; }
 async function load(keep) {
-  meta = await (await fetch('/api/meta')).json();
+  meta = await (await fetch(api('meta'))).json();
   loadLeaderboard();
   if (!keep || !meta.designs.find(d => d.id === state.design)) { state.design = meta.designs[0] && meta.designs[0].id; state.round = 0; }
   drawDesigns(); drawControls(); await pick();
 }
 async function loadLeaderboard() {
-  const rows = await (await fetch('/api/leaderboard')).json();
+  const rows = await (await fetch(api('leaderboard'))).json();
   const headers = ['Model', 'Condition', 'Runs', 'First design', 'Final survival', 'Feedback survival', 'Held-out survival', 'Held-out gain', 'Mean prediction F1', 'Newly broken'];
   $('leaderboard').innerHTML = '<thead><tr>' + headers.map(h => `<th scope="col">${h}</th>`).join('') + '</tr></thead><tbody>' +
     rows.map(r => `<tr><td>${esc(r.model)}</td><td>${esc(r.condition)}</td><td>${r.n_runs}</td>${[
@@ -148,7 +159,7 @@ function drawControls() {
 }
 async function pick() {
   if (!state.design) return;
-  result = await (await fetch(`/api/result?design=${encodeURIComponent(state.design)}&round=${state.round}`)).json();
+  result = await (await fetch(api('result', {design: state.design, round: state.round}))).json();
   const d = meta.designs.find(x => x.id === state.design), max = Math.max(1, ...d.rounds.map(r => r.problems));
   $('bars').innerHTML = d.rounds.map(r => `<button class="${r.round === state.round ? 'on' : ''}" data-r="${r.round}" aria-label="Round ${r.round}: ${r.problems} problems"><span>${r.problems}</span><i style="height:${Math.round(52 * r.problems / max)}px"></i><span>R${r.round}</span></button>`).join('');
   $('bars').querySelectorAll('button').forEach(b => b.onclick = () => { state.round = +b.dataset.r; pick(); });
@@ -167,7 +178,7 @@ function show() {
   const avail = $('stage').clientWidth - 24, s = Math.min(1, avail / w), f = $('frame');
   f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = `scale(${s})`;
   f.style.marginLeft = Math.max(0, (avail - w * s) / 2) + 'px'; $('stage').style.height = (h * s + 24) + 'px';
-  $('view').src = `/api/page?design=${encodeURIComponent(state.design)}&round=${state.round}&dataset=${state.dataset}`;
+  $('view').src = api('page', {design: state.design, round: state.round, dataset: state.dataset});
   $('caption').textContent = `Showing: ${meta.situation[state.dataset]}, on a ${w}px-wide ${state.device}.`;
   const c = cell(state.dataset, state.device), sample = cell('sample', state.device);
   const pre = new Set([...Object.keys(sample.layout), ...Object.keys(sample.truth)]);
@@ -184,9 +195,9 @@ $('close').onclick = () => $('dlg').close();
 $('go').onclick = async () => {
   const html = $('html').value.trim(); if (!html) { $('jobmsg').textContent = 'Paste some HTML first.'; return; }
   $('jobmsg').textContent = 'Testing 27 views in a real browser…';
-  const r = await (await fetch('/api/grade', {method: 'POST', body: html})).json();
+  const r = await (await fetch(api('grade'), {method: 'POST', body: html})).json();
   if (!r.job) { $('jobmsg').textContent = r.error || 'Could not start.'; return; }
-  const t = setInterval(async () => { const j = await (await fetch('/api/job?id=' + r.job)).json();
+  const t = setInterval(async () => { const j = await (await fetch(api('job', {id: r.job}))).json();
     if (j.status === 'done') { clearInterval(t); state.design = j.id; state.round = 0; $('dlg').close(); await load(true); }
     else if (j.status === 'error') { clearInterval(t); $('jobmsg').textContent = 'Failed: ' + j.error; } }, 2500);
 };

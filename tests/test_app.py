@@ -12,12 +12,43 @@ from types import SimpleNamespace
 
 import pytest
 
+from app.export_static import asset_path, export_static
 import app.server as server
 import run_design
 import run_eval
 from app.leaderboard import leaderboard
 from app.server import submit_grade
 from realdata.screens import FEEDBACK, SCREENS, VIEWPORTS
+
+
+def test_static_export_matches_server_api_outputs(tmp_path, monkeypatch):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    monkeypatch.setattr(server, "RESULTS", fixture)
+    expected_meta = server.metadata()
+    expected_leaderboard = leaderboard(fixture)
+    design = expected_meta["designs"][0]
+    design_id = design["id"]
+    round_number = design["rounds"][0]["round"]
+    dataset = expected_meta["datasets"][0]
+    expected_result = server.result_data(design_id, round_number)
+    expected_page = server.page_data(design_id, round_number, dataset)
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+
+    meta_path = asset_path(output, "meta", [], "json")
+    leaderboard_path = asset_path(output, "leaderboard", [], "json")
+    result_path = asset_path(output, "result", [design_id, round_number], "json")
+    page_path = asset_path(output, "page", [design_id, round_number, dataset], "html")
+    assert meta_path.is_file()
+    assert leaderboard_path.is_file()
+    assert result_path.is_file()
+    assert page_path.is_file()
+    assert json.loads(meta_path.read_text()) == expected_meta
+    assert json.loads(leaderboard_path.read_text()) == expected_leaderboard
+    assert json.loads(result_path.read_text()) == expected_result
+    assert page_path.read_text() == expected_page
+    assert "window.STATIC=true" in (output / "index.html").read_text()
 
 
 def _write_summary(root, directory, model, condition, rounds, complete=None):

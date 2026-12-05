@@ -64,6 +64,7 @@ def main():
             {"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]})
         html = extract_html(reply["choices"][0]["message"]["content"] or "") or ""
         path.write_text(html)
+        path.with_suffix(".json").unlink(missing_ok=True)
         print("generated", i, len(html), flush=True)
         return html
 

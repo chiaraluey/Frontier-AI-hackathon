@@ -1,0 +1,8419 @@
+{
+ "_source": "GLEIF LEI records API (https://api.gleif.org/api/v1/lei-records), golden copy 2026-12-05, CC0. Legal entity names exactly as registered.",
+ "names": {
+  "US": [
+   {
+    "lei": "254900TBJQWXMTNXJK45",
+    "name": "US Large Cap Structured Index Trust NW",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900ODVJGI3RUU1J16",
+    "name": "ILLUMINATION DENTISTRY, P.C.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900L8CEVRDF364R61",
+    "name": "PENINSULA MFH OWNER LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900CRFIW0F0CSK474",
+    "name": "NB PRIVATE EQUITY IMPACT FUND II LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900OS6SIRLK0V3876",
+    "name": "BELL FUND VII ARLINGTON COURTHOUSE, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549004RRC2KY6ZD8I67",
+    "name": "BELL FUND VII MARYMOOR, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900Z6VPNHTMAONY42",
+    "name": "MFA 2026-NQM4 TRUST",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500ICQ873CD94C478",
+    "name": "MCDERMOTT INVESTMENT SERVICES LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900YW80ROORBQR814",
+    "name": "KTJ MDI JEROME VILLAGE LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549009N0AYD4A6OWR48",
+    "name": "NNN 7 Pool B LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "894500X41QB0HIOHO825",
+    "name": "CASCADE ORTHOPEDIC SUPPLY, LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490008M4XRWWEDIG52",
+    "name": "LIP Riverbirch Greyridge Apartments, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900G88TCJCSCJPO65",
+    "name": "BLV II CA 45101 - 45169 INDUSTRIAL DRIVE LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900NESOOOBSJNXC65",
+    "name": "KV VICTORY PARK APARTMENTS, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900MBOOAJUJNYKM15",
+    "name": "MPH 5601 LOUISVILLE LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900KP392L3HPL8A85",
+    "name": "2BROWN PROPERTIES, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900BCFWDKFZQ8UJ74",
+    "name": "PORT 95 TC-B2 LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549008JYHQ0XV7YPD02",
+    "name": "Wesley Chapel Apartments Owner, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900VR8ITEQ2XLSJ06",
+    "name": "PORT 95 TA-B1 LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900VRW9JCM3HSU836",
+    "name": "Gagnier Seniors, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900PYEGLA6N5K9621",
+    "name": "Armstrong Transport Group, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490061NXU7I87JL575",
+    "name": "CORE LEXINGTON CEDAR, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549009R0JTTTR3C4Y61",
+    "name": "OSWEGO CRESTWAVE, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900O39CGMSQFGCL27",
+    "name": "HCHFC HAYS STREET, LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900I2G12VVNEVYA59",
+    "name": "CE 1350 MEZZ LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900CQHH5FCRPJY369",
+    "name": "INPOINT DUNCANVILLE 800 LINK, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900DPDPTOFXF88U67",
+    "name": "VENICE WAY APARTMENTS, LTD., A CALIFORNIA LIMITED PARTNERSHIP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549005TS33LJNJNY205",
+    "name": "219 Worth Avenue LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549000I8WJGK79DW320",
+    "name": "CABO AUTO LOANS OPPORTUNITY FUND, L.P.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900TFUZ0LLR27T740",
+    "name": "COWETA SR16 INDUSTRIAL LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549001TFQ5MGWWM8W78",
+    "name": "EDGE INFERENCE GA10, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "9845007DV8DZXC4E2E10",
+    "name": "GOLD TREE TRINITY TRUST",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549006KWR8VC36T3Y84",
+    "name": "48 SOMERS LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549003KWXALF0ZCGS02",
+    "name": "LIZARD INTERNATIONAL FUND LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900GZUDAHDRU1HQ16",
+    "name": "FIRST STRINGER LAND COMPANY, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900IWNCTQD3B2WK25",
+    "name": "WENDOVER COMMONS, LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549001428FDODCGKC56",
+    "name": "GILLMAN REAL ESTATE, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900CKOV5V5OYFO319",
+    "name": "VENTURE REAL ESTATE LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900J0QRR1MF0CK434",
+    "name": "PREMIER 18000 BAGLEY, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549002LF24LFBWVKO11",
+    "name": "PREMIER STREETSBORO, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900086BJTEDKO7705",
+    "name": "PREMIER 124 HINES, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549009MKFHVA5IJI879",
+    "name": "PREMIER 1500 NAGEL, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900X0LFUWS3S5WG16",
+    "name": "PREMIER HICKORY, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900KSTD8YZ7J8RQ95",
+    "name": "ANYWHERE, INC.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500B84E81T436B744",
+    "name": "PEX ONSHORE HOLDINGS 2037 LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500J6B8CD193D8B26",
+    "name": "GENERAL ATLANTIC INVESTMENT PARTNERS 2027 ACCESS LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549004US22XTRFXN005",
+    "name": "FAT CAT GROUP INC.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490050HMFI5231B286",
+    "name": "Orion COT 7CS 2026 II LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900RPGS43EO75YH50",
+    "name": "Orion COT 7CS 2026 I LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900H2POIYRDUX6Q12",
+    "name": "RMET Sheridan, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900167USMCKEFOQ91",
+    "name": "Summit Bidco, Inc.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490052543KW3U97S50",
+    "name": "PURSUIT PLANNING LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "98450055DCR2ED564A54",
+    "name": "G-XPM (US) PH FIB LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900ZUD8X62WRQ0Z36",
+    "name": "Hillsdale Property, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900XSP36BGJ1UO611",
+    "name": "BEAUFORT HOSPITALITY LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900MVBSZY3EQGVY60",
+    "name": "DHARMA MANAGEMENT CORP.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900PILQWGEGXHYP76",
+    "name": "SHRI GANESH HOTEL LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "9845004D72F0A39VD764",
+    "name": "Martin Nelson & Co., Inc.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900OMY7ORQ3D1RX75",
+    "name": "SASA FALL HILL LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900VE3JHE6QOQ9T98",
+    "name": "MWSH Albany LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549007ZUQO8949X0396",
+    "name": "Bonaventure of Albany LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549000FXMYS79UR3885",
+    "name": "Strong Seed Fund II, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900XSPTGZFMCLRG88",
+    "name": "Greens Inv 4, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900DKQ2VFW9X1SJ13",
+    "name": "PRIME STORAGE US17 HAMPSTEAD NC, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900LWP8ZC5X07FG32",
+    "name": "FT Vest Autocallable Sector Barrier & Income ETF",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900XAZDFYV5GTU589",
+    "name": "PRIME STORAGE 3829 CAROLINA BEACH ROAD WILMINGTON, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900CPWIEQ7XL98E68",
+    "name": "Lobnek Wealth Management, Inc.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490035VTMUGZ2WJJ18",
+    "name": "MARBELLA TOWER URBAN RENEWAL ASSOCIATES, L.L.C.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900L76VQ3Q0T8AJ41",
+    "name": "FULTON DEKALB ASSOCIATES L.P.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500F54C13B3F4FB87",
+    "name": "PEX HOLDINGS 3030 LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490078Z20JVXAV1796",
+    "name": "D. E. Shaw Phasor Fund, L.L.C.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "9845006E51E9DB1E3C45",
+    "name": "PEX HOLDINGS 3024 LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "9845003D81DJ88B45461",
+    "name": "DL CMBS FUND INVESTOR LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500449T09B43E7597",
+    "name": "PEX HOLDINGS 3025 LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490097QJS0BKAFKR26",
+    "name": "MARBELLA TOWER URBAN RENEWAL ASSOCIATES SOUTH, L.L.C.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549005ZD3DN56T7O943",
+    "name": "AAA HOTEL LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900PCYWJN5QVO5L95",
+    "name": "Lincoln Technology Solutions, Inc.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "9845002A473C9A0CF496",
+    "name": "SERVICECO AGGREGATOR, LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500391B9M6D0CP152",
+    "name": "MARIN TRAILS OPPORTUNITIES INVESTMENTS FIB LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549007CG1JY8UAAJP31",
+    "name": "28 Trading LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500DBA5A782BA1060",
+    "name": "MARIN TRAILS OPPORTUNITIES ADVISORS LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "9845008EAG7E7C7P9D02",
+    "name": "MARIN TRAILS OPPORTUNITIES LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500999BD93M79A469",
+    "name": "XIGINVENT PARTNERSHIP HOLDINGS VIII ADVISORS LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900EB93P3M6ABZS24",
+    "name": "CST 16675 Holdings, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900XIXEA3VRJGYX53",
+    "name": "44 NORTH FOUNDATION, INC.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549008ZNZ8E81LRRT57",
+    "name": "BART-1 TRUST",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490012RKB77EXLM460",
+    "name": "EYENTELLIGENCE, INC.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900JULYFULWR70776",
+    "name": "Invesco DL Core MM L Master Fund LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900PCTC68VWQWQX27",
+    "name": "DABA MARKETS INC.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549006E4RBR5ZOJTS45",
+    "name": "Newage Desert Springs, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549001IFY4SJ703HM32",
+    "name": "SG CHICAGO OWNER, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900X6WLPNNVU65837",
+    "name": "Promesa Apartments, Ltd.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900AAL1PBN4YPGL61",
+    "name": "WSRE CP SHILOH OWNER, L.P.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900BH0DB5LW7U5D42",
+    "name": "WSRE CP EDMONDS OWNER, L.P.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549002T8GTKHDUUZ688",
+    "name": "MR CHRISTENBURY CORNERS, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900C4P3GBAJHDTL88",
+    "name": "WSRE CP CC OWNER, L.P.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900IG9DUWKD9P3D62",
+    "name": "AMEGO, INC.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900EMG6HL3YDKSK67",
+    "name": "1247 McKay Ave, L.P.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900KX0MG12QLVSK43",
+    "name": "Antares CLO 2026-3, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900PXJ2QZ8GCTKJ65",
+    "name": "WSRE CP GOLDEN OWNER, L.P.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900CN7NDVDWYAVN44",
+    "name": "15-19 Wyckoff Partners LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900N4XRM5U9TY8M67",
+    "name": "145 Henry Partners LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "894500W0S9A8P9J9TK05",
+    "name": "Ludlow Holdings, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900FGOH7MYPTO1M64",
+    "name": "Prosper Realty Holdings, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900GEZ4ML3E1J7731",
+    "name": "Prosper Operations, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900XJF4F6CU4ZMP95",
+    "name": "WESTGATE OPERATIONS, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900J4FPJIIFI8MS91",
+    "name": "Eagleridge Operations, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900AMFLQBWXWBC442",
+    "name": "Hillside Operations, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900RHGP494F8MZ598",
+    "name": "Hillside Realty Holdings, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900NYQ39HAEE1C549",
+    "name": "Creekside Rehab OpCo LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900A0VLYFC1E29M37",
+    "name": "Westgate Realty Holdings, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900CSHZJEAHA62X82",
+    "name": "EagleRidge Realty Holdings, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900S2R3RZSREEH292",
+    "name": "Creekside Realty Holdings, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "98450080E7EEA8F0BA50",
+    "name": "WSPO SUB-FUND 4 LEVERED INVESTMENTS LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900GSBCEUGSAN6W62",
+    "name": "EMERALD SMALL CAP CORE CIT",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "529900M8DU0DJFVNWX83",
+    "name": "SP Funds U.S. Small Cap ETF",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "529900G1TQX6I1BMF572",
+    "name": "SP Funds Equity Income ETF",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900ZRF3TANLD9W708",
+    "name": "PIS 2 APTS Urban Renewal LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900104I9UUM34G613",
+    "name": "6207 Settler LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "529900MH0IQHL5RU4S73",
+    "name": "TCW Mid Cap Value ETF",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "98450036E37662E91C30",
+    "name": "Resrv Technologies Inc.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900RRCJNUJ7MYQR47",
+    "name": "RESERVE ON WOODLAWN SENIOR LIVING, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900V8FYQULFI39E55",
+    "name": "850 SPE KADERLY DRIVE OWNER LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900V6LXIXR3YUXL79",
+    "name": "JG Stafford Lakes TIC, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900TEQA7H3R3S8673",
+    "name": "Lancaster Hotel Associates LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900XNH2YUXKA8U003",
+    "name": "Urban Place Partners LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900D1XZJOK8YP1102",
+    "name": "NNN 7 POOL A LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900PKY0OEHH0HEW52",
+    "name": "Sunshine Holdco 2, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900XLZH751NDWO029",
+    "name": "Sunshine Holdco 1, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900IT4QEZSOMA4315",
+    "name": "GC SNF REALTY LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900TAX8EM30ADOZ76",
+    "name": "GC SNF Operations LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900NUIZCJERQ3IT33",
+    "name": "MANATEE BOWLINE LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549006PFJHUX4W14R76",
+    "name": "Capelight Partners LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900BR6QTS5TAZV292",
+    "name": "Elmwood Towers Associates",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900PY29M7RDX2CL35",
+    "name": "HOLYOKE TOWERS ASSOCIATES",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490060PC9AI25MYH68",
+    "name": "SVAP IV Pavilions Marketplace LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500J73C1AB7A57142",
+    "name": "Meridian Re Company",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "529900Y70Q2710ZB6C65",
+    "name": "BARAKA FOUNDATION INC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900X9L7AQX4AFCE64",
+    "name": "2683 ATLANTIC MZ LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549001EHME4CBCSZA05",
+    "name": "2683 ATLANTIC LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900WGBCPES3HLDG72",
+    "name": "Windancer I, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900KK3RKUQU7CQM02",
+    "name": "Harris Williams LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549002LCFOI0LB6VB07",
+    "name": "Field 6 Funding, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549000R4L2CTS1ZSQ23",
+    "name": "MDL HYDRA A, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900BVIPHJWI9O9V32",
+    "name": "Celsius Acquisition, Inc.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900E00FA7HC26JN52",
+    "name": "Integrity Home Loans Inc.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900RLGD35O4C0HC29",
+    "name": "VistaShares Berkshire Select ETF",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "98450079612BE80CAD21",
+    "name": "R4 Housing Partners XXVII LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900IQ5B22AOTLH861",
+    "name": "MNBC Owner LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900R7UAE038AOOV60",
+    "name": "Host WLS Charlotte, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900W6R8FQPK3ECY15",
+    "name": "THE RICHARD REITMAN REVOCABLE TRUST",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900DZCL53D3ZFR045",
+    "name": "IN-REL BETHESDA POINT, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "9845000AE4FG3A74AE34",
+    "name": "MONROE CAPITAL FUND O, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "98450011A7A4AE102J11",
+    "name": "WASSERSTEIN ONSHORE, LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "9845009A3C15146BFC35",
+    "name": "AIR NOVA FUND LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500BFF3FBD37YE346",
+    "name": "ML TECH IP, INC.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900LWDLHFYWHQ5575",
+    "name": "Lake Gibson Owner, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549004O9VNGOMGCYN72",
+    "name": "San Pedro Holdco LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900BUH0G9CTTRAJ92",
+    "name": "PRET 2026-RN5, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900H4HGLBN4DTGJ97",
+    "name": "KRE SOUTHLINE II HOLDINGS LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900GPQA7KMOVKVJ08",
+    "name": "CERBERUS MAPLE PARTNERS 2027, L.L.C.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900B0GPUWIQR9AZ36",
+    "name": "KRE LP VENTURE LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490095NE0TPXSPQL95",
+    "name": "700 Citation Borrower LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900V0VBEUTNW43R75",
+    "name": "4910 Spring Cypress Borrower LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500A9E1C49F51FC46",
+    "name": "AIM INVESTORS SPV LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900CLHZWQHNI4NT98",
+    "name": "CERBERUS ADRC 2027, L.L.C.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549008EO8QA12XHSJ06",
+    "name": "KRE Southline II Owner LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900XHKGGY6M61CR10",
+    "name": "ELGI COMPRESSORS USA INC.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490040B7CXCRHSI638",
+    "name": "CRP/DRC Hays Preserve Owner, L.L.C.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900ZPP5XQMW0AXB76",
+    "name": "COUNTRY DAY SCHOOL OF THE SACRED HEART, INCORPORATED",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900XHZKW8YUR02U97",
+    "name": "Soleil Solar, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900VVE942IJZSGG44",
+    "name": "USICVII Stoneridge, Inc.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900TMSOH1XD8AM002",
+    "name": "TTRES FL SARASOTA APEX RD DEVELOPMENT, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900XVZM4IIKWTN553",
+    "name": "Evive, Inc.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549009FSR0NCM6JUR86",
+    "name": "NB PRIVATE EQUITY IMPACT FUND II GP LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900D2YCHBO32Z2765",
+    "name": "71 HILL LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549002URIEDA2G4BD68",
+    "name": "608 Azalea, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900KV79UNBX9N9C18",
+    "name": "CRP/SPARROW CRAIG RANCH OWNER, L.P.",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900XIVJVORVM4FN51",
+    "name": "516 BERGEN GREEN LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900FIY0SET315JY86",
+    "name": "PRIME US-PROMENADE, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549009HBYYLKLZQNZ10",
+    "name": "BBMF SUMMERVILLE OWNER, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900QEHJST86OBRA77",
+    "name": "121 ALHAMBRA TOWER, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900E23XSK0SUEYU65",
+    "name": "CONNECTSECURE, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900ALKD6T6G9WV709",
+    "name": "SYNCON, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900QMERR8BULLPJ10",
+    "name": "PV Saxecap Holdco 2 LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549004KI7E6B093D892",
+    "name": "PV Saxecap Holdco 1 LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900IS7KVRPJHTQQ44",
+    "name": "LAFAYETTE NEW HOLDCO, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900FRUL2Y88V22X65",
+    "name": "LAFAYETTE OPCO HOLDINGS, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490062LFQE73VU8P39",
+    "name": "STONETOWN 9 KB BORROWER, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900HSPVP2BDEF5M05",
+    "name": "GOLDEN RIDGE SOLAR, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900V2DLPDUY8TD872",
+    "name": "ACRE BW BORROWER LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "9845005SFBD004IE6C12",
+    "name": "AIM GROWTH SPV LP",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "984500571CM6C83DB572",
+    "name": "WSPO SUB-FUND 3 LEVERED INVESTMENTS LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900STY03P48FASA71",
+    "name": "THE AUTO CLUB GROUP FOUNDATION",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900S5J03BHSMXR073",
+    "name": "Oaktree Global Credit Fund",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900F3NC2ZCB45DH10",
+    "name": "PROGRESS RESIDENTIAL EQUITY OWNER 20, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "2549006HVWJ6N7RE3122",
+    "name": "WESTWOOD JV LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900GSFPRZ566K2984",
+    "name": "5217 VC DRIVE, LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "25490018LFIPP23KNH92",
+    "name": "RCB1 RENTAL LLC",
+    "lang": "en",
+    "country": "US"
+   },
+   {
+    "lei": "254900T4I3KK0LNZS280",
+    "name": "RP Hollywood LLC",
+    "lang": "en",
+    "country": "US"
+   }
+  ],
+  "DE": [
+   {
+    "lei": "9845002CC90EAE5EB744",
+    "name": "MH Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500B9CC8CF4F55856",
+    "name": "Decode Labs GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500CM9683DB601D39",
+    "name": "Vizi Holding Group UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "98450092A81075A71061",
+    "name": "netX holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "98450099460CD9DBDC81",
+    "name": "Raven Eyrie GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500BD6900CB8A1D24",
+    "name": "WVUZ GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500EC52EAE6F77D68",
+    "name": "NW Ventures UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845004F615CBB2LC809",
+    "name": "Seuß Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500D4EM3DDB1OI583",
+    "name": "Vetter Heritage Capital GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845007FS686682C0C45",
+    "name": "Vetter Corporate Services GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500E99C9593FCD107",
+    "name": "Solass Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500WYYT6OF4SH2W55",
+    "name": "Media Force GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500B46D99A7F59C62",
+    "name": "Altenweg Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500WJQ1TO7Z4FAW37",
+    "name": "enrico böttcher dienstleistungsservice",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900HDCX8BRYE5OA61",
+    "name": "Windpark Heydenhof - Neu Plötz Betriebs GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500FTE7CE9FC2BN74",
+    "name": "Schmidt Global GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500WLKKEVVR2Z5K15",
+    "name": "Solarpark Röthlein Altenfeld GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900T27AENFF1FXN58",
+    "name": "Terhardt Verwaltungs GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500WLVNIF5PQQGO86",
+    "name": "SÜDWERK Sonnenglück GmbH & Co KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900713ROPU0AIZD73",
+    "name": "Tempelhueter 1904 Management UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "254900XILZMKSIDZXH34",
+    "name": "GRYFF GMBH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "98450066C26DCF0C3F04",
+    "name": "Kirst Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500WQNHJ7Y4YZQW72",
+    "name": "Timmermann Verwaltungs GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500BBDE6446D98A42",
+    "name": "SFAG Holding UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "3912008CISKD17U7LU84",
+    "name": "Talpera Holding GmbH & Co KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900T21WMZTZ8RWQ53",
+    "name": "LR CWS Munich GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200KQIC1LQD311R07",
+    "name": "jokl investment GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200N7VULSK01D7A16",
+    "name": "Vaitl GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "98450005BBD7R92FFC96",
+    "name": "Julian Pohl Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845006A8D79KU83F671",
+    "name": "APD Distribution AG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "5299005HK5C2SGNZEO78",
+    "name": "Kath. Kirchenstiftung St. Josef Karlsfeld",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "3912002ZPJ43C33NTX64",
+    "name": "BUNDESVERBAND CONTERGANGESCHÄDIGTER E.V. HILFSWERK VORGEBURTLICH GESCHÄDIGTER",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200GF42E9I83NZ035",
+    "name": "Treffpunkt Leben Ditzingen e.V.",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200JKBUCXADCJK448",
+    "name": "Stuhlfelner Vermögensanlagen GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845007EE56F1536E374",
+    "name": "Health Strategy UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200I4WXF28EYFSL14",
+    "name": "MK Vermögensverwaltung GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "3912002UBXFGICOG0930",
+    "name": "HCH GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845002B6E2C6EP14E15",
+    "name": "Müller, Bauunternehmung, Gesellschaft mit beschränkter Haftung und Co., Kommanditgesellschaft",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200ZH9JEM4U5ADA60",
+    "name": "Web3 Munich UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200RWUN1WZ70LZ157",
+    "name": "Erbengemeinschaft steinknatze 25,27,29 Isabelt Schrickel Prisca Schrickel",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900C1ET958B8FW747",
+    "name": "Softwareentwicklung Schreiegg GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "98450056Q3704EB70336",
+    "name": "TrueStorm e.V.",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500C8MDDA73ACB614",
+    "name": "IPLAS Innovative Plasma Systems GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200VY2AXC5BFUTM38",
+    "name": "Get Flashed Media GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200SGHYKJKUDY0Z28",
+    "name": "LiSo GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500NBC2F42DC9F889",
+    "name": "TVLyft GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200XOVCPPLCOEOR74",
+    "name": "DuHK e.V.",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900ADGZGXYNZEFH82",
+    "name": "IYI Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "52990025UZ59COL2RW74",
+    "name": "Erlangen Arcaden G.m.b.H. & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845007A1EA8BEBDAC03",
+    "name": "Die UmzugsMännla eGbR",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500WEN4PC5L8EPK79",
+    "name": "TDT AG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "98450080CAB002D94561",
+    "name": "Starthilfe GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "3912000EWHN34SQ9S998",
+    "name": "NeTra Real Estate 1 Management GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200QIEF1SBW8S3Z44",
+    "name": "Sabrina Meissner Art Ventures UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "648800V8NXJGVEF0U302",
+    "name": "Spellcast Ventures GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "98450041AD9047936788",
+    "name": "KADUR GmbH Raumidee",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500CF14B1K2DFB126",
+    "name": "p.b GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500WA0U8B05C12W88",
+    "name": "AM TIMES Invest GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200V558HZUTXA4Z72",
+    "name": "Cool Revolution Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200LGUTFZ7CN8P417",
+    "name": "BBS Brandschutzbüro Schäfer Sachverständigengesellschaft für vorbeugenden Brandschutz mbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "5299004GCTLMIM635C55",
+    "name": "WI REAL ESTATE GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845009DC66994FC6862",
+    "name": "AM Beteiligungs GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500C7449E646C1574",
+    "name": "iconic.one GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900RC2R61KEWL2836",
+    "name": "Lou Sec GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900Z6PGUJM5RW5941",
+    "name": "Windenergie Sautmannshausen GmbH & Co. KG.",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900LVXGNMVSC5NX15",
+    "name": "Camtek Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845003O0E6A014BL553",
+    "name": "MUAP International GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200KV1AIG8YJWQS03",
+    "name": "Deutsches Jugendherbergswerk Landesverband Westfalen-Lippe gGmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500F6AF6D694A5D98",
+    "name": "iL Projekt GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200UROZU8OSR2TR41",
+    "name": "Einklang Bestattungen oHG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200ZIAEH891GDVM35",
+    "name": "von Rahden Wohnbau und Immobilien GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200UVAFC9GDFEQZ27",
+    "name": "Odonto Zahnzentrum Berlin-Brandenburg MVZ GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500052D13E4046135",
+    "name": "GlobalGym GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "636700OCZZN4TEIMTP35",
+    "name": "Nexus PropCo GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "6367006P6HUHLSX3DG70",
+    "name": "Nexus OpCo GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200ZGQ9KLUAFDAD06",
+    "name": "KOCH MANAGEMENT GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200U95MFRXWN7JA44",
+    "name": "Würtz GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200N22YLITUG71E11",
+    "name": "Neil Invest GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845001B0FDC9A1F7133",
+    "name": "Alpenwert Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900ZNUNF7SS2VDO17",
+    "name": "Stickerei Bergmann GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900VXKKXU08VZ8X18",
+    "name": "Justitia International Trust GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200G01BLTMNUVL243",
+    "name": "Gerda Metz Stiftung",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500VSMH6JV91O5482",
+    "name": "AQUISCAP & Cie. GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845003A4F6A03O65157",
+    "name": "Vermögensverwaltung Grundbesitz Düsseldorf-Wersten eGbR",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500VTJQH5P50Y2G29",
+    "name": "Communico GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900X1GLAKG523SQ64",
+    "name": "E A P GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200XU9XEX1KG8ZW88",
+    "name": "DDM Dietzel Dienstleistungen und Management GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845002D6I3D6Z8F6189",
+    "name": "Watch AI GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500D8FC48A00PX619",
+    "name": "eLKa UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900C06WTIUHESQC83",
+    "name": "Dachs Eco GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500BC6FAAD7C2B120",
+    "name": "COOP GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "98450056E5AC7DB9TD02",
+    "name": "LAN Montagen UG (haftungsbeschänkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200DU0QEXAZI0F028",
+    "name": "André Lautermann Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "5299002DMKQ7F8SVYY75",
+    "name": "CFU Management GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200N2J03KUN1PCB80",
+    "name": "PMB Wert GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900W07VN8FRO01219",
+    "name": "Project Brazil Immo Holding Zweite GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200118OME4XY1AO32",
+    "name": "Systeme-Software Müller GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200A1FX7BPC0C0613",
+    "name": "itgenio GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200PPMMX095624Q66",
+    "name": "E3X Management GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900XZQINB3KSAQM70",
+    "name": "Sand Vermögensverwaltung GmbH i.Gr.",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "39120008AP3852UDFO69",
+    "name": "SAFION Assekuradeur GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500UX25M602EF0865",
+    "name": "IDUJA Personaldienste GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845005386D1A87E7A63",
+    "name": "venturemedia GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900I45F1QPVKZ4246",
+    "name": "Metallverarbeitung Kott GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200EQ6X6UIRQGKE03",
+    "name": "IT-Hardpulse Müller GbR",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500UXZEWRTYDOXK43",
+    "name": "Günter & Partner ITK Solutions GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "5299005BK4031684MJ97",
+    "name": "pixelcodeai GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "3912002TXD1J9NZR8Y04",
+    "name": "Beton Bernrieder GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845002CBD1CE6YDE530",
+    "name": "ECASH Service GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200A9LQC6DUGWMQ77",
+    "name": "MM Invest GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500VMGR7UBZUHYW88",
+    "name": "Ausbildung statt Abschiebung (AsA) e.V.",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500VNE0IG5VTRW868",
+    "name": "Tobias Scholz-Stiftung",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200XN0IE4HX755L94",
+    "name": "DENOWAX Consulting GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200CHNFSO5BDR8238",
+    "name": "ERGOlabs GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500CFDE65CA2DXA50",
+    "name": "Geerdink eGbR",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "39120009AKYVWJW55P16",
+    "name": "Hospizbewegung Duisburg-Hamborn",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200MPK9QOH1K2IU69",
+    "name": "Huber von Ende GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500E89592BCDF0J87",
+    "name": "MP Invest UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "3912003OI6V8ID468V91",
+    "name": "Deutscher Pfadfinder*innenverband e.V.",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500BE10EC3FC1DF76",
+    "name": "Gelikom GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200VNTLEDTETS3986",
+    "name": "Mit Mut für Kinder. Deutsche Stiftung für Psychische Gesundheit und Prävention",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200PP9ASRADA46139",
+    "name": "Albert Metz Stiftung",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200EX7ME6AD0MNL39",
+    "name": "Bauhelf Spezialtiefbau GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900BAR5YC86Y5WB44",
+    "name": "Anumar Solarpark Rattenkirchen GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "98450063D961070E4483",
+    "name": "Schumacher Verwaltungs- und Beteiligungsgesellschaft mbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "98450066C86F3F375366",
+    "name": "Salevate GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500HGNS4VOMA6IG59",
+    "name": "Bank of Communications Co., Ltd. Frankfurt Branch",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500CBA615C1D2E445",
+    "name": "HS66 GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "3912006FA3D0EULGUU29",
+    "name": "Michael Uelwer GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900O977S3XQIPWB94",
+    "name": "Sanatorium Kassen GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "5299001PPO16P64IR313",
+    "name": "Objekt Burchardplatz GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "5299003Y0F0FE5RCXC81",
+    "name": "Adragna Dienstleistung GmbH & Co KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900JWL6ZDMSAN9E27",
+    "name": "REFYR Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200NMO5KE10G14H98",
+    "name": "VEB QuietscheEntchen UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900UQ1TMAOCVSWC71",
+    "name": "Fahrschule Seela & Böser GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200U13VR9JL9A5H52",
+    "name": "Norbert Schäfer Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200QDBPEAXLXPJH80",
+    "name": "A. Roland GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "2549007PZ0LVVOJ98N11",
+    "name": "TRIQUETA ARMORING & DEFENSE HOLDING UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900HSL0TZ77KRQI31",
+    "name": "Tim Lukas Schneider",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900XWWWZF1IKE6V70",
+    "name": "IDA GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200RQ9F2AFUKIVD18",
+    "name": "Zeltwanger Immobilieninvest GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900QKTCTGF48SZ415",
+    "name": "Christolin Beteiligungs GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900MRMIGKBX883N23",
+    "name": "ICD 11 Besitzgesellschaft mbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "5299002N4BNXFP1T1595",
+    "name": "Trumler Familienstiftung",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845000FA5C0B2FE7683",
+    "name": "Ferntree Capital GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "254900EFL5AIOKW7TF40",
+    "name": "G HOLDING GMBH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "3912009BS5FZF3B6UK86",
+    "name": "VESTA Projekt GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900DZHBJC2KSZQ782",
+    "name": "Deutsche Leasing Global GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845005BZ37DAVEDRC43",
+    "name": "naturapura Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900G5R60NEQYXA172",
+    "name": "valot GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900R4IGCRE2HV6H97",
+    "name": "Coolim Vermietungs GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900KHMBA1R6DJQ144",
+    "name": "WALK AGAIN GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "5299007RDK5V2ZHT9X87",
+    "name": "sevenX GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "5299002VZ6LOXJE5O628",
+    "name": "SGB-SMIT Group SE",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500F2FOMY71HS3C13",
+    "name": "PS Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500SX5K6MVRASFS64",
+    "name": "Thomas und Andreas Schilloh GbR",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500T2E0UQL4IOOO31",
+    "name": "Sankt Jakobus Stiftung Ilmenau",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845000F17C6761DYP37",
+    "name": "Weißbach",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500TEPGS5NMX11424",
+    "name": "Andreas Zyrus Edelstahlbau",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "9845001AE80E6A7TCR79",
+    "name": "TAI - Tobias Altmayr Invest Verwaltungs GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500UIL3ZZZTDRI015",
+    "name": "Aureus Golddepot GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500UIW73J9S1IT493",
+    "name": "huw Planungsbüro GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500FZUISJQ03L2W08",
+    "name": "Bürgersolarpark Weißbach GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500TUEUSGRQKPRS91",
+    "name": "Kath. Kirchengemeinde St. Johannes der Täufer",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500B09E5GD1A9ED40",
+    "name": "Wichern Capital GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500A715CF7C37CE71",
+    "name": "Nadine Horn GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "39120022FV4EQ2SVQY28",
+    "name": "MPW Beteiligungen GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200DOAMLJRK0C7464",
+    "name": "Maik Rübner",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200N2278PAHK6O513",
+    "name": "TLH Umweltsimulation & Produktprüfung GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "3912003A1MBC9TIJHL68",
+    "name": "AD Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200NPLA9MEU1TKU85",
+    "name": "MH Direkt GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200N2V8MBIAMS7U27",
+    "name": "Daniel Freitag m+a expert GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500U89Q7K829UNS25",
+    "name": "Wilken Montage Gmbh",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900TQA06CE8NO4I21",
+    "name": "1. Matinelle GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900ID30QQHJ5AV034",
+    "name": "Bavaria Consult Aktuar- und Treuhandgesellschaft mbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "3912006US5YKCJXMC067",
+    "name": "Woerle & Heinicke G.m.b.H.",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200U1IOV008PL3I05",
+    "name": "Bela Bau GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200TAVQ4UIA2JFC07",
+    "name": "ADVL Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500UBYRDZJM6YD432",
+    "name": "BCT Consulting GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500UC9UHITKUPO864",
+    "name": "LQDS Invest Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900ZA9BV5Z80IFM74",
+    "name": "HOSCH Fördertechnik Recklinghausen GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500UCKXL23JIGZC06",
+    "name": "Reinermann GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500A2D3O83KBD7056",
+    "name": "SAVINAST GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200QXBYFHKAY14B88",
+    "name": "Heutma Foundation",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "5299000JXU0UY9Z2DI13",
+    "name": "XMK Liberty GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "648800IPSYMCA84RYO81",
+    "name": "Dang Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200ZIUW4KGY2SG870",
+    "name": "ANGEBA Gebäudetechnik-Vertriebs GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900ZINV5GK9SQ7J85",
+    "name": "Haus des Handwerks gGmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500B973D676993G10",
+    "name": "Chapter42 Ventures UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900MUYZH6GGYLFL14",
+    "name": "EGTRANS Speditions- u. Logistik GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900HF0YTJ8SV9US73",
+    "name": "Buttje Catering Verwaltungsgesellschaft UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200MF8WUWO29D1092",
+    "name": "Companisto Trust Service LXXXI UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500T8JQTG4DPUUW53",
+    "name": "Revio GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "391200WMU6UI3RXR2G43",
+    "name": "Transporte Bauer Vermögensverwaltung GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900GJ9RTNSSRR4351",
+    "name": "Koxbüll Wind GmbH & Co. KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "5299004ADU7QA03C0C12",
+    "name": "Torsten Hufnagel Familien KG",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "529900HGDMH2T0UN6647",
+    "name": "HASEG Security UG (haftungsbeschränkt)",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500T8UTWZECDM6017",
+    "name": "VVI GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "984500A6P9B71CD05Y88",
+    "name": "TN Investment & Holding GmbH",
+    "lang": "de",
+    "country": "DE"
+   },
+   {
+    "lei": "894500T7XKMDKGEC8O08",
+    "name": "Userlutions GmbH",
+    "lang": "de",
+    "country": "DE"
+   }
+  ],
+  "CN": [
+   {
+    "lei": "836800ZE9JHJM3IYZJ31",
+    "name": "四川众美广告有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "98450068Q6EE13DPB157",
+    "name": "罗格朗（上海）管理有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800KXS74BLUL63W23",
+    "name": "天津骐励科贸有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500O0660979DB6Q42",
+    "name": "安东帕电子商务（上海）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "83680081NS79PQNYWM43",
+    "name": "北京海光芯正科技股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800F955CFL1C3M752",
+    "name": "深圳杰思伟业控股股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800HHLXOTYMLWHL95",
+    "name": "SHENZHEN LDROBOT CO.,LTD",
+    "lang": "en",
+    "country": "CN"
+   },
+   {
+    "lei": "836800DDRHQPV3AXVE29",
+    "name": "瑶芯微（上海）电子科技股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800CFOPWWTB3MK151",
+    "name": "石家庄天锦晟无纺科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500AI3D0E8EAFCB06",
+    "name": "苏州君联相道股权投资合伙企业（有限合伙）",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500D98A71AC5NF489",
+    "name": "苏州君联锦帆创业投资合伙企业（有限合伙）",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500EBCWDFECD87Z60",
+    "name": "社保基金中关村自主创新投资基金（北京）合伙企业（有限合伙）",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "98450010F63FD63DAD58",
+    "name": "阿塔其大一互电器有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368000MEY3J3V928X32",
+    "name": "艾可斯（北京）国际贸易有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "2549009ELS5EKV113Y73",
+    "name": "YolTech Therapeutics Co., Ltd.",
+    "lang": "en",
+    "country": "CN"
+   },
+   {
+    "lei": "836800V92163KR9DCW12",
+    "name": "安岳蜀中建设有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800AUOQ26H3QU4K07",
+    "name": "四川刚翔智能科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800AU4GOH9D8M3844",
+    "name": "北京酷讯科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900T14KO9AGWN1U60",
+    "name": "武汉朗来科技发展股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "2549001LCTW5PZADOO21",
+    "name": "南京英派药业股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800STMGH84873FW34",
+    "name": "南京电气科技集团国际贸易有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800N2R9PISBS2WL28",
+    "name": "厦门大钲私募基金管理有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800QBNC4BCO3X7P44",
+    "name": "金篆信科有限责任公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800NP4GHK1OLY5186",
+    "name": "上海汉涛信息咨询有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800QSQLIYJVMRX432",
+    "name": "深圳市乐思软件技术有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800G51NUMKZWI8316",
+    "name": "天津三快科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800AZUGS0EUUFL444",
+    "name": "安岳县宙斯盾电竞馆",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800B0Y5BUEI8LHI59",
+    "name": "北京吉贝思数据库技术有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800Q70U5JI5CSNZ19",
+    "name": "深圳深信生物制药股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "9845002D01L0BE4Q5908",
+    "name": "达优投资（广东）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800CWE7ZER8A86Z19",
+    "name": "江苏通利光学新材料集团有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368003KM31FVL9IRK87",
+    "name": "微景天下（北京）科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800LXIVORZ0JMO261",
+    "name": "中电科数字技术股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800E20WNSH723L260",
+    "name": "北京东方通科技股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "83680030EKD24EPD2059",
+    "name": "安岳县明天广告经营部",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800WZQF67UJ1WN946",
+    "name": "乐至县博元纺织有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800V7Y6TARTQQTU42",
+    "name": "深圳市联赢激光股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800A53SK9DB4M0T55",
+    "name": "成都星和工程建设有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800TE6KY84I96CH31",
+    "name": "天津南大通用数据技术股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800KXLQ8C5KMGYP80",
+    "name": "瑞穗证券（中国）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800XK5F7T5FZGG611",
+    "name": "资阳市雁江区杂齐杂八超市",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800YTZ6G2UAOE6H48",
+    "name": "北京神州新桥科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500F44ACUB0EE5756",
+    "name": "北京微吼时代科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800K9GO7SKE7BS531",
+    "name": "上海弘途盛景国际贸易有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "98450046953CEE3A1A06",
+    "name": "纱帝技术网布（天津）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800O0MJXYSSDTSX27",
+    "name": "四川上航假期国际旅行社有限公司资阳市雁江区车城大道一段服务网点",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800US4PI4QCL1LM28",
+    "name": "上海诺玛化学有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "9845007B570ZA6FVC508",
+    "name": "浙江省冶金物资有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800G2HX2I4WGGNQ66",
+    "name": "山东阿兰德新型材料有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800NFUD50IPO68G32",
+    "name": "海南四方城生物科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800DKHPQ0LRY0JU62",
+    "name": "河南汉之可进出口贸易有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800FRI6URJHQ0EN23",
+    "name": "墨菲未来科技（杭州）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368006859487LI9D083",
+    "name": "上海弘积信息科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800LMBKU1TG72SU74",
+    "name": "秦冶工程技术（北京）有限责任公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800CCW2OBV3HJOO03",
+    "name": "安图特（北京）科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800CYR7RHEII15I08",
+    "name": "余姚雅德万模具厂",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368009COOYATKGGZC10",
+    "name": "新疆牧通丝路畜牧发展有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800U5T42UHAAXW605",
+    "name": "苏州苏尔寿泵业有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368006KFTGM0JLQW957",
+    "name": "长沙搜遇科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800I8RWSAWWTEAJ13",
+    "name": "词元序列（武汉）科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800YKAWANKKPNHF06",
+    "name": "湖北凯莫生物科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368005NAUCMVOICLC57",
+    "name": "湖北省数字证书认证管理中心有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368003KFDBXHD5E0648",
+    "name": "东右（北京）能源科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800F57N1IIAYN3G18",
+    "name": "北京苏苏文化有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900IH4NKZONV4D366",
+    "name": "广发基金万象全球配置尊享2号（QDII）集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900VMUK7Q9ABIL005",
+    "name": "广州市森肯玻璃机械有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "98450009A1C1B1YB7726",
+    "name": "杭州曦诺未来科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900HWDPJP7LDJAL38",
+    "name": "广发基金寰宇全球精选20号（QDII）集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900SMHUTL5T172C25",
+    "name": "广发基金寰宇鸿远1号（QDII）集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800506UCGM8MHRC27",
+    "name": "海南上和乾坤国际贸易有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800PPP02F02HOET26",
+    "name": "山港托克国际贸易(山东)有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "83680033Y4P6FSYKKM06",
+    "name": "爱芯元智半导体股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900G8RNLD6OUQ7N44",
+    "name": "广发基金寰宇全球精选19号（QDII）集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900GGF11TK174VO13",
+    "name": "广发基金寰宇增利7号（QDII）集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900ZSY00ZQAXX0252",
+    "name": "广发基金磐云风禾1号（QDII）集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "83680078Q4JHY8WKU442",
+    "name": "滨州市财金投资发展集团有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900FG1280E3EDIJ76",
+    "name": "礼邦医药（江苏）股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500405BCB3899AC55",
+    "name": "北京欣瑞盈物业服务有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368000XKQKC5HJU9285",
+    "name": "常州乾品机电科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800OR7L9SMVNDQB11",
+    "name": "布克哈德压缩机（上海）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "98450084B5F9F790B114",
+    "name": "广西中伟新能源科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900BUEMGD0IGQIB38",
+    "name": "北京五一视界数字孪生科技股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800R6FD8X1XBYNR56",
+    "name": "江苏徐州农村商业银行股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800F3IT8FLDLVG674",
+    "name": "深圳市光亚精密设备有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800XGQZO74PO4LW25",
+    "name": "上海艾洛沃尔数字科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "2549004F5T7A756DDK09",
+    "name": "广发基金全鑫1号QDII集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368008HPTBGMFR3OV25",
+    "name": "太平洋纺织机械（常熟）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "9845001D79AD11FF3095",
+    "name": "罗盖特健康医药（上海）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800IO6S7L7CLLL034",
+    "name": "东莞市模卡福模具有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800A4O6PM0LGZMG09",
+    "name": "内蒙古优秾农贸有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368002A5A7H3T6SSK77",
+    "name": "蒙丰进岀口贸易(内蒙古)有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800GR0NZNS1XWB554",
+    "name": "北京珵芯科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800VD6V0T15GAJT57",
+    "name": "河南尚客电子科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800GJB8CQRPC0JV18",
+    "name": "徐州鼎锋五金制品有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800ZWUDL9R2FE4659",
+    "name": "南京埃斯顿自动化股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800PUFJ2U8EYJN449",
+    "name": "河北巨灵仪表制造有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900VCZQTQH4G36X13",
+    "name": "深圳市愛德泰科技股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800BOFJI2DKTKCO96",
+    "name": "广东晟凯陶瓷有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800NR7BY8BB2Q8E96",
+    "name": "泉州旭阳灯饰制造有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "21380016NPJU5P5V6V20",
+    "name": "北京智谱华章科技股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800XTIQY6CIRTGS95",
+    "name": "西安经发控股（集团）有限责任公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800Z2JZGN7XITV790",
+    "name": "重庆炙焱动力制造有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368003RU9TZWLUGCR04",
+    "name": "乔勃森（广西）贸易有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800XF3U3EHFJIH246",
+    "name": "协鑫集团有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "83680083KHI7NDZGK496",
+    "name": "临沂岩森国际贸易有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500A1CEDDP559A525",
+    "name": "摩根欧洲动力策略股票型证券投资基金 (QDII)",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500D74457898A6174",
+    "name": "法雷奥市光（中国）车灯有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500B2EAD9B79ESC10",
+    "name": "法雷奥汽车内部控制（深圳）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "98450055A87691AF0X43",
+    "name": "台州法雷奥温岭汽车零部件有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500BR501FAG8B5990",
+    "name": "法雷奥发动机冷却（佛山）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "9845001A69574EDBX647",
+    "name": "法雷奥压缩机（长春）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500B53BCEA2EBC247",
+    "name": "法雷奥凯佩科液力变矩器（南京）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500CBS6A0C13DF521",
+    "name": "常熟法雷奥汽车雨刮系统有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500AB0FB1ACE90542",
+    "name": "佰瑟（上海）贸易有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "9845003B00XTCD968A67",
+    "name": "中航信移动科技股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800CMJU3J7WFQR118",
+    "name": "浙江新昌投发控股有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800UYU5QM2WDETC41",
+    "name": "千垛流体技术（上海）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800RS2J00AFU0DJ22",
+    "name": "中润新能源（滁州）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800KCWTCM4QMKLQ23",
+    "name": "嘉实全球产业升级股票型发起式证券投资基金（QDII）",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800G9AYB6R6KH4Q43",
+    "name": "江苏中润光能科技股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800R5HNU5BT1IQY50",
+    "name": "厦门海辰储能科技股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800MON5HJ9KOWMT44",
+    "name": "宁波怡和医药科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368002CQ10ZVML4Y898",
+    "name": "广东蓝宝制药有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800P8M0HVCWJT7B32",
+    "name": "河南盛岳矿业有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800YK1JC7F6EZKZ70",
+    "name": "郏县开发投资集团有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800ZZFY4B5L2RI277",
+    "name": "菏泽城投控股集团有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368000ELHPUFKY2XK10",
+    "name": "华泰柏瑞中证韩交所中韩半导体交易型开放式指数证券投资基金发起式联接基金（QDII）",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800WSZDF4EU9PNT39",
+    "name": "广州卓通国际物流有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800WKGJ3B87LOGH08",
+    "name": "上海问电新能源科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800YNYQ1Y6E73KY41",
+    "name": "深圳市云骁璟华科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800YM53L1YL4QFO78",
+    "name": "工银瑞信新经济灵活配置混合型证券投资基金(QDII)",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800SP9N8K1UT0NO83",
+    "name": "维格（常州）自动化设备有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800I1CAJYR3YH6H26",
+    "name": "江苏老鹰金属科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800V5A2E20M2TH752",
+    "name": "山金智慧（上海）供应链科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368002MONLA4T3UPG50",
+    "name": "大连豪森瑞德设备制造有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368004CEFSM99KSBH77",
+    "name": "霞路（北京）咨询有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368007ET7QSFIBNW287",
+    "name": "北京华云星地通科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368001NTKMHU6YNZL98",
+    "name": "北京水云桥国际贸易有限责任公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "2549004YZLMX8QOI7994",
+    "name": "英诺赛科（苏州）科技股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900TQC3T1WPV7AU31",
+    "name": "融通核心价值混合型证券投资基金（QDII）",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800FB3WBS75AZH825",
+    "name": "北京悬崖线文化传媒有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "9845009EY3647FA70834",
+    "name": "北京中标纵横标准科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800CE0QCAEXD9L562",
+    "name": "上海沪泓实业有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "9845001C9BFD2D51D725",
+    "name": "浙江德鑫国际物流有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500D0AA7A603B0032",
+    "name": "上海邦诺物流有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500B15A54983A4480",
+    "name": "深圳鼎润捷通供应链有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900P8638HG2WNPN10",
+    "name": "华夏大中华企业精选灵活配置混合型证券投资基金（QDII）",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800B8NYYUE4TTXS91",
+    "name": "Beijing Zhuhuihang Property Management Co., Ltd.",
+    "lang": "en",
+    "country": "CN"
+   },
+   {
+    "lei": "836800B3EM5PSUJJIN23",
+    "name": "河南威果智能科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800SM0UKMM8Z2YW89",
+    "name": "上海剑桥科技股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368005JYF6PKIXASE70",
+    "name": "上海海立电器有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800OQP5P9SOSD4G04",
+    "name": "南平武夷发展集团有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368006Z8IRV5NIYSO28",
+    "name": "上海市静安睿进管理培训中心",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800UHEKUCHAH9LY38",
+    "name": "江苏布兰森管业有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800N4YFP1DBKUXV35",
+    "name": "新疆五联欧亚国际物流有限责任公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800FQ18SQ08LJK009",
+    "name": "上海承气医疗科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800SPPENGC598MC13",
+    "name": "上海柯瑞佳国际贸易有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800LDJ66WQLZCOG10",
+    "name": "宝驰工业自动化（沈阳）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800RKGPQPZ2MSN313",
+    "name": "深圳安濠科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800FHGZCKSJBHGQ11",
+    "name": "芝影（上海）科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800R9HU1ATZDP0865",
+    "name": "广州宝叶精密电子有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800Y1HR39KADF9597",
+    "name": "上海亿驭科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "83680082YZH04NK3TU05",
+    "name": "天津三和电机有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "9845004BXE44A4489658",
+    "name": "贝卡尔特（沈阳）精细帘线有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500746C1B1B94BA47",
+    "name": "贝卡尔特新材料（苏州）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500C8D0EF12A41244",
+    "name": "布顿（杭州）钢丝绳有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800CQWN7URFDVIX16",
+    "name": "特技阀门集团有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800K9Q1ACSIIV1Y18",
+    "name": "卓能电子（太仓）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "213800KCMOAMHCPZW876",
+    "name": "施罗德鹏里咨询管理（上海）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500E9AX6ABD9BED72",
+    "name": "北京通忆汇鑫科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368009ZW80IV1FE8C78",
+    "name": "广州市金拥国际电子商务有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800FKTGL00QMIFE13",
+    "name": "融影（上海）实业有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "83680072YHJ5I0YJPD17",
+    "name": "佛山市君同铝业有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800JCSZCOQ1B1XW34",
+    "name": "上海天数智芯半导体股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800RGHVJHD6PPAY81",
+    "name": "江苏嘉禾化工股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800VQ36KM9NSJ0R50",
+    "name": "天津西马格特宝机械有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "83680053VRP9KPSADI70",
+    "name": "具力定成（浙江）私募基金管理有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800OX3GM4SLDF6Z40",
+    "name": "中曼石油天然气集团股份有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800DL2028FM3A5404",
+    "name": "恩施市顶水洞食品有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800Y7R2SKEXNQYB04",
+    "name": "北京钲冠商务服务有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800QCA29CHR7WL689",
+    "name": "厦门钲煊企业管理合伙企业（有限合伙）",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800QWA8X47HLJCH35",
+    "name": "广州希懋进出口贸易有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500B5E012EBFEN926",
+    "name": "嘉士伯重庆啤酒有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800QPCT71NEZ1M728",
+    "name": "深圳小象路书运动旅游有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "984500B4E14C83B53M98",
+    "name": "武汉太平爱克电线电缆有限责任公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800LIMZC1OPQVHF26",
+    "name": "农银理财有限责任公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800EKDMD7UW81ST27",
+    "name": "阿达尼能源（上海）有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800W852MPFL7RXE96",
+    "name": "厦门奥林康姆科技有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "8368005CVFE8HNW46J22",
+    "name": "科尼起重机设备制造(江苏)有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800YFZ2A1RT5B3U98",
+    "name": "西安艾科迈机电设备有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900NNRZA2HYCIJ529",
+    "name": "FANATICS COLLECTIBLES (SHANGHAI) CO LTD.",
+    "lang": "en",
+    "country": "CN"
+   },
+   {
+    "lei": "254900XG0CD6HTGEUY31",
+    "name": "上海浦兴协同私募基金合伙企业（有限合伙）",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800YS9DMNVXCP7748",
+    "name": "张家口张大爷商贸有限公司",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900AHWCHQKFG8XK06",
+    "name": "广发基金全球配置鑫源1号(QDII)集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900750SLCO2N1HN30",
+    "name": "广发基金丰信1号（QDII）集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900NLZ9QD3N5LD308",
+    "name": "广发基金寰宇有机增长12号（QDII）集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900ZM0PYHTD6XYP42",
+    "name": "广发基金启程精选1号（QDII）集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900WWVC3HT6SSYD64",
+    "name": "广发基金寰宇协远2号（QDII）集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "254900LTEEP05VJQN682",
+    "name": "广发基金寰宇有机增长13号（QDII）集合资产管理计划",
+    "lang": "zh",
+    "country": "CN"
+   },
+   {
+    "lei": "836800RW2WTX6YC4U646",
+    "name": "上海易享通达科技发展有限公司",
+    "lang": "zh",
+    "country": "CN"
+   }
+  ],
+  "JP": [
+   {
+    "lei": "353800J98E3JHDBFTG50",
+    "name": "野村信託銀行株式会社/001157465",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800UDYVZGQZA4KB27",
+    "name": "日本マスタートラスト信託銀行株式会社/T6H0327076",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800FQYKWRD0PHQK53",
+    "name": "日本マスタートラスト信託銀行株式会社/400031750",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538007LYDF4DS96X618",
+    "name": "太平洋精機株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538009JB3NMFO5C2N66",
+    "name": "日本マスタートラスト信託銀行株式会社/400031751",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800FPOWJHAIL11W07",
+    "name": "日本マスタートラスト信託銀行株式会社/T940400266",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538002T2OWZG2QQIS65",
+    "name": "日本マスタートラスト信託銀行株式会社/400080603",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "984500464FCB7E4A6770",
+    "name": "アストリス・アドバイザリー・ジャパン株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538005BVQYL85RFO684",
+    "name": "バイオメディカルネット株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800M4I4WIHPSG3B98",
+    "name": "日本マスタートラスト信託銀行株式会社/T400990696",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538004W264CBXYAQZ41",
+    "name": "株式会社日本カストディ銀行/014159343/934302",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800L8X9BD6ZMXMA66",
+    "name": "株式会社日本カストディ銀行/17443",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800YGVSH87SQSL073",
+    "name": "株式会社日本カストディ銀行/17432",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800Z9CMFPYZSE4B34",
+    "name": "日本マスタートラスト信託銀行株式会社/T310321651",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538001GN7D5LJFDBF37",
+    "name": "日本マスタートラスト信託銀行株式会社/400031314",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800Z1QX2MC1834F67",
+    "name": "株式会社GLOBAL-parts",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800WZS7NSDJNEUH08",
+    "name": "フィデリティ・日本成長株・マザーファンド",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538003NPW2XA441OL47",
+    "name": "株式会社日本カストディ銀行/015026569/319676",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800MWKGK7H14J0R91",
+    "name": "日本マスタートラスト信託銀行株式会社/T6H0327075",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "35380067A46LP26IS703",
+    "name": "日本マスタートラスト信託銀行株式会社/T980311032",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800JYYYSAY6OQ8W49",
+    "name": "野村信託銀行株式会社/138483442",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800Q26NSZ0I7X8137",
+    "name": "日本マスタートラスト信託銀行株式会社/T940180014",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800IMI2LMF58YUC24",
+    "name": "株式会社日本カストディ銀行/015026565/319671",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800WX2IWWKR1J7L05",
+    "name": "株式会社日本カストディ銀行/468396039",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "35380013XZ7UIQ5BQD03",
+    "name": "株式会社日本カストディ銀行/015026568/319678",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800FVC582GX8F0C89",
+    "name": "野村信託銀行株式会社/001311324",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800NBUWUOPHICUA12",
+    "name": "日本マスタートラスト信託銀行株式会社/T940180013",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538007Z6AQCN4KY7X42",
+    "name": "日本マスタートラスト信託銀行株式会社/T5Y0461441",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800ODCNV5NN988T32",
+    "name": "テンソルシステムズ合同会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "254900BWY792I6AQA940",
+    "name": "Marble Master Trust",
+    "lang": "en",
+    "country": "JP"
+   },
+   {
+    "lei": "353800FB86GCJVGH3652",
+    "name": "株式会社日本カストディ銀行/464925007",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800FQXQYLIML1EL35",
+    "name": "ＮＥＸＴ　ＦＵＮＤＳ　ＣＳＯＰ　中国ＡＩ関連株（香港上場）指数連動型上場投信",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538002FPO8RZSTMY689",
+    "name": "合同会社アイリスホールディングス",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900X7LIZE06F50L72",
+    "name": "iシェアーズ　日本株 保険会社 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900YSV8JII1D1RU31",
+    "name": "GTAA AAAファンド 21 （適格機関投資家限定)",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900NTQUV4YT8YC030",
+    "name": "iシェアーズ　日本株 電気設備 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900CGABTJDAIZI965",
+    "name": "iシェアーズ　日本株 通信サービス トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900CZO0XM6GOX5X31",
+    "name": "iシェアーズ　日本株 家電 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900XC9YY62LBN2L09",
+    "name": "iシェアーズ　日本株 エネルギー トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900ZHTJVUPLG7RY66",
+    "name": "iシェアーズ　日本株 産業機械・重工 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900CRQQ8R15RZWX90",
+    "name": "iシェアーズ　日本株 半導体メーカー トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "5299009S2KKJ56GD7392",
+    "name": "iシェアーズ　日本株 商社 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "5299009DPDR21E90YK94",
+    "name": "iシェアーズ　日本株 電子部品・精密機器 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538004DE1ZC88FV6L49",
+    "name": "株式会社関電エネルギーソリューション",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800T4F5LSAYV0HF51",
+    "name": "日本マスタートラスト信託銀行株式会社/T400990686",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800C6WU4RLNDFY309",
+    "name": "SBSホールディングス株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538004XVD4AS886Y394",
+    "name": "グローバルＸ 米国債3-10年ラダー ETF",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800Z4G9GX2GRL3A67",
+    "name": "株式会社ｆｉｎｏｊｅｃｔ",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800QBYIKN39298K11",
+    "name": "グローバルＸ データセンターリート＆デジタルインフラ ETF",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900JOK68JM0U5MJ15",
+    "name": "iシェアーズ　日本株 食品・日用品 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900X6E99AMDYWGR37",
+    "name": "iシェアーズ　日本株 医薬品 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900SK1EXMM9T7N135",
+    "name": "iシェアーズ　日本株 自動車・部品 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900VOAS8U1PVT7M75",
+    "name": "iシェアーズ　日本株 電力・ガス トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900W6AI9HEFP3DN21",
+    "name": "iシェアーズ　日本株 都市銀行 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900F24MEGJBE4VU93",
+    "name": "iシェアーズ　日本株 化学 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900G2ZKGWZGTCSV65",
+    "name": "iシェアーズ　日本株 金属・鉱業 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "5299000E2K6RYUGXST32",
+    "name": "iシェアーズ　日本株 半導体製造装置 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "5299005KO8N9N86TPB26",
+    "name": "iシェアーズ　日本株 地方銀行 トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "52990068DAD1MLWVT853",
+    "name": "iシェアーズ　日本株 医療機器・サービス トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900P786RL774IXC66",
+    "name": "iシェアーズ　日本株 ゲーム・エンタメ トップ 10 ETF （MSCI）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538008CD7SWYB0BLA69",
+    "name": "野村信託銀行株式会社/152316011",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800G2LOTORD5LRF92",
+    "name": "日本マスタートラスト信託銀行株式会社/400080572",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538003CW68MZJ01JP85",
+    "name": "株式会社日本カストディ銀行/012816896/680096",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "35380082RGC75VX66N91",
+    "name": "株式会社日本カストディ銀行/012816898/680098",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800USTP8134CDZC77",
+    "name": "日本マスタートラスト信託銀行株式会社/T980311031",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800LWZVPAXDNNRO74",
+    "name": "一歩先いく　ＮＡＳＤＡＱ１００・デイリー・カバード・コール",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800GDNLKVJMZLGC05",
+    "name": "株式会社日本カストディ銀行/015026562/319674",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538006ZZFTIIVH42M33",
+    "name": "日本マスタートラスト信託銀行株式会社/300003556",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800JRAEKTGPM3WW21",
+    "name": "日本フローサーブ株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800E65SPDU9U6FG62",
+    "name": "ティーエルシーエウラリア株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538007W8WHGCBBAV504",
+    "name": "東京海上・宇宙関連株式ファンド（為替ヘッジあり）（毎月決算・予想分配金提示型）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800N2HKW6XZTXP573",
+    "name": "ティーエルシータイム株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800VAEPKWAPMAZA12",
+    "name": "ティーエルシーパトリニア株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800IDJ4Z120WS0I48",
+    "name": "株式会社日本カストディ銀行/010089222/639222",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800M4CNDNWKC12Q94",
+    "name": "ティーエルシーモス株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538007TJSGBGQQ8M942",
+    "name": "ティーエルシーソレル株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800OGKUM8L4Q0V509",
+    "name": "日本マスタートラスト信託銀行株式会社/T220122667",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "984500DEF8052C4TE938",
+    "name": "サブレリーシング１株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538000P2EO3HE1KA026",
+    "name": "伊丹電機ホールディングス株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538009GSDDA27J05757",
+    "name": "株式会社日本カストディ銀行/015026561/319673",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800726LVY4H8Y9996",
+    "name": "ＳＭＴ　ＥＴＦ円金利フィクスト・グリッド（１０年固定金利払い／ＯＴＣスワップ型）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800FG2RH8MFWZYS79",
+    "name": "日本マスタートラスト信託銀行株式会社/T170152603",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "35380052MHVZWKGWKP31",
+    "name": "株式会社日本カストディ銀行/331734002",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800HTY2Z51KF4KC23",
+    "name": "株式会社日本カストディ銀行/015026560/319672",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538008LNJAIV9V5RU54",
+    "name": "株式会社日本カストディ銀行/464475220",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800R0N5U47XCLVV90",
+    "name": "野村信託銀行株式会社/152315012",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538006HW8QCX0TPFN59",
+    "name": "野村信託銀行株式会社/131320265",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800K3YHFD0F0FVO54",
+    "name": "株式会社日本カストディ銀行/468396037",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "213800G9EV8J742XEY38",
+    "name": "ＨＳＢＣグローバル・ターゲット利回り債券ファンド 2026-12（限定追加型）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800AZ77EZIVFIB798",
+    "name": "日本マスタートラスト信託銀行株式会社/T6H0327074",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538000DZ401AU73TS14",
+    "name": "野村信託銀行株式会社/131320266",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800O4S3110YFSNW94",
+    "name": "株式会社日本カストディ銀行/010235237/500237",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800P4CMC7TTZTBM05",
+    "name": "日本マスタートラスト信託銀行株式会社/T920137275",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800886SENISUY0G83",
+    "name": "アンリツ株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800SGVLD1IBSZIV58",
+    "name": "株式会社fintech工業",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538002SN1HHNOPR7C47",
+    "name": "日本マスタートラスト信託銀行株式会社/400025674",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800I3DKDB6ZQ0QS88",
+    "name": "株式会社日本カストディ銀行/012449231/902301",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800A4OK2GRJE3VH59",
+    "name": "iFreePlus ナス225（NASDAQ100＋日経225）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800S1D01V2C0RXC52",
+    "name": "日本マスタートラスト信託銀行株式会社/T940400265",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800K5ANGGJ1UHUC43",
+    "name": "日本マスタートラスト信託銀行株式会社/400025598",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538008CIRT02U12JO30",
+    "name": "日本マスタートラスト信託銀行株式会社/400025672",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800JJ1XJYBILA7E24",
+    "name": "大阪栄光貿易有限会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538001KEK87C9ZA5C85",
+    "name": "野村信託銀行株式会社/138483439",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538007OS3IOUZY8Y066",
+    "name": "Ｈｅａｒｔｓｅｅｄ株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "25490081M4I1PFI9F617",
+    "name": "Hartree Partners Japan合同会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "2549009BGDNW8DW8CE76",
+    "name": "合同会社MoneySupport",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "5299005FYFWX33ZZEA25",
+    "name": "GTAA AAAファンド 20 （適格機関投資家限定)",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800D4MTKCNIJEA683",
+    "name": "日本マスタートラスト信託銀行株式会社/T220122686",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800DJPYTLDXEC5N57",
+    "name": "淀川加工印刷株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800H94OSH6RN8I615",
+    "name": "株式会社日本カストディ銀行/468396029",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800X880VOHB2A0537",
+    "name": "TORANOTEC投信投資顧問株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800Y5UJ656UQS3286",
+    "name": "株式会社日本カストディ銀行/015361261/912612",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800E2PY7TS979P674",
+    "name": "日本マスタートラスト信託銀行株式会社/T6H0337073",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800J9EKOWV63IW933",
+    "name": "株式会社ＹＪＭ　Ｇａｍｅｓ　Ｊａｐａｎ",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "9845003DE84FBC663932",
+    "name": "嵐山Asia M&A合同会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800J2TBWB4AKHZU68",
+    "name": "株式会社日本カストディ銀行/316805010",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800T1PI6AJVS6RU66",
+    "name": "株式会社日本カストディ銀行/265591047/100047",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800ZPYVH5GWBKHU25",
+    "name": "株式会社日本カストディ銀行/010625303/510303",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800943KCBAI9OGC19",
+    "name": "iFreeETF FANG+レバレッジ（OTCスワップ型）",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800CKRAJK4L3VSP23",
+    "name": "日本マスタートラスト信託銀行株式会社/300046881",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800BRM297KI7VHU08",
+    "name": "株式会社日本カストディ銀行/010016304/6304",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800B2T3T1HQWS0384",
+    "name": "合同会社ももや",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538007TQ6PRZCLDWP22",
+    "name": "株式会社日本カストディ銀行/468995010",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800FH4IEZFXM6TG54",
+    "name": "株式会社日本カストディ銀行/080556024",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800IZTCSHYT0HI704",
+    "name": "野村信託銀行株式会社/009841509",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800EIWP2UYWINGO03",
+    "name": "日本マスタートラスト信託銀行株式会社/400080540",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800M125M1UUDMLP82",
+    "name": "リーガルリーシング1株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538009AC8OKVFSWQW87",
+    "name": "株式会社アクセス",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "35380009F8LP27PI3O28",
+    "name": "日本マスタートラスト信託銀行株式会社/T6C0320136",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800XNGC0Q9C6URD76",
+    "name": "ノーブルリーシング1株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800H7HQUNSB9QAH10",
+    "name": "ロイヤルリーシング1株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800WP6VL1Z2UHVK09",
+    "name": "ストリームリーシング1株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800X5AGKZFTMXE227",
+    "name": "株式会社日本カストディ銀行/015026550/319667",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800DA08LNYPQRTX98",
+    "name": "ファンリーシング1株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538002Y6WYMAXEV5G68",
+    "name": "ｉシェアーズ　米国成長株式　キャピタル　＆　プレミアムインカム　アクティブ　ＥＴＦ",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538001I1NJRVG7M5762",
+    "name": "株式会社日本カストディ銀行/010233363/300363",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "25490032ET0IKQ3KYA20",
+    "name": "ハーマンインターナショナル株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800RQKM093QWFI873",
+    "name": "日本マスタートラスト信託銀行株式会社/T070006305",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800ICZYKFA07QQH06",
+    "name": "日本マスタートラスト信託銀行株式会社/T940400263",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800I8M2R1ET38L859",
+    "name": "日本マスタートラスト信託銀行株式会社/T980311030",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538003ZBX2J0HKZWH63",
+    "name": "日本マスタートラスト信託銀行株式会社/T940400264",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538009R1QNWCN81BZ45",
+    "name": "株式会社日本カストディ銀行/010156569/656909",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "254900EB1CV27SPQMI64",
+    "name": "TCG2603株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800I50GCAMQF6D630",
+    "name": "日本マスタートラスト信託銀行株式会社/400031680",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800GM66QVUAS6OC10",
+    "name": "日本マスタートラスト信託銀行株式会社/400031685",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800PZ7BENENJP2446",
+    "name": "日本マスタートラスト信託銀行株式会社/T940400261",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "9845003ABA55A5CERB30",
+    "name": "GlobalTrade合同会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800X73UDUPSUKK526",
+    "name": "日本マスタートラスト信託銀行株式会社/830019922",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538007OM5ZS00OTD310",
+    "name": "株式会社日本カストディ銀行/015026555/319670",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800EH97BO0J6TZI37",
+    "name": "株式会社日本カストディ銀行/010156568/656809",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800Y0SAMIV3ZDN075",
+    "name": "株式会社日本カストディ銀行/010159342/934209",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3912008CIZOEZCYCYX78",
+    "name": "BASF 従業員持株会",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538007DE2RKX6D4C733",
+    "name": "合同会社デルタクラフト",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538004VVRR9PC1IMW74",
+    "name": "日本マスタートラスト信託銀行株式会社/T090309398",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800T5EKFVKN2ZXN86",
+    "name": "日本マスタートラスト信託銀行株式会社/400001663",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "98450073710CASB3EC94",
+    "name": "トラベルブック株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "254900ZK2QTK9V5QHB07",
+    "name": "株式会社ディーアンドエムホールディングス",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800EJK44HQUD52A92",
+    "name": "株式会社日本カストディ銀行/012815861/580061",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800SRNAZXL2NINR07",
+    "name": "日本マスタートラスト信託銀行株式会社/T980311028",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800CDNFZVTGPLPA50",
+    "name": "株式会社日本カストディ銀行/465885004",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800CRIY9C5C9S9U20",
+    "name": "株式会社エンプラス",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800OL3XISULHLNQ69",
+    "name": "日本マスタートラスト信託銀行株式会社/T940400260",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "875500EP61BNM6HNLN96",
+    "name": "合同会社オーシャンリトリート",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "875500UBKI3GCPGB2W96",
+    "name": "合同会社エイチアイプロビジョン",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800ZXE6NPQ0LT9079",
+    "name": "日本マスタートラスト信託銀行株式会社/T980311029",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800KM1STYVZTTHK18",
+    "name": "株式会社日本カストディ銀行/012515262/152602",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538006KS6EPG5PAEE58",
+    "name": "株式会社日本カストディ銀行/265591034/100034",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800CQD1TRUJTY9M69",
+    "name": "日本マスタートラスト信託銀行株式会社/400025673",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "35380051NE7ZJ7D4HL55",
+    "name": "株式会社日本カストディ銀行/010230236/500236",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800LNZ2GP6CTVCS41",
+    "name": "株式会社日本カストディ銀行/265591037/100037",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800MX7OF3AD2O8897",
+    "name": "株式会社日本カストディ銀行/265591036/100036",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800H3DU409WLLTS18",
+    "name": "株式会社日本カストディ銀行/265591035/100035",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800XFQ0HOHUWF5E76",
+    "name": "株式会社eSquare",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800HJNRASQRPLYW18",
+    "name": "株式会社エービーシー",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800E9SSAA9PZ0K190",
+    "name": "株式会社日本カストディ銀行/010923263/320263",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800NLP6QS275BWF49",
+    "name": "野村信託銀行株式会社/001330079",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800Y7AXUY7GAA6S49",
+    "name": "日本マスタートラスト信託銀行株式会社/400025680",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800XVHATXYY8URH45",
+    "name": "日本マスタートラスト信託銀行株式会社/400031686",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538008ERBHQZMPZJA85",
+    "name": "日本マスタートラスト信託銀行株式会社/400031681",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538004T6IV6G5YUX168",
+    "name": "日本マスタートラスト信託銀行株式会社/T5L0860048",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800O741XI19E4GQ30",
+    "name": "野村信託銀行株式会社/045137273",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "254900VOYWE1PUWL6922",
+    "name": "MT Overseas Investment株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800ERBULW6XZMGU80",
+    "name": "郵船ロジスティクスグローバルマネジメント株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "35380039YJVH0JNWJJ35",
+    "name": "カディラキャピタルマネジメント株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800GK0A5YQR3WE592",
+    "name": "日本マスタートラスト信託銀行株式会社/T010292643",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800ZDQCNZN31YOJ57",
+    "name": "ゴールドマン・サックス社債／ROBOPRO戦略ファンド2026-10",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "984500FBA446H9E1K185",
+    "name": "STG Japan合同会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800O266YJEUKU6T26",
+    "name": "GMO GFF投資事業有限責任組合",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "35380008PO3HGR1OAK75",
+    "name": "三井物産エネルギー株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "529900QH00RDU8C9U152",
+    "name": "あいホールディングス株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800O03WJV3A6MFN89",
+    "name": "株式会社日本カストディ銀行/262852370/237070",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800EWHBJ39L201Y07",
+    "name": "株式会社日本カストディ銀行/262852371/237071",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800G44G3GFW0ZG231",
+    "name": "株式会社日本カストディ銀行/262852372/237072",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800NTCH4JJ315MD18",
+    "name": "株式会社日本カストディ銀行/262852369/237069",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800TNY99H9QMYRF59",
+    "name": "グロースエクスパートナーズ株式会社",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800S66FRWVNBJW184",
+    "name": "株式会社日本カストディ銀行/468396036",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800IRUE1Q3CW2S082",
+    "name": "野村信託銀行株式会社/009852547",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800NQY96Z9H9VIC43",
+    "name": "野村信託銀行株式会社/190100046",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "3538004GKMIW5SQ05791",
+    "name": "株式会社ＲＳ　Ｔｅｃｈｎｏｌｏｇｉｅｓ",
+    "lang": "ja",
+    "country": "JP"
+   },
+   {
+    "lei": "353800OH9PRPEC7IQT46",
+    "name": "野村信託銀行株式会社/009841508",
+    "lang": "ja",
+    "country": "JP"
+   }
+  ],
+  "AE": [
+   {
+    "lei": "9845005DC8D3A6DB9A95",
+    "name": "TRIPLE ZENITH FOUNDATION",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900MAYZWI832SDW72",
+    "name": "EverTrust Capital Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900J1CZWHWOHJJY67",
+    "name": "فاست اكس اي سولوشنز م.م.ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "2549008DLTM8WMFOXD03",
+    "name": "KAWN HOLDINGS RSC LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500X37CK97376SC16",
+    "name": "MMS Consulting Services FZ-LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "2549009NN6RWCQRGK754",
+    "name": "Invizory FZ-LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "25490083P6TRH8AVY968",
+    "name": "مؤسسة ترونورث",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "529900EM07F5UD8V1141",
+    "name": "ATAGROUP CONSTRUCTION AND INDUSTRIAL FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500F2B2EA0M1FD980",
+    "name": "نكستويف للوساطة التجارية",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "9845009TE61P01LAE395",
+    "name": "ايمهر كونسلتنتس - ش م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500FEG146AF57D436",
+    "name": "BREAD AND BUTTERS - FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900GJ90MF1LLAOU12",
+    "name": "كوانت لب إس إف أوه م.د.م.س",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500C0FE4684AB2F97",
+    "name": "NIDDHI ENTERPRISE L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845002E3B49A2A79Y03",
+    "name": "BIODENSE LIFE FOOD SUPPLEMENTS TRADING L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "2549005BH0QYJO4OI929",
+    "name": "MFC Foundation",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900VJL6IKUIX3HX86",
+    "name": "KARICAO TRADING - FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500IF5D637PFD1859",
+    "name": "AL FARIS FOUNDATION",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500484B60V1CCA954",
+    "name": "Pleiades FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450088S704D9J05847",
+    "name": "إكسيلون إنيرجى م م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "254900X1HZ3E3853KT22",
+    "name": "Global Gate Capital Partners (DIFC) Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500B0C4436EBF8B77",
+    "name": "ABENCIS OIL AND GAS GLOBAL TRADING FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500C43D682E088C45",
+    "name": "فارا اسيتس اند انفسمينتس للادارة - ش م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500560F0C58ECD443",
+    "name": "GTCFX SECURITIES BROKERS L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900X9RLMD4LQ61E43",
+    "name": "NOVA WEALTH - FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845009D7AD9ECA64338",
+    "name": "كرست لتجارة النفط ش.ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "2549005AQX2Y05LKBY91",
+    "name": "ATLANTIC CAPITAL MANAGEMENT LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500FFD73SB4713786",
+    "name": "BREAK POINT SPV LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500F6EC66DD4EFA13",
+    "name": "LCI Trading",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500152ADAC0FU6C59",
+    "name": "GTI COMMODITIES GOLD TRADING L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500B854B5EE91Z076",
+    "name": "آي بي إل القابضة المحدودة",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "98450085A55699ED6012",
+    "name": "إكزتستون للاستشارات - ش م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "254900IBUIEOTVN2QT76",
+    "name": "Allied Overseas FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500BD5GT6S5FD8A94",
+    "name": "Centiva Capital (DIFC) Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845009BH88E0AF71C05",
+    "name": "STONE FLOWER FOUNDATION",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845008C569D3DBBCF34",
+    "name": "مونارك جلوبال ماركتس ش.م.ح- ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500F6DKD5DIF9DH89",
+    "name": "RIV Technologies FZE",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845003E2B1C4DA0A855",
+    "name": "Mosaic Rowan FZE",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900GS2EB7WX3WXV39",
+    "name": "سابي كوموديتيس - ش م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "254900G9OK3ZLLZQ6X86",
+    "name": "A2MP TRADING (FZE)",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900DICQADOM0LR132",
+    "name": "A2MP Minmetals (FZE)",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500ET783A82B08902",
+    "name": "سيراك لا كونيكسيون ش.ذ.م.م-منطقةحرة",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "558600URNRYFCEUUDK69",
+    "name": "E S M EVENTS MANAGING EST",
+    "lang": "en-US",
+    "country": "AE"
+   },
+   {
+    "lei": "984500CD39A9C0ES2B28",
+    "name": "IDOL MIDDLE EAST FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900L9R2B26M5VFR50",
+    "name": "إيديميتسو إنترناشيونال (آسيا) بي تي إي. إل تي دي.",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "254900FCDKEKNEOOFN65",
+    "name": "SELECT TREASURY MANAGEMENT LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "213800E4S2PDWVPJRH82",
+    "name": "AMBAR FOUNDATION",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "25490001T4DNKDEH8F08",
+    "name": "آر وود ريصورسيز غلوبال ش.م.ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "9845003F6O9C4L11B754",
+    "name": "D C I B CONSTRUCTION L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "8945008FXJ2QCVCRJS07",
+    "name": "Scandi Trading - F.Z.E",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500EF63OB094A8478",
+    "name": "MFASA Holding Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500684082437AC523",
+    "name": "Pelican Family Foundation",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900MGHQAEIP226166",
+    "name": "ACAPITAL - FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900X207CKBVG0X908",
+    "name": "Saima Group L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845009H1AP8AB386050",
+    "name": "LATAM TRADING & LOGISTICS",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500365D5E3048PE71",
+    "name": "DAR ALARKAN GLOBAL INVESTMENT L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500C585DD2E4D4S41",
+    "name": "DHANANTAA TRADING FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900WO0ZNXVUWCBH04",
+    "name": "Man Middle East Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845002B38E1F2EB8J86",
+    "name": "فرزانه التجارية ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "2549009LZVTWOW0JPH85",
+    "name": "Karma & Delta LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500FEADDC8957FA60",
+    "name": "ترانش لإدارة الأصول - ش م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "254900YL60MDQWJGTS15",
+    "name": "FAST TRADE DIGITAL FZE",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500541PCA836E4F24",
+    "name": "OMINVEST International Holding Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500C12FC11AE6A593",
+    "name": "JOZOOR ALQIMMAH CONSTRUCTION L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900YK4D4APW34R883",
+    "name": "Opulous Capital (DIFC) Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450042C1B236BEFE14",
+    "name": "ستيرلين بارتنرز للتجارة - ش م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "98450047D3F1AE984332",
+    "name": "مورينا إيمبورت & إكسبورت - ش م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "9845001C5E3F6CCE9E52",
+    "name": "GREEN HORSE PRECIOUS METAL TRADING FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500EE13D6D1B91D42",
+    "name": "Iagon LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450088D72CA29F9559",
+    "name": "ايسوفول كيت ذ م م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500438EFD75CC5217",
+    "name": "بالي3 فينتوريس إل تي دي",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500A36C8K8V94F303",
+    "name": "OIL TECH INTERNATIONAL L.L.C.",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500100CDCC4627E75",
+    "name": "UNITED GROUP FZE",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900OTGJBMS4MMWJ34",
+    "name": "MATRIX HOLDCO RSC LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500B10DEU5408O332",
+    "name": "IDDQD TRAVEL FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450061DB5D00EFD873",
+    "name": "Lifestyle Muscle and Mindset FZE",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "2549009XZ4X1CWIXH228",
+    "name": "SCC VERTEX PROPERTY L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "529900K16IPDYELHM455",
+    "name": "Vista Global Holding Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500A7009494584C26",
+    "name": "UNBOUND FUND LP",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500SNED890505CB89",
+    "name": "OLVOR TECHNOLOGIES L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845009BBA8E7C3B8P34",
+    "name": "BTR HOLDCO LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "894500FPU83N87NFJS20",
+    "name": "FRONTIER OVERSEAS INVESTMENT L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900FU0E0N7VL33766",
+    "name": "Petrov Strategic Advisory L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "2549001PXQ4KXCDGK602",
+    "name": "MCB Bank Limited (Dubai Branch)",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845001B5Q49ED9E8C40",
+    "name": "جودو سكيوريز ش.ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500044BD84K7DBF97",
+    "name": "ساينكور لصناعة معدات حقول النفط ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "9845005A3CZEF720D065",
+    "name": "RLC GROUP HOLDING LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845006C8894D655E334",
+    "name": "WARWICK INTERNATIONAL FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845004C6FB5EF03FB51",
+    "name": "HOME SERVICES LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "213800SQAQT54JKGQS43",
+    "name": "RASHED AL MAZROUEI HOLDING LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450046O8ED2C3F2438",
+    "name": "TADAMON OVERSEAS SPV RSC LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845009DB053D1547F97",
+    "name": "باثويك إنترناشيونال ش.م.ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "9845003D56ECCB1FCQ34",
+    "name": "S and A Wealth Strategies FZC LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845003D9O60DF8CE039",
+    "name": "HyperAds L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450050B9DFAF95C161",
+    "name": "فورتونا استراتيجي للاستثمار في المشروعات التجارية - ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "213800ZKKWJRI7RQEH39",
+    "name": "NABREL L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500B9CH1FC84D7A18",
+    "name": "FASTLEASE HOLDING LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450046AA410D1E2851",
+    "name": "أيه آر بي ديجيتال ش.م.ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "254900WQF3PG1QGDFF07",
+    "name": "HELMETCREST LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900OT395TR8JR3K78",
+    "name": "CE Ventures Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845002E6EE01B51B934",
+    "name": "SHVL Foundation",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900C1XVK92259FC40",
+    "name": "غوليس غلوبل تريدينغ ش.م.ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500A06AFD4BVB6E03",
+    "name": "Mawjat Maritime FZ-LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845008D7DF4BBB06D42",
+    "name": "Marine Way FZ-LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500811BFA8BB4CF22",
+    "name": "FINESIDE LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "21380038ZK5BVKHKM981",
+    "name": "باري كاليبو للتجارة ش.ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500DPE8F4CC8E0A47",
+    "name": "فاست تريد ديجيتال ش.ذ.م.م-منطقة حرة",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "9845009A05Q438X5EF44",
+    "name": "GIPG LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900UZWHFT56CF7I92",
+    "name": "DirectCore Ltd",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900ZO8O66TEKDKV72",
+    "name": "FINCONSYS SOLUTIONS FZE LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500A53Q5K1A652D47",
+    "name": "أوريكسون إنرجي ش.م.ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500Z8F76310FC9449",
+    "name": "Daman UAE IPO Fund",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900PZ53LCZ1DYDT85",
+    "name": "Infinity Lee Middle East Ltd",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500A108D4C1E86554",
+    "name": "BUDGET GOLD L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900NZJ2DWTRDA6C55",
+    "name": "GVL GLOBAL INVEST SPV PVT. LTD.",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900G8V46ZJQ9XBQ17",
+    "name": "Mascaret Foundation",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "2549007376YLUM8KZV12",
+    "name": "Triatlum Capital Partners Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500C477A89A3S3A06",
+    "name": "AMES Foundation",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500D02CC0AB385562",
+    "name": "تنبوينت لوجيستيكس ش.م.ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500EF03DBV3DDD284",
+    "name": "ويست كليفس كابيتال ش.ذ.م.م-منطقة حرة",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500EB07BCFF1BF472",
+    "name": "LEGACY PRIME FOUNDATION",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500E7473CUDA4TB05",
+    "name": "ALAN AND APIRE MANAGEMENT CONSULTANCIES - FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845002F700C3E879I12",
+    "name": "افينكورا للعقارات ش.ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "2138007OG6ATW5H2MU73",
+    "name": "SIGNATURE CIO ISLAMIC - CONSERVATIVE FUND OPEN ENDED IC PLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "2138009KZRR6CJOS9J17",
+    "name": "SIGNATURE CIO ISLAMIC - BALANCED FUND OPEN ENDED IC PLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500AO9B684990DB26",
+    "name": "LeaderMark L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500R9F7HC550C0473",
+    "name": "SAMA AL SAHEL GOLD TR.L.L.C SOLE PROPRIETORSHIP",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500E79772CC139F98",
+    "name": "ETIHADWE HOLDING COMPANY LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "2549007LCJ37WY54WC81",
+    "name": "VINCODE SOFTWARE SOLUTIONS - FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845001BF9BC791BCA35",
+    "name": "ARTECH REAL ESTATE BROKER",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "529900OXCC4ET4OB7H05",
+    "name": "SEVEN MEDIA MIDDLE EAST FZ LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900BQZL8H340IPK17",
+    "name": "وايز فينتك للشبكات ش.ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "254900AKL2JRLVRCYX46",
+    "name": "GVL INVESTMENTS SPV PVT. LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450036D01CDA3B1903",
+    "name": "A H L GOLD TRADING L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500481U4758B5BO56",
+    "name": "CALVARY IT INFRASTRUCTURE L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845006943GCA6785E64",
+    "name": "GREENFIELD HOLDING INVESTMENT L.L.C.",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845005A1398A3E2FB79",
+    "name": "VOLTE ARTS DWC-LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "25490008QX5XD9Z0F304",
+    "name": "Axe Capital Holding Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500449V57F64C3884",
+    "name": "زينيث كوانتيتيتيف ش.ذ.م.م-منطقة حرة",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "9845005DXD98A1ADD056",
+    "name": "أروميس العالميه ش م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500CCFZ6E03E1D350",
+    "name": "ETIHAD DEVELOPMENT COMPANY LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450041B5AE8CA3BB27",
+    "name": "اندوس تو لانشاء البنية التحتية لتقنية المعلومات ش.ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500B146CL1E8I4722",
+    "name": "SABIRA HOLDINGS LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845005JBBBC4BD92D43",
+    "name": "AL SANIYA FOODSTUFF TRADING L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500D07ADNC4UBC723",
+    "name": "NIKA HOLDINGS LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900P2N79FSMXWMX71",
+    "name": "REINA CONSULTING FZ-LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450091587J99FF8D44",
+    "name": "Omra Holding FZ-LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500B3CB8LD2B73986",
+    "name": "ORMINEL INTERNATIONAL LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500693D491DFA2C26",
+    "name": "PMP JEWELLERY CO. L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500E7CAE386104369",
+    "name": "SageTree Capital Partners Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "213800CBWLFZU8D2SC65",
+    "name": "PLURIBUS CONSULTANCY DWC-LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900MNXJK5MUXZU778",
+    "name": "AMBERSTONE LIQUID SHARIA MULTI ASSET FUND OEIC PCC LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900LXNA0ODRGVGE91",
+    "name": "ار ايه واي ايه للستثمار ش.ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "25490000UQ1NN86QN645",
+    "name": "Dubai Investments P.J.S.C.",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900ZTT3VVET5LW774",
+    "name": "SDG3 Ventures LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900NFA4FK2AWCPT98",
+    "name": "SERENIA RESIDENCES LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "8945002F4XXRJ2QQ9K13",
+    "name": "Al Zuhour Al Hamra Metal Scrap Tr LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450066A54E36AA1F89",
+    "name": "PC Capital (DIFC) Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500583CD2E5CAX575",
+    "name": "K.S Media FZE",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450087RC0DDZ4FFG61",
+    "name": "OSWAL GREENTECH REAL ESTATE DEVELOPMENT L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900YF4E56MMXLS603",
+    "name": "Winworld Impex FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500P3C9610C53E126",
+    "name": "Valten Trade L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500AA096C4LA53B98",
+    "name": "SHETKARI FOODSTUFF TRADING L.L.C",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500FD5AC57F03CB12",
+    "name": "Ashanti-Swiss Capital Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500395675044D5C52",
+    "name": "AGandKin Global L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "558600YSTFQLXJWSHO71",
+    "name": "Sprint Trading L.L.C FZ",
+    "lang": "en-US",
+    "country": "AE"
+   },
+   {
+    "lei": "213800KIRLFNDGX2S791",
+    "name": "سيمران اوفرسيز للستشارات ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500ABBEDC3CBC4U07",
+    "name": "FIRST TRUST INVESTMENT BANK",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845002D14BC8AC6D394",
+    "name": "CACAO LIFE - FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500J6LBA92C013D62",
+    "name": "Eleusian Energy L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500911AP56CD85780",
+    "name": "VEDA FOR PROPRIETARY INVESTMENT LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900W5GAMKED1KGY26",
+    "name": "اس اﻳﻪ ﻛﻴﻪ اﻧﻔﺴﺘﻤﻨﺘﺲ ش.ذ.م.م-ﻣﻨﻄﻘﺔ ﺣﺮة",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "254900XTT1VZV6WDTB25",
+    "name": "AYMAN DABEES FOUNDATION",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "254900CR7GV8OL072I03",
+    "name": "AMBERSTONE CAPITAL LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845002F4BELF62FC160",
+    "name": "JT10 HOLDING 02 LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845008FUC9DCBE70025",
+    "name": "JT10 HOLDING 01 LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500AEX502A7A55C97",
+    "name": "Brendit Media L.L.C-FZ",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500H6F85S0A53B845",
+    "name": "ANYRUN - FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450078BHC45393E839",
+    "name": "LL26 SPV LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450046C9O7D0844579",
+    "name": "ROXSPEAR INVESTMENTS - FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500M9A2EC51BDLA88",
+    "name": "DOUBLE VOLT ENERGY SERVICES AND TRADE FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845008FBAEE485EF689",
+    "name": "S&M Trading Services FZE LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500DTVF646499D990",
+    "name": "هينايا تريدينغ ش.م.ح- ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500T05YFC4C3C3852",
+    "name": "AZORA TRADING FZCO",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500DEC0958A2DB377",
+    "name": "SWAPTUREX CAPITAL & INVESTMENT LLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "2549007SSOFMN37M9H16",
+    "name": "DIP Holding PLC",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500B6C0F14G08B682",
+    "name": "اوبسكورا سيجما للأنظمة - ش م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500AE7095C1905030",
+    "name": "سبيكترا إكسبورت ذ م م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500F3E5699KB6C816",
+    "name": "Caturra Holding VCC Limited",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "6354001FPEC87SJJQB25",
+    "name": "RAED CAPITAL INVESTMENTS 2 LLC",
+    "lang": "en-IE",
+    "country": "AE"
+   },
+   {
+    "lei": "984500B94A0VCF947C20",
+    "name": "تريدفيرس ش.ذ.م.م-منطقة حرة",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "98450008E4711C93F496",
+    "name": "ندوه إنفيسمينتس هولدنجس المحدودة",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "9845000B583E2G409583",
+    "name": "ايه اس امبكس للتجارة العامة ش م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "254900FBGEX9J7Q43376",
+    "name": "اورا برايم بي ام ش.ذ.م.م-منطقة حرة",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500CF360D51E6T190",
+    "name": "Qamar Foundation",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "9845000C7DC555A7C949",
+    "name": "جلف بايو اناليتيكل ش.ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "254900EJPCPUJ3J3ZT22",
+    "name": "GOW HOLDINGS LTD",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "984500RDMCFBD4DBF020",
+    "name": "انتيجراتد جلف بايوسيستمز ش.ذ.م.م",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "98450089CE0B947DED95",
+    "name": "داتاستاي لانظمة البرمجيات - ش م ح",
+    "lang": "ar",
+    "country": "AE"
+   },
+   {
+    "lei": "984500984DE14C2C9D46",
+    "name": "CAIA INVESTMENTS HOLDINGS LIMITED",
+    "lang": "en",
+    "country": "AE"
+   },
+   {
+    "lei": "98450036AZ575U71EB68",
+    "name": "كاتوررا هولدينغ ليميتيد",
+    "lang": "ar",
+    "country": "AE"
+   }
+  ],
+  "IL": [
+   {
+    "lei": "254900Y1PSFC2UDPME44",
+    "name": "אקט סקיוריטי בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "529900ENFBK4DG7W4Q54",
+    "name": "Flex Data Center Solutions (Israel) Ltd.",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "254900LVV7M9034CLF43",
+    "name": "שאלו ל.ו. החזקות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900056PS1QSMIRK91",
+    "name": "O.F. Family Trust",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "254900ZZWI6PTB2Q5J08",
+    "name": "סימנט אי.אס. בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900O4B1POI3WATQ37",
+    "name": "בילדוטס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549009CZ2RKPCKFY561",
+    "name": "משפחת ו.9 בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900BIKHG42AUMSO80",
+    "name": "סלע מעבדות תוכנה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900K3AWE7BL1XX225",
+    "name": "דבליו. אר. אי. ריליי לונדון בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500K3OE7B43DF8413",
+    "name": "JAZMIN-J Trust",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "984500FAUE0BQ62D8433",
+    "name": "JAZMIN-N Trust",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "984500CP64253F059405",
+    "name": "JAZMIN-I Trust",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "254900DYT8QVDFLXD274",
+    "name": "הפניקס - שותפות סל תשתיות - משתתף ברווחים",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900IRCNOUYRIG0Y03",
+    "name": "הפניקס - שותפות סל תשתיות - פניסיה",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549001CMRGMTFH11064",
+    "name": "הפניקס - שותפות סל נדל\"ן - משתתף ברווחים",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900S3HCNLFLM80L29",
+    "name": "הפניקס - שותפות סל נדל\"ן - פנסיה",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900PV6FTKDQMRKG17",
+    "name": "הפניקס - שותפות סל תשתיות - גמל והשתלמות",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900Q4QI7JZU2R8X58",
+    "name": "הפניקס - שותפות סל נדל\"ן - גמל השתלמות",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500AF8ED1815E4B55",
+    "name": "ריינט מדיה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "98450050A145C7EDB083",
+    "name": "JAZMIN-M Trust",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "254900MM7N9XGJE42X28",
+    "name": "טאזרקס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "25490061FYADAUXGJG10",
+    "name": "נבינה טכנולוגיות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500984AJA4F398364",
+    "name": "ר.י. סנטור השקעות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900O06R6FRPEDVN51",
+    "name": "קיי.אמ.בי. קפיטל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "98450038F1E6CA55F984",
+    "name": "יוזפול לאבס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900LWW2TAUNAG3H63",
+    "name": "לומאנה ישראל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500E3780CA5810321",
+    "name": "מאש תשלומים אי אל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900S7VSSD36M03229",
+    "name": "יצחקי תעופה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900VLPTKR4LGX1G93",
+    "name": "פאי פיניטי בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900ZL4M6D236KEH41",
+    "name": "ישראל ח.י. שירותים ואחזקה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900IYOVABHSYOL259",
+    "name": "אקהאוס קפיטל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "98450080EA3E04M2F176",
+    "name": "CYBER SEPIO SYSTEMS LTD",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "984500889F5FBZA47B66",
+    "name": "Adi Strauss Family Trust",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "254900VYQCYIS7DHY616",
+    "name": "ג'נסיס לאבס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900NO3NWJMKSA3849",
+    "name": "טק-סיין מערכות שילוט מתקדמות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "25490034JAF4WSI0W150",
+    "name": "52 Street Corner NY Ltd.",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "984500751DAB2AEAD865",
+    "name": "אלון רבוע כחול ישראל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549003B1Z1V1K1XGR50",
+    "name": "מטלקס מתכות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "25490039WF5R6PKDL402",
+    "name": "פייפאל ישראל שירותי תשלום בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500511FE79AAB3849",
+    "name": "ביונד פמילי אופיס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500PCA2B8I6AFC414",
+    "name": "דקסל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900V2I0AUV043JA63",
+    "name": "קרוסברי מולטי סטרטג'י, שותפות מוגבלת",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549002E5CUQBEC4KG33",
+    "name": "קרוסברי בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500F44AC6AA9B7F07",
+    "name": "אסטליה אי.או טכנולוגיות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900I160N6BL0KIG82",
+    "name": "ווין אי.איי לאבס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900HMSKIK8PJ5OT24",
+    "name": "נסאל אינווסט בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500FCZ66B49F05078",
+    "name": "פייבוקס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "875500LCXN8EE8KNNC34",
+    "name": "WellyBox Technologies Ltd",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "9845008A796D2AE01A60",
+    "name": "קורניקס 10 בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500FDB902F56I4E41",
+    "name": "NOFAR ENERGY FLEX LIMITED PARTNERSHIP",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "984500BDF0BCG46KC569",
+    "name": "הו-ריי-זון טרייד טק בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900UABH2659MP2U92",
+    "name": "אמריטרי קפיטל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900VRW20WVB150Z33",
+    "name": "ג.ע. מטר נכסים בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900LJS5WR8ZEBCN60",
+    "name": "קבוצת אורי וקנין השקעות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "391200QKX0X8D6SH5T28",
+    "name": "Rosary Sisters",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "254900717QEVQDLRKE58",
+    "name": "הפניקס ניהול תיקים בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "98450078TECE876F6193",
+    "name": "סלע נכסים בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900V80G28D6TLYD56",
+    "name": "איתן אג\"ח חו\"ל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "98450004V95FFD3A3119",
+    "name": "ארטיבו טכנולוגיות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900JDET0NIWCZFS07",
+    "name": "שרה אגמון בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500A4A0C975BEB418",
+    "name": "רונה שגב גל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "894500JQW2JUEC1RI091",
+    "name": "טיים אנד וי פרודקשין בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549009M1CKW6QFH7E49",
+    "name": "The Via Novus Trust",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "529900CNUQ1Y42ZF9G03",
+    "name": "אלפא תאו מדיקל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "636700PLN5FXFJMTYW23",
+    "name": "אורן הולצמן בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900GPQ7H4SV7DPJ20",
+    "name": "אילן ורדניקוב חברת עורכי דין",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900EKH7TGIT5J1E75",
+    "name": "רוש חברה לנאמנות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "9845008EG7588BD1E928",
+    "name": "פלולייב בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900V4K2K9PQKOWD81",
+    "name": "HAZAVIM FUNDS LTD",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "2549008ZAJ95FLHEVO55",
+    "name": "גלוסקה השקעות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500Q391L05158SA08",
+    "name": "נימה שפע ישראל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549001DD0WB5OJYLT83",
+    "name": "ג'יסיפי מנג'מנט (2015) בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900VQ8SFRSLXLXL92",
+    "name": "סולידוס תל אביב טריידינג בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "635400NPWGO9ZPSY6679",
+    "name": "E.M.G.C. TRADING LTD",
+    "lang": "en-IE",
+    "country": "IL"
+   },
+   {
+    "lei": "9845008476BC837CZ406",
+    "name": "אקונרג'י בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900JOY1ECL66O0F03",
+    "name": "פאמפרו טישו ישראל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500B6C9CAAE3C1C69",
+    "name": "כלל סל נזילות",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549003HYV1EC84PGS58",
+    "name": "מיסף כחול לבן החזקות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549008BWI50LQU1V297",
+    "name": "ד\"ר מגון רונן רופא עור מומחה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900R1B66TVXT4MY13",
+    "name": "אייץ'. אר. שירותי כח אדם והשמה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900KQIL6AQEJJGI15",
+    "name": "מג-טק נטוורק ט.י בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549000DLZC50WVUHX48",
+    "name": "חברת ניהול מאקרו שווקים מתעוררים בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500AC8E92AD158D41",
+    "name": "פרדס משפחת קרן בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900JBOKH9R1JE7698",
+    "name": "שילד פייננשיאל קומפליינס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "9845006B5F1761B10C08",
+    "name": "הייפרסטרונג אינטרנשנל ישראל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549004UQPYKX079KK65",
+    "name": "בונדיה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549000BZ9LXE1VKJ205",
+    "name": "Sunflower Prediction Ltd.",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "2549006HYHGBTQF0TX16",
+    "name": "דגמי טראסט בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900QNQZ9MGWB1TG43",
+    "name": "סאנפלאוור בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900WETLZD0U3KZJ31",
+    "name": "ג'י. אס. איי אינוביישן בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900V8H1F2MDQF4G73",
+    "name": "אס.אף.סי הולדינגס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "9845002AB543J9C8FU65",
+    "name": "פרדיקדו בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900OOM0K1GKSP4N65",
+    "name": "נטגיין טק בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500C87AD703A9RS71",
+    "name": "אס.סי ניהול סיכונים בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500DAD98596ADBC47",
+    "name": "נריתה פיק נכסים בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500F77FACFOD88780",
+    "name": "הילולים גלובל אי אן טי בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "213800H5ZCQNK8KXGG32",
+    "name": "רבולוט תשלומים ישראל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900WFMLQRLTBWRD82",
+    "name": "א. גו וי ניהול כספים בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900MNZR3WDQ3ASP24",
+    "name": "קבוצת אלדור יזמות בינלאומית בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900M645YQ3JTE3I93",
+    "name": "אר פי אופטיקל לאב בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500A069F98FEXTC21",
+    "name": "פיניקס לאבס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900R1TDQQ8Q2GNV03",
+    "name": "קאי יאם ניהול הון בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500FF011M4E3OE659",
+    "name": "מדיאהוסטינג בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900GMEC6GPBJ0QP69",
+    "name": "פלקון אינסטרומנטס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "98450048EHBEFFFNDA71",
+    "name": "לטרל פוינט שותפות מוגבלת",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500C0FSI2EEC95F78",
+    "name": "פלוס 500 ישראל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "9845006F7A3PNAE66264",
+    "name": "אריסטון איי.אל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900JDHSCH2JPJ6K71",
+    "name": "שמיאם חיון בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900O0NIHZOXI8YW52",
+    "name": "קוראל שירותי-ים בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500875FNAERY3CA36",
+    "name": "אבי שפר אחזקות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900Z3FQFDVTNW1N70",
+    "name": "מליו בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500E064A555IDF080",
+    "name": "קרן דיפ אדג' שותפות מוגבלת",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500AB796ABD007041",
+    "name": "א. ד. לידאר בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500SZE6R5EP800583",
+    "name": "אינטגריטי אסט מנג'מנט בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "213800B663WVR9HWRD31",
+    "name": "ליים54 טכנולוגיות פרסום בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900EJR40HF7ZFXD60",
+    "name": "גליה. פי בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900GATFXWSEYIXU11",
+    "name": "ספרול מדיה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "98450049683E04652A14",
+    "name": "לטרל קפיטל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "98450071BA778D9E9957",
+    "name": "אקסודיגו בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900BSMO2W6FSOVS58",
+    "name": "אס2אי קפיטל מנג'מנט ג'י.פי, שותפות מוגבלת",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "21380048UCCNN7CROD85",
+    "name": "תפוח חכם השקעות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900MK6ZS40QRXRQ20",
+    "name": "הדסה חי השקעות (1995) בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549003NH053RY7UIF35",
+    "name": "אלפאביתא איטיאף בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900V4UFUIF79GR725",
+    "name": "ד.א הדרכה ואסטרטגיה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500A14FA73C1C8453",
+    "name": "איוונט אקט בע״מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500D75C799CJ6A334",
+    "name": "הוגוצביבע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "9845009AA9WD9BEUC070",
+    "name": "דקסל פארמה טכנולוגיות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900K3IIXTBO8O1O49",
+    "name": "דגן קומרס גלובל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900YDR5K9RCNE9Y49",
+    "name": "דקמא קפיטל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500TDE1J5669E5D38",
+    "name": "ארלדן החזקות ) 1982 ( בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900MGZWJDWGTY7E49",
+    "name": "חברה להחזקת נכסי נאמנות נ.ש.ד. לשם בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2138007OR937WUTJMJ68",
+    "name": "גינדי ישראל 2010 בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500BED0BB3C8C8520",
+    "name": "קאזרז בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "213800F5A4AZ2NLJ8348",
+    "name": "פאראדיים גיאופיסיקל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900M5QDX74IMBOC44",
+    "name": "רדיס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "213800Z4OFHMNRUJTX71",
+    "name": "THE PETER AARON TRUST",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "213800LM4RG6F95REJ93",
+    "name": "ROBIN LYNN TRUST",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "984500ECBC8DADEC7813",
+    "name": "מינימוס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900Q7A0HH5185RG21",
+    "name": "Nasus Pharma Ltd",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "98450090C47B2DC85942",
+    "name": "ח.פ.מ איתן - קרן גידור גמישה, שותפות מוגבלת",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500F57A3EF3ED5425",
+    "name": "פוליפיד בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500A3F2A70FODEM90",
+    "name": "שלום אוליה ניהול בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2138003WSKQLLAI7E769",
+    "name": "שותפות סל אג\"ח מדינה צמוד ארוך",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "213800CZ4DQP9Y9E7Z15",
+    "name": "ג.י.ן. ייעוץ כלכלי וניהול השקעות 2017 שותפות מוגבלת",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900TILZ3I6VEWZI38",
+    "name": "ג'נפקט ש\"ד ישראל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "21380085VYMUGGZP3J85",
+    "name": "מגדל סל- מדד סטנדרד אנד פורס 500-ניהול חיצוני",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900UWHXFL01NQNU82",
+    "name": "מטאלבאר טק בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "894500Q6GOJ2M5PZ0P08",
+    "name": "Nuvei Consulting Services (Israel) Limited",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "213800B6Q6HVECHLDD92",
+    "name": "THE MYNT HOLDINGS TRUST",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "9845008C57FDB756C871",
+    "name": "ורטנלינק בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500FA459EA7013C17",
+    "name": "דקסון אחזקות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500DC64C3D4F8F834",
+    "name": "אר איי פי ווי די פייננשיאל נטוורקס (2016) בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500C002F11C654061",
+    "name": "מור טק ושוקי הון בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "9845001EBC7CEDB0C517",
+    "name": "בריאו - טק בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "529900XJKCO2RK9HRG60",
+    "name": "Alarum Technologies Ltd.",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "984500E45F02CZ78F810",
+    "name": "פיק פרוטקט בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900OEI3WLAEK9L848",
+    "name": "אלפא ביתא (איי.אס.איי) אינדקסים להשקעות (2007) בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "98450087Q57DBB1C7V08",
+    "name": "Kiryat Chinuch - Migdal Or (AR)",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "254900IWOVRNLADFFI75",
+    "name": "שותפות אג\"ח קונצרני בדרוג מינימלי של איי איי - הפניקס עמיתים",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900MB9NJWMYX6SY83",
+    "name": "כ.ס. סקאלי השקעות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500A90AF506F81E12",
+    "name": "וו.א.ס. ספורטס טכנולוג'ס בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500ME7759B6EAI829",
+    "name": "אבקו כימיקלים בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500EE02B68F73AE51",
+    "name": "אבדינקו בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "875500D3ZM7V0OZY5872",
+    "name": "RAIL VISION LTD",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "254900ICTM8OAUMU5I48",
+    "name": "צ. ש. שטרן בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900OILB8OULNLR695",
+    "name": "דוקיטל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500E3F0PE7F83EC08",
+    "name": "כלל סל מניות מתמחות ישראל",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "9845001AN0D1CEE98257",
+    "name": "אורן שילוני ייעוץ והחזקות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900U8DWW6VEU3IE69",
+    "name": "איון ניהול קרנות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900PG0YK5EFQLGF26",
+    "name": "ארו טרייד בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "894500ED6ML1I3DKS722",
+    "name": "M.P SHAHAF CONSULTING (2002) LTD",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "9845002KE744CBABA566",
+    "name": "גלובל רמיט - שירותי מטבע בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "9845009OAA12A57C9D31",
+    "name": "אלטשולר שחם קרנות השקעה אלטרנטיביות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900ED1HJXC2GN0804",
+    "name": "פאלם הולדקו בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500F7B89B7T8B7038",
+    "name": "טופולסקי סחר והשקעות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500AHPDC56763EE89",
+    "name": "ג.ט. ג.ל אירועים גלובליים בע״מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "5299001IN62XTC7IE267",
+    "name": "CANNIBBLE FOODTECH",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "98450057042F39DD9073",
+    "name": "דניאל מוריאל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "9845005084580DDB8432",
+    "name": "טליה ועופרי השקעות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500460CCC695E7A45",
+    "name": "דן יוסף בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500AS4E0G2F1B7247",
+    "name": "מ\"רוביתל אחזקות בע",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500C5TFB013AY4B54",
+    "name": "YOAV SADE",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "213800KBPMCOOBV6KY64",
+    "name": "איה שחר החזקות בע״מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900COEFBDGSQYRG64",
+    "name": "דני רוטמן אחזקות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "213800BI2JUCPA9WIR06",
+    "name": "אוה לנדסברג החזקות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900UZUPDKXEZNT435",
+    "name": "מידנייט השקעות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900P59FBLGKD1J636",
+    "name": "ת.ל.ג. השקעות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549001RTGLWOFKXEA13",
+    "name": "איוניקס איי.או בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500F8A53E35AF5677",
+    "name": "בלרין מערכות תוכנה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "2549002JK1ZP7KX1DR70",
+    "name": "גלעז ניהול שירותים ונכסים בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "529900J4VSB9YO8N7H36",
+    "name": "או אר איי אס קפיטל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900TZOTVVUN353B96",
+    "name": "ח.פ.מ איתן קרנות גידור בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "254900CVSQUJ4VIRKR57",
+    "name": "תאלס די אי אס ישראל בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "391200PHSBWU7MS26P98",
+    "name": "RED DOT 3 LTD",
+    "lang": "en",
+    "country": "IL"
+   },
+   {
+    "lei": "254900K75YSS735CUM41",
+    "name": "טריפלאדג' בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "21380074Z95OMB9N2113",
+    "name": "א. דניא אחזקות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "98450090F4OAZ6C07555",
+    "name": "טראנובה זוגלובק אחזקות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500F4EEB9A6A38C07",
+    "name": "לייף אנד פיטנס סניף נהריה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "984500E506B57EEENF75",
+    "name": "קפיברה בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   },
+   {
+    "lei": "25490085SNCYHOEZF140",
+    "name": "אלטשולר שחם ניהול שותפויות בע\"מ",
+    "lang": "he",
+    "country": "IL"
+   }
+  ],
+  "FR": [
+   {
+    "lei": "984500553DCEB65H1755",
+    "name": "Q. CORP",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500TAJLN6OOB6QO16",
+    "name": "SAS SECHAT",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695003C5O36F64P7E63",
+    "name": "SOCIETE FINANCIERE DES NOUES",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "96950068WQEOKD5NPG91",
+    "name": "PHARMACIE DE LA PROMENADE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "96950020EETTOK46AL03",
+    "name": "ABEAX",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695004LWB96TWSQPA61",
+    "name": "SYS ENR INVESTISSEMENT",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695004TFHNPQ622XK15",
+    "name": "AM HOLDING",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500E531CXEY39OH39",
+    "name": "SILT VALUE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500JTW292DHRVO038",
+    "name": "SCI DES ENTREPOTS DE BRETAGNE & PICARDIE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500I87Q8HRWDFQN13",
+    "name": "DOCTEUR MARC-ANTOINE CHATEL",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500LBHC65VS6QHI61",
+    "name": "GROUPE DU ROCHER",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500610SUW9N8EQO16",
+    "name": "PHARMACIE DE QUEVAUVILLERS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500HF1RSYKHM44X56",
+    "name": "DRD CYBER",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500NMWS2UMDWP2S28",
+    "name": "KALME",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500ZVBKDP1Y60OK49",
+    "name": "ARCOOP",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500CY0KGQ5P73IB80",
+    "name": "A2LSI",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500T239YB276YWG57",
+    "name": "INFRACONCEPT",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500QDD05K0ZMAS251",
+    "name": "KLARITY ASSURANCE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500OKGT12FCDWNR07",
+    "name": "SPFPL BRUCE-CHARRIER",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500XORTH9O3NW1G33",
+    "name": "HOLDING LES COQUELICOTS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500EYCG2XBB2IUA92",
+    "name": "COUPET-ROCHE PATRIMOINE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500YE34AAI0M04G31",
+    "name": "SCI CATHY ET FILS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500QZVGXI8EAXRL87",
+    "name": "ELECTR'EAU",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500RZUTDA98LEJS41",
+    "name": "MR CAPITAL",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500GORY4T1FXNWU61",
+    "name": "LCQD",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500FV2IRA025DW630",
+    "name": "K HOLDING",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500I8L1W51Y62Q884",
+    "name": "LIGNES",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500R3U5LTGQRX4A11",
+    "name": "ACTIF LOCATION LEGENDRE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500ES4OYB6H3K0B63",
+    "name": "SC EFFICIENZA",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500CVICQ0ZM4MLV88",
+    "name": "RED FARADAY",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500TO8XGPJQNABV53",
+    "name": "FG IMMOBILIER",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500XSPM5ZPVXPBH28",
+    "name": "PERRET",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695002D5OWHORC75P61",
+    "name": "QB EXPERTISE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500RJ1AY9EB1AZ296",
+    "name": "CAPAVENTURE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500W2X0CYDKLR2N15",
+    "name": "TENNIS SQUASH CLUB LE MAS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500NZ885UN85BOT34",
+    "name": "AGENUMERIK",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500ULWK6VZHV75153",
+    "name": "CHRISTOPHE CONCEPT",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695005YYQ0PB7S5YM82",
+    "name": "GRD COMPANY",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695005QFXO0EFH1DG55",
+    "name": "ALPHONSE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500Q6S0PS28E9GX81",
+    "name": "MABSILICO",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500G0HOMXUVAGHJ73",
+    "name": "RACO FRANCE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500H7B8TIKJ3VFK16",
+    "name": "SOLPROJET5",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695004MMB8HP899FY07",
+    "name": "JJ GROUP",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500YYGQELTI7JK340",
+    "name": "PLS FINANCE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500XVO4S1VJR6UT69",
+    "name": "MI IMPULE SLP",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500FLEC2UF9NM7056",
+    "name": "COGE LA CROIX BLANCHE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500VN3BZ3QKLL3936",
+    "name": "DE LA CROIX BLANCHE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500AEG75GZH47D931",
+    "name": "DOCTEURS PIERRE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695004Z21JCRDK5J311",
+    "name": "AMELIORE TOIT 33",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500D3TLC738BOSV37",
+    "name": "VALLESNE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500YRWCKHR2JPRP43",
+    "name": "FOXONET",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500T9BICJ8TN1HF76",
+    "name": "DATA-UNI",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500VXQX0W00NLX413",
+    "name": "ME2LA INVEST",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695003RYH7YKNH5GG22",
+    "name": "AURODIS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695007DO2G86P91LZ80",
+    "name": "MAXLICHA",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500R81AQJ68FSKF83",
+    "name": "DOLLY VI",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500GOO5WCC9WK2O98",
+    "name": "EXPRIM DEVELOPPEMENT",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500JR4SALSPOZC741",
+    "name": "ODR-ABT",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500C00OERHKLFCV14",
+    "name": "BESMA PARTICIPATIONS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695004FSVBJQEMJ3I36",
+    "name": "TLP INVESTISSEMENT",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500BP3JSI8ZR4N757",
+    "name": "PONTORMO CAPITAL",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695008GO98OA0JC7J61",
+    "name": "LA PLACE DU COQ",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500R4NN5N9PQSNR04",
+    "name": "BOWI",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500C230JXGDNGR216",
+    "name": "LITTLE BIG IDEA",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500ZHJNB5ZDZRPI43",
+    "name": "ANJO INVEST",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500WUEII1OBDY9542",
+    "name": "CAMBOU",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500LMAPYC0SSB0V78",
+    "name": "NORPHE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500WG0P89TCOX9998",
+    "name": "INNOPLAY",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500AFTYXRD7TKJN95",
+    "name": "TRUFFERT LEGACY",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500DN7BTC8JPQ5K44",
+    "name": "SHADOW",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500M5J36HJZXBES34",
+    "name": "AURELIEN ROCLAT HOLDING",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500UEMH6C1K5ZBS59",
+    "name": "EYEL COURTAGE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500YRARHN7CRARH35",
+    "name": "DERET OPERATIONS ET SERVICES",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500X4YZLMBENRLK62",
+    "name": "TBM RENOV",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "98450074987F760E6941",
+    "name": "SCI L'OURATORY",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500X3QN7H7K0QD468",
+    "name": "SR2M",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500WYCMZLV7GYGO15",
+    "name": "Azad Tech",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "98450093A6E561CCE747",
+    "name": "DFI LABS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500WM6QLYFOEHRS81",
+    "name": "MAL",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "254900C7UO41KTZSXJ75",
+    "name": "SAS PELLINI HOLDING",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500WR9NQAI2AID428",
+    "name": "MASSONI BARBARA",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500W7V8JK2EPPX438",
+    "name": "ENTREPRISE THUARD",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500W5PMUT4O3ERC79",
+    "name": "20 A PLACE VENDOME SCI",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "648800T9HZOZAR8GNS94",
+    "name": "Mineo Patrimonia",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500WPQ88M48ZPTK94",
+    "name": "HOLDING HADELE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "984500D3D7D4554D2E14",
+    "name": "HM SERVICES",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "2549002U3I8LS6RX3829",
+    "name": "GC CONSEIL",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "6488003L1SN76YXHMU26",
+    "name": "OMEGA Bertin Holding",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500W9PR4RQ6O9RS75",
+    "name": "FINANCIERE DU CHAT",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500LCO74PE5NN3689",
+    "name": "ATELIER CHOUX",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500Y5NIUVZPPCLJ69",
+    "name": "DUFFAU TECHNOLOGIES",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500P92S6AYWSAMD81",
+    "name": "ASPER DISTRIBUTION",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500H3WRHRD2XDHT07",
+    "name": "KIII VENTURES S.L.P.S.",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "96950046YYK54LUA4208",
+    "name": "EXTENS FUND IV",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "96950052KP1S1HOFXY18",
+    "name": "PRATIC'RH",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500Z1YVRQINNBSX24",
+    "name": "AUDIENS NON COTÉ",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500JZDDCRPV7JD098",
+    "name": "EGIDE MEDICAL",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500COYSWISBNCDR19",
+    "name": "HOLDING DU CORMIER",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500BZ42W81V6U9P43",
+    "name": "BAPTISTE BATAILLE & CO",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695001WWHM2LH9B6149",
+    "name": "DIONYSOS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500GWI4DI9X7BQD88",
+    "name": "AURELIUM",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695005FHLFMKYCM0K86",
+    "name": "GHL ASSURANCES CONSEILS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500U2SPXLEOOXP124",
+    "name": "GROSPERRIN",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500SWVGU3EL42BP48",
+    "name": "SCI DU PLAT D'ETAIN",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695002R9UVLL6T2LD54",
+    "name": "FCPE APICIL STRATEGIE TRESORERIE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500XUQZ0IBX83TJ84",
+    "name": "JC PARTENAIRES",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695003B88BYONMWPW67",
+    "name": "MG1 - SOLUTIONS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500LTCDDLHD38QW68",
+    "name": "SARYGA",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695008O1W991U5K2653",
+    "name": "HOLDING BAZAUD",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "96950040I5LS9DH9BA54",
+    "name": "KLR",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500NHVTVSATO8X287",
+    "name": "ATTENTIFIMMO",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500QI7T31S1187Z07",
+    "name": "CLELINE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500IALJULE60OCB49",
+    "name": "IKTUS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500T7A9S5K3F09895",
+    "name": "DENTO INVEST",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500Z773ITIURQTS87",
+    "name": "HEALSHAPE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500WJAOD5KE8L5E42",
+    "name": "SMG INVEST",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695006RZ6KV3C0FCG38",
+    "name": "AY INVEST",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500YYA19P1MPYD438",
+    "name": "GUY DEMARLE GRAND PUBLIC SAS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695000OX6XI0EBDLY98",
+    "name": "SCEA PLUMELOEUF",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500T6XDBK74VEIZ08",
+    "name": "FONDS RESONANCE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695003F3PE26CBF1Z66",
+    "name": "BOULEVARD VOLTAIRE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500AHILRLUS10I784",
+    "name": "SCI VANNERIE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695001I7I599C7GV937",
+    "name": "NEW CO AGA 903",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500QS7OX4NYK5D421",
+    "name": "ALTHAMIG",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500573IW1HXOZ3O26",
+    "name": "ABELIA PARTICIPATIONS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500Q6XIZRV4UNEE68",
+    "name": "VIADENA CAPITAL",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500HY51B1ZBHHXL88",
+    "name": "MY MOOJO CROWDFUNDING",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695007KVL1GKK0D8A09",
+    "name": "SCI PROPCO",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695000YX7W3VDER0Z30",
+    "name": "CITERNE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695002BRXUQEQ573L91",
+    "name": "NUMBER41",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695006B8I1KAKZCW234",
+    "name": "THICA",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500PH91GF8JW8HG37",
+    "name": "MOSAIC DEVELOPPEMENT",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500HP9DX7KEIQBW92",
+    "name": "GSN SEMENCES",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695002UNMZO6GGMD488",
+    "name": "HDF",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500ABUMFUL0FH9L86",
+    "name": "FRANCE AUDIT ENERGETIQUE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500MX5ZVH4D74NX53",
+    "name": "LES BICHETTES",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500XMIMQ91C5P8477",
+    "name": "LJL",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500F35SG46315EZ18",
+    "name": "AMATERASU",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "96950080WYIP2M2K3745",
+    "name": "CORIAN",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500XQJKST3I2TIG68",
+    "name": "ETHIFINANCE SUSTAINABILITY",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695005WTECIZBS9WY83",
+    "name": "ESTRELLA PRESTIGE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500VOBIH1NL2YL834",
+    "name": "CORBUSIER HOLDING",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500UBL40NNCTYRM40",
+    "name": "ORTHO FOCH",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500Y6QDU2D9TH6734",
+    "name": "JLC",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500VCWP93IOVAQ563",
+    "name": "COUSIN NICOLAS INVESTISSEMENTS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695006YI2QP9FLGO960",
+    "name": "IRBIS PRIVATE ASSET",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "96950086YF3R4GJQNO66",
+    "name": "CNI-RENO",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "96950013E2TR405MIE19",
+    "name": "JLM",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500W1UB6T6TIZ7Q03",
+    "name": "SPECTRA STRUCTURE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695004ZKESE1STSCS10",
+    "name": "FINTS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500Y92ISSGKDH2A98",
+    "name": "FINANCIERE DE LA CHOUETTE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500XRCH8JDGF9I370",
+    "name": "POMSANTERRE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500GZ5KIJQWPYVU62",
+    "name": "IN SITU PRODUCTIONS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500M58RET3NCHZS34",
+    "name": "PCD",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695007U6CBYDS068330",
+    "name": "FONDS DE DOTATION MELITA",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500D1YP8LS11J1E39",
+    "name": "TEMATYS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9695005NH3P4VEN3Q026",
+    "name": "NLA EXPERTISE & CONSEIL",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500BMNGLP0TVXW539",
+    "name": "SCI 16 SCANDINAVIE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500HDNIFJX1XJ4A64",
+    "name": "STEPHAN INVEST",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500DML46DKXGKEZ62",
+    "name": "DECOHERENCE(S)",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500TK7012NGZ5MJ40",
+    "name": "SC TKM PATRIMOINE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500Q3L2R53DW6JP48",
+    "name": "GIET45",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500GY6LDQ2ZVG5417",
+    "name": "FINANCIERE MCB",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500BMVM9ZMIPQ8I65",
+    "name": "JAAS HOLDING 7",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500K8USHZCLRP8K03",
+    "name": "MALEA",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500LQ6USGI746E656",
+    "name": "FINANCIERE BL",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500ERDOX5L8O9SD92",
+    "name": "DACAMP",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500U3AL36XDMRW010",
+    "name": "MAISONS BATI SUD",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500BLOGQ26VN33D93",
+    "name": "FMBJ",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500Z762UJ3XVC4W02",
+    "name": "1LM HOLDING",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VWS50A3QYET470",
+    "name": "LE GRAND COLBERT",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VX383TDPM64872",
+    "name": "Digreen",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VXEB7CNO9XFC42",
+    "name": "ESPINASSOU EXPERTISES",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VXPEAVXMXOQG14",
+    "name": "DHP PARTNERS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VNP3LZFUHJ7C46",
+    "name": "ARTGILIS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VOXG04JP4KFS25",
+    "name": "EXPERTISE CONSEILS ET PATRIMOINE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VV8PILPXNM9K43",
+    "name": "HELAN PATRIMOINE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VRE4SEREEMWO60",
+    "name": "PGP",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "98450038D93F3DC52633",
+    "name": "ATICC ENGINEERING",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "984500WCDA6E3E0A8468",
+    "name": "KHLA",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VUBG7ZW1OCC807",
+    "name": "GROUPEMENT FORESTIER LAURE ET RICHARD",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VUMJBJ60C3NC19",
+    "name": "CGDM",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500UUWJXF2BS3UG69",
+    "name": "OXYTRONIC",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "984500890C145E058757",
+    "name": "Kamil Data",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VGB194SQNBSO05",
+    "name": "Adama conseils",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500VN2XEWVX60L441",
+    "name": "CEJIHACHE",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "9845009088IA4E1BF005",
+    "name": "BC INVEST",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "254900GO7M8TSWT7ER47",
+    "name": "VEGATONIC",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500V5ZNGP0ZJEYG15",
+    "name": "SLICK",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500V7U61WORHYT454",
+    "name": "AUDOEL",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500V8595FYQ5Q4834",
+    "name": "BEVALEX HOLDING",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "894500V8GC8Z8OTHFC86",
+    "name": "VSMC34",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "984500WC64503798A879",
+    "name": "TALENZ ALTEIS ACQUISITION",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "984500615AEC44BAFF72",
+    "name": "FMGP",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "254900AG406VH7WDRW52",
+    "name": "Haussmann Advisory Services",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "648800KLV985THU6E138",
+    "name": "BRENOS FILMS",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "6354001A8KPPDUBBVH97",
+    "name": "SOCIÉTÉ D'EXPLOITATION ÉOLIENNE DE MOMERSTROFF III",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "213800FGI19YOFN2WF74",
+    "name": "CARDIF CLO EQUITY FUND",
+    "lang": "en",
+    "country": "FR"
+   },
+   {
+    "lei": "635400PODKBZ4NX9KP80",
+    "name": "SOCIETE D'EXPLOITATION EOLIENNE MOMERSTROFF II (SEEM II)",
+    "lang": "fr",
+    "country": "FR"
+   },
+   {
+    "lei": "969500JJXK1V0NFW7665",
+    "name": "GALVANI TOULOUSE IMMOBILIER",
+    "lang": "fr",
+    "country": "FR"
+   }
+  ]
+ }
+}

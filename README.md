@@ -65,7 +65,7 @@ Muse Spark has no completed leaderboard run. These differences are descriptive: 
 Use Python 3.10+, Chromium and CJK fonts (`fonts-noto-cjk` on Ubuntu). Grade serially to avoid timing artifacts.
 
 ```sh
-python -m pip install playwright pytest
+python -m pip install playwright pytest numpy scipy matplotlib
 python -m playwright install chromium
 python -m pytest tests -q
 python run_design.py --ref fragile --out results/local-design

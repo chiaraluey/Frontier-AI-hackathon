@@ -70,7 +70,13 @@ PHYSICAL = ROOT / "results" / "physical"
 
 def physical_data():
     """Margin Physical: references, per-model rows and FEM validation, read from results/physical at call time."""
-    from physical import checker
+    import ast
+    from types import SimpleNamespace
+    # Read checker constants as literals so the page and export don't need the FEM stack (numpy/scipy).
+    tree = ast.parse((ROOT / "physical" / "checker.py").read_text())
+    checker = SimpleNamespace(**{n.targets[0].id: ast.literal_eval(n.value) for n in tree.body
+                                 if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)
+                                 and n.targets[0].id.isupper()})
     ref = PHYSICAL / "reference"
     read = lambda f: json.loads(f.read_text()) if f.is_file() else None
     refs = {}

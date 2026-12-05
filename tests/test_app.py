@@ -371,3 +371,15 @@ def test_run_design_resume_continues_from_last_round(tmp_path, monkeypatch):
     assert len(summary["rounds"]) == 2
     assert summary["rounds"][1]["round"] == 1
     assert summary["start"] == "paired.html"
+
+
+def test_static_export_includes_validity_page(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+
+    validity = (output / "validity.html").read_text()
+    assert "Does the grader actually work?" in validity
+    assert json.loads((output / "validity.json").read_text())["planted"]["rows"]
+    assert 'href="validity.html"' in (output / "index.html").read_text()

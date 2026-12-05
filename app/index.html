@@ -8,7 +8,9 @@ body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,san
 header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
 header h1{font-size:20px;margin:0;letter-spacing:-.01em}
 header p{margin:0;color:var(--mute)}
-.tabs{display:flex;gap:6px;margin-left:auto}
+.header-actions{display:flex;gap:6px;margin-left:auto;align-items:center}
+.tabs{display:flex;gap:6px}
+#validity-link{text-decoration:none}
 .tabs .btn[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr) 330px;gap:16px;padding:16px 20px;align-items:start}
 @media (max-width:1100px){.layout{grid-template-columns:1fr}}
@@ -58,7 +60,7 @@ textarea{width:100%;height:260px;font:12px ui-monospace,Menlo,monospace;border:1
 .note{font-size:13px;color:var(--mute)}
 </style></head><body>
 <header><h1>Crash Test</h1><p>A design looks finished on the sample data it was built around. This shows what the client's real data does to it.</p>
-  <nav class="tabs" role="tablist" aria-label="Views"><button class="btn" id="viewer-tab" role="tab" aria-selected="true">Viewer</button><button class="btn" id="leaderboard-tab" role="tab" aria-selected="false">Leaderboard</button></nav></header>
+  <div class="header-actions"><nav class="tabs" role="tablist" aria-label="Views"><button class="btn" id="viewer-tab" role="tab" aria-selected="true">Viewer</button><button class="btn" id="leaderboard-tab" role="tab" aria-selected="false">Leaderboard</button></nav><a class="btn" id="validity-link" href="validity.html">Does it work?</a></div></header>
 <div class="layout" id="viewer-view">
   <nav class="panel" aria-label="Designs"><h2>Designs</h2><div id="designs"></div>
     <p style="margin:12px 0 0" id="paste-entry"><button class="btn" id="paste">Crash-test your own HTML</button></p>

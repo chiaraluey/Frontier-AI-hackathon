@@ -46,6 +46,11 @@ def export_static(results_dir=None, output_dir=None):
             raise ValueError("app/index.html has no head element")
         index = index[:head.end()] + "<script>window.STATIC=true</script>" + index[head.end():]
         (output / "index.html").write_text(index)
+        for name in ("validity.html", "validity.json"):
+            source = Path(server.__file__).parent / name
+            if not source.exists():
+                raise RuntimeError(f"missing app/{name}; run app/make_validity.py")
+            shutil.copyfile(source, output / name)
 
         metadata = server.metadata()
         metadata["designs"] = [design for design in metadata["designs"] if design["kind"] != "pasted"]

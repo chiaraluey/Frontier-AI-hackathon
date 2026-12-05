@@ -2,24 +2,25 @@
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/ubuntu/repos/Frontier-AI-hackathon/.venv/bin/python
 cachedir: .pytest_cache
 rootdir: /home/ubuntu/repos/Frontier-AI-hackathon
-collecting ... collected 17 items
+collecting ... collected 18 items
 
 tests/test_physical.py::test_robust_vs_fragile_separated PASSED          [  5%]
 tests/test_physical.py::test_section_properties_rectangle PASSED         [ 11%]
-tests/test_physical.py::test_hand_calc_matches_uniform_beam PASSED       [ 17%]
-tests/test_physical.py::test_mass_and_cost PASSED                        [ 23%]
-tests/test_physical.py::test_defect_invalid_self_intersecting PASSED     [ 29%]
-tests/test_physical.py::test_defect_build_volume PASSED                  [ 35%]
-tests/test_physical.py::test_defect_thin_wall PASSED                     [ 41%]
-tests/test_physical.py::test_defect_weak_section PASSED                  [ 47%]
-tests/test_physical.py::test_defect_too_flexible PASSED                  [ 52%]
-tests/test_physical.py::test_defect_short_arm PASSED                     [ 58%]
-tests/test_physical.py::test_defect_hot_derating PASSED                  [ 64%]
-tests/test_physical.py::test_runner_sandbox PASSED                       [ 70%]
-tests/test_physical.py::test_runner_timeout PASSED                       [ 76%]
-tests/test_physical.py::test_defect_forked_prongs_not_composite PASSED   [ 82%]
-tests/test_physical.py::test_defect_no_mount_contact PASSED              [ 88%]
-tests/test_physical.py::test_stl_outward_and_closed_profile PASSED       [ 94%]
-tests/test_physical.py::test_rerun_clears_stale_files PASSED             [100%]
+tests/test_physical.py::test_hand_calc_matches_uniform_beam PASSED       [ 16%]
+tests/test_physical.py::test_mass_and_cost PASSED                        [ 22%]
+tests/test_physical.py::test_defect_invalid_self_intersecting PASSED     [ 27%]
+tests/test_physical.py::test_defect_build_volume PASSED                  [ 33%]
+tests/test_physical.py::test_defect_thin_wall PASSED                     [ 38%]
+tests/test_physical.py::test_defect_weak_section PASSED                  [ 44%]
+tests/test_physical.py::test_defect_too_flexible PASSED                  [ 50%]
+tests/test_physical.py::test_defect_short_arm PASSED                     [ 55%]
+tests/test_physical.py::test_defect_hot_derating PASSED                  [ 61%]
+tests/test_physical.py::test_runner_sandbox PASSED                       [ 66%]
+tests/test_physical.py::test_runner_timeout PASSED                       [ 72%]
+tests/test_physical.py::test_defect_forked_prongs_not_composite PASSED   [ 77%]
+tests/test_physical.py::test_defect_no_mount_contact PASSED              [ 83%]
+tests/test_physical.py::test_stl_outward_and_closed_profile PASSED       [ 88%]
+tests/test_physical.py::test_rerun_clears_stale_files PASSED             [ 94%]
+tests/test_physical.py::test_vertex_touching_cut_is_one_interval PASSED  [100%]
 
-============================== 17 passed in 1.86s ==============================
+============================== 18 passed in 1.80s ==============================

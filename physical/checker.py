@@ -95,7 +95,13 @@ def cut(profile, axis, value):
             t = (value - a[axis]) / (b[axis] - a[axis])
             hits.append(a[other] + t * (b[other] - a[other]))
     hits.sort()
-    return [(hits[k], hits[k + 1]) for k in range(0, len(hits) - 1, 2)]
+    segs = []
+    for lo, hi in ((hits[k], hits[k + 1]) for k in range(0, len(hits) - 1, 2)):
+        if segs and lo - segs[-1][1] <= 1e-9:   # touching at a vertex: same material, merge
+            segs[-1] = (segs[-1][0], hi)
+        else:
+            segs.append((lo, hi))
+    return segs
 
 
 def section_props(segs, width):

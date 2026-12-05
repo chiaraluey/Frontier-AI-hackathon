@@ -32,7 +32,10 @@ def ask(model, base_url, key):
     body = json.dumps({"model": model, "messages": [{"role": "user", "content": PROMPT}], "temperature": 0}).encode()
     req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", body,
                                  {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
-    with urllib.request.urlopen(req, timeout=300) as r:
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            raise SystemExit("refusing to follow a redirect with the API key attached")
+    with urllib.request.build_opener(NoRedirect).open(req, timeout=300) as r:
         return json.load(r)["choices"][0]["message"]["content"]
 
 

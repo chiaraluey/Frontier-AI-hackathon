@@ -132,3 +132,10 @@ def test_rerun_clears_stale_files(tmp_path):
     grade_script(src, str(tmp_path), "m")
     grade_script("raise SystemExit(3)", str(tmp_path), "m")
     assert not (tmp_path / "part.stl").exists() and not (tmp_path / "part.png").exists()
+
+
+def test_vertex_touching_cut_is_one_interval():
+    # V-notch whose apex sits exactly on the cut line x = 50
+    prof = [(0, 0), (40, 0), (50, -10), (60, 0), (200, 0), (200, -40), (0, -40)]
+    assert cut(prof, 0, 50) == [(-40.0, -10.0)]
+    assert cut([(0, 0), (10, 0), (10, -5), (5, -5), (5, -10), (10, -10), (10, -15), (0, -15)], 0, 7) == [(-15.0, -10.0), (-5.0, 0.0)]

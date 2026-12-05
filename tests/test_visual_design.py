@@ -132,6 +132,18 @@ def test_visual_rule_coverage():
     assert (set(LAYOUT_MEANING) | set(TRUTH_MEANING)) <= (CHART_TWINS.keys() | PRODUCT_TWINS.keys())
 
 
+def test_rotation_uses_orientation_not_translation(browser):
+    css = ".box{transform:none!important;rotate:y -23deg}"
+    rotate = """scene.addEventListener('pointermove', () => {
+      for (const box of rig.children) box.style.rotate = 'y 17deg';
+    });"""
+    move = """scene.addEventListener('pointermove', () => {
+      for (const box of rig.children) box.style.transform = 'translateX(22px) rotateX(-7deg) rotateY(-23deg)';
+    });"""
+    assert not {"scene-no-depth", "scene-no-rotation"} & problems(browser, "product_3d", "desktop", css, rotate)
+    assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", mutation=move)
+
+
 @pytest.mark.parametrize("screen", ["bookings_chart", "product_3d"])
 def test_stress_cases_and_model_brief(browser, screen):
     assert "data-item-id" not in brief_text(screen)

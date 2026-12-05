@@ -8,6 +8,7 @@ import argparse, json, os, re, subprocess, sys, tempfile
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from uuid import uuid4
 
 from physical.checker import BRIEF, evaluate
 from physical.model_results import SAMPLE_DIR, read_samples, summarize
@@ -65,6 +66,18 @@ def run_sandboxed(script, timeout=10):
     return None, (p.stderr or p.stdout)[-2000:]
 
 
+def write_json_atomically(path, data, *, indent, end=""):
+    temp_path = path.with_name(f".{path.name}.{uuid4().hex}")
+    file = temp_path.open("x", encoding="utf-8")
+    try:
+        with file:
+            json.dump(data, file, indent=indent)
+            file.write(end)
+        os.replace(temp_path, path)
+    finally:
+        temp_path.unlink(missing_ok=True)
+
+
 def grade_script(script, outdir, name, sample=None, temperature=None):
     os.makedirs(outdir, exist_ok=True)
     open(os.path.join(outdir, "script.py"), "w").write(script)
@@ -92,10 +105,10 @@ def grade_script(script, outdir, name, sample=None, temperature=None):
     if temperature is not None:
         res["temperature"] = temperature
     folder = Path(outdir)
-    (folder / "result.json").write_text(json.dumps(res, indent=1))
+    write_json_atomically(folder / "result.json", res, indent=1)
     if SAMPLE_DIR.fullmatch(folder.name):
         summary = summarize(name, read_samples(folder.parent))
-        (folder.parent / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+        write_json_atomically(folder.parent / "summary.json", summary, indent=2, end="\n")
     return res
 
 

@@ -1,4 +1,5 @@
 import json, os, runpy, urllib.request
+from stat import S_IMODE
 import numpy as np
 import pytest
 from physical import fem
@@ -249,6 +250,34 @@ def test_rerun_clears_stale_files(tmp_path):
     grade_script(src, str(tmp_path), "m")
     grade_script("raise SystemExit(3)", str(tmp_path), "m")
     assert not (tmp_path / "part.stl").exists() and not (tmp_path / "part.png").exists()
+
+
+def test_grade_keeps_previous_result_until_atomically_replaced(tmp_path, monkeypatch):
+    result = tmp_path / "result.json"
+    result.write_text('{"model": "previous"}')
+
+    def interrupted_replace(source, dest):
+        assert dest == result and source != dest and source.parent == dest.parent
+        assert json.loads(source.read_text())["model"] == "new"
+        assert json.loads(dest.read_text())["model"] == "previous"
+        raise OSError("interrupted replacement")
+
+    monkeypatch.setattr(os, "replace", interrupted_replace)
+    with pytest.raises(OSError, match="interrupted replacement"):
+        grade_script("raise SystemExit(3)", tmp_path, "new")
+    assert json.loads(result.read_text())["model"] == "previous"
+    assert sorted(path.name for path in tmp_path.iterdir()) == ["result.json", "script.py"]
+
+
+def test_atomic_grade_json_respects_umask(tmp_path):
+    sample = tmp_path / "sample_1"
+    previous = os.umask(0o027)
+    try:
+        grade_script("raise SystemExit(3)", sample, "model", sample=1)
+    finally:
+        os.umask(previous)
+    assert S_IMODE((sample / "result.json").stat().st_mode) == 0o640
+    assert S_IMODE((tmp_path / "summary.json").stat().st_mode) == 0o640
 
 
 def test_rerun_rebuilds_summary_from_all_saved_samples(tmp_path):

@@ -8,8 +8,6 @@ Every number below is used verbatim by the checks; see README "Margin Physical".
 """
 import math
 
-from . import fem
-
 PLA_DENSITY = 1.24e-3      # g/mm^3  (1.24 g/cm^3)
 PLA_YIELD = 50.0           # MPa
 PLA_E = 3500.0             # MPa (3.5 GPa)
@@ -191,6 +189,8 @@ def evaluate(profile, width, step=1.0):
     geom_ok = fits and out["thin_ok"] and out["reaches_tip"] and out["mount_ok"] and not out["gap_at"]
     unit = {}
     if geom_ok:
+        from . import fem
+
         try:
             unit = {load: fem.solve(profile, width, PLA_E, load, a=L / 2, h=FEM_H, shelf_depth=L)
                     for load in ("tip", "mid")}

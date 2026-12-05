@@ -1,19 +1,31 @@
 """Read and summarize saved bracket grades by sample directory."""
 import json
+import logging
 import re
 from pathlib import Path
 
 from .checker import BRIEF, BUILD, CASES, MIN_FEATURE
 
 SAMPLE_DIR = re.compile(r"sample_([1-9][0-9]*)")
+LOG = logging.getLogger(__name__)
+
+
+def read_saved_json(path):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        LOG.warning("Skipping unreadable JSON file %s: %s", path, exc)
+        return None
 
 
 def read_samples(folder):
     samples = []
     for path in Path(folder).glob("sample_*/result.json"):
         match = SAMPLE_DIR.fullmatch(path.parent.name)
-        if match and path.is_file():
-            samples.append((int(match[1]), path.parent, json.loads(path.read_text())))
+        if match and (result := read_saved_json(path)) is not None:
+            samples.append((int(match[1]), path.parent, result))
     return sorted(samples, key=lambda sample: sample[0])
 
 

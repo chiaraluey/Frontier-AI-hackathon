@@ -206,6 +206,15 @@ def test_disappearing_tilted_face_is_not_rotation(browser):
     assert "scene-no-rotation" in result
 
 
+def test_rerendered_faces_keep_their_identity_during_rotation(browser):
+    rerender = """scene.addEventListener('pointermove', () => {
+      rig.replaceChildren(...[...rig.children].map(box => box.cloneNode(true)));
+    });"""
+    still = ".box{transform:rotateX(-7deg) rotateY(-23deg)!important}"
+    assert "scene-no-rotation" not in problems(browser, "product_3d", "desktop", mutation=rerender)
+    assert "scene-no-rotation" in problems(browser, "product_3d", "desktop", still, rerender)
+
+
 @pytest.mark.parametrize("style", ["display:none", "visibility:hidden", "opacity:0"])
 def test_hidden_label_suffix_is_not_readable(browser, style):
     suffix = f'Cou<span style="{style}">nter</span>'

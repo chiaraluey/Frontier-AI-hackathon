@@ -75,8 +75,6 @@
   const pose = {};
   let depth = false;
   if (scene) {
-    const key = Symbol.for('margin.pose.faces');
-    const faces = window[key] ||= {ids:new WeakMap(), next:0};
     const cache = new WeakMap();
     const composed = e => {
       if (!cache.has(e)) {
@@ -87,13 +85,15 @@
     };
     for (const object of scene.querySelectorAll('[data-object-id]')) {
       const depths = [];
-      for (const e of [object, ...object.querySelectorAll('*')]) {
-        if (e.closest('[data-object-id]') !== object || e.closest('[data-object-label]') || !visibleFace(e, object)) continue;
+      const faces = [object, ...object.querySelectorAll('*')].filter(e =>
+        e.closest('[data-object-id]') === object && !e.closest('[data-object-label]'));
+      for (const [index,e] of faces.entries()) {
+        if (!visibleFace(e, object)) continue;
         const matrix = composed(e);
         const basis = axes(matrix);
         if (basis.some(axis => !axis.some(Boolean))) continue;
-        if (!faces.ids.has(e)) faces.ids.set(e, faces.next++);
-        pose[faces.ids.get(e)] = basis;
+        const key = JSON.stringify([object.dataset.objectId, faces.length, index, e.localName]);
+        pose[key] = basis;
         depths.push(matrix.m43);
         depth ||= [basis[0][2],basis[1][2],basis[2][0],basis[2][1]].some(n => Math.abs(n) > 0.002);
       }

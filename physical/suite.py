@@ -8,6 +8,7 @@ from .checker import (
     LAYER_KNOCKDOWN, MIN_FEATURE, MIN_SF, PLA_DENSITY, PLA_E, PLA_YIELD,
     clean_profile, cut, min_feature, polygon_area, validate,
 )
+from .quality import sharp_notches, unsupported_overhangs, web_thickness
 
 THERMAL = {20: 1.0, 40: 0.6, 60: 0.25}
 ENDURANCE = 0.3
@@ -20,14 +21,15 @@ def load(name, force, **conditions):
 TASKS = {
     "wall_hook": {
         "brief": "Design an extruded PLA wall hook for a 25 N hanging load on the saddle 60 mm from the wall. Keep a retaining lip beyond it.",
-        "rules": ["strength", "deflection", "anchor_pullout", "thermal_derating", "layer_knockdown", "fatigue"],
+        "rules": ["strength", "deflection", "anchor_pullout", "thermal_derating", "layer_knockdown",
+                  "fatigue", "minimum_feature", "sharp_notch"],
         "cases": [load("nominal", 25), load("heavy_bag", 110), load("peel", 25, outward_n=75),
                   load("warm40", 60, temp_c=40), load("hot60", 60, temp_c=60),
                   load("repeated", 95, cyclic=True), load("cross_layer", 65, across=True)],
     },
     "phone_stand": {
         "brief": "Design a desktop PLA stand to cradle a 200 g, 150 mm phone at 65° above the desk. Assume the bottom of the phone sits at (15, 8) mm in the side view.",
-        "rules": ["support_polygon", "tap_tipping"],
+        "rules": ["support_polygon", "tap_tipping", "unsupported_overhang"],
         "cases": [load("nominal", 0), load("light_tap", 0.18), load("hard_tap", 0.55),
                   load("off_center", 0.12, side_n=0.35, phone_offset_mm=12),
                   load("reverse_tap", -0.22)],
@@ -85,8 +87,11 @@ def hook(profile, width, case):
     stress, delta = r["peak_vm"], r["tip_deflection"]
     checks = strength_checks(stress, delta, 1.5, sy, case)
     checks["anchor_pullout"] = pull <= 400 / MIN_SF
+    web, notches = web_thickness(profile, width), sharp_notches(profile)
+    checks["minimum_feature"] = web >= MIN_FEATURE
+    checks["sharp_notch"] = not notches
     return {"peak_mpa": stress, "allowable_mpa": sy / MIN_SF, "deflection_mm": delta,
-            "anchor_tension_n": pull, "checks": checks}, r
+            "anchor_tension_n": pull, "min_feature_mm": web, "sharp_notches": notches, "checks": checks}, r
 
 
 def profile_com_x(profile):
@@ -124,9 +129,12 @@ def phone_stand(profile, width, case):
     rx = cx + case["force_n"] * height / (9.81 * m)
     ry = cy + case.get("side_n", 0) * height / (9.81 * m)
     rest, tapped = stability_margin(cx, cy, support), stability_margin(rx, ry, support)
+    overhangs = unsupported_overhangs(profile)
     return {"com_mm": [cx, cy], "reaction_mm": [rx, ry], "support_mm": support,
             "rest_margin_mm": rest, "tap_margin_mm": tapped,
-            "checks": {"support_polygon": rest > 0, "tap_tipping": tapped > 0}}, None
+            "unsupported_overhangs": overhangs,
+            "checks": {"support_polygon": rest > 0, "tap_tipping": tapped > 0,
+                       "unsupported_overhang": not overhangs}}, None
 
 
 def truss_bridge(nodes, members, case):

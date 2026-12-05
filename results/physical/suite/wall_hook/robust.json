@@ -7,10 +7,14 @@
       "allowable_mpa": 25.0,
       "deflection_mm": 0.007126118655108638,
       "anchor_tension_n": 35.714285714285715,
+      "min_feature_mm": 8.0,
+      "sharp_notches": [],
       "checks": {
         "strength": true,
         "deflection": true,
-        "anchor_pullout": true
+        "anchor_pullout": true,
+        "minimum_feature": true,
+        "sharp_notch": true
       },
       "pass": true
     },
@@ -21,10 +25,14 @@
       "allowable_mpa": 25.0,
       "deflection_mm": 0.03135492208247802,
       "anchor_tension_n": 157.14285714285714,
+      "min_feature_mm": 8.0,
+      "sharp_notches": [],
       "checks": {
         "strength": true,
         "deflection": true,
-        "anchor_pullout": true
+        "anchor_pullout": true,
+        "minimum_feature": true,
+        "sharp_notch": true
       },
       "pass": true
     },
@@ -36,10 +44,14 @@
       "allowable_mpa": 25.0,
       "deflection_mm": 0.007126118655108638,
       "anchor_tension_n": 110.71428571428572,
+      "min_feature_mm": 8.0,
+      "sharp_notches": [],
       "checks": {
         "strength": true,
         "deflection": true,
-        "anchor_pullout": true
+        "anchor_pullout": true,
+        "minimum_feature": true,
+        "sharp_notch": true
       },
       "pass": true
     },
@@ -51,10 +63,14 @@
       "allowable_mpa": 15.0,
       "deflection_mm": 0.02850447462044979,
       "anchor_tension_n": 85.71428571428571,
+      "min_feature_mm": 8.0,
+      "sharp_notches": [],
       "checks": {
         "strength": true,
         "deflection": true,
-        "anchor_pullout": true
+        "anchor_pullout": true,
+        "minimum_feature": true,
+        "sharp_notch": true
       },
       "pass": true
     },
@@ -66,10 +82,14 @@
       "allowable_mpa": 6.25,
       "deflection_mm": 0.06841073908904295,
       "anchor_tension_n": 85.71428571428571,
+      "min_feature_mm": 8.0,
+      "sharp_notches": [],
       "checks": {
         "strength": true,
         "deflection": true,
-        "anchor_pullout": true
+        "anchor_pullout": true,
+        "minimum_feature": true,
+        "sharp_notch": true
       },
       "pass": true
     },
@@ -81,11 +101,15 @@
       "allowable_mpa": 25.0,
       "deflection_mm": 0.027079250889412824,
       "anchor_tension_n": 135.71428571428572,
+      "min_feature_mm": 8.0,
+      "sharp_notches": [],
       "checks": {
         "strength": true,
         "deflection": true,
         "fatigue": true,
-        "anchor_pullout": true
+        "anchor_pullout": true,
+        "minimum_feature": true,
+        "sharp_notch": true
       },
       "pass": true
     },
@@ -97,10 +121,14 @@
       "allowable_mpa": 12.5,
       "deflection_mm": 0.01852790850328247,
       "anchor_tension_n": 92.85714285714286,
+      "min_feature_mm": 8.0,
+      "sharp_notches": [],
       "checks": {
         "strength": true,
         "deflection": true,
-        "anchor_pullout": true
+        "anchor_pullout": true,
+        "minimum_feature": true,
+        "sharp_notch": true
       },
       "pass": true
     }

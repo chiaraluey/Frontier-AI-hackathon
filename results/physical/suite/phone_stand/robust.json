@@ -19,9 +19,11 @@
       ],
       "rest_margin_mm": 45.0,
       "tap_margin_mm": 45.0,
+      "unsupported_overhangs": [],
       "checks": {
         "support_polygon": true,
-        "tap_tipping": true
+        "tap_tipping": true,
+        "unsupported_overhang": true
       },
       "pass": true
     },
@@ -44,9 +46,11 @@
       ],
       "rest_margin_mm": 45.0,
       "tap_margin_mm": 45.0,
+      "unsupported_overhangs": [],
       "checks": {
         "support_polygon": true,
-        "tap_tipping": true
+        "tap_tipping": true,
+        "unsupported_overhang": true
       },
       "pass": true
     },
@@ -69,9 +73,11 @@
       ],
       "rest_margin_mm": 45.0,
       "tap_margin_mm": 45.0,
+      "unsupported_overhangs": [],
       "checks": {
         "support_polygon": true,
-        "tap_tipping": true
+        "tap_tipping": true,
+        "unsupported_overhang": true
       },
       "pass": true
     },
@@ -96,9 +102,11 @@
       ],
       "rest_margin_mm": 41.722797856709796,
       "tap_margin_mm": 34.71000301876974,
+      "unsupported_overhangs": [],
       "checks": {
         "support_polygon": true,
-        "tap_tipping": true
+        "tap_tipping": true,
+        "unsupported_overhang": true
       },
       "pass": true
     },
@@ -121,9 +129,11 @@
       ],
       "rest_margin_mm": 45.0,
       "tap_margin_mm": 45.0,
+      "unsupported_overhangs": [],
       "checks": {
         "support_polygon": true,
-        "tap_tipping": true
+        "tap_tipping": true,
+        "unsupported_overhang": true
       },
       "pass": true
     }

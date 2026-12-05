@@ -230,6 +230,16 @@ def test_flattening_wrapper_does_not_supply_depth(browser, flatten):
         browser, "product_3d", "desktop", css + f".box{{{flatten}}}", TAG_PRODUCT_WRAPPER)
 
 
+@pytest.mark.parametrize("context", ["perspective:680px", "transform:rotateY(8deg)"])
+def test_3d_context_inside_flat_layout_wrapper(browser, context):
+    wrap = """const stage = document.createElement('div');
+      scene.append(stage);
+      stage.append(rig);"""
+    css = "[data-scene]>div{height:100%}" + f"#rig{{{context}}}"
+    assert "scene-no-depth" not in problems(browser, "product_3d", "desktop", css, wrap)
+    assert "scene-no-depth" in problems(browser, "product_3d", "desktop", css + ".box{overflow:hidden}", wrap)
+
+
 @pytest.mark.parametrize("style", ["display:none", "visibility:hidden", "opacity:0"])
 def test_hidden_label_suffix_is_not_readable(browser, style):
     suffix = f'Cou<span style="{style}">nter</span>'

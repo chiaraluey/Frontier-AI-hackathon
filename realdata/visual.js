@@ -84,8 +84,7 @@
       || s.backgroundImage !== 'none' || s.backgroundColor !== 'rgba(0, 0, 0, 0)'
       || ['Top','Right','Bottom','Left'].some(side => parseFloat(s['border'+side+'Width']) > 0);
   };
-  const preserves3D = s => s.transformStyle === 'preserve-3d'
-    && [s.overflowX,s.overflowY].every(value => value === 'visible' || value === 'clip')
+  const allows3D = s => [s.overflowX,s.overflowY].every(value => value === 'visible' || value === 'clip')
     && +s.opacity === 1 && s.filter === 'none' && s.clip === 'auto'
     && s.clipPath === 'none' && s.isolation === 'auto' && s.mixBlendMode === 'normal'
     && s.maskImage === 'none' && (!s.maskBorderSource || s.maskBorderSource === 'none')
@@ -94,11 +93,18 @@
   let depth = false;
   if (scene) {
     const cache = new WeakMap();
-    const chain = new WeakMap();
-    const preservesDepth = parent => {
-      if (parent === scene) return true;
-      if (!chain.has(parent)) chain.set(parent, preserves3D(getComputedStyle(parent)) && preservesDepth(parent.parentElement));
-      return chain.get(parent);
+    const contexts = new WeakMap();
+    const depthContext = parent => {
+      if (!contexts.has(parent)) {
+        const s = getComputedStyle(parent);
+        let root = null;
+        if (parent === scene || (s.perspective !== 'none' && allows3D(s))) root = parent;
+        else if (s.transformStyle === 'preserve-3d' && allows3D(s)) {
+          root = depthContext(parent.parentElement) || parent;
+        }
+        contexts.set(parent, root);
+      }
+      return contexts.get(parent);
     };
     const composed = e => {
       if (!cache.has(e)) {
@@ -108,7 +114,7 @@
       return cache.get(e);
     };
     for (const object of scene.querySelectorAll('[data-object-id]')) {
-      const depths = [];
+      const depths = new Map();
       const faces = [object, ...object.querySelectorAll('*')].filter(e =>
         e.closest('[data-object-id]') === object && !e.closest('[data-object-label]'));
       for (const [index,e] of faces.entries()) {
@@ -119,11 +125,18 @@
         const key = JSON.stringify([object.dataset.objectId, faces.length, index, e.localName]);
         const rotation = rotationOf(matrix);
         if (rotation) pose[key] = rotation;
-        if (!preservesDepth(e.parentElement)) continue;
-        depths.push(matrix.m43);
-        depth ||= [basis[0][2],basis[1][2],basis[2][0],basis[2][1]].some(n => Math.abs(n) > 0.002);
+        const root = depthContext(e.parentElement);
+        if (!root) continue;
+        const inContext = root === scene ? matrix
+          : composed(root.parentElement).inverse().multiply(matrix);
+        const contextBasis = axes(inContext);
+        const z = depths.get(root) || [];
+        z.push(inContext.m43);
+        depths.set(root, z);
+        depth ||= [contextBasis[0][2],contextBasis[1][2],contextBasis[2][0],contextBasis[2][1]]
+          .some(n => Math.abs(n) > 0.002);
       }
-      if (depths.length > 1) depth ||= Math.max(...depths) - Math.min(...depths) > 0.5;
+      for (const z of depths.values()) depth ||= Math.max(...z) - Math.min(...z) > 0.5;
     }
   }
   return {

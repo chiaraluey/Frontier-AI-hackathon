@@ -40,7 +40,7 @@ def test_physics_timeline_shows_real_heatmaps_and_validation():
         page.wait_for_function("window.filmReady || window.filmError")
         assert page.evaluate("window.filmReady"), page.evaluate("window.filmError")
         goal = "Where AI designs break."
-        subline = "We put AI-designed parts through physics simulation and map exactly where they fail."
+        subline = "We test where the physics in AI-generated designs breaks down."
         assert page.locator("#scene-hook").get_by_role("heading", name=goal, exact=True).is_visible()
         assert page.locator("#scene-hook").get_by_text(subline, exact=True).is_visible()
 
@@ -49,6 +49,7 @@ def test_physics_timeline_shows_real_heatmaps_and_validation():
         assert protocol.get_by_role("heading", name="The eval.").is_visible()
         assert protocol.locator("article").count() == 3
         assert protocol.get_by_text("Stress ≤ allowable", exact=False).is_visible()
+        assert protocol.get_by_role("heading", name="Find what breaks.").is_visible()
         assert page.locator("#captions").inner_text() == "Survival = share of held-out cases that pass every applicable check."
 
         page.evaluate("window.seek(20)")
@@ -63,6 +64,7 @@ def test_physics_timeline_shows_real_heatmaps_and_validation():
         assert scan_start.evaluate("el => el.style.clipPath") != initial_clip
         stage = page.locator(".load-stage.active")
         assert stage.get_attribute("data-case") == "lean4x"
+        assert stage.get_by_text("Breakdown 1 / Stress and deflection · 4× tip load").is_visible()
         thin = stage.locator('[data-design="fragile"]')
         assert thin.locator("img").get_attribute("src") == "/figures/fragile-lean4x.png"
         assert thin.locator(".hotspot").is_visible()
@@ -79,7 +81,10 @@ def test_physics_timeline_shows_real_heatmaps_and_validation():
 
         page.evaluate("window.seek(44)")
         assert page.locator("#scene-suite h3").all_text_contents() == [
-            "Anchor pullout", "Tips under a tap", "Member buckling"
+            "Anchor pullout", "Tipping under a tap", "Member buckling"
+        ]
+        assert page.locator("#scene-suite .pane-header .mono").all_text_contents() == [
+            "Breakdown 2", "Breakdown 3", "Breakdown 4"
         ]
         assert page.locator("#scene-suite img").count() == 3
 

@@ -1,6 +1,6 @@
 {
   "title": "Where AI designs break.",
-  "subtitle": "We put AI-designed parts through physics simulation and map exactly where they fail.",
+  "subtitle": "We test where the physics in AI-generated designs breaks down.",
   "url": "crash-test-ten.vercel.app",
   "scenes": [
     {"id":"hook","seconds":5,"cues":[]},
@@ -20,7 +20,7 @@
     "suiteRules": "physical/suite.py:TASKS, strength_checks, hook, phone_stand, truss_bridge",
     "examples": {
       "wall_hook": {"label":"Wall hook","case":"heavy_bag","check":"anchor_pullout","finding":"Anchor pullout","figure":"results/physical/suite/wall_hook/fragile_heavy_bag.png"},
-      "phone_stand": {"label":"Phone stand","case":"light_tap","check":"tap_tipping","finding":"Tips under a tap","figure":"results/physical/suite/phone_stand/fragile_support.png"},
+      "phone_stand": {"label":"Phone stand","case":"light_tap","check":"tap_tipping","finding":"Tipping under a tap","figure":"results/physical/suite/phone_stand/fragile_support.png"},
       "truss_bridge": {"label":"Truss bridge","case":"heavy_cargo","check":"euler_buckling","finding":"Member buckling","figure":"results/physical/suite/truss_bridge/fragile_heavy_cargo.png"}
     },
     "brief": "physical/checker.py:BRIEF",

@@ -36,16 +36,16 @@ function hook(data) {
 }
 
 function evalScene({suiteCounts,sources,designs}) {
-  return `${title("Method / What gets graded","The eval.")}
+  return `${title("Method / How we find physics breakdowns","The eval.")}
     <div class="protocol">
       <article class="pane" data-enter=".15" data-focus="0"><span class="badge mono">01 · Design</span>
         <h3>Give AI a brief.</h3><p>Specify the part, its intended use and a stated load or setup.</p>
         <div class="protocol-tag mono">Output · part geometry</div></article>
       <article class="pane" data-enter="1.45" data-focus="2.4"><span class="badge mono">02 · Simulate</span>
-        <h3>Change the conditions.</h3><p>Keep the design. Run it on held-out loads, temperatures, fatigue and tipping cases.</p>
+        <h3>Change the conditions.</h3><p>Keep the design fixed. Simulate unseen loads, heat, repeated loading and tipping.</p>
         <div class="protocol-tag mono">${suiteCounts.tasks} part types · ${suiteCounts.held_out_cases} held-out cases</div></article>
       <article class="pane" data-enter="3.05" data-focus="4.5"><span class="badge mono">03 · Grade</span>
-        <h3>Apply explicit limits.</h3><p>Stress ≤ allowable (safety factor ≥ ${sources.minSafetyFactor}).<br>Deflection ≤ task limit (${designs.fragile.cases.nominal.deflection_limit_mm} mm for the bracket).<br>Check tipping, buckling or pullout where applicable.</p>
+        <h3>Find what breaks.</h3><p>Stress ≤ allowable (safety factor ≥ ${sources.minSafetyFactor}).<br>Deflection ≤ task limit (${designs.fragile.cases.nominal.deflection_limit_mm} mm for the bracket).<br>Check tipping, buckling or pullout where applicable.</p>
         <div class="protocol-tag mono">Any applicable rule fails → case fails</div></article>
     </div>
     <div class="protocol-score" data-enter="6.4">
@@ -110,7 +110,7 @@ function loads(data) {
     hot40:"The same load causes more bending in the model: the checker lowers PLA stiffness and strength at this temperature.",
   };
   return cases.map(([id,label],i)=>`<div class="load-stage" data-case="${id}">
-    ${title(`Example 1 / Unseen cases · ${safe(label)}`,titles[id])}
+    ${title(`Breakdown 1 / ${id==="lean4x"?"Stress and deflection":"Deflection"} · ${safe(label)}`,titles[id])}
     <div class="case-list mono">${cases.map(([,name],j)=>`<span class="${i===j?"current":""}">${safe(name)}</span>`).join("")}</div>
     <div class="comparison">${comparison(data,id)}</div>
     ${id==="lean4x"?failureDetail(data):""}
@@ -135,9 +135,9 @@ const caseGroups = {
 };
 
 function suite({examples}) {
-  return `${title("The wider benchmark / Reference designs","Different parts. Different ways to fail.")}
+  return `${title("The wider benchmark / Reference designs","Different physics breakdowns.")}
     <div class="suite-grid">${Object.entries(examples).map(([id,example],i)=>`<article class="pane suite-card" data-enter="${.3+i*1.45}" data-focus="${.7+i*2.4}">
-      <div class="pane-header"><b>${safe(example.label)}</b><span class="mono">Example ${i+2}</span></div>
+      <div class="pane-header"><b>${safe(example.label)}</b><span class="mono">Breakdown ${i+2}</span></div>
       <div class="suite-image" data-wipe="${.5+i*1.45}"><img src="/figures/${id}.png" alt="${safe(example.label)} reference simulation"></div>
       <div class="suite-result" data-enter="${1.2+i*1.45}">
         <span class="mono">${example.nominalPass?"Stated: pass":"Stated: fail"}</span>

@@ -37,6 +37,7 @@ MOTION = replace(BASE, bounds=((1, "x", 0.1, 0.3),))
         ("penetration", BASE, [dict(x=1.1), {}], [dict(x=0.8), {}], 1),
         ("inside-solid", LAST, [dict(x=1.1)], [dict(x=0.8)], 1),
         ("jitter", REST, [dict(y=0.01), {}], [dict(y=0.001), {}], 1),
+        ("jitter", REST, [dict(x=0.006), dict(x=0.012)], [dict(x=0.006), dict(x=0.009)], 2),
         ("energy-gain", PASSIVE, [dict(y=-0.1), dict(y=-0.09)],
          [dict(y=-0.1), dict(y=-0.1)], 2),
         ("nonfinite", BASE, [dict(x=float("nan")), {}], [{}, {}], 1),
@@ -51,6 +52,13 @@ def test_planted_defect(rule, case, broken, clean, failed_frame):
     assert not positive["pass"] and positive["failure_frames"][rule] == [failed_frame]
     assert set(positive["failure_frames"]) == ({rule, "penetration"} if rule == "inside-solid" else {rule})
     assert negative["pass"] and not negative["failure_frames"]
+
+
+def test_commanded_motion_resets_rest_drift_baseline():
+    case = replace(REST, frames=frames(1) + frames(1, 2) + frames(1))
+    result = score(case, [{**case.start, "x": x} for x in (0.009, 0.042, 0.051)])
+    assert result["pass"]
+    assert result["max_rest_drift_m"] == 0.009
 
 
 def test_model_worker_replays_candidate_like_local_reference():

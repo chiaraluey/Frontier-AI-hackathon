@@ -21,6 +21,7 @@
       "failure_frames": {},
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 0.0,
+      "max_rest_drift_m": 0.0,
       "max_energy_gain_j_per_kg": 0.0
     },
     {
@@ -47,6 +48,7 @@
       },
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 0.0,
+      "max_rest_drift_m": 0.0,
       "max_energy_gain_j_per_kg": 0.0
     },
     {
@@ -81,6 +83,7 @@
       },
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 3.809896,
+      "max_rest_drift_m": 0.0,
       "max_energy_gain_j_per_kg": 0.0
     },
     {
@@ -107,6 +110,7 @@
       },
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 0.0,
+      "max_rest_drift_m": 0.0,
       "max_energy_gain_j_per_kg": 0.0
     },
     {
@@ -137,6 +141,7 @@
       },
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 22.2658,
+      "max_rest_drift_m": 0.0,
       "max_energy_gain_j_per_kg": 0.0
     },
     {
@@ -168,6 +173,7 @@
       },
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 0.44145,
+      "max_rest_drift_m": 0.0,
       "max_energy_gain_j_per_kg": 0.0
     },
     {
@@ -187,6 +193,7 @@
       "failure_frames": {},
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 0.0,
+      "max_rest_drift_m": 0.0,
       "max_energy_gain_j_per_kg": 0.0
     },
     {
@@ -206,6 +213,7 @@
       "failure_frames": {},
       "peak_penetration_m": 0.0,
       "max_rest_error_m": 0.0,
+      "max_rest_drift_m": 0.0,
       "max_energy_gain_j_per_kg": 0.0
     }
   ],

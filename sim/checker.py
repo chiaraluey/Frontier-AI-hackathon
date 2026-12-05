@@ -62,7 +62,8 @@ def score(case, states):
     failures = {rule: [] for rule in RULES}
     before = case.start
     track = [[before["x"], before["y"]]]
-    peak_overlap = max_gain = rest_error = 0.0
+    peak_overlap = max_gain = rest_error = rest_drift = 0.0
+    rest_x = None
     energy_min = math.inf
     checkpoints = {}
     for frame, field, low, high in case.bounds:
@@ -85,7 +86,16 @@ def score(case, states):
         if case.rest and frame >= case.rest[0]:
             error = abs(state["y"] - case.rest[1])
             rest_error = max(rest_error, error)
-            if error > 0.002 or abs(state["vy"]) > 0.03 or not state["grounded"]:
+            _, vx_input, jump = case.frames[frame - 1]
+            drift = 0.0
+            if vx_input or jump:
+                rest_x = None
+            else:
+                if rest_x is None:
+                    rest_x = before["x"]
+                drift = abs(state["x"] - rest_x)
+                rest_drift = max(rest_drift, drift)
+            if error > 0.002 or drift > 0.01 or abs(state["vy"]) > 0.03 or not state["grounded"]:
                 failures["jitter"].append(frame)
         if case.energy_start is not None and frame > case.energy_start:
             g = world["gravity"]
@@ -108,7 +118,8 @@ def score(case, states):
         "id": case.id, "label": case.label, "seen": case.seen, "pass": not any(counts.values()),
         "counts": counts, "failure_frames": {k: v for k, v in failures.items() if v},
         "peak_penetration_m": round(peak_overlap, 6),
-        "max_rest_error_m": round(rest_error, 6), "max_energy_gain_j_per_kg": round(max_gain, 6),
+        "max_rest_error_m": round(rest_error, 6), "max_rest_drift_m": round(rest_drift, 6),
+        "max_energy_gain_j_per_kg": round(max_gain, 6),
         "trajectory": track,
     }
 

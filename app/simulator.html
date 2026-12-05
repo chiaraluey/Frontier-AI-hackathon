@@ -190,8 +190,12 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
     const err = validate(P);
     if (err) return {error: err};
     const ke = h === H ? KE : keQ4(h);
-    let maxX = 0, minZ = 0;
-    for (const [x, z] of P) { maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); }
+    let maxX = 0, minZ = 0, maxZ = -Infinity;
+    for (const [x, z] of P) { maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z); }
+    // mounting contact, as checker.mount_ok: flush on the wall face, seat at z = 0
+    if (!cut(P, 0.25).length) return {error: "bracket does not touch the wall (x = 0)"};
+    if (maxZ > 0.5) return {error: "bracket rises above the shelf seat (z = 0)"};
+    if (maxZ < -0.5) return {error: "bracket does not reach the shelf seat (z = 0)"};
     const nx = Math.ceil(maxX / h - 1e-9), nz = Math.ceil(-minZ / h - 1e-9);
     const cell = new Uint8Array(nx * nz);
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) cell[i * nz + j] = inside(P, (i + .5) * h, -(j + .5) * h) ? 1 : 0;

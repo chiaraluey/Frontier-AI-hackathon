@@ -49,6 +49,11 @@ def export_static(results_dir=None, output_dir=None):
         assets = Path(server.__file__).parent / "assets"
         if assets.exists():
             shutil.copytree(assets, output / "assets", dirs_exist_ok=True)
+        for name in ("validity.html", "validity.json"):
+            source = Path(server.__file__).parent / name
+            if not source.exists():
+                raise RuntimeError(f"missing app/{name}; run app/make_validity.py")
+            shutil.copyfile(source, output / name)
 
         metadata = server.metadata()
         metadata["designs"] = [design for design in metadata["designs"] if design["kind"] != "pasted"]

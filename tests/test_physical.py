@@ -95,3 +95,40 @@ def test_runner_timeout():
     import subprocess
     with pytest.raises(subprocess.TimeoutExpired):
         run_sandboxed("while True: pass\n", timeout=1)
+
+
+def test_defect_forked_prongs_not_composite():
+    # two 6 mm prongs 40 mm apart joined only at the wall: composite I would be far too high
+    fork = [(0, 0), (200, 0), (200, -6), (10, -6), (10, -40), (200, -40), (200, -46), (0, -46)]
+    s = section_props(cut(fork, 0, 50), 10)
+    assert s["prongs"] == 2 and s["I"] == pytest.approx(2 * 10 * 6 ** 3 / 12)
+    assert not case(evaluate(fork, 10), "nominal")["sf_ok"]
+
+
+def test_defect_no_mount_contact():
+    off_wall = [(5, 0), (200, 0), (200, -20), (5, -120)]
+    below_seat = [(0, -10), (200, -10), (200, -30), (0, -130)]
+    assert not evaluate(off_wall, 14)["nominal_pass"]
+    assert not evaluate(below_seat, 14)["mount_ok"]
+
+
+def test_stl_outward_and_closed_profile(tmp_path):
+    from physical.render import write_stl
+    p, w = design("robust")
+    for prof in (p, p[::-1], p + [p[0]]):
+        assert evaluate(prof, w)["survival"] == 1.0
+        f = tmp_path / "a.stl"
+        write_stl(prof, w, str(f))
+        vs = [tuple(map(float, l.split()[1:])) for l in f.read_text().splitlines() if l.strip().startswith("vertex")]
+        vol = 0.0
+        for i in range(0, len(vs), 3):
+            a, b, c = vs[i:i + 3]
+            vol += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6
+        assert vol == pytest.approx(evaluate(p, w)["volume_mm3"], rel=1e-6)   # positive => outward
+
+
+def test_rerun_clears_stale_files(tmp_path):
+    src = open(os.path.join(ROOT, "physical", "designs", "robust.py")).read()
+    grade_script(src, str(tmp_path), "m")
+    grade_script("raise SystemExit(3)", str(tmp_path), "m")
+    assert not (tmp_path / "part.stl").exists() and not (tmp_path / "part.png").exists()

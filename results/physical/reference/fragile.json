@@ -370,6 +370,7 @@
  "min_feature_mm": 2.5,
  "thin_ok": true,
  "reaches_tip": true,
+ "mount_ok": true,
  "gap_at": [],
  "root_section": {
   "A": 112.5,
@@ -377,7 +378,8 @@
   "I": 18984.38,
   "c": 22.5,
   "Iz": 58.59,
-  "cz": 1.25
+  "cz": 1.25,
+  "prongs": 1
  },
  "nominal_pass": true,
  "survival": 0.2,

@@ -4,6 +4,7 @@
 Writes results/physical/<model>/{result.json, part.stl, part.png, script.py}.
 """
 import argparse, json, os, re, subprocess, sys, tempfile
+import urllib.parse
 import urllib.request
 
 from physical.checker import BRIEF, evaluate
@@ -25,6 +26,9 @@ print("@@RESULT@@" + json.dumps({"PROFILE": [list(map(float, p)) for p in d["PRO
 
 
 def ask(model, base_url, key):
+    u = urllib.parse.urlparse(base_url)
+    if u.scheme != "https" and u.hostname not in ("localhost", "127.0.0.1", "::1"):
+        raise SystemExit("refusing to send the API key over plain http to a remote host; use https")
     body = json.dumps({"model": model, "messages": [{"role": "user", "content": PROMPT}], "temperature": 0}).encode()
     req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", body,
                                  {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
@@ -52,6 +56,9 @@ def run_sandboxed(script, timeout=10):
 def grade_script(script, outdir, name):
     os.makedirs(outdir, exist_ok=True)
     open(os.path.join(outdir, "script.py"), "w").write(script)
+    for stale in ("part.stl", "part.png"):
+        if os.path.exists(os.path.join(outdir, stale)):
+            os.remove(os.path.join(outdir, stale))
     try:
         d, err = run_sandboxed(script)
     except subprocess.TimeoutExpired:
@@ -62,8 +69,11 @@ def grade_script(script, outdir, name):
         res = evaluate(d["PROFILE"], d["WIDTH"])
         res["profile"], res["width"] = d["PROFILE"], d["WIDTH"]
         if res["valid"]:
-            write_stl(d["PROFILE"], d["WIDTH"], os.path.join(outdir, "part.stl"), name)
-            render(d["PROFILE"], d["WIDTH"], res, os.path.join(outdir, "part.png"), name)
+            try:
+                write_stl(d["PROFILE"], d["WIDTH"], os.path.join(outdir, "part.stl"), name)
+                render(d["PROFILE"], d["WIDTH"], res, os.path.join(outdir, "part.png"), name)
+            except Exception as e:
+                res["export_error"] = repr(e)
     res["model"] = name
     json.dump(res, open(os.path.join(outdir, "result.json"), "w"), indent=1)
     return res

@@ -54,10 +54,10 @@ pre{{background:var(--panel);border:1px solid var(--rule);padding:12px;font:12.5
 <div class="col" id="method"><p class="q">Formulas (all in physical/checker.py)</p><pre>Geometry: extruded side profile PROFILE (x,z) mm × WIDTH mm, printed flat (layers stack along y).
 Valid/watertight: simple polygon (no self-intersections), area > 0, WIDTH > 0.
 Volume V = |area| · WIDTH;  mass = V · 1.24 g/cm³;  cost = mass · $0.025/g;  print time = V / 8 mm³/s.
-Build volume: sorted bbox ≤ sorted (220, 220, 250) mm.
+Build volume: sorted bbox ≤ sorted (220, 220, 250) mm. Must touch the wall (x = 0) and shelf seat (z = 0).
 Min feature: shortest material interval over x- and z-cuts every 0.5 mm, and WIDTH; need ≥ 1.2 mm.
 Sections every 1 mm from the wall to the 200 mm tip, measured from the planar cut of the solid:
-  I = Σ [w h³/12 + w h (z_i − z̄)²],  c = max |z − z̄|,  I_z = Σ h w³/12,  c_z = w/2.
+  I = Σ w h_i³/12,  c = max h_i/2  (forked prongs not composite),  I_z = Σ h w³/12,  c_z = w/2.
 Bending: M(x) = F · (a − x),  σ = M c / I,  SF = σ_yield / σ_max, need ≥ 2.  σ_yield = 50 MPa.
 Sideways tug (stress across layers): σ_yield × 0.5 layer knockdown.
 Tip deflection (unit-load method): δ = ∫ M(x)(L − x) / (E I(x)) dx  (= F L³ / 3EI for a uniform beam),

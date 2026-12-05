@@ -84,9 +84,9 @@ Same idea, physical design: a model writes a parametric script for a 3D-printed 
 - **Design format:** pure-Python script defining `PROFILE` (simple polygon of (x, z) mm; wall face x = 0, shelf seat z = 0) and `WIDTH` (extrusion, mm). The part prints lying flat, so layers stack along y. CadQuery was not used (pure-Python geometry keeps the checker dependency-free and exact for extruded profiles).
 - **Checks** (`physical/checker.py`):
   1. Valid/watertight: simple polygon, area > 0, WIDTH > 0. Volume V = |area|·WIDTH, mass = V·1.24 g/cm³.
-  2. Fits 220×220×250 mm (sorted bbox ≤ sorted build volume).
+  2. Fits 220×220×250 mm (sorted bbox ≤ sorted build volume); touches the wall face (x = 0) and the shelf seat (top at z = 0), and reaches the 200 mm tip.
   3. Min feature ≥ 1.2 mm: shortest material interval over x- and z-cuts every 0.5 mm, and WIDTH.
-  4. Beam check at every 1 mm section from the wall to the tip, using the measured planar section: I = Σ[w h³/12 + w h (z_i − z̄)²], c = max|z − z̄|, M = F·(a − x), σ = M·c/I, SF = σ_yield/σ (σ_yield = 50 MPa; ×0.5 layer knockdown when the load pulls across layers, i.e. sideways). Need SF ≥ 2.
+  4. Beam check at every 1 mm section from the wall to the tip, using the measured planar section: I = Σ w h_i³/12, c = max h_i/2 (disjoint prongs at a cut share curvature, not a composite section), M = F·(a − x), σ = M·c/I, SF = σ_yield/σ (σ_yield = 50 MPa; ×0.5 layer knockdown when the load pulls across layers, i.e. sideways). Need SF ≥ 2.
   5. Tip deflection by the unit-load method δ = ∫ M(x)(L − x)/(E·I(x)) dx (equals F·L³/(3EI) for a uniform beam), E = 3.5 GPa, need δ ≤ L/100 = 2 mm.
   6. Cost = mass × $0.025/g; print time = V / 8 mm³/s.
 - **Unseen cases:** 2× and 4× load at the tip, 2× load mid-shelf, nominal at 40 °C (E and σ_yield × 0.6), sideways tug of 0.5× load at the tip. Survival = share passing every check.

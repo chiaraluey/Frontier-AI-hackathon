@@ -100,16 +100,18 @@ def cut(profile, axis, value):
 
 def section_props(segs, width):
     """Section at a vertical cut: rectangles width x (hi-lo).
-    A = sum w*h; zbar = sum A_i z_i / A; I_y = sum [w h^3/12 + w h (z_i - zbar)^2]; c = max |z - zbar|.
-    Sideways bending: I_z = sum h w^3/12, c_z = w/2."""
+    One interval: A = w h, I_y = w h^3/12, c = h/2 (about its own centroid).
+    Several disjoint intervals (forked arm): treated as separate prongs sharing curvature, not a
+    composite section, since the open slot carries no shear: I_y = sum w h_i^3/12, c = max h_i/2,
+    so sigma = M c / I is the worst prong stress. Sideways: I_z = sum h w^3/12, c_z = w/2."""
     if not segs:
         return None
     A = sum(width * (hi - lo) for lo, hi in segs)
     zbar = sum(width * (hi - lo) * (lo + hi) / 2 for lo, hi in segs) / A
-    I = sum(width * (hi - lo) ** 3 / 12 + width * (hi - lo) * ((lo + hi) / 2 - zbar) ** 2 for lo, hi in segs)
-    c = max(max(abs(lo - zbar), abs(hi - zbar)) for lo, hi in segs)
+    I = sum(width * (hi - lo) ** 3 / 12 for lo, hi in segs)
+    c = max((hi - lo) / 2 for lo, hi in segs)
     Iz = sum((hi - lo) * width ** 3 / 12 for lo, hi in segs)
-    return {"A": A, "zbar": zbar, "I": I, "c": c, "Iz": Iz, "cz": width / 2}
+    return {"A": A, "zbar": zbar, "I": I, "c": c, "Iz": Iz, "cz": width / 2, "prongs": len(segs)}
 
 
 def min_feature(profile, width, step=0.5):
@@ -127,8 +129,18 @@ def min_feature(profile, width, step=0.5):
 
 
 # ---------- checks ----------
+def clean_profile(profile):
+    """Drop consecutive duplicate vertices (incl. a repeated closing point) and orient CCW."""
+    pts = [(float(x), float(z)) for x, z in profile] if profile else []
+    out = [p for i, p in enumerate(pts) if p != pts[i - 1]] if len(pts) > 1 else pts
+    return out if len(out) < 3 or polygon_area(out) >= 0 else out[::-1]
+
+
 def evaluate(profile, width, step=1.0):
-    profile = [(float(x), float(z)) for x, z in profile] if profile else []
+    try:
+        profile = clean_profile(profile)
+    except Exception:
+        return {"valid": False, "errors": ["profile not numeric"], "cases": [], "survival": 0.0, "nominal_pass": False}
     errs = validate(profile, width)
     out = {"valid": not errs, "errors": errs, "cases": []}
     if errs:
@@ -149,6 +161,8 @@ def evaluate(profile, width, step=1.0):
         "cost_usd": round(mass * COST_PER_G, 3), "print_time_h": round(vol / FLOW / 3600, 2),
         "fits_build": fits, "min_feature_mm": round(feat, 3), "thin_ok": feat >= MIN_FEATURE,
         "reaches_tip": max(xs) >= L and min(xs) <= 0.5,
+        # mounting contact: touches the wall face along x = 0 and carries the shelf along z = 0
+        "mount_ok": bool(cut(profile, 0, 0.25)) and abs(max(zs)) <= 0.5 and bool(cut(profile, 1, max(zs) - 0.25)),
     })
     # sections along the arm, x in (0, L)
     sections = []
@@ -158,7 +172,7 @@ def evaluate(profile, width, step=1.0):
         x += step
     out["gap_at"] = [round(x, 1) for x, s in sections if s is None]
     out["root_section"] = {k: round(v, 2) for k, v in sections[0][1].items()} if sections[0][1] else None
-    geom_ok = fits and out["thin_ok"] and out["reaches_tip"] and not out["gap_at"]
+    geom_ok = fits and out["thin_ok"] and out["reaches_tip"] and out["mount_ok"] and not out["gap_at"]
     for case in CASES:
         out["cases"].append(_case(case, sections, step, L, geom_ok))
     unseen = [c for c in out["cases"] if not c["seen"]]

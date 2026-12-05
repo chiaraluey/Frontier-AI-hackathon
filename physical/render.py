@@ -4,7 +4,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
-from .checker import polygon_area, cut, BRIEF
+from .checker import polygon_area, cut, clean_profile, BRIEF
 
 
 def _ear_clip(poly):
@@ -31,21 +31,24 @@ def _ear_clip(poly):
             tris.append((a, b, c))
             idx.pop(k)
             break
-    tris.append(tuple(pts[i] for i in idx))
+    if len(idx) == 3:
+        tris.append(tuple(pts[i] for i in idx))
     return tris
 
 
 def write_stl(profile, width, path, name="bracket"):
-    """ASCII STL of the extruded profile (two capped faces + side quads)."""
+    """ASCII STL of the extruded profile (two capped faces + side quads), outward-facing.
+    A CCW (x, z) triangle mapped to (x, 0, z) has normal -y, so the y=0 cap keeps its order."""
+    profile = clean_profile(profile)
     tris = []
     for a, b, c in _ear_clip(profile):
-        tris.append(((a[0], 0, a[1]), (c[0], 0, c[1]), (b[0], 0, b[1])))
-        tris.append(((a[0], width, a[1]), (b[0], width, b[1]), (c[0], width, c[1])))
+        tris.append(((a[0], 0, a[1]), (b[0], 0, b[1]), (c[0], 0, c[1])))
+        tris.append(((a[0], width, a[1]), (c[0], width, c[1]), (b[0], width, b[1])))
     n = len(profile)
     for i in range(n):
         p, q = profile[i], profile[(i + 1) % n]
-        tris.append(((p[0], 0, p[1]), (q[0], 0, q[1]), (q[0], width, q[1])))
-        tris.append(((p[0], 0, p[1]), (q[0], width, q[1]), (p[0], width, p[1])))
+        tris.append(((p[0], 0, p[1]), (q[0], width, q[1]), (q[0], 0, q[1])))
+        tris.append(((p[0], 0, p[1]), (p[0], width, p[1]), (q[0], width, q[1])))
     with open(path, "w") as f:
         f.write(f"solid {name}\n")
         for t in tris:
@@ -57,6 +60,7 @@ def write_stl(profile, width, path, name="bracket"):
 
 
 def render(profile, width, result, path, title=""):
+    profile = clean_profile(profile)
     fail_x = sorted({x for c in result.get("cases", []) for x in c.get("failing_x_mm", [])})
     failed = [c["id"] for c in result.get("cases", []) if not c["pass"]]
     fig = plt.figure(figsize=(10, 4.2), dpi=130)

@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys; sys.path.insert(0, ROOT)
 from physical.checker import BRIEF, CASES
-from physical.model_results import read_samples, summarize
+from physical.model_results import evaluated_cases, read_samples, rejection_reasons, summarize
 
 def img(path):
     return "data:image/png;base64," + base64.b64encode(open(path, "rb").read()).decode() if os.path.exists(path) else ""
@@ -36,18 +36,22 @@ def model_cards(out):
             legacy = folder / "result.json"
             if legacy.is_file():
                 result = json.loads(legacy.read_text())
+                cases = evaluated_cases(result)
+                if not cases:
+                    result["errors"] = ["Not run · " + "; ".join(rejection_reasons(result))]
+                result["cases"] = cases
                 cards.append(card(f"Model: {result.get('model', folder.name)}", result, folder / "part.png"))
             continue
         summary_path = folder / "summary.json"
         saved = json.loads(summary_path.read_text()) if summary_path.is_file() else {}
         model = html.escape(saved.get("model") or samples[0][2].get("model", folder.name))
         summary = summarize(model, samples)
+        rejected = {row["sample"]: row["reasons"] for row in summary["rejected_samples"]}
         rows = []
-        for (number, sample_folder, result), row in zip(samples, summary["samples"]):
+        for (number, sample_folder, _), row in zip(samples, summary["samples"]):
             failed = ", ".join(html.escape(case_id) for case_id in row["failed_cases"])
-            if not result["cases"]:
-                reason = "; ".join(result.get("errors", []))
-                failed = "Not run" + (f" · {html.escape(reason)}" if reason else "")
+            if number in rejected:
+                failed = "Not run · " + html.escape("; ".join(rejected[number]))
             render = img(sample_folder / "part.png")
             part = f"<img loading='lazy' src='{render}' alt='{model} sample {number} bracket render'>" if render else "—"
             rows.append(f"<tr><th scope='row'>Sample {number}</th><td>{row['survival']:.1%}</td>"
@@ -55,7 +59,7 @@ def model_cards(out):
         cards.append(
             f"<div class=card><div class=phead><span class=t>{model}</span></div>"
             f"<div class=pb><p class=lead><b>{summary['mean']:.1%}</b> mean survival · {summary['n']} samples</p>"
-            "<table class=model-samples><thead><tr><th>Sample</th><th>Survival</th><th>Failed cases</th>"
+            "<table class=model-samples><thead><tr><th>Sample</th><th>Survival</th><th>Load failures / rejection reason</th>"
             f"<th>Part render</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></div>"
         )
     return cards

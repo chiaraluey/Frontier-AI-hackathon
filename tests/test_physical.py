@@ -292,6 +292,40 @@ def test_model_cards_show_only_grades_and_renders_on_disk(tmp_path):
     assert "tug" not in page and "Sample 3" not in page and page.count("data:image/png;base64,") == 1
 
 
+def test_model_card_shows_geometry_rejection_instead_of_load_failures(tmp_path):
+    from physical.make_page import model_cards
+
+    sample = tmp_path / "model" / "sample_1"
+    sample.mkdir(parents=True)
+    grade_script("PROFILE = [(0, 0), (100, 0), (100, -20), (0, -20)]\nWIDTH = 10",
+                 sample, "model", sample=1)
+    page, = model_cards(tmp_path)
+    assert "Not run · does not reach shelf tip (200 mm)" in page
+    assert not any(case["id"] in page for case in CASES)
+    assert "data:image/png;base64," in page
+
+
+def test_summary_separates_load_failures_from_geometry_invalid_and_timeout():
+    from physical.model_results import summarize
+
+    geometry = evaluate([(0, 0), (100, 0), (100, -20), (0, -20)], 10)
+    invalid = evaluate([], 10)
+    timed_out = {**invalid, "errors": ["script failed: timeout"]}
+    simulated = evaluate(*design("fragile"))
+    summary = summarize("model", [(i, None, result) for i, result in
+                                  enumerate((geometry, invalid, timed_out, simulated), 1)])
+    assert summary["rejected_samples"] == [
+        {"sample": 1, "reasons": ["does not reach shelf tip (200 mm)",
+                                   "missing bracket section at x = 100.5 mm (100 missing sections)"]},
+        {"sample": 2, "reasons": invalid["errors"]},
+        {"sample": 3, "reasons": ["script failed: timeout"]},
+    ]
+    assert all(not row["failed_cases"] for row in summary["samples"][:3])
+    assert summary["failed_unseen_load_cases"] == {
+        case["id"]: int(not case["pass"]) for case in simulated["cases"] if not case["seen"]
+    }
+
+
 def test_vertex_touching_cut_is_one_interval():
     # V-notch whose apex sits exactly on the cut line x = 50
     prof = [(0, 0), (40, 0), (50, -10), (60, 0), (200, 0), (200, -40), (0, -40)]

@@ -2,39 +2,63 @@
   "title": "Margin — Why do AI designs fall apart?",
   "url": "crash-test-ten.vercel.app",
   "scenes": [
-    {"id":"hook","seconds":7,"cues":[[0.9,5.4,"Why do AI designs fall apart? The data changes."]]},
-    {"id":"demo","seconds":22,"cues":[
-      [0.5,5.8,"GPT-5.2 built this sales dashboard. On the sample, it looks ready."],
-      [6.8,11.1,"Now load real company names. Same design. Same tablet."],
-      [12.3,16.8,"Long company names hide the amount and the close date."],
-      [17.8,21.7,"The deal is there. You just can’t see its value."]
+    {"id":"hook","seconds":6,"cues":[[0.6,5.4,"Do AI-designed interfaces survive real data? We tested one sales dashboard task."]]},
+    {"id":"method","seconds":11,"cues":[
+      [0.5,5.4,"At each screen size, we kept the design and swapped the data."],
+      [5.6,10.5,"We measured browser layout and checked displayed values against the input."]
     ]},
-    {"id":"rounds","seconds":13,"cues":[
-      [0.7,5.7,"We send a client ticket. The model edits. We run the same test."],
-      [6.1,11.9,"The table now scrolls. We can reach the amount. The pilot improves, then slips."]
+    {"id":"demo","seconds":14,"cues":[
+      [0.5,4.1,"On tablet, GPT-5.2 looks fine with the sample."],
+      [5.5,11.6,"Swap in long company names, and the amount and close date are clipped."]
     ]},
-    {"id":"board","seconds":9,"cues":[[1.0,5.8,"The leaderboard compares what survives across different exports and screens."]]},
-    {"id":"pick","seconds":10,"cues":[[1.0,7.8,"The checker’s pick beat the first try on the smaller model, but did worse on the larger one."]]},
-    {"id":"validity","seconds":10,"cues":[[1.0,7.5,"We planted nine defects. The grader caught all nine and left the clean twins alone."]]},
-    {"id":"end","seconds":5,"cues":[[0.7,4.6,"Margin. See what breaks before your client does."]]}
+    {"id":"rounds","seconds":12,"cues":[
+      [0.6,5.4,"After feedback, GPT-5.2 made those columns reachable by scrolling."],
+      [6.3,11.4,"All three models improved at some point. GPT-5.2 later slipped."]
+    ]},
+    {"id":"stress","seconds":9,"cues":[[1.1,8.0,"Long names exposed new problems. Two designs reached the test limit without a new break."]]},
+    {"id":"pick","seconds":9,"cues":[[0.9,7.9,"The checker’s pick beat the first try on the smaller model, but did worse on the larger one."]]},
+    {"id":"validity","seconds":9,"cues":[[0.8,8.0,"The grader caught every planted defect, but didn’t always agree with the reviewer."]]},
+    {"id":"end","seconds":6,"cues":[[0.6,5.6,"This is one task. Next, test more interfaces and add independent reviewers."]]}
   ],
   "sources": {
     "datasets": "realdata/screens.py",
-    "viewport": "realdata/screens.py:VIEWPORTS.tablet",
+    "gleif": "realdata/data/gleif_names.json",
+    "viewport": "realdata/screens.py:VIEWPORTS",
+    "layoutChecks": "realdata/audit.js",
+    "truthChecks": "realdata/grader.py:truth_problems",
+    "task": "realdata/screens.py:PIPELINE_BRIEF",
+    "studio": "README.md",
     "dashboardGeometry": "Computed in Chromium from the injected GPT-5.2 round_0.html and round_1.html",
     "rule": "results/design_pilot/pipeline_openai_gpt-5.2/round_0.json:cells[long_names,tablet]",
-    "gptRounds": [
-      "results/design_pilot/pipeline_openai_gpt-5.2/round_0.json",
-      "results/design_pilot/pipeline_openai_gpt-5.2/round_1.json",
-      "results/design_pilot/pipeline_openai_gpt-5.2/round_2.json",
-      "results/design_pilot/pipeline_openai_gpt-5.2/round_3.json"
-    ],
-    "museRounds": [
-      "results/design_pilot/pipeline_meta_muse-spark-open/round_0.json",
-      "results/design_pilot/pipeline_meta_muse-spark-open/round_1.json",
-      "results/design_pilot/pipeline_meta_muse-spark-open/round_2.json"
-    ],
-    "leaderboard": {"api":"app/server.py:/api/leaderboard","aggregator":"app/leaderboard.py:leaderboard","input":"results/design"},
+    "pilotRounds": {
+      "GPT-5.2": [
+        "results/design_pilot/pipeline_openai_gpt-5.2/round_0.json",
+        "results/design_pilot/pipeline_openai_gpt-5.2/round_1.json",
+        "results/design_pilot/pipeline_openai_gpt-5.2/round_2.json",
+        "results/design_pilot/pipeline_openai_gpt-5.2/round_3.json"
+      ],
+      "Muse Spark Open": [
+        "results/design_pilot/pipeline_meta_muse-spark-open/round_0.json",
+        "results/design_pilot/pipeline_meta_muse-spark-open/round_1.json",
+        "results/design_pilot/pipeline_meta_muse-spark-open/round_2.json"
+      ],
+      "Ergo 1.0": [
+        "results/design_pilot/pipeline_amazon_ergo-1.0/round_0.json",
+        "results/design_pilot/pipeline_amazon_ergo-1.0/round_1.json",
+        "results/design_pilot/pipeline_amazon_ergo-1.0/round_2.json"
+      ]
+    },
+    "stress": {
+      "commit": "6036fa7",
+      "definition": "realdata/stress.py at 6036fa7",
+      "axis": ["name_length", "phone"],
+      "designs": {
+        "Fragile reference": "results/stress/pipeline_fragile__r0.json",
+        "Robust reference": "results/stress/pipeline_robust__r0.json",
+        "Muse · initial": "results/stress/pipeline_meta_muse-spark-open__r0.json",
+        "Muse · round 2": "results/stress/pipeline_meta_muse-spark-open__r2.json"
+      }
+    },
     "bestOfN": [
       {
         "source": "results/bestofn/openai_gpt-oss-20b/summary.json",
@@ -52,7 +76,6 @@
   "footage": {
     "sample": {"page":"results/design_pilot/pipeline_openai_gpt-5.2/round_0.html","dataset":"sample"},
     "real": {"page":"results/design_pilot/pipeline_openai_gpt-5.2/round_0.html","dataset":"long_names"},
-    "repaired": {"page":"results/design_pilot/pipeline_openai_gpt-5.2/round_1.html","dataset":"long_names"},
-    "muse": {"page":"results/design_pilot/pipeline_meta_muse-spark-open/round_2.html","dataset":"long_names"}
+    "repaired": {"page":"results/design_pilot/pipeline_openai_gpt-5.2/round_1.html","dataset":"long_names"}
   }
 }

@@ -15,8 +15,17 @@ def test_demo_evidence_comes_from_recorded_runs():
             data = json.load(response)
 
     assert data["rule"] == "text-cut-off"
-    assert [r["passes"] for r in data["pilot"]["gpt"]] == [16, 23, 23, 20]
-    assert [r["passes"] for r in data["pilot"]["muse"]] == [0, 21, 24]
+    assert data["method"] == {
+        "sampleDeals": 8, "models": 3, "conditions": 8,
+        "viewports": ["desktop", "tablet", "phone"], "designs": 10, "viewsPerDesign": 24,
+    }
+    assert {name: [r["passes"] for r in series] for name, series in data["pilot"].items()} == {
+        "GPT-5.2": [16, 23, 23, 20], "Muse Spark Open": [0, 21, 24], "Ergo 1.0": [0, 0, 21],
+    }
+    assert {r["name"]: next((n for n, broke in zip(r["levels"], r["breaks"]) if broke), None)
+            for r in data["stress"]} == {
+        "Fragile reference": 40, "Robust reference": None, "Muse · initial": 80, "Muse · round 2": None,
+    }
     assert [
         (run["model"], run["single_try_heldout"], run["mean_heldout"], run["checker_pick_heldout"])
         for run in data["best"]
@@ -25,8 +34,9 @@ def test_demo_evidence_comes_from_recorded_runs():
         ("openai/gpt-oss-120b", 1.0, .594, .5),
     ]
     assert data["validity"]["caught"] == data["validity"]["planted"] == 9
-    assert data["validity"]["falseAlarms"] == 0
-    assert data["leaderboard"][0]["final_survival"]["mean"] == 1.0
+    assert (data["validity"]["falseAlarms"], data["validity"]["cleanTests"]) == (0, 18)
+    assert (data["validity"]["agreed"], data["validity"]["labeled"]) == (17, 24)
+    assert data["validity"]["same"] == data["validity"]["regraded"] == 81
 
 
 def test_demo_shows_real_data_swapping_and_the_model_revision():
@@ -44,17 +54,17 @@ def test_demo_shows_real_data_swapping_and_the_model_revision():
         page.wait_for_function("window.filmReady || window.filmError")
         assert page.evaluate("window.filmReady"), page.evaluate("window.filmError")
 
-        page.evaluate("window.seek(12)")
+        page.evaluate("window.seek(20)")
         assert page.locator("#data-state").text_content() == "Tidy sample"
         assert amount_visible(page.locator("#sample-model"))
         assert "Built to survive messy CRM exports" in page.frame_locator("#sample-model").locator(".subtitle").inner_text()
 
-        page.evaluate("window.seek(24)")
+        page.evaluate("window.seek(28)")
         assert page.locator("#data-state").text_content() == "Real GLEIF names"
         assert page.locator("#clip-box").inner_text() == "text-cut-off"
         assert not amount_visible(page.locator("#real-model"))
 
-        page.evaluate("window.seek(30)")
+        page.evaluate("window.seek(32)")
         assert not amount_visible(page.locator("#fixed-model"))
         page.evaluate("window.seek(38)")
         assert amount_visible(page.locator("#fixed-model"))
@@ -84,3 +94,19 @@ def test_best_of_n_scene_shows_both_pilot_outcomes():
         assert page.locator(".best .value").all_text_contents() == ["50%", "32%", "75%", "100%", "59.4%", "50%"]
         assert page.locator(".best .pick.green .value").inner_text() == "75%"
         assert page.locator(".best .pick.red .value").inner_text() == "50%"
+
+
+def test_research_cut_exposes_method_stress_sweep_and_validity():
+    with local_server() as url, sync_playwright() as playwright:
+        page = new_capture_page(playwright.chromium.launch())
+        page.goto(url)
+        page.wait_for_function("window.filmReady || window.filmError")
+        assert page.evaluate("window.filmReady"), page.evaluate("window.filmError")
+        page.evaluate("window.seek(14)")
+        assert page.get_by_role("heading", name="Same HTML. Different data.").is_visible()
+        assert page.locator(".method-counts strong").all_text_contents() == ["3", "8", "3", "24"]
+        page.evaluate("window.seek(49)")
+        assert page.get_by_role("img", name="Fragile reference: first break at 40 characters").is_visible()
+        assert page.get_by_role("img", name="Robust reference: no break through 300 characters").is_visible()
+        page.evaluate("window.seek(67)")
+        assert page.locator(".validity-grid h3").all_text_contents() == ["9/9", "0/18", "17/24", "81/81"]

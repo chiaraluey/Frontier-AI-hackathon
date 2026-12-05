@@ -7,7 +7,6 @@ import sys
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
-from app.leaderboard import leaderboard  # noqa: E402
 from realdata.grader import inject  # noqa: E402
 from realdata.screens import SCREENS, VIEWPORTS  # noqa: E402
 
@@ -18,26 +17,41 @@ def load_evidence(config):
     def load(name):
         return json.loads((REPO / name).read_text())
 
-    def pilot(paths):
-        rounds = []
-        for path in paths:
-            views = [cell for cell in load(path)["cells"] if cell["dataset"] != "sample"]
-            rounds.append({"passes": sum(not (c["layout"] or c["truth"]) for c in views), "views": len(views)})
-        return rounds
-
-    initial = load(source["gptRounds"][0])
-    failure = next(c for c in initial["cells"] if c["dataset"] == "long_names" and c["device"] == "tablet")
+    records = {
+        model: [load(path)["cells"] for path in paths]
+        for model, paths in source["pilotRounds"].items()
+    }
+    initial = records["GPT-5.2"][0]
+    failure = next(c for c in initial if c["dataset"] == "long_names" and c["device"] == "tablet")
     rule = next(x["rule"] for x in failure["examples"] if x["detail"] == "Amount")
 
-    rows = leaderboard(REPO / source["leaderboard"]["input"])
-    rows = [r for r in rows if "first_design_survival" in r and "final_survival" in r]
-    rows.sort(key=lambda r: -r["final_survival"]["mean"])
+    pilot = {}
+    for model, records_by_round in records.items():
+        pilot[model] = []
+        for cells in records_by_round:
+            views = [cell for cell in cells if cell["dataset"] != "sample"]
+            pilot[model].append({"passes": sum(not (c["layout"] or c["truth"]) for c in views), "views": len(views)})
+    rounds = [round_result for series in pilot.values() for round_result in series]
+    evaluated = [cell for cell in initial if cell["dataset"] != "sample"]
+    method = {
+        "sampleDeals": len(SCREENS["pipeline"]["datasets"]()["sample"]["deals"]),
+        "models": len(pilot),
+        "conditions": len({c["dataset"] for c in evaluated}),
+        "viewports": [name for name in VIEWPORTS if any(c["device"] == name for c in evaluated)],
+        "designs": len(rounds),
+        "viewsPerDesign": len(evaluated),
+    }
+
+    variable, device = source["stress"]["axis"]
+    stress = []
+    for name, path in source["stress"]["designs"].items():
+        sweep = load(path)["axes"][variable][device]
+        stress.append({"name": name, "levels": sweep["levels"], "breaks": sweep["breaks"]})
 
     validity = load(source["validity"])
     planted = validity["planted"]["rows"]
     audit = validity["audit"]["rows"]
     cells = [c for design in validity["retest"] for c in design["cells"]]
-    refs = validity["references"]["refs"]
     best = []
     for entry in source["bestOfN"]:
         summary = load(entry["source"])
@@ -48,16 +62,15 @@ def load_evidence(config):
     return {
         "viewport": VIEWPORTS["tablet"],
         "rule": rule,
-        "pilot": {"gpt": pilot(source["gptRounds"]), "muse": pilot(source["museRounds"])},
-        "leaderboard": rows,
+        "method": method,
+        "pilot": pilot,
+        "stress": stress,
         "best": best,
         "validity": {
             "caught": sum(r["rule"] in r["broken_page_flags"] for r in planted),
             "planted": len(planted),
             "cleanTests": len(planted) * 2,
             "falseAlarms": sum(bool(r[k]) for r in planted for k in ("clean_desktop_flags", "clean_phone_flags")),
-            "robust": refs["pipeline_robust"]["survival"],
-            "fragile": refs["pipeline_fragile"]["survival"],
             "agreed": sum(r["checker"] == r["human"] for r in audit),
             "labeled": len(audit),
             "same": sum(c["same"] for c in cells),

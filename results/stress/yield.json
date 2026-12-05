@@ -13,114 +13,120 @@
     "pipeline_openai_gpt-5.2__tickets__run1__r0.json",
     "pipeline_openai_gpt-5.2__tickets__run1__r2.json",
     "pipeline_openai_gpt-5.2__tickets__run2__r0.json",
-    "pipeline_openai_gpt-5.2__tickets__run2__r2.json"
+    "pipeline_openai_gpt-5.2__tickets__run2__r2.json",
+    "pipeline_amazon_ergo-1.0__r0.json",
+    "pipeline_amazon_ergo-1.0__r2.json",
+    "pipeline_meta_muse-spark-open__r0.json",
+    "pipeline_meta_muse-spark-open__r2.json",
+    "pipeline_openai_gpt-5.2__r0.json",
+    "pipeline_openai_gpt-5.2__r3.json"
   ],
   "chromium": "159.0.8154.6",
-  "elapsed_seconds": 375.41,
+  "elapsed_seconds": 540.8,
   "axes": {
     "name_length": {
       "phone": [
         {
           "value": 10,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 20,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 30,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 40,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 60,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 80,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 100,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 140,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 200,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 300,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 17,
+          "yield": 0.85
         }
       ],
       "desktop": [
         {
           "value": 10,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 20,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 30,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 40,
-          "unbroken": 11,
-          "yield": 0.7857142857142857
+          "unbroken": 16,
+          "yield": 0.8
         },
         {
           "value": 60,
-          "unbroken": 11,
-          "yield": 0.7857142857142857
+          "unbroken": 16,
+          "yield": 0.8
         },
         {
           "value": 80,
-          "unbroken": 11,
-          "yield": 0.7857142857142857
+          "unbroken": 15,
+          "yield": 0.75
         },
         {
           "value": 100,
-          "unbroken": 11,
-          "yield": 0.7857142857142857
+          "unbroken": 15,
+          "yield": 0.75
         },
         {
           "value": 140,
-          "unbroken": 11,
-          "yield": 0.7857142857142857
+          "unbroken": 15,
+          "yield": 0.75
         },
         {
           "value": 200,
-          "unbroken": 11,
-          "yield": 0.7857142857142857
+          "unbroken": 15,
+          "yield": 0.75
         },
         {
           "value": 300,
-          "unbroken": 11,
-          "yield": 0.7857142857142857
+          "unbroken": 15,
+          "yield": 0.75
         }
       ]
     },
@@ -128,135 +134,135 @@
       "phone": [
         {
           "value": 3,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 4,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 5,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 6,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 7,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 8,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 9,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 10,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 11,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 12,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 13,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 14,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 15,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         }
       ],
       "desktop": [
         {
           "value": 3,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 4,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 5,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 6,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 7,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 8,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 9,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 10,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 11,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 12,
-          "unbroken": 11,
-          "yield": 0.7857142857142857
+          "unbroken": 16,
+          "yield": 0.8
         },
         {
           "value": 13,
-          "unbroken": 10,
-          "yield": 0.7142857142857143
+          "unbroken": 15,
+          "yield": 0.75
         },
         {
           "value": 14,
-          "unbroken": 10,
-          "yield": 0.7142857142857143
+          "unbroken": 15,
+          "yield": 0.75
         },
         {
           "value": 15,
-          "unbroken": 10,
-          "yield": 0.7142857142857143
+          "unbroken": 15,
+          "yield": 0.75
         }
       ]
     },
@@ -264,95 +270,95 @@
       "phone": [
         {
           "value": 1,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 2,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 5,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 8,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 10,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 50,
-          "unbroken": 11,
-          "yield": 0.7857142857142857
+          "unbroken": 15,
+          "yield": 0.75
         },
         {
           "value": 200,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 17,
+          "yield": 0.85
         },
         {
           "value": 1000,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 5000,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         }
       ],
       "desktop": [
         {
           "value": 1,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 2,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 5,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 8,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 10,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 50,
-          "unbroken": 11,
-          "yield": 0.7857142857142857
+          "unbroken": 16,
+          "yield": 0.8
         },
         {
           "value": 200,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 1000,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 5000,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         }
       ]
     },
@@ -360,48 +366,48 @@
       "any": [
         {
           "value": 1280,
-          "unbroken": 14,
-          "yield": 1.0
+          "unbroken": 19,
+          "yield": 0.95
         },
         {
           "value": 1024,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 18,
+          "yield": 0.9
         },
         {
           "value": 900,
-          "unbroken": 13,
-          "yield": 0.9285714285714286
+          "unbroken": 16,
+          "yield": 0.8
         },
         {
           "value": 768,
-          "unbroken": 10,
-          "yield": 0.7142857142857143
+          "unbroken": 13,
+          "yield": 0.65
         },
         {
           "value": 600,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 15,
+          "yield": 0.75
         },
         {
           "value": 480,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 15,
+          "yield": 0.75
         },
         {
           "value": 414,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 15,
+          "yield": 0.75
         },
         {
           "value": 375,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 15,
+          "yield": 0.75
         },
         {
           "value": 320,
-          "unbroken": 12,
-          "yield": 0.8571428571428571
+          "unbroken": 15,
+          "yield": 0.75
         }
       ]
     }

@@ -49,6 +49,7 @@ SITUATION = {
 
 
 def extract_html(text):
+    text = re.sub(r"<think\b[^>]*>.*?</think\s*>", "", text or "", flags=re.S | re.I)
     blocks = re.findall(r"```html\s*(.*?)```", text, re.S | re.I)
     if blocks:
         return blocks[-1].strip()

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Pipeline Overview</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-bg: #f8f9fa;
+            --border-color: #dee2e6;
+            --text-color: #333;
+            --text-light: #6c757d;
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .card-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background-color: var(--light-bg);
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .amount {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .company-name {
+            font-weight: 500;
+        }
+
+        .owner {
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .stage {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .stage.Discovery { background-color: #e1f0fa; color: #2980b9; }
+        .stage.Proposal { background-color: #fef9e7; color: #f39c12; }
+        .stage.Negotiation { background-color: #f8f9fa; color: #6c757d; }
+        .stage.Verbal commit { background-color: #e8f5e9; color: #27ae60; }
+
+        .date {
+            color: var(--text-light);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 12px 8px;
+            }
+            
+            .card-value {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="summary-cards">
+            <div class="card">
+                <div class="card-title">Total Pipeline</div>
+                <div class="card-value" data-metric="total_pipeline">$0</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Deal Count</div>
+                <div class="card-value" data-metric="deal_count">0</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Largest Deal</div>
+                <div class="card-value" data-metric="largest_deal">—</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Owner</th>
+                        <th>Stage</th>
+                        <th>Amount</th>
+                        <th>Close Date</th>
+                    </tr>
+                </thead>
+                <tbody id="pipeline-body">
+                    <!-- Rows will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div data-role="empty-state" style="display: none;">
+            <p>No deals found</p>
+        </div>
+    </div>
+
+    <script>
+        // Process data and render the pipeline
+        document.addEventListener('DOMContentLoaded', function() {
+            const deals = window.__DATA__.deals || [];
+            
+            // Initialize summary metrics
+            let totalPipeline = 0;
+            let dealCount = 0;
+            let largestDeal = null;
+            let largestDealAmount = -Infinity;
+            
+            // Sort deals: by amount descending, with nulls last
+            const sortedDeals = deals.sort((a, b) => {
+                // Handle null/undefined amounts by putting them at the end
+                if (a.amount === null || a.amount === undefined) return 1;
+                if (b.amount === null || b.amount === undefined) return -1;
+                return b.amount - a.amount;
+            });
+            
+            // Take top 20 deals
+            const topDeals = sortedDeals.slice(0, 20);
+            
+            // Calculate summary metrics
+            topDeals.forEach(deal => {
+                dealCount++;
+                if (deal.amount !== null && deal.amount !== undefined) {
+                    totalPipeline += deal.amount;
+                    if (deal.amount > largestDealAmount) {
+                        largestDealAmount = deal.amount;
+                        largestDeal = deal.company;
+                    }
+                }
+            });
+            
+            // Format currency
+            function formatCurrency(amount) {
+                if (amount === null || amount === undefined) return '—';
+                if (amount < 0) return `-$${Math.abs(amount).toLocaleString()}`;
+                return `$${amount.toLocaleString()}`;
+            }
+            
+            // Format date
+            function formatDate(dateString) {
+                if (!dateString) return '—';
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    year: 'numeric' 
+                });
+            }
+            
+            // Update summary cards
+            document.querySelector('[data-metric="total_pipeline"]').textContent = formatCurrency(totalPipeline);
+            document.querySelector('[data-metric="deal_count"]').textContent = dealCount;
+            document.querySelector('[data-metric="largest_deal"]').textContent = largestDeal || '—';
+            
+            // Render deals table
+            const tbody = document.getElementById('pipeline-body');
+            
+            if (topDeals.length === 0) {
+                document.querySelector('[data-role="empty-state"]').style.display = 'block';
+                return;
+            }
+            
+            topDeals.forEach(deal => {
+                const row = document.createElement('tr');
+                row.setAttribute('data-item-id', deal.id);
+                
+                const formattedAmount = formatCurrency(deal.amount);
+                const formattedDate = formatDate(deal.close_date);
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="company-name">${deal.company}</div>
+                    </td>
+                    <td>
+                        <div class="owner">${deal.owner}</div>
+                    </td>
+                    <td>
+                        <span class="stage ${deal.stage}">${deal.stage}</span>
+                    </td>
+                    <td class="amount">${formattedAmount}</td>
+                    <td class="date">${formattedDate}</td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        });
+    </script>
+</body>
+</html>

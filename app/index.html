@@ -113,7 +113,7 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 
 <div class="panel">
   <div class="phead"><div><span class="t">Margin v0.1 leaderboard</span><span class="s">Pipeline dashboard · 8 data situations × 3 screens</span></div><span class="mono" id="nsys"></span></div>
-  <div style="overflow-x:auto"><table id="lb"><thead><tr><th>#</th><th>Model</th><th>Feedback</th><th>Runs</th><th>Real-data survival</th><th>Held-out survival</th><th>First design</th><th>Newly broken</th></tr></thead><tbody></tbody></table></div>
+  <div style="overflow-x:auto"><table id="lb"><thead><tr><th>#</th><th>Model</th><th>Feedback</th><th>Runs</th><th>Real-data survival</th><th>Held-out survival</th><th>First design</th><th>New problems</th></tr></thead><tbody></tbody></table></div>
 </div>
 
 <div class="panel">
@@ -260,7 +260,7 @@ function words(rows) {
   const g = c => rows.find(r => r.model === 'openai/gpt-5.2' && r.condition === c);
   const T = g('tickets'), B = g('blind'), Se = g('self');
   let s = 'No model ships a first design that survives real data. ';
-  if (T && B && Se) s += `GPT-5.2's first dashboard survives ${pct(T.first_design_survival.mean)} of real-data views. Client tickets from measured problems lift it to ${pct(T.final_survival.mean)}, and its held-out survival rises ${Math.round(T.heldout_gain.mean * 100)} points on situations the tickets never mentioned. Asking it only to critique itself reaches ${pct(Se.final_survival.mean)}. A blind “make it hold up better” request makes it worse: ${pct(B.final_survival.mean)}, with ${B.newly_broken_total.mean} views that were fine before now broken. Measured feedback is the ingredient; effort alone isn't.`;
+  if (T && B && Se) s += `GPT-5.2's first dashboard survives ${pct(T.first_design_survival.mean)} of real-data views. Client tickets from measured problems lift it to ${pct(T.final_survival.mean)}, and its held-out survival rises ${Math.round(T.heldout_gain.mean * 100)} points on situations the tickets never mentioned. Asking it only to critique itself reaches ${pct(Se.final_survival.mean)}. A blind “make it hold up better” request makes it worse: ${pct(B.final_survival.mean)}, introducing ${B.newly_broken_total.mean} new problems across its edits. Measured feedback is the ingredient; effort alone isn't.`;
   $('results-text').innerHTML = s;
 }
 

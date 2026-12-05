@@ -10,6 +10,14 @@ import subprocess
 import modal
 
 MODEL = os.environ.get("GPT_OSS_MODEL", "openai/gpt-oss-120b")
+GPU_COUNT = int(os.environ.get("GPU_COUNT", "1"))
+TENSOR_PARALLEL_SIZE = int(os.environ.get("TENSOR_PARALLEL_SIZE", "1"))
+MAX_MODEL_LEN = int(os.environ.get("MAX_MODEL_LEN", "16384"))
+if GPU_COUNT < 1 or not 1 <= TENSOR_PARALLEL_SIZE <= GPU_COUNT:
+    raise ValueError("GPU_COUNT and TENSOR_PARALLEL_SIZE must be positive and TP cannot exceed GPU_COUNT")
+if MAX_MODEL_LEN < 16384:
+    raise ValueError("MAX_MODEL_LEN must be at least 16384")
+GPU = "H100" if GPU_COUNT == 1 else f"H100:{GPU_COUNT}"
 PORT = 8000
 
 image = (modal.Image.from_registry("nvidia/cuda:12.8.1-devel-ubuntu22.04", add_python="3.12")
@@ -20,7 +28,7 @@ vllm_cache = modal.Volume.from_name("vllm-cache", create_if_missing=True)
 app = modal.App(os.environ.get("MODAL_APP_NAME", "crash-test-gpt-oss"))
 
 
-@app.function(image=image, gpu="H100", scaledown_window=10 * 60, timeout=30 * 60,
+@app.function(image=image, gpu=GPU, scaledown_window=10 * 60, timeout=30 * 60,
               volumes={"/root/.cache/huggingface": hf_cache, "/root/.cache/vllm": vllm_cache},
               secrets=[modal.Secret.from_dict({"VLLM_API_KEY": os.environ.get("VLLM_API_KEY", "")})])
 @modal.concurrent(max_inputs=16)
@@ -28,5 +36,10 @@ app = modal.App(os.environ.get("MODAL_APP_NAME", "crash-test-gpt-oss"))
 def serve():
     if not os.environ.get("VLLM_API_KEY"):
         raise RuntimeError("deploy with VLLM_API_KEY set, so the endpoint is not open to anyone")
-    subprocess.Popen(["vllm", "serve", MODEL, "--served-model-name", MODEL, "--host", "0.0.0.0", "--port", str(PORT),
-                      "--api-key", os.environ["VLLM_API_KEY"], "--max-model-len", "65536", "--enforce-eager"])
+    args = ["vllm", "serve", MODEL, "--served-model-name", MODEL, "--host", "0.0.0.0", "--port", str(PORT),
+            "--api-key", os.environ["VLLM_API_KEY"], "--max-model-len", str(MAX_MODEL_LEN)]
+    if MODEL.startswith("openai/gpt-oss"):
+        args.append("--enforce-eager")
+    if TENSOR_PARALLEL_SIZE > 1:
+        args.extend(["--tensor-parallel-size", str(TENSOR_PARALLEL_SIZE)])
+    subprocess.Popen(args)

@@ -259,7 +259,7 @@ def render(d):
     h = [f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
          f'<title>Margin: does it work?</title><style>{CSS}</style></head><body>'
          '<header><h1>Margin</h1><p>Does the grader actually work? Evidence from the repo, not claims.</p>'
-         '<a href="./">&larr; Back to viewer</a></header><main>'
+         '<a href="./">&larr; Back to benchmark</a></header><main>'
          '<p class="lead">Margin grades a page by rendering it in a real browser on 8 kinds of real client data at 3 screen sizes '
          'and checking 16 rules. A score is only worth something if the checker is right. These five checks test that.</p>',
          '<div class="kpis">',

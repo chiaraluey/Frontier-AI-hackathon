@@ -17,9 +17,10 @@
               375,
               812
             ],
-            "ms": 23,
+            "ms": 18,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -33,7 +34,8 @@
             ],
             "ms": 18,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -45,9 +47,10 @@
               375,
               812
             ],
-            "ms": 21,
+            "ms": 23,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -59,9 +62,10 @@
               375,
               812
             ],
-            "ms": 18,
+            "ms": 26,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -73,9 +77,10 @@
               375,
               812
             ],
-            "ms": 19,
+            "ms": 20,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -87,9 +92,10 @@
               375,
               812
             ],
-            "ms": 19,
+            "ms": 39,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -101,9 +107,10 @@
               375,
               812
             ],
-            "ms": 18,
+            "ms": 19,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -115,9 +122,10 @@
               375,
               812
             ],
-            "ms": 17,
+            "ms": 18,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -129,9 +137,10 @@
               375,
               812
             ],
-            "ms": 18,
+            "ms": 26,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -143,9 +152,10 @@
               375,
               812
             ],
-            "ms": 24,
+            "ms": 27,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -165,7 +175,7 @@
               1280,
               800
             ],
-            "ms": 18,
+            "ms": 34,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -177,7 +187,7 @@
               1280,
               800
             ],
-            "ms": 31,
+            "ms": 33,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -189,7 +199,7 @@
               1280,
               800
             ],
-            "ms": 18,
+            "ms": 19,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -201,7 +211,7 @@
               1280,
               800
             ],
-            "ms": 17,
+            "ms": 25,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -213,7 +223,7 @@
               1280,
               800
             ],
-            "ms": 20,
+            "ms": 25,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -225,7 +235,7 @@
               1280,
               800
             ],
-            "ms": 27,
+            "ms": 24,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -237,7 +247,7 @@
               1280,
               800
             ],
-            "ms": 26,
+            "ms": 25,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -249,7 +259,7 @@
               1280,
               800
             ],
-            "ms": 20,
+            "ms": 21,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -261,7 +271,7 @@
               1280,
               800
             ],
-            "ms": 22,
+            "ms": 26,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -273,7 +283,7 @@
               1280,
               800
             ],
-            "ms": 20,
+            "ms": 34,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -295,9 +305,10 @@
               375,
               812
             ],
-            "ms": 25,
+            "ms": 19,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -309,9 +320,10 @@
               375,
               812
             ],
-            "ms": 25,
+            "ms": 22,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -323,9 +335,10 @@
               375,
               812
             ],
-            "ms": 23,
+            "ms": 21,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -337,9 +350,10 @@
               375,
               812
             ],
-            "ms": 18,
+            "ms": 20,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -351,9 +365,10 @@
               375,
               812
             ],
-            "ms": 20,
+            "ms": 19,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -365,9 +380,10 @@
               375,
               812
             ],
-            "ms": 18,
+            "ms": 19,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -379,9 +395,10 @@
               375,
               812
             ],
-            "ms": 17,
+            "ms": 24,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -393,9 +410,10 @@
               375,
               812
             ],
-            "ms": 32,
+            "ms": 27,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -407,9 +425,10 @@
               375,
               812
             ],
-            "ms": 17,
+            "ms": 22,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -423,7 +442,8 @@
             ],
             "ms": 20,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -435,9 +455,10 @@
               375,
               812
             ],
-            "ms": 25,
+            "ms": 21,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -449,9 +470,10 @@
               375,
               812
             ],
-            "ms": 24,
+            "ms": 18,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -463,9 +485,10 @@
               375,
               812
             ],
-            "ms": 24,
+            "ms": 18,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -485,7 +508,7 @@
               1280,
               800
             ],
-            "ms": 31,
+            "ms": 19,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -497,7 +520,7 @@
               1280,
               800
             ],
-            "ms": 25,
+            "ms": 24,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -509,7 +532,7 @@
               1280,
               800
             ],
-            "ms": 23,
+            "ms": 19,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -521,7 +544,7 @@
               1280,
               800
             ],
-            "ms": 18,
+            "ms": 19,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -533,7 +556,7 @@
               1280,
               800
             ],
-            "ms": 24,
+            "ms": 20,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -545,7 +568,7 @@
               1280,
               800
             ],
-            "ms": 20,
+            "ms": 19,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -557,7 +580,7 @@
               1280,
               800
             ],
-            "ms": 19,
+            "ms": 18,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -569,7 +592,7 @@
               1280,
               800
             ],
-            "ms": 18,
+            "ms": 20,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -581,7 +604,7 @@
               1280,
               800
             ],
-            "ms": 20,
+            "ms": 35,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -593,7 +616,7 @@
               1280,
               800
             ],
-            "ms": 19,
+            "ms": 18,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -605,7 +628,7 @@
               1280,
               800
             ],
-            "ms": 19,
+            "ms": 52,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -617,7 +640,7 @@
               1280,
               800
             ],
-            "ms": 20,
+            "ms": 37,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -629,7 +652,7 @@
               1280,
               800
             ],
-            "ms": 19,
+            "ms": 20,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -651,9 +674,10 @@
               375,
               812
             ],
-            "ms": 20,
+            "ms": 23,
             "layout": {
-              "text-too-small": 2
+              "text-too-small": 2,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -665,9 +689,10 @@
               375,
               812
             ],
-            "ms": 25,
+            "ms": 17,
             "layout": {
-              "text-too-small": 4
+              "text-too-small": 4,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -679,9 +704,10 @@
               375,
               812
             ],
-            "ms": 25,
+            "ms": 18,
             "layout": {
-              "text-too-small": 10
+              "text-too-small": 10,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -693,9 +719,10 @@
               375,
               812
             ],
-            "ms": 21,
+            "ms": 17,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -707,9 +734,10 @@
               375,
               812
             ],
-            "ms": 25,
+            "ms": 20,
             "layout": {
-              "text-too-small": 20
+              "text-too-small": 20,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -721,9 +749,10 @@
               375,
               812
             ],
-            "ms": 30,
+            "ms": 31,
             "layout": {
-              "text-too-small": 40
+              "text-too-small": 40,
+              "tap-target-too-small": 1
             },
             "truth": {
               "missing-row": 30
@@ -737,9 +766,10 @@
               375,
               812
             ],
-            "ms": 31,
+            "ms": 22,
             "layout": {
-              "text-too-small": 40
+              "text-too-small": 40,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -751,9 +781,10 @@
               375,
               812
             ],
-            "ms": 40,
+            "ms": 43,
             "layout": {
-              "text-too-small": 40
+              "text-too-small": 40,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -765,9 +796,10 @@
               375,
               812
             ],
-            "ms": 99,
+            "ms": 98,
             "layout": {
-              "text-too-small": 40
+              "text-too-small": 40,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [],
@@ -787,7 +819,7 @@
               1280,
               800
             ],
-            "ms": 22,
+            "ms": 20,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -799,7 +831,7 @@
               1280,
               800
             ],
-            "ms": 24,
+            "ms": 18,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -811,7 +843,7 @@
               1280,
               800
             ],
-            "ms": 19,
+            "ms": 21,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -823,7 +855,7 @@
               1280,
               800
             ],
-            "ms": 25,
+            "ms": 23,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -835,7 +867,7 @@
               1280,
               800
             ],
-            "ms": 18,
+            "ms": 24,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -861,7 +893,7 @@
               1280,
               800
             ],
-            "ms": 25,
+            "ms": 24,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -873,7 +905,7 @@
               1280,
               800
             ],
-            "ms": 39,
+            "ms": 44,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -885,7 +917,7 @@
               1280,
               800
             ],
-            "ms": 101,
+            "ms": 102,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -897,9 +929,9 @@
     "width": {
       "any": {
         "base": 1280,
-        "first_break": 768,
-        "unbroken": 3,
-        "yield": 0.3333333333333333,
+        "first_break": 900,
+        "unbroken": 2,
+        "yield": 0.2222222222222222,
         "points": [
           {
             "value": 1280,
@@ -907,7 +939,7 @@
               1280,
               800
             ],
-            "ms": 31,
+            "ms": 20,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -919,7 +951,7 @@
               1024,
               800
             ],
-            "ms": 21,
+            "ms": 19,
             "layout": {},
             "truth": {},
             "new_layout": [],
@@ -931,11 +963,15 @@
               900,
               800
             ],
-            "ms": 27,
-            "layout": {},
+            "ms": 19,
+            "layout": {
+              "tap-target-too-small": 1
+            },
             "truth": {},
-            "new_layout": [],
-            "break": false
+            "new_layout": [
+              "tap-target-too-small"
+            ],
+            "break": true
           },
           {
             "value": 768,
@@ -943,12 +979,14 @@
               768,
               800
             ],
-            "ms": 18,
+            "ms": 49,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [
+              "tap-target-too-small",
               "text-too-small"
             ],
             "break": true
@@ -959,12 +997,14 @@
               600,
               800
             ],
-            "ms": 19,
+            "ms": 20,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [
+              "tap-target-too-small",
               "text-too-small"
             ],
             "break": true
@@ -975,12 +1015,14 @@
               480,
               800
             ],
-            "ms": 19,
+            "ms": 20,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [
+              "tap-target-too-small",
               "text-too-small"
             ],
             "break": true
@@ -993,10 +1035,12 @@
             ],
             "ms": 19,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [
+              "tap-target-too-small",
               "text-too-small"
             ],
             "break": true
@@ -1007,12 +1051,14 @@
               375,
               800
             ],
-            "ms": 25,
+            "ms": 40,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [
+              "tap-target-too-small",
               "text-too-small"
             ],
             "break": true
@@ -1025,10 +1071,12 @@
             ],
             "ms": 19,
             "layout": {
-              "text-too-small": 16
+              "text-too-small": 16,
+              "tap-target-too-small": 1
             },
             "truth": {},
             "new_layout": [
+              "tap-target-too-small",
               "text-too-small"
             ],
             "break": true

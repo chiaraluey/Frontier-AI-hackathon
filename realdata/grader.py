@@ -7,11 +7,13 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from .screens import SCREENS, VIEWPORTS, has_amount, norm
+from .screens import HELDOUT_V2, RENDER_OPTIONS, SCREENS, SUITES, has_amount, norm
 
 AUDIT_JS = (Path(__file__).parent / "audit.js").read_text()
 LAYOUT_RULES = ["page-scrolls-sideways", "text-cut-off", "text-spills-out-of-box", "text-off-screen", "text-overlaps",
-                "text-too-small", "low-contrast", "broken-value-shown", "script-error", "too-slow"]
+                "text-too-small", "low-contrast", "broken-value-shown", "script-error", "too-slow", "page-shrunk-to-fit",
+                "tap-target-too-small", "missing-accessible-name"]
+V2_ONLY_RULES = {"tap-target-too-small", "missing-accessible-name"}
 TRUTH_RULES = ["missing-row", "wrong-or-hidden-value", "wrong-order", "wrong-summary-number", "no-empty-state",
                "markup-injected"]
 PROBLEMS = LAYOUT_RULES + TRUTH_RULES
@@ -69,8 +71,11 @@ def inject(html, data):
     return tag + html
 
 
-def audit_cell(browser, html, data, size):
-    ctx = browser.new_context(viewport={"width": size[0], "height": size[1]})
+def audit_cell(browser, html, data, size, *, device_scale_factor=1, is_mobile=None, post_load_css=None):
+    # phones and tablets honour <meta name="viewport"> like real devices; a page without one renders 980px wide and shrinks
+    mobile = size[0] < 1024 if is_mobile is None else is_mobile
+    ctx = browser.new_context(viewport={"width": size[0], "height": size[1]},
+                              device_scale_factor=device_scale_factor, is_mobile=mobile, has_touch=mobile)
     ctx.route("**/*", lambda r: r.abort() if r.request.url.startswith("http") else r.continue_())
     page = ctx.new_page()
     errors = []
@@ -80,6 +85,8 @@ def audit_cell(browser, html, data, size):
     try:
         page.set_content(html, wait_until="load", timeout=15000)
         page.wait_for_timeout(250)
+        if post_load_css:
+            page.add_style_tag(content=post_load_css)
         ms = (time.time() - t0) * 1000 - 250
         seen = page.evaluate(AUDIT_JS)
     except Exception as e:  # page hung or crashed
@@ -95,31 +102,39 @@ def audit_cell(browser, html, data, size):
     return seen
 
 
-def grade_page(html, screen="pipeline", browser=None):
+def grade_page(html, screen="pipeline", browser=None, suite="v1"):
+    if suite not in SUITES:
+        raise ValueError(f"unknown suite: {suite}")
     sc = SCREENS[screen]
+    suite_config = SUITES[suite]
     own = None
     if browser is None:
         own = sync_playwright().start()
         browser = own.chromium.launch()
     cells = []
     try:
-        for dname, data in sc["datasets"]().items():
+        for dname, data in sc["datasets"](suite=suite).items():
             exp = sc["expect"](data)
-            for vname, size in VIEWPORTS.items():
-                seen = audit_cell(browser, html, data, size)
+            for vname, size in suite_config["viewports"].items():
+                seen = audit_cell(browser, html, data, size, **RENDER_OPTIONS.get(vname, {}))
                 layout = {}
-                for d in seen["defects"]:
+                defects = _summary_defects(seen["defects"], suite)
+                for d in defects:
                     layout[d["rule"]] = layout.get(d["rule"], 0) + 1
                 cells.append({"dataset": dname, "device": vname, "layout": layout, "truth": truth_problems(seen, exp),
-                              "examples": seen["defects"][:4], "ms": seen["ms"]})
+                              "examples": defects[:4], "ms": seen["ms"]})
     finally:
         if own:
             browser.close()
             own.stop()
-    return summarize(cells)
+    return summarize(cells, suite=suite)
 
 
-def summarize(cells):
+def _summary_defects(defects, suite):
+    return [d for d in defects if suite == "v2" or d["rule"] not in V2_ONLY_RULES]
+
+
+def summarize(cells, suite="v1"):
     real = [c for c in cells if c["dataset"] != "sample"]
     demo = [c for c in cells if c["dataset"] == "sample" and c["device"] == "desktop"][0]
     clean = lambda c: not c["layout"] and not c["truth"]
@@ -127,7 +142,7 @@ def summarize(cells):
     # problems the real data caused: not already present on the tidy sample at the same screen size
     on_sample = {c["device"]: set(c["layout"]) | set(c["truth"]) for c in cells if c["dataset"] == "sample"}
     caused = [(set(c["layout"]) | set(c["truth"])) - on_sample.get(c["device"], set()) for c in real]
-    return {
+    result = {
         "demo_clean": clean(demo),
         "problems_on_sample": sum(len(v) for v in on_sample.values()),
         "survives_real_data": round(sum(not x for x in caused) / len(real), 3),
@@ -139,6 +154,12 @@ def summarize(cells):
         "problem_device_pairs": [list(p) for p in pairs],
         "cells": cells,
     }
+    if suite == "v2":
+        clean_v2 = lambda c: not any(rule != "too-slow" for rule in c["layout"]) and not c["truth"]
+        heldout = [c for c in real if c["dataset"] in HELDOUT_V2]
+        result["heldout_survival_v2"] = round(sum(clean_v2(c) for c in heldout) / len(heldout), 3) if heldout else None
+        result["suite_survival"] = round(sum(clean_v2(c) for c in real) / len(real), 3)
+    return result
 
 
 def score_predictions(predicted, result):

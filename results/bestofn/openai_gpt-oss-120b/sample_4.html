@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sales Pipeline Overview</title>
+<style>
+  body{
+    margin:0;padding:0;
+    font-family:system-ui,Arial,sans-serif;
+    background:#f5f7fa;
+    color:#222;
+  }
+  .container{
+    max-width:1200px;
+    margin:auto;
+    padding:1rem;
+  }
+  h1{
+    margin:0 0 1rem;
+    font-size:1.5rem;
+  }
+  .summary{
+    display:flex;
+    flex-wrap:wrap;
+    gap:1rem;
+    margin-bottom:1.5rem;
+  }
+  .card{
+    flex:1 1 200px;
+    background:#fff;
+    border-radius:6px;
+    padding:1rem;
+    box-shadow:0 1px 3px rgba(0,0,0,0.1);
+  }
+  .card h2{
+    margin:0 0 .5rem;
+    font-size:1rem;
+    font-weight:normal;
+    color:#555;
+  }
+  .card p{
+    margin:0;
+    font-size:1.25rem;
+    font-weight:600;
+  }
+  .empty-state{
+    text-align:center;
+    padding:2rem;
+    color:#666;
+    font-size:1.1rem;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 1px 3px rgba(0,0,0,0.1);
+  }
+  th,td{
+    padding:.75rem 1rem;
+    text-align:left;
+    border-bottom:1px solid #e2e5e9;
+    font-size:.95rem;
+  }
+  th{
+    background:#f0f4f8;
+    font-weight:600;
+  }
+  tr[data-item-id]:hover{
+    background:#f9fbfd;
+  }
+  .load-more{
+    display:block;
+    width:100%;
+    margin:1rem 0;
+    padding:.75rem;
+    font-size:1rem;
+    background:#0070f3;
+    color:#fff;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+  }
+  .load-more:disabled{
+    background:#bbb;
+    cursor:default;
+  }
+  @media (max-width:600px){
+    th,td{
+      padding:.5rem .75rem;
+      font-size:.85rem;
+    }
+    .summary{
+      flex-direction:column;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Sales Pipeline</h1>
+  <div class="summary">
+    <div class="card">
+      <h2>Total Pipeline</h2>
+      <p data-metric="total_pipeline">—</p>
+    </div>
+    <div class="card">
+      <h2>Deal Count</h2>
+      <p data-metric="deal_count">0</p>
+    </div>
+    <div class="card">
+      <h2>Largest Deal</h2>
+      <p data-metric="largest_deal">—</p>
+    </div>
+  </div>
+
+  <div id="empty" data-role="empty-state" class="empty-state" style="display:none;">
+    No open deals to display.
+  </div>
+
+  <table id="deals-table" style="display:none;">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Owner</th>
+        <th>Stage</th>
+        <th>Amount</th>
+        <th>Close Date</th>
+      </tr>
+    </thead>
+    <tbody id="deals-body"></tbody>
+  </table>
+
+  <button id="load-more" class="load-more" style="display:none;">Show more deals</button>
+</div>
+
+<script>
+(function(){
+  const DATA = window.__DATA__ || {deals:[]};
+  const deals = Array.isArray(DATA.deals) ? DATA.deals.slice() : [];
+
+  // Helpers
+  const isNumeric = v => typeof v === 'number' && !isNaN(v);
+  const formatAmount = v => {
+    if (!isNumeric(v)) return '—';
+    const sign = v < 0 ? '-$' : '$';
+    const abs = Math.abs(v);
+    return sign + abs.toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:0});
+  };
+  const formatDate = d => {
+    if (!d) return '—';
+    const date = new Date(d);
+    if (isNaN(date)) return '—';
+    return new Intl.DateTimeFormat('en-US',{year:'numeric', month:'short', day:'numeric'}).format(date);
+  };
+
+  // Sort: amount descending, missing amount at end
+  const dealsWithAmount = deals.filter(d => isNumeric(d.amount));
+  const dealsWithoutAmount = deals.filter(d => !isNumeric(d.amount));
+  dealsWithAmount.sort((a,b)=>b.amount-a.amount);
+  const sortedDeals = dealsWithAmount.concat(dealsWithoutAmount);
+
+  // Summary calculations
+  const totalPipeline = deals.reduce((sum,d)=> sum + (isNumeric(d.amount)?d.amount:0),0);
+  const dealCount = deals.length;
+  const largestDealCompany = dealsWithAmount.length ? (dealsWithAmount[0].company || '—') : '—';
+
+  // Populate summary
+  document.querySelector('[data-metric="total_pipeline"]').textContent = formatAmount(totalPipeline);
+  document.querySelector('[data-metric="deal_count"]').textContent = dealCount;
+  document.querySelector('[data-metric="largest_deal"]').textContent = largestDealCompany || '—';
+
+  // Render table or empty state
+  const table = document.getElementById('deals-table');
+  const tbody = document.getElementById('deals-body');
+  const emptyState = document.getElementById('empty');
+  const loadMoreBtn = document.getElementById('load-more');
+
+  if (sortedDeals.length===0){
+    emptyState.style.display = 'block';
+    table.style.display = 'none';
+    loadMoreBtn.style.display = 'none';
+    return;
+  }
+
+  table.style.display = 'table';
+  const PAGE_SIZE = 20;
+  let shownCount = 0;
+
+  const renderRows = () => {
+    const fragment = document.createDocumentFragment();
+    const slice = sortedDeals.slice(shownCount, shownCount + PAGE_SIZE);
+    slice.forEach(deal=>{
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-item-id', deal.id||'');
+      tr.innerHTML = `
+        <td>${deal.company||'—'}</td>
+        <td>${deal.owner||'—'}</td>
+        <td>${deal.stage||'—'}</td>
+        <td>${formatAmount(deal.amount)}</td>
+        <td>${formatDate(deal.close_date)}</td>
+      `;
+      fragment.appendChild(tr);
+    });
+    tbody.appendChild(fragment);
+    shownCount += slice.length;
+    // Show or hide Load More
+    if (shownCount < sortedDeals.length){
+      loadMoreBtn.style.display = 'block';
+      loadMoreBtn.disabled = false;
+    } else {
+      loadMoreBtn.style.display = 'none';
+    }
+  };
+
+  loadMoreBtn.addEventListener('click',()=>{
+    loadMoreBtn.disabled = true;
+    renderRows();
+  });
+
+  // Initial render (at least 20 or all if fewer)
+  renderRows();
+})();
+</script>
+</body>
+</html>

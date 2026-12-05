@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sales Pipeline Overview</title>
+<style>
+  body{
+    font-family:system-ui,Arial,sans-serif;
+    margin:0;
+    padding:0;
+    background:#f5f5f5;
+    color:#222;
+  }
+  .container{
+    max-width:1200px;
+    margin:auto;
+    padding:1rem;
+  }
+  h1{
+    margin:0 0 1rem;
+    font-size:1.5rem;
+    text-align:center;
+  }
+  .summary{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-around;
+    gap:1rem;
+    margin-bottom:1.5rem;
+  }
+  .summary-item{
+    background:#fff;
+    padding:0.75rem 1rem;
+    border-radius:6px;
+    box-shadow:0 1px 3px rgba(0,0,0,.1);
+    flex:1 1 150px;
+    text-align:center;
+  }
+  .summary-item span:first-child{
+    display:block;
+    font-size:.85rem;
+    color:#555;
+  }
+  .summary-item span[data-metric]{
+    font-size:1.25rem;
+    font-weight:600;
+    color:#111;
+  }
+  .list-container{
+    background:#fff;
+    border-radius:6px;
+    box-shadow:0 1px 4px rgba(0,0,0,.12);
+    overflow:auto;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:600px;
+  }
+  th, td{
+    padding:0.75rem 1rem;
+    text-align:left;
+    border-bottom:1px solid #e0e0e0;
+    white-space:nowrap;
+  }
+  th{
+    background:#fafafa;
+    font-weight:600;
+    font-size:.95rem;
+    position:sticky;
+    top:0;
+    z-index:2;
+  }
+  tr:hover{
+    background:#f0f8ff;
+  }
+  .empty-state{
+    padding:2rem;
+    text-align:center;
+    color:#777;
+    font-size:1.1rem;
+  }
+  @media (max-width:600px){
+    table{
+      min-width:0;
+    }
+    thead{
+      display:none;
+    }
+    tr{
+      display:block;
+      margin-bottom:1rem;
+      border:1px solid #e0e0e0;
+      border-radius:6px;
+    }
+    td{
+      display:flex;
+      justify-content:space-between;
+      padding:0.6rem 0.8rem;
+      border:none;
+    }
+    td::before{
+      content:attr(data-label);
+      font-weight:600;
+      color:#555;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Pipeline Overview</h1>
+
+  <div class="summary">
+    <div class="summary-item"><span>Total Pipeline</span> <span data-metric="total_pipeline"></span></div>
+    <div class="summary-item"><span>Deal Count</span> <span data-metric="deal_count"></span></div>
+    <div class="summary-item"><span>Largest Deal</span> <span data-metric="largest_deal"></span></div>
+  </div>
+
+  <div class="list-container">
+    <table aria-label="Open deals">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Owner</th>
+          <th>Stage</th>
+          <th>Amount</th>
+          <th>Close Date</th>
+        </tr>
+      </thead>
+      <tbody id="deals-body">
+        <!-- rows injected by script -->
+      </tbody>
+    </table>
+
+    <div data-role="empty-state" class="empty-state" hidden>No open deals.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---------- Helpers ----------
+  function formatMoney(val) {
+    if (val == null || val === '' || isNaN(val)) return '\u2014'; // em dash
+    const num = Number(val);
+    const sign = num < 0 ? '-' : '';
+    const abs = Math.abs(Math.round(num));
+    return sign + '$' + abs.toLocaleString('en-US');
+  }
+
+  function safeText(val) {
+    return (val == null || val === '') ? '\u2014' : String(val);
+  }
+
+  // ---------- Data ----------
+  const rawDeals = (window.__DATA__ && Array.isArray(window.__DATA__.deals))
+    ? window.__DATA__.deals
+    : [];
+
+  // ---------- Summaries ----------
+  let total = 0;
+  let largestAmount = -Infinity;
+  let largestDealCompany = '\u2014';
+  rawDeals.forEach(d => {
+    const amt = Number(d.amount);
+    if (!isNaN(amt)) {
+      total += amt;
+      if (amt > largestAmount) {
+        largestAmount = amt;
+        largestDealCompany = safeText(d.company);
+      }
+    }
+  });
+
+  const totalEl = document.querySelector('[data-metric="total_pipeline"]');
+  const countEl = document.querySelector('[data-metric="deal_count"]');
+  const largestEl = document.querySelector('[data-metric="largest_deal"]');
+
+  totalEl.textContent = formatMoney(total);
+  countEl.textContent = rawDeals.length;
+  largestEl.textContent = largestDealCompany;
+
+  // ---------- Sorting ----------
+  const sorted = rawDeals.slice().sort((a,b)=>{
+    const aAmt = Number(a.amount);
+    const bAmt = Number(b.amount);
+    const aValid = !isNaN(aAmt);
+    const bValid = !isNaN(bAmt);
+    if (aValid && bValid) return bAmt - aAmt; // descending
+    if (aValid) return -1; // a before b
+    if (bValid) return 1;  // b before a
+    return 0;
+  });
+
+  const displayDeals = sorted.slice(0,20); // show at most 20
+
+  // ---------- Render ----------
+  const tbody = document.getElementById('deals-body');
+  const emptyState = document.querySelector('[data-role="empty-state"]');
+
+  if (displayDeals.length === 0) {
+    emptyState.hidden = false;
+    tbody.parentElement.style.display = 'none';
+    return;
+  } else {
+    emptyState.hidden = true;
+    tbody.parentElement.style.display = '';
+  }
+
+  displayDeals.forEach(deal => {
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-item-id', safeText(deal.id));
+
+    const cells = [
+      {key: 'company', label: 'Company'},
+      {key: 'owner',   label: 'Owner'},
+      {key: 'stage',   label: 'Stage'},
+      {key: 'amount',  label: 'Amount'},
+      {key: 'close_date', label: 'Close Date'}
+    ];
+
+    cells.forEach(c=>{
+      const td = document.createElement('td');
+      td.setAttribute('data-label', c.label); // for mobile view
+      let value;
+      if (c.key === 'amount') {
+        value = formatMoney(deal.amount);
+      } else if (c.key === 'close_date') {
+        // attempt to format as MM/DD/YYYY, fallback to raw
+        if (deal.close_date) {
+          const d = new Date(deal.close_date);
+          if (!isNaN(d)) {
+            value = (d.getMonth()+1).toString().padStart(2,'0') + '/' +
+                    d.getDate().toString().padStart(2,'0') + '/' +
+                    d.getFullYear();
+          } else {
+            value = safeText(deal.close_date);
+          }
+        } else {
+          value = '\u2014';
+        }
+      } else {
+        value = safeText(deal[c.key]);
+      }
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+
+})();
+</script>
+</body>
+</html>

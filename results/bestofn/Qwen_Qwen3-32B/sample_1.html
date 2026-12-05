@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales Pipeline</title>
+  <style>
+    :root {
+      --border-radius: 8px;
+      --primary: #2c3e50;
+      --secondary: #3498db;
+      --negative: #e74c3c;
+      --bg: #f8f9fa;
+      --table: #ffffff;
+      --font-sans: system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: var(--font-sans);
+    }
+
+    body {
+      margin: 0;
+      padding: 1rem;
+      background: var(--bg);
+      color: #333;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 0 1rem;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric {
+      background: var(--table);
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      text-align: center;
+      border-left: 4px solid var(--secondary);
+    }
+
+    .metric h3 {
+      margin: 0.5rem 0 0.25rem 0;
+      font-size: 0.9em;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .metric span {
+      font-size: 1.2em;
+      font-weight: 600;
+    }
+
+    .deal-list {
+      background: var(--table);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .deal-header {
+      display: flex;
+      background: var(--primary);
+      color: white;
+      text-transform: uppercase;
+      font-size: 0.8em;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .deal-row {
+      display: flex;
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+      transition: background 0.2s;
+    }
+
+    .deal-row:hover {
+      background: #f0f2f5;
+    }
+
+    .deal-cell {
+      flex: 1;
+      padding: 0 0.5rem;
+    }
+
+    .deal-cell:nth-child(1) { text-align: left; }
+    .deal-cell:nth-child(2) { text-align: left; }
+    .deal-cell:nth-child(3) { text-align: left; }
+    .deal-cell:nth-child(4) { text-align: right; }
+    .deal-cell:nth-child(5) { text-align: right; }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      .deal-header,
+      .deal-row {
+        flex-direction: column;
+      }
+
+      .deal-cell {
+        text-align: left;
+        width: 100%;
+        padding: 0.25rem 1rem;
+      }
+    }
+
+    .amount {
+      font-family: monospace;
+      font-weight: 600;
+    }
+
+    .negative {
+      color: var(--negative);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="summary"></div>
+    <div class="deal-list">
+      <div class="deal-header">
+        <div class="deal-cell">Company</div>
+        <div class="deal-cell">Owner</div>
+        <div class="deal-cell">Stage</div>
+        <div class="deal-cell">Amount</div>
+        <div class="deal-cell">Close Date</div>
+      </div>
+      <div class="deal-body" id="dealBody"></div>
+    </div>
+    <div class="empty-state" data-role="empty-state" style="display:none;">
+      No open deals found in the pipeline
+    </div>
+  </div>
+
+  <script>
+    function formatAmount(amount) {
+      if (!amount && amount !== 0) return '—';
+      let number = Number(amount);
+      const isNegative = number < 0;
+      number = Math.abs(number);
+      const formatted = `$${number.toLocaleString('en-US')}`;
+      return isNegative ? `<span class="negative">-${formatted.slice(1)}</span>` : formatted;
+    }
+
+    function formatDate(date) {
+      if (!date) return '—';
+      const d = new Date(date);
+      return d.toISOString().split('T')[0];
+    }
+
+    function truncateCompany(name, maxLength = 35) {
+      if (name.length <= maxLength) return name;
+      return name.slice(0, maxLength) + '…';
+    }
+
+    function render() {
+      const deals = window.__DATA__?.deals || [];
+      
+      // Sort by amount (desc), puts nulls at end
+      const sortedDeals = [...deals].sort((a, b) => {
+        const aAmount = a.amount || 0;
+        const bAmount = b.amount || 0;
+        return bAmount - aAmount;
+      });
+
+      const totalPipeline = sortedDeals.reduce((sum, d) => sum + (d.amount || 0), 0);
+      const dealCount = sortedDeals.length;
+      const largestDeal = sortedDeals[0]?.company || '—';
+
+      // Update metrics
+      document.querySelectorAll('[data-metric]').forEach(el => {
+        const metric = el.getAttribute('data-metric');
+        let value = '—';
+        
+        switch(metric) {
+          case 'total_pipeline':
+            value = formatAmount(totalPipeline);
+            break;
+          case 'deal_count':
+            value = dealCount;
+            break;
+          case 'largest_deal':
+            value = largestDeal;
+            break;
+        }
+        
+        el.innerHTML = value;
+      });
+
+      const dealBody = document.getElementById('dealBody');
+      const maxShow = 20;
+      const displayDeals = sortedDeals.slice(0, maxShow);
+      const emptyState = document.querySelector('[data-role="empty-state"]');
+      
+      if (displayDeals.length === 0) {
+        dealBody.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      } else {
+        dealBody.style.display = 'block';
+        emptyState.style.display = 'none';
+      }
+
+      // Clear existing rows
+      dealBody.innerHTML = '';
+      
+      displayDeals.forEach(deal => {
+        const row = document.createElement('div');
+        row.className = 'deal-row';
+        row.setAttribute('data-item-id', deal.id);
+        
+        const cells = [
+          truncateCompany(deal.company),
+          deal.owner || '—',
+          deal.stage || '—',
+          formatAmount(deal.amount),
+          formatDate(deal.close_date)
+        ];
+        
+        cells.forEach(text => {
+          const cell = document.createElement('div');
+          cell.className = 'deal-cell';
+          cell.innerHTML = text;
+          row.appendChild(cell);
+        });
+        
+        dealBody.appendChild(row);
+      });
+    }
+
+    // Run initial render
+    render();
+    
+    // Optional: Listen for data changes if needed
+    if (window.__DATA__) {
+      new MutationObserver(render).observe(window, {
+        subtree: true,
+        childList: true,
+        attributes: true
+      });
+    }
+  </script>
+
+  <!-- Metric placeholders -->
+  <div style="display:none;">
+    <span data-metric="total_pipeline"></span>
+    <span data-metric="deal_count"></span>
+    <span data-metric="largest_deal"></span>
+  </div>
+</body>
+</html>

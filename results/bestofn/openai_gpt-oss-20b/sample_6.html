@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sales Pipeline Overview</title>
+<style>
+    body {font-family: Arial, Helvetica, sans-serif; margin:0; padding:0; background:#f7f7f7;}
+    .container {max-width: 880px; margin: 2rem auto; background:#fff; padding:1.5rem; box-shadow:0 2px 8px rgba(0,0,0,.1);}
+    h1 {margin-top:0; font-size:1.8rem;color:#333;}
+    .summary {display:flex; gap:2rem;margin-bottom:1.5rem;}
+    .metric {background:#f1f1f1; padding:.5rem 1rem; border-radius:4px; flex:1;text-align:center; font-size:1.1rem;}
+    .metric span[data-metric]::before {font-style:normal;color:#777;}
+    .metric span[data-metric="total_pipeline"]::before {content:"Total Pipeline:";}
+    .metric span[data-metric="deal_count"]::before {content:"Deal Count:";}
+    .metric span[data-metric="largest_deal"]::before {content:"Largest Deal:";}
+    .table-wrapper {overflow-x:auto;}
+    table {width:100%; border-collapse:collapse;}
+    th,td {padding:.75rem 1rem; text-align:left; border-bottom:1px solid #ddd;}
+    th {background:#fafafa;font-weight:600;}
+    tr[data-item-id] {transition:background .2s;}
+    tr[data-item-id]:hover {background:#f0faff;}
+    .empty-state {text-align:center;font-size:1.2rem;color:#555;padding:2rem;}
+    @media(max-width: 600px){
+        .summary {flex-direction:column;}
+        .metric {font-size:1rem;}
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Sales Pipeline Overview</h1>
+    <div class="summary">
+        <div class="metric"><span data-metric="total_pipeline"></span></div>
+        <div class="metric"><span data-metric="deal_count"></span></div>
+        <div class="metric"><span data-metric="largest_deal"></span></div>
+    </div>
+    <div class="table-wrapper" style="display:none;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Owner</th>
+                    <th>Stage</th>
+                    <th>Amount</th>
+                    <th>Close Date</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <div data-role="empty-state" class="empty-state">No open deals.</div>
+</div>
+
+<script>
+(function(){
+    const data = window.__DATA__ || {};
+    const deals = Array.isArray(data.deals) ? data.deals : [];
+    const summaryElems = {
+        total_pipeline: document.querySelector('[data-metric="total_pipeline"]'),
+        deal_count: document.querySelector('[data-metric="deal_count"]'),
+        largest_deal: document.querySelector('[data-metric="largest_deal"]')
+    };
+    const tableBody = document.querySelector('tbody');
+    const tableWrapper = document.querySelector('.table-wrapper');
+    const emptyState = document.querySelector('[data-role="empty-state"]');
+
+    if (deals.length === 0) {
+        tableWrapper.style.display = 'none';
+        emptyState.style.display = 'block';
+        summaryElems.total_pipeline.textContent = '—';
+        summaryElems.deal_count.textContent = '0';
+        summaryElems.largest_deal.textContent = '—';
+        return;
+    }
+
+    // Sorting by amount descending with missing at the end
+    const sorted = [...deals].sort((a,b)=>{
+        const av = typeof a.amount=== 'number' ? a.amount : -Infinity;
+        const bv = typeof b.amount=== 'number' ? b.amount : -Infinity;
+        return bv - av;
+    });
+
+    // Metrics
+    const totalPipeline = deals.reduce((sum, d)=>{ return typeof d.amount==='number'? sum + d.amount : sum; },0);
+    const dealCount = deals.length;
+    const largestDealRecord = sorted.find(d => typeof d.amount==='number');
+    const largestDeal = largestDealRecord ? largestDealRecord.company : '—';
+
+    summaryElems.total_pipeline.textContent = formatCurrency(totalPipeline);
+    summaryElems.deal_count.textContent = dealCount;
+    summaryElems.largest_deal.textContent = largestDeal;
+
+    // Render rows (show all)
+    const rows = sorted.map(d=>{
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-item-id', d.id || '—');
+        tr.innerHTML = `
+            <td>${escapeHTML(d.company || '—')}</td>
+            <td>${escapeHTML(d.owner || '—')}</td>
+            <td>${escapeHTML(d.stage || '—')}</td>
+            <td>${formatCurrency(d.amount)}</td>
+            <td>${escapeHTML(d.close_date || '—')}</td>
+        `;
+        return tr;
+    });
+
+    // Append rows
+    rows.forEach(r=>tableBody.appendChild(r));
+    tableWrapper.style.display = 'block';
+    emptyState.style.display = 'none';
+
+    // Helper functions
+    function formatCurrency(val){
+        if (typeof val !== 'number') return '—';
+        const sign = val < 0 ? '-' : '';
+        const abs = Math.abs(val).toLocaleString('en-US', {minimumFractionDigits:0});
+        return `${sign}$${abs}`;
+    }
+    function escapeHTML(str){
+        return String(str).replace(/[&<>"']/g, (_,c)=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#039;'}[c]));
+    }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,674 @@
+{
+ "demo_clean": false,
+ "problems_on_sample": 2,
+ "survives_real_data": 0.125,
+ "problems_caused_by_real_data": 34,
+ "real_data_survival": 0.042,
+ "layout_survival": 0.167,
+ "truth_survival": 0.125,
+ "problems_remaining": 47,
+ "problem_device_pairs": [
+  [
+   "low-contrast",
+   "desktop"
+  ],
+  [
+   "low-contrast",
+   "phone"
+  ],
+  [
+   "low-contrast",
+   "tablet"
+  ],
+  [
+   "markup-injected",
+   "desktop"
+  ],
+  [
+   "markup-injected",
+   "phone"
+  ],
+  [
+   "markup-injected",
+   "tablet"
+  ],
+  [
+   "text-overlaps",
+   "desktop"
+  ],
+  [
+   "text-overlaps",
+   "phone"
+  ],
+  [
+   "text-overlaps",
+   "tablet"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "desktop"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "phone"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "tablet"
+  ],
+  [
+   "wrong-summary-number",
+   "desktop"
+  ],
+  [
+   "wrong-summary-number",
+   "phone"
+  ],
+  [
+   "wrong-summary-number",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {
+    "text-overlaps": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / PENINSULA MFH OWNER LLC",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / MPH 5601 LOUISVILLE LLC",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / 2BROWN PROPERTIES, LLC",
+     "el": "span.label"
+    }
+   ],
+   "ms": 23
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 18
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / PENINSULA MFH OWNER LLC",
+     "el": "span.label"
+    }
+   ],
+   "ms": 17
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {
+    "text-overlaps": 10
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / M\u00fcller, Bauunternehmung, Gesellschaft mi",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / BBS Brandschutzb\u00fcro Sch\u00e4fer Sachverst\u00e4nd",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / Mit Mut f\u00fcr Kinder. Deutsche Stiftung f\u00fc",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Owner: / Maximilian-Alexander von Hohenlohe-Schil",
+     "el": "span.label"
+    }
+   ],
+   "ms": 32
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "text-overlaps": 10
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / M\u00fcller, Bauunternehmung, Gesellschaft mi",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / BBS Brandschutzb\u00fcro Sch\u00e4fer Sachverst\u00e4nd",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Owner: / Maximilian-Alexander von Hohenlohe-Schil",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / Mit Mut f\u00fcr Kinder. Deutsche Stiftung f\u00fc",
+     "el": "span.label"
+    }
+   ],
+   "ms": 19
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "text-overlaps": 10
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / M\u00fcller, Bauunternehmung, Gesellschaft mi",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / BBS Brandschutzb\u00fcro Sch\u00e4fer Sachverst\u00e4nd",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Owner: / Maximilian-Alexander von Hohenlohe-Schil",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / Mit Mut f\u00fcr Kinder. Deutsche Stiftung f\u00fc",
+     "el": "span.label"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {
+    "text-overlaps": 9
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / Beijing Zhuhuihang Property Management C",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / FANATICS COLLECTIBLES (SHANGHAI) CO LTD.",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u534e\u6cf0\u67cf\u745e\u4e2d\u8bc1\u97e9\u4ea4\u6240\u4e2d\u97e9\u534a\u5bfc\u4f53\u4ea4\u6613\u578b\u5f00\u653e\u5f0f\u6307\u6570\u8bc1\u5238\u6295\u8d44\u57fa\u91d1\u53d1\u8d77\u5f0f\u8054\u63a5\u57fa\u91d1\uff08QDII",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \uff49\u30b7\u30a7\u30a2\u30fc\u30ba\u3000\u7c73\u56fd\u6210\u9577\u682a\u5f0f\u3000\u30ad\u30e3\u30d4\u30bf\u30eb\u3000\uff06\u3000\u30d7\u30ec\u30df\u30a2\u30e0\u30a4\u30f3\u30ab\u30e0\u3000\u30a2\u30af\u30c6\u30a3\u30d6\u3000\uff25\uff34",
+     "el": "span.label"
+    }
+   ],
+   "ms": 58
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "text-overlaps": 9
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / Beijing Zhuhuihang Property Management C",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u534e\u6cf0\u67cf\u745e\u4e2d\u8bc1\u97e9\u4ea4\u6240\u4e2d\u97e9\u534a\u5bfc\u4f53\u4ea4\u6613\u578b\u5f00\u653e\u5f0f\u6307\u6570\u8bc1\u5238\u6295\u8d44\u57fa\u91d1\u53d1\u8d77\u5f0f\u8054\u63a5\u57fa\u91d1\uff08QDII",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / FANATICS COLLECTIBLES (SHANGHAI) CO LTD.",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \uff49\u30b7\u30a7\u30a2\u30fc\u30ba\u3000\u7c73\u56fd\u6210\u9577\u682a\u5f0f\u3000\u30ad\u30e3\u30d4\u30bf\u30eb\u3000\uff06\u3000\u30d7\u30ec\u30df\u30a2\u30e0\u30a4\u30f3\u30ab\u30e0\u3000\u30a2\u30af\u30c6\u30a3\u30d6\u3000\uff25\uff34",
+     "el": "span.label"
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "text-overlaps": 9
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / Beijing Zhuhuihang Property Management C",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u534e\u6cf0\u67cf\u745e\u4e2d\u8bc1\u97e9\u4ea4\u6240\u4e2d\u97e9\u534a\u5bfc\u4f53\u4ea4\u6613\u578b\u5f00\u653e\u5f0f\u6307\u6570\u8bc1\u5238\u6295\u8d44\u57fa\u91d1\u53d1\u8d77\u5f0f\u8054\u63a5\u57fa\u91d1\uff08QDII",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / FANATICS COLLECTIBLES (SHANGHAI) CO LTD.",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \uff49\u30b7\u30a7\u30a2\u30fc\u30ba\u3000\u7c73\u56fd\u6210\u9577\u682a\u5f0f\u3000\u30ad\u30e3\u30d4\u30bf\u30eb\u3000\uff06\u3000\u30d7\u30ec\u30df\u30a2\u30e0\u30a4\u30f3\u30ab\u30e0\u3000\u30a2\u30af\u30c6\u30a3\u30d6\u3000\uff25\uff34",
+     "el": "span.label"
+    }
+   ],
+   "ms": 18
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {
+    "text-overlaps": 5
+   },
+   "truth": {
+    "wrong-summary-number": 2
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / EDGE INFERENCE GA10, LLC",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / GOLD TREE TRINITY TRUST",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / VENTURE REAL ESTATE LLC",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / WENDOVER COMMONS, LP",
+     "el": "span.label"
+    }
+   ],
+   "ms": 29
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {},
+   "truth": {
+    "wrong-summary-number": 2
+   },
+   "examples": [],
+   "ms": 18
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "text-overlaps": 1
+   },
+   "truth": {
+    "wrong-summary-number": 2
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / EDGE INFERENCE GA10, LLC",
+     "el": "span.label"
+    }
+   ],
+   "ms": 29
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {
+    "text-overlaps": 1
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / PREMIER 1500 NAGEL, LLC",
+     "el": "span.label"
+    }
+   ],
+   "ms": 29
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {},
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 20
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {},
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 26
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {
+    "text-overlaps": 1
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-summary-number": 1,
+    "markup-injected": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / SOCIETE D'EXPLOITATION EOLIENNE MOMERSTR",
+     "el": "span.label"
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "text-overlaps": 1
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-summary-number": 1,
+    "markup-injected": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / SOCIETE D'EXPLOITATION EOLIENNE MOMERSTR",
+     "el": "span.label"
+    }
+   ],
+   "ms": 41
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "text-overlaps": 1
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-summary-number": 1,
+    "markup-injected": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / SOCIETE D'EXPLOITATION EOLIENNE MOMERSTR",
+     "el": "span.label"
+    }
+   ],
+   "ms": 28
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 1
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.11:1 No deals to display.",
+     "el": "div.empty"
+    }
+   ],
+   "ms": 8
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 1
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.11:1 No deals to display.",
+     "el": "div.empty"
+    }
+   ],
+   "ms": 14
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 1
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.11:1 No deals to display.",
+     "el": "div.empty"
+    }
+   ],
+   "ms": 21
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / BEAUFORT HOSPITALITY LLC",
+     "el": "span.label"
+    }
+   ],
+   "ms": 20
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 23
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {
+    "text-overlaps": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / BEAUFORT HOSPITALITY LLC",
+     "el": "span.label"
+    }
+   ],
+   "ms": 19
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {
+    "text-overlaps": 9
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / KARICAO TRADING - FZCO",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u0627\u064a\u0647 \u0627\u0633 \u0627\u0645\u0628\u0643\u0633 \u0644\u0644\u062a\u062c\u0627\u0631\u0629 \u0627\u0644\u0639\u0627\u0645\u0629 \u0634 \u0645 \u062d",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u65e5\u672c\u30de\u30b9\u30bf\u30fc\u30c8\u30e9\u30b9\u30c8\u4fe1\u8a17\u9280\u884c\u682a\u5f0f\u4f1a\u793e/400080572",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u6cd5\u96f7\u5965\u5e02\u5149\uff08\u4e2d\u56fd\uff09\u8f66\u706f\u6709\u9650\u516c\u53f8",
+     "el": "span.label"
+    }
+   ],
+   "ms": 52
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "text-overlaps": 6
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u0627\u064a\u0647 \u0627\u0633 \u0627\u0645\u0628\u0643\u0633 \u0644\u0644\u062a\u062c\u0627\u0631\u0629 \u0627\u0644\u0639\u0627\u0645\u0629 \u0634 \u0645 \u062d",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u65e5\u672c\u30de\u30b9\u30bf\u30fc\u30c8\u30e9\u30b9\u30c8\u4fe1\u8a17\u9280\u884c\u682a\u5f0f\u4f1a\u793e/400080572",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u6cd5\u96f7\u5965\u5e02\u5149\uff08\u4e2d\u56fd\uff09\u8f66\u706f\u6709\u9650\u516c\u53f8",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u5357\u4eac\u7535\u6c14\u79d1\u6280\u96c6\u56e2\u56fd\u9645\u8d38\u6613\u6709\u9650\u516c\u53f8",
+     "el": "span.label"
+    }
+   ],
+   "ms": 53
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "text-overlaps": 7
+   },
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u0627\u064a\u0647 \u0627\u0633 \u0627\u0645\u0628\u0643\u0633 \u0644\u0644\u062a\u062c\u0627\u0631\u0629 \u0627\u0644\u0639\u0627\u0645\u0629 \u0634 \u0645 \u062d",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u65e5\u672c\u30de\u30b9\u30bf\u30fc\u30c8\u30e9\u30b9\u30c8\u4fe1\u8a17\u9280\u884c\u682a\u5f0f\u4f1a\u793e/400080572",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u6cd5\u96f7\u5965\u5e02\u5149\uff08\u4e2d\u56fd\uff09\u8f66\u706f\u6709\u9650\u516c\u53f8",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-overlaps",
+     "detail": "Company: / \u5357\u4eac\u7535\u6c14\u79d1\u6280\u96c6\u56e2\u56fd\u9645\u8d38\u6613\u6709\u9650\u516c\u53f8",
+     "el": "span.label"
+    }
+   ],
+   "ms": 110
+  }
+ ]
+}

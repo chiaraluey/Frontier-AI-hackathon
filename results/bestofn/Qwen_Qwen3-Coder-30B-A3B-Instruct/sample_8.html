@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Pipeline</title>
+    <style>
+        :root {
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --border-radius: 4px;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.25rem;
+            --color-primary: #007bff;
+            --color-secondary: #6c757d;
+            --color-success: #28a745;
+            --color-warning: #ffc107;
+            --color-danger: #dc3545;
+            --color-light: #f8f9fa;
+            --color-dark: #343a40;
+            --color-border: #dee2e6;
+            --box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: var(--color-dark);
+            background-color: #fff;
+            padding: var(--spacing-md);
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .summary {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+
+        .summary-card {
+            flex: 1;
+            min-width: 150px;
+            padding: var(--spacing-md);
+            background: var(--color-light);
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+
+        .summary-value {
+            font-size: var(--font-size-lg);
+            font-weight: bold;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .summary-label {
+            font-size: var(--font-size-sm);
+            color: var(--color-secondary);
+        }
+
+        .deals-list {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .deals-list th {
+            background-color: var(--color-primary);
+            color: white;
+            text-align: left;
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-weight: 600;
+        }
+
+        .deals-list td {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .deals-list tr:last-child td {
+            border-bottom: none;
+        }
+
+        .deals-list tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .amount {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .company {
+            font-weight: 600;
+        }
+
+        .stage {
+            text-transform: capitalize;
+        }
+
+        .date {
+            color: var(--color-secondary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-lg);
+            color: var(--color-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .summary {
+                flex-direction: column;
+            }
+            
+            .deals-list {
+                font-size: var(--font-size-sm);
+            }
+            
+            .deals-list th,
+            .deals-list td {
+                padding: var(--spacing-xs) var(--spacing-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="summary">
+            <div class="summary-card">
+                <div class="summary-value" data-metric="total_pipeline">$0</div>
+                <div class="summary-label">Total Pipeline</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-value" data-metric="deal_count">0</div>
+                <div class="summary-label">Deals</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-value" data-metric="largest_deal">-</div>
+                <div class="summary-label">Largest Deal</div>
+            </div>
+        </div>
+
+        <table class="deals-list">
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Owner</th>
+                    <th>Stage</th>
+                    <th>Amount</th>
+                    <th>Close Date</th>
+                </tr>
+            </thead>
+            <tbody id="deals-container">
+                <tr data-role="empty-state">
+                    <td colspan="5" class="empty-state">No deals found</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Format currency values with commas
+        function formatCurrency(value) {
+            if (value === null || value === undefined || value === '') return '—';
+            const num = Number(value);
+            if (isNaN(num)) return '—';
+            return num < 0 ? `-$${Math.abs(num).toLocaleString()}` : `$${num.toLocaleString()}`;
+        }
+
+        // Parse date string into readable format
+        function formatDate(dateString) {
+            if (!dateString) return '—';
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) return '—';
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        // Process and render deals
+        function renderDeals(deals) {
+            // Sort deals: by amount (highest first), then missing amounts last
+            const sortedDeals = [...deals].sort((a, b) => {
+                const amountA = a.amount !== null && a.amount !== undefined && a.amount !== '' ? Number(a.amount) : -Infinity;
+                const amountB = b.amount !== null && b.amount !== undefined && b.amount !== '' ? Number(b.amount) : -Infinity;
+                
+                // Sort by amount descending
+                if (amountB !== amountA) {
+                    return amountB - amountA;
+                }
+                
+                // For equal amounts, maintain original order
+                return 0;
+            });
+
+            // Get top 20 deals
+            const topDeals = sortedDeals.slice(0, 20);
+
+            // Calculate summary metrics
+            let totalPipeline = 0;
+            let dealCount = 0;
+            let largestDeal = '-';
+            let largestAmount = -Infinity;
+
+            deals.forEach(deal => {
+                const amount = deal.amount !== null && deal.amount !== undefined && deal.amount !== '' ? Number(deal.amount) : 0;
+                if (!isNaN(amount)) {
+                    totalPipeline += amount;
+                    dealCount++;
+                }
+                
+                if (amount > largestAmount && amount !== 0) {
+                    largestAmount = amount;
+                    largestDeal = deal.company;
+                }
+            });
+
+            // Update summary metrics
+            document.querySelector('[data-metric="total_pipeline"]').textContent = formatCurrency(totalPipeline);
+            document.querySelector('[data-metric="deal_count"]').textContent = dealCount;
+            document.querySelector('[data-metric="largest_deal"]').textContent = largestDeal;
+
+            // Render deals table
+            const container = document.getElementById('deals-container');
+            
+            if (topDeals.length === 0) {
+                container.innerHTML = '<tr data-role="empty-state"><td colspan="5" class="empty-state">No deals found</td></tr>';
+                return;
+            }
+
+            // Clear existing rows except the empty state placeholder
+            container.innerHTML = '';
+            
+            // Add deals to table
+            topDeals.forEach(deal => {
+                const row = document.createElement('tr');
+                row.setAttribute('data-item-id', deal.id);
+                
+                const formattedAmount = formatCurrency(deal.amount);
+                const formattedDate = formatDate(deal.close_date);
+                
+                row.innerHTML = `
+                    <td class="company">${deal.company}</td>
+                    <td>${deal.owner || '—'}</td>
+                    <td class="stage">${deal.stage || '—'}</td>
+                    <td class="amount">${formattedAmount}</td>
+                    <td class="date">${formattedDate}</td>
+                `;
+                
+                container.appendChild(row);
+            });
+        }
+
+        // Initialize when data is available
+        if (typeof window.__DATA__ !== 'undefined' && window.__DATA__.deals) {
+            renderDeals(window.__DATA__.deals);
+        } else {
+            // Handle case where data isn't loaded yet
+            document.addEventListener('DOMContentLoaded', () => {
+                if (typeof window.__DATA__ !== 'undefined' && window.__DATA__.deals) {
+                    renderDeals(window.__DATA__.deals);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

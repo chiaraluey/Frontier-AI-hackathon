@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import resource
 import subprocess
 import sys
 import tempfile
@@ -44,6 +45,12 @@ def extract(text):
     return block.group(1) if block else text
 
 
+def limit_worker_memory():
+    soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+    limit = min(n for n in (512 * 1024**2, soft, hard) if n != resource.RLIM_INFINITY)
+    resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
+
+
 def model_replays(script, timeout=10):
     """Separate process, stripped environment and restricted Python; not a security sandbox."""
     cases = [dict(start=case.start, world=case.world, frames=case.frames) for case in CASES]
@@ -52,7 +59,7 @@ def model_replays(script, timeout=10):
         source.write_text(script)
         proc = subprocess.run([sys.executable, "-I", str(ROOT / "sim" / "worker.py"), str(source)],
                               cwd=work, env={}, input=json.dumps(cases), capture_output=True,
-                              text=True, timeout=timeout)
+                              text=True, timeout=timeout, preexec_fn=limit_worker_memory)
     if proc.returncode:
         raise ValueError("model code could not be loaded by the worker")
     return json.loads(proc.stdout)

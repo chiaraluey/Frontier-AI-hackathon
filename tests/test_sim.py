@@ -69,6 +69,16 @@ def test_model_worker_rejects_imports():
         model_replays("import os")
 
 
+def test_model_worker_memory_limit():
+    script = """
+unused = "x" * (520 * 1024 ** 2)
+
+def step(state, inputs, dt, world):
+    return state
+"""
+    assert model_replays(script) == [[] for _ in CASES]
+
+
 def test_runner_rejects_http_even_on_localhost():
     with pytest.raises(SystemExit, match="https"):
         ask("model", "http://localhost:1234/v1", "unused")

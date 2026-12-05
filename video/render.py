@@ -36,13 +36,13 @@ KEYFRAMES = {
     "01-tablet-break.png": ("demo", 17.2),
     "02-pilot-survival.png": ("rounds", 11.1),
     "03-checker-validity.png": ("validity", 7.8),
+    "04-best-of-n.png": ("pick", 6.7),
 }
 PREVIEWS = {**KEYFRAMES, **{
     "hook.png": ("hook", 5.5),
     "sample.png": ("demo", 5.8),
     "swap.png": ("demo", 8.3),
     "leaderboard.png": ("board", 6.2),
-    "best-of-n.png": ("pick", 6.7),
     "end.png": ("end", 3.7),
 }}
 

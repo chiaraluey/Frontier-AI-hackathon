@@ -17,9 +17,13 @@ def test_demo_evidence_comes_from_recorded_runs():
     assert data["rule"] == "text-cut-off"
     assert [r["passes"] for r in data["pilot"]["gpt"]] == [16, 23, 23, 20]
     assert [r["passes"] for r in data["pilot"]["muse"]] == [0, 21, 24]
-    assert data["best"]["single_try_heldout"] == .5
-    assert data["best"]["mean_heldout"] == .323
-    assert data["best"]["checker_pick_heldout"] == .75
+    assert [
+        (run["model"], run["single_try_heldout"], run["mean_heldout"], run["checker_pick_heldout"])
+        for run in data["best"]
+    ] == [
+        ("openai/gpt-oss-20b", .5, .323, .75),
+        ("openai/gpt-oss-120b", 1.0, .594, .5),
+    ]
     assert data["validity"]["caught"] == data["validity"]["planted"] == 9
     assert data["validity"]["falseAlarms"] == 0
     assert data["leaderboard"][0]["final_survival"]["mean"] == 1.0
@@ -66,3 +70,17 @@ def test_capture_uses_utc_dates_on_west_coast_host(monkeypatch):
         assert page.evaluate("window.filmReady"), page.evaluate("window.filmError")
         assert page.evaluate("navigator.language") == "en-US"
         assert page.frame_locator("#fixed-model").locator(".cell-close").first.inner_text() == "Jan 15, 2027"
+
+
+def test_best_of_n_scene_shows_both_pilot_outcomes():
+    with local_server() as url, sync_playwright() as playwright:
+        page = new_capture_page(playwright.chromium.launch())
+        page.goto(url)
+        page.wait_for_function("window.filmReady || window.filmError")
+        assert page.evaluate("window.filmReady"), page.evaluate("window.filmError")
+        page.evaluate("window.seek(57.7)")
+        assert page.get_by_role("heading", name="Mixed pilot evidence: helped 20b, hurt 120b").is_visible()
+        assert page.locator(".best .pane-header b").all_text_contents() == ["GPT-OSS-20B · Modal", "GPT-OSS-120B · Modal"]
+        assert page.locator(".best .value").all_text_contents() == ["50%", "32%", "75%", "100%", "59.4%", "50%"]
+        assert page.locator(".best .pick.green .value").inner_text() == "75%"
+        assert page.locator(".best .pick.red .value").inner_text() == "50%"

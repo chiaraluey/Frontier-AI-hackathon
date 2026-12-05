@@ -85,11 +85,20 @@ function board({leaderboard}) {
 }
 
 function pick({best}) {
-  const list = [["one","One try",best.single_try_heldout],["mean",`Mean of ${best.n}`,best.mean_heldout],["pick","Checker’s pick",best.checker_pick_heldout]];
-  return `${title("04 / Best-of-N","Can the checker pick a better design?")}
-    <div class="pane best"><div class="pane-header"><b>GPT-OSS-20B · Modal</b><span class="mono green">One pilot run · held-out survival</span></div>
-      <div class="best-rows">${list.map(([kind,text,value])=>`<div class="best-row ${kind}"><b>${text}</b><div class="bar"><i data-width="${value}"></i></div><span class="value ${kind==="pick"?"green":""}">${pct(value)}</span></div>`).join("")}</div>
-      <p class="note">Selection used feedback views only. The figures above are on held-out views.</p></div>`;
+  const panels = best.map(run => {
+    const outcome = Math.sign(run.checker_pick_heldout - run.single_try_heldout);
+    const tone = outcome > 0 ? "green" : outcome < 0 ? "red" : "";
+    const rows = [
+      ["one","First try",run.single_try_heldout,pct(run.single_try_heldout)],
+      ["mean",`Mean of ${run.n}`,run.mean_heldout,`${(100 * run.mean_heldout).toFixed(run.meanDecimals)}%`],
+      ["pick","Checker’s pick",run.checker_pick_heldout,pct(run.checker_pick_heldout)],
+    ];
+    return `<section class="pane"><div class="pane-header"><b>${safe(modelName(run.model).toUpperCase())} · Modal</b><span class="mono">One pilot run</span></div>
+      <div class="best-rows">${rows.map(([kind,text,value,display],step)=>`<div class="best-row ${kind} ${kind==="pick"?tone:""}" data-step="${step}"><b>${text}</b><div class="bar"><i data-width="${value}"></i></div><span class="value">${display}</span></div>`).join("")}</div></section>`;
+  }).join("");
+  return `${title("04 / Best-of-N · Held-out survival","Mixed pilot evidence: helped 20b, hurt 120b")}
+    <div class="best"><div class="best-grid">${panels}</div>
+      <p class="note">The checker picked using feedback views only. These scores are from held-out views.</p></div>`;
 }
 
 function validity({validity:v}) {
@@ -248,7 +257,8 @@ async function init() {
     } else if(scene.id==="board"){
       boardBars.forEach((el,i)=>{el.style.transform=`scaleX(${Number(el.dataset.width)*ease(local,.65+i*.25,1.65+i*.25)})`;});
     } else if(scene.id==="pick"){
-      bestRows.forEach((el,i)=>{
+      bestRows.forEach(el=>{
+        const i=Number(el.dataset.step);
         fade(el,ease(local,.55+i*.65,1.15+i*.65));
         const bar=el.querySelector("i");
         bar.style.transform=`scaleX(${Number(bar.dataset.width)*ease(local,.65+i*.65,1.65+i*.65)})`;

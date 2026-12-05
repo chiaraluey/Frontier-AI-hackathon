@@ -14,7 +14,7 @@
       [6.1,11.9,"The table now scrolls. We can reach the amount. The pilot improves, then slips."]
     ]},
     {"id":"board","seconds":9,"cues":[[1.0,5.8,"The leaderboard compares what survives across different exports and screens."]]},
-    {"id":"pick","seconds":10,"cues":[[1.0,5.7,"The checker can pick a stronger design, too. Here’s one pilot run."]]},
+    {"id":"pick","seconds":10,"cues":[[1.0,7.8,"The checker’s pick beat the first try on the smaller model, but did worse on the larger one."]]},
     {"id":"validity","seconds":10,"cues":[[1.0,7.5,"We planted nine defects. The grader caught all nine and left the clean twins alone."]]},
     {"id":"end","seconds":5,"cues":[[0.7,4.6,"Margin. See what breaks before your client does."]]}
   ],
@@ -35,7 +35,18 @@
       "results/design_pilot/pipeline_meta_muse-spark-open/round_2.json"
     ],
     "leaderboard": {"api":"app/server.py:/api/leaderboard","aggregator":"app/leaderboard.py:leaderboard","input":"results/design"},
-    "bestOfN": "results/bestofn/openai_gpt-oss-20b/summary.json",
+    "bestOfN": [
+      {
+        "source": "results/bestofn/openai_gpt-oss-20b/summary.json",
+        "scores": {"single_try_heldout": 0.5, "mean_heldout": 0.323, "checker_pick_heldout": 0.75},
+        "meanDecimals": 0
+      },
+      {
+        "source": "results/bestofn/openai_gpt-oss-120b/summary.json",
+        "scores": {"single_try_heldout": 1.0, "mean_heldout": 0.594, "checker_pick_heldout": 0.5},
+        "meanDecimals": 1
+      }
+    ],
     "validity": "app/validity.json"
   },
   "footage": {

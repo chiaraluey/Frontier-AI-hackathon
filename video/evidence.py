@@ -38,12 +38,19 @@ def load_evidence(config):
     audit = validity["audit"]["rows"]
     cells = [c for design in validity["retest"] for c in design["cells"]]
     refs = validity["references"]["refs"]
+    best = []
+    for entry in source["bestOfN"]:
+        summary = load(entry["source"])
+        scores = {key: summary[key] for key in entry["scores"]}
+        if scores != entry["scores"]:
+            raise ValueError(f"Best-of-N scores disagree with {entry['source']}")
+        best.append({"model": summary["model"], "n": summary["n"], **scores, "meanDecimals": entry["meanDecimals"]})
     return {
         "viewport": VIEWPORTS["tablet"],
         "rule": rule,
         "pilot": {"gpt": pilot(source["gptRounds"]), "muse": pilot(source["museRounds"])},
         "leaderboard": rows,
-        "best": load(source["bestOfN"]),
+        "best": best,
         "validity": {
             "caught": sum(r["rule"] in r["broken_page_flags"] for r in planted),
             "planted": len(planted),

@@ -154,9 +154,16 @@ def physical_data():
             heat = f.relative_to(PHYSICAL).as_posix() if f.is_file() else None
         if script is None and folder is not None and (folder / "script.py").is_file():
             script = (folder / "script.py").read_text()[:20000]
+        import math
+        profile = r.get("profile")
+        try:
+            if not all(math.isfinite(float(c)) for p in profile or [] for c in p):
+                profile = None
+        except (TypeError, ValueError):
+            profile = None
         return {"valid": bool(r.get("valid")), "errors": (r.get("errors") or [])[:3], "survival": r.get("survival") or 0.0,
                 "nominal_pass": bool(r.get("nominal_pass")), "mass_g": r.get("mass_g"), "cost_usd": r.get("cost_usd"),
-                "profile": r.get("profile"), "cases": cases, "worst": worst and worst["id"], "heatmap": heat, "script": script,
+                "profile": profile, "cases": cases, "worst": worst and worst["id"], "heatmap": heat, "script": script,
                 "tokens": r.get("tokens") or (r.get("usage") or {}).get("total_tokens"), "time_s": r.get("elapsed_s") or r.get("time_s"),
                 "api_cost_usd": r.get("api_cost_usd"), "temperature": r.get("temperature")}
 

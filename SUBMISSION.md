@@ -96,6 +96,18 @@ Both references for each companion task pass nominal, and the stronger reference
 
 These are hand-built references. The pinned [results directory](https://github.com/chiaraluey/Frontier-AI-hackathon/tree/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/results/physical) contains no physical model pilot.
 
+### Pilot: open-weight models on the shelf bracket
+
+This is a small pilot with open-weight models only. Each model wrote bracket profiles that we ran through the same checker. No proprietary models were run.
+
+| Model | Samples saved | Survival per sample | Mean survival | Outcome |
+|---|---|---|---|---|
+| gpt-oss-20b | 3 | 0.8, 0, 0 | 26.7% | All three reached the load cases. Sample 1 passed nominal and failed only `lean4x`. Samples 2 and 3 failed nominal and every unseen case. |
+| Qwen3-Coder-30B-A3B-Instruct | 3 | 0, 0, 0 | 0% | All three were rejected by geometry checks before any load ran. Every profile failed to reach the 200 mm shelf tip and had missing bracket sections; samples 2 and 3 also had no wall or shelf-seat contact. |
+| gpt-oss-120b | 2 | 0, 0 | 0% | Both were rejected before loads ran: neither reached the shelf tip, and both had sections missing from x = 20.5 mm (180 missing sections). |
+
+Among designs that reached the simulator, `lean4x` (4× tip load) failed most often: in 3 of 3 gpt-oss-20b samples. Each other unseen case failed in 2 of 3. Sources: [gpt-oss-20b](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/8962101/results/physical/openai_gpt-oss-20b/summary.json), [Qwen3-Coder](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/8962101/results/physical/Qwen_Qwen3-Coder-30B-A3B-Instruct/summary.json), [gpt-oss-120b](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/8962101/results/physical/openai_gpt-oss-120b/summary.json) (commit `8962101`, physical branch).
+
 ### Where the beam grader misses failures
 
 [Audrey Wan's Margin Physical study](https://github.com/audreyywan/margin-physical) ran a separate beam checker and a 2D plane-stress solver with bilinear quadrilateral (Q4) elements. Across 68 bracket designs, they agree on 299 of 340 in-plane verdicts. In all 41 disagreements, the beam grader passes the design and FEA fails it. The sideways tug keeps its beam verdict and is outside that comparison ([cross-check results](https://github.com/audreyywan/margin-physical/blob/51adb1d29ce86fdb956573200036b0fafe3521bf/results/physical/crosscheck/SUMMARY.md)).
@@ -149,7 +161,7 @@ python physical/make_page.py
 python bracket_eval.py --model '<model-id>' --base-url '<OpenAI-compatible-base-URL>'
 ```
 
-[Physical implementation and preview PR](https://github.com/chiaraluey/Frontier-AI-hackathon/pull/8) · [Physical demo source](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/app/physical.html) · [Repository](https://github.com/chiaraluey/Frontier-AI-hackathon) · [Frontier AI Evals](https://portal.frontieraievals.com)
+[Live site](https://crash-test-ten.vercel.app) · [Playable in-browser FEM simulator](https://crash-test-ten.vercel.app/simulator.html) · [Physical implementation and preview PR](https://github.com/chiaraluey/Frontier-AI-hackathon/pull/8) · [Physical demo source](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/app/physical.html) · [Repository](https://github.com/chiaraluey/Frontier-AI-hackathon) · [Frontier AI Evals](https://portal.frontieraievals.com)
 
 ## Demo video: 60-second narration
 

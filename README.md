@@ -35,9 +35,20 @@ Before each edit the model predicts rule–device pairs; precision, recall and F
 
 ## Breaking point
 
-Proposed one-axis stress sweep: name length **10–300 characters**, amount **3–15 digits**, deal count **1–5000**, viewport width **1280–320 px**. Freeze HTML and other inputs at each axis baseline. At load $x$, a break is $(R_x\setminus R_0)\ne\varnothing$ or $T_x\ne\varnothing$, with $R$ layout/runtime rule sets and $T$ truth failures. Report yield (fraction of pages unbroken at each load) and each page’s first observed break. No sweep results are claimed here.
+We swept **name length (10–300 characters), amount (3–15 digits), deal count (1–5000), and width (1280–320 px)**. HTML stayed fixed. Counts reuse a stable row prefix; name and amount alter one row. Data axes ran on desktop and phone; width used 800 px height. Break at $x$ iff $(R_x\setminus R_0)\ne\varnothing$ or $T_x\ne\varnothing$: a new layout/runtime rule versus baseline or any truth failure.
 
 <!-- STRESS TABLE -->
+
+Desktop excerpt: first break (unbroken/tested levels); — means none observed.
+
+| Design | Name chars | Amount digits | Deals | Width (px) |
+|---|---:|---:|---:|---:|
+| Robust reference | — (10/10) | — (13/13) | — (9/9) | — (9/9) |
+| Fragile reference | 40 (3/10) | 3 (6/13) | 10 (4/9) | 1024 (1/9) |
+| GPT-5.2 run 1, first | — (10/10) | — (13/13) | 50 (8/9) | 768 (3/9) |
+| GPT-5.2 run 1, final | — (10/10) | 13 (10/13) | 50 (8/9) | — (9/9) |
+
+[Full results](results/stress/SUMMARY.md): 14 versions, phone results and per-load yield. Breaks can be nonmonotonic.
 
 ## Validity and pilot results
 
@@ -70,6 +81,7 @@ python -m playwright install chromium
 python -m pytest tests -q
 python run_design.py --ref fragile --out results/local-design
 python run_design.py --ref robust --out results/local-design
+python -m realdata.stress results/design/pipeline_{robust,fragile}/round_0.html --out results/local-stress
 python app/server.py  # http://localhost:8765
 ```
 

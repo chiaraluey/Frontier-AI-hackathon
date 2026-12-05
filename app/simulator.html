@@ -264,9 +264,10 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
     const cases = {};
     for (const pos of ["tip", "mid"]) {
       const a = pos === "tip" ? L : L / 2, nodes = [];
-      if (pos === "tip") { const i = Math.round(a / h), j = top(i); if (j >= 0) nodes.push(nid(i, j)); }
-      else for (let i = Math.ceil((a - 5) / h); i * h <= a + 5 + 1e-9; i++) { const j = top(i); if (j >= 0) nodes.push(nid(i, j)); }
-      if (!nodes.length || nodes.some(k => eq[k] < 0)) { cases[pos] = {error: pos === "tip" ? "bracket does not reach the shelf tip (200 mm)" : "bracket does not support mid-shelf"}; continue; }
+      // the shelf only bears on material at the seat line z = 0
+      if (pos === "tip") { const i = Math.round(a / h); if (top(i) === 0) nodes.push(nid(i, 0)); }
+      else for (let i = Math.ceil((a - 5) / h); i * h <= a + 5 + 1e-9; i++) if (top(i) === 0) nodes.push(nid(i, 0));
+      if (!nodes.length || nodes.some(k => eq[k] < 0)) { cases[pos] = {error: pos === "tip" ? "bracket does not touch the shelf at its tip (x = 200 mm, z = 0)" : "bracket does not touch the shelf at mid-shelf (z = 0)"}; continue; }
       const f = new Float64Array(n);
       for (const k of nodes) f[eq[k] + 1] = -1 / nodes.length;
       const u = solve(f);

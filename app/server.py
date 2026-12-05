@@ -143,7 +143,8 @@ def physical_data():
 
     def sample(r, folder, script=None):
         cases = [{k: c.get(k) for k in ("id", "pass", "min_sf", "critical_x_mm", "sf_ok", "deflection_ok", "geometry_ok")}
-                 for c in r.get("cases") or []]
+                 for c in r.get("cases") or [] if c.get("method") != "not run"] if r.get("valid") else []
+        rejected = bool(r.get("valid")) and not cases
         for c in cases:
             c["where"] = (None if c["pass"] else "print/geometry" if c["geometry_ok"] is False
                           else where(c["critical_x_mm"]) if c["sf_ok"] is False else "tip (deflection)")
@@ -162,7 +163,8 @@ def physical_data():
                 profile = None
         except (TypeError, ValueError):
             profile = None
-        return {"valid": bool(r.get("valid")), "errors": (r.get("errors") or [])[:3], "survival": r.get("survival") or 0.0,
+        return {"valid": bool(r.get("valid")) and not rejected, "rejected": rejected, "sample": r.get("sample"),
+                "errors": (r.get("errors") or ([] if not rejected else ["no load cases evaluated"]))[:3], "survival": r.get("survival") or 0.0,
                 "nominal_pass": bool(r.get("nominal_pass")), "mass_g": r.get("mass_g"), "cost_usd": r.get("cost_usd"),
                 "profile": profile, "cases": cases, "worst": worst and worst["id"], "heatmap": heat, "script": script,
                 "tokens": r.get("tokens") or (r.get("usage") or {}).get("total_tokens"), "time_s": r.get("elapsed_s") or r.get("time_s"),
@@ -196,6 +198,10 @@ def physical_data():
             if isinstance(r, dict) and "cases" in r:
                 samples.append((r.get("model"), sample(r, f.parent)))
         summary = read(d / "summary.json")
+        why = {x.get("sample"): x.get("reasons") for x in (summary or {}).get("rejected_samples") or []}
+        for _, x in samples:
+            if x["rejected"] and why.get(x["sample"]):
+                x["errors"] = why[x["sample"]][:3]
         if not samples and not summary:
             continue
         model = (summary or {}).get("model") or next((m for m, _ in samples if m), d.name)

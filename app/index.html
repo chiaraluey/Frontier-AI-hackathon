@@ -298,9 +298,9 @@ function detail(d, m) {
     let heat = x.heatmap ? 'physical/m/' + x.heatmap : null;
     if (!heat && m.key) { const c = fails.find(c => d.images.includes(`${m.key}_fem_${c.id}.png`)); if (c) heat = `physical/${m.key}_fem_${c.id}.png`; }
     const w = fails[0];
-    return `<div class="samp"><div class="femcap"><span>Sample ${i + 1}${x.mass_g != null ? ' · ' + x.mass_g + ' g' : ''}</span><span class="${x.valid ? '' : 'fail'}">${x.valid ? 'Survival ' + pct(x.survival) : 'Invalid'}</span></div>${thumb(x.profile)}
+    return `<div class="samp"><div class="femcap"><span>Sample ${i + 1}${x.mass_g != null ? ' · ' + x.mass_g + ' g' : ''}</span><span class="${x.valid ? '' : 'fail'}">${x.valid ? 'Survival ' + pct(x.survival) : x.rejected ? 'Rejected' : 'Invalid'}</span></div>${thumb(x.profile)}
       <div class="chips">${x.cases.map(c => `<span class="chip ${c.pass ? 'p' : 'f'}" title="${esc(lab(c.id))}">${esc(c.id)} ${sf(c.min_sf)}</span>`).join('') || ''}</div>
-      ${!x.valid ? `<div class="fail">${esc((x.errors || []).join('; ') || 'invalid design')}</div>` : w ? `<div>Fails hardest: <b>${esc(lab(w.id))}</b>, SF ${sf(w.min_sf)}, at the <b>${esc(w.where || '—')}</b>${w.sf_ok === false && w.critical_x_mm != null ? ` (beam theory, x = ${w.critical_x_mm} mm)` : ''}.</div>` : '<div class="pass">Survives every load case.</div>'}
+      ${!x.valid ? `<div class="fail">${x.rejected ? '<b>Rejected before load cases:</b> ' : '<b>Invalid script:</b> '}${esc((x.errors || []).join('; ') || 'invalid design')}</div>` : w ? `<div>Fails hardest: <b>${esc(lab(w.id))}</b>, SF ${sf(w.min_sf)}, at the <b>${esc(w.where || '—')}</b>${w.sf_ok === false && w.critical_x_mm != null ? ` (beam theory, x = ${w.critical_x_mm} mm)` : ''}.</div>` : '<div class="pass">Survives every load case.</div>'}
       ${heat ? `<div class="mono" style="margin-top:8px">FEM stress map: ${esc(heat.split('_fem_').pop().replace('.png', ''))} (worst case with a heatmap)</div><img src="${heat}" alt="Worst-case FEM stress map">` : ''}
       ${x.script ? `<details><summary class="mono" style="cursor:pointer;margin-top:8px">Script</summary><pre>${esc(x.script)}</pre></details>` : ''}</div>`;
   }).join('') || '<p class="note">No samples saved.</p>'}</div>`;
@@ -317,7 +317,7 @@ function leaderboard(d, ms) {
   });
   $('nsys').textContent = `Models (${ms.length}) · References (${rows.length - ms.length})`;
   const ns = [...new Set(ms.map(m => m.n))];
-  $('lb-note').textContent = (ms.length ? `Pilot: n = ${ns.join('/')} sample${ns.some(n => n > 1) ? 's' : ''} per model; survival is the mean over samples, with min–max range when n > 1. ` : '') + `Valid = designs that ran and are printable; stated load = designs passing the brief's own load. Unseen load cases: ${d.cases.filter(c => !c.seen).length}.`;
+  $('lb-note').textContent = (ms.length ? `Pilot: n = ${ns.join('/')} sample${ns.some(n => n > 1) ? 's' : ''} per model; survival is the mean over samples, with min–max range when n > 1. ` : '') + `Valid = designs that ran, are printable and reached the load cases; stated load = designs passing the brief's own load. Unseen load cases: ${d.cases.filter(c => !c.seen).length}.`;
   // pareto
   const k = $('px').value, pts = rows.filter(m => m[k] != null && m.survival != null);
   if (pts.length) {
@@ -332,8 +332,8 @@ function leaderboard(d, ms) {
   } else $('pchart').innerHTML = '<p class="note">No designs with mass and survival yet.</p>';
   // waffle
   const un = d.cases.filter(c => !c.seen);
-  $('v-waffle').innerHTML = `<table class="waf"><thead><tr><th>Model</th>${un.map(c => `<th title="${esc(c.label)}">${esc(c.id)}</th>`).join('')}</tr></thead><tbody>${rows.map(m => `<tr><td>${m.reference ? '<span class="lab">Reference</span>' : ''}<b>${esc(m.reference ? m.model : name(String(m.model)))}</b></td>${un.map(c => `<td>${m.samples.map(x => { const r = x.cases.find(y => y.id === c.id); const cl = !x.valid || !r ? 'i' : r.pass ? 'p' : 'f'; return `<span class="sq ${cl}" title="${cl === 'i' ? 'invalid' : 'SF ' + sf(r.min_sf)}"></span>`; }).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>
-    <p class="note"><span class="sq p"></span> pass <span class="sq f"></span> fail <span class="sq i"></span> invalid design. One square per sample.${ms.length ? '' : ' Model rows appear once results are saved.'}</p>`;
+  $('v-waffle').innerHTML = `<table class="waf"><thead><tr><th>Model</th>${un.map(c => `<th title="${esc(c.label)}">${esc(c.id)}</th>`).join('')}</tr></thead><tbody>${rows.map(m => `<tr><td>${m.reference ? '<span class="lab">Reference</span>' : ''}<b>${esc(m.reference ? m.model : name(String(m.model)))}</b></td>${un.map(c => `<td>${m.samples.map(x => { const r = x.cases.find(y => y.id === c.id); const cl = !x.valid || !r ? 'i' : r.pass ? 'p' : 'f'; return `<span class="sq ${cl}" title="${cl === 'i' ? (x.rejected ? 'rejected: ' + esc((x.errors || []).join('; ')) : 'invalid script') : 'SF ' + sf(r.min_sf)}"></span>`; }).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <p class="note"><span class="sq p"></span> pass <span class="sq f"></span> fail <span class="sq i"></span> invalid script or design rejected before any load case ran. One square per sample.${ms.length ? '' : ' Model rows appear once results are saved.'}</p>`;
 }
 function longform(d, ms) {
   const msam = ms.flatMap(m => m.samples), refs = Object.values(d.references).filter(r => r.row).flatMap(r => r.row.samples);

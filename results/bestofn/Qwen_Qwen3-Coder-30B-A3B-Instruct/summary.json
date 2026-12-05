@@ -1,0 +1,85 @@
+{
+ "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+ "n": 8,
+ "temperature": 1.0,
+ "samples": [
+  {
+   "sample": 1,
+   "valid_html": true,
+   "sample_clean": true,
+   "feedback": 0.667,
+   "heldout": 0.5,
+   "problems": 17,
+   "selection_problems": 8
+  },
+  {
+   "sample": 2,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.417,
+   "heldout": 0.333,
+   "problems": 28,
+   "selection_problems": 16
+  },
+  {
+   "sample": 3,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.0,
+   "heldout": 0.0,
+   "problems": 44,
+   "selection_problems": 29
+  },
+  {
+   "sample": 4,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.0,
+   "heldout": 0.0,
+   "problems": 44,
+   "selection_problems": 26
+  },
+  {
+   "sample": 5,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.25,
+   "heldout": 0.0,
+   "problems": 43,
+   "selection_problems": 19
+  },
+  {
+   "sample": 6,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.0,
+   "heldout": 0.0,
+   "problems": 47,
+   "selection_problems": 29
+  },
+  {
+   "sample": 7,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.0,
+   "heldout": 0.0,
+   "problems": 43,
+   "selection_problems": 25
+  },
+  {
+   "sample": 8,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.0,
+   "heldout": 0.0,
+   "problems": 42,
+   "selection_problems": 23
+  }
+ ],
+ "single_try_heldout": 0.5,
+ "mean_heldout": 0.104,
+ "checker_pick": 1,
+ "checker_pick_heldout": 0.5,
+ "best_possible_heldout": 0.5,
+ "valid_html": 8
+}

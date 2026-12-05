@@ -1,0 +1,23 @@
+[
+  {
+    "model": "claude-opus-5-5",
+    "run_id": "8c89cb26-8322-4167-989e-e01283f99c50",
+    "score": null,
+    "tasks_finished": 0,
+    "tasks_total": 1
+  },
+  {
+    "model": "claude-opus-5-5",
+    "run_id": "8e70076b-3ecf-453a-81f6-f29bc38a80c8",
+    "score": null,
+    "tasks_finished": 0,
+    "tasks_total": 1
+  },
+  {
+    "model": "claude-opus-5-5",
+    "run_id": "bf9e0140-8817-443d-aaa8-9775cdb3b353",
+    "score": null,
+    "tasks_finished": 0,
+    "tasks_total": 1
+  }
+]

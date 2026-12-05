@@ -138,9 +138,10 @@ def pipeline_datasets(suite="v1"):
     return {k: {"deals": v} for k, v in ds.items()}
 
 
-def pipeline_expect(data):
+def pipeline_expect(data, suite="v1"):
     deals = data["deals"]
-    order = sorted(deals, key=lambda d: (num(d["amount"]) is None, -(num(d["amount"]) or 0), d["id"]))
+    order_key = lambda d: (num(d["amount"]) is None, -(num(d["amount"]) or 0))
+    order = sorted(deals, key=lambda d: order_key(d) + ((d["id"],) if suite == "v1" else ()))
     amounts = [num(d["amount"]) for d in deals if num(d["amount"]) is not None]
     items = {}
     for d in deals:
@@ -148,10 +149,18 @@ def pipeline_expect(data):
         items[d["id"]] = {"text": [d["company"]] + ([d["owner"]] if d["owner"] else []),
                           "amount": money(a) if a is not None else None}
     top = order[0] if order and num(order[0]["amount"]) is not None else None
-    return {"items": items, "order": [d["id"] for d in order], "min_rows": min(len(deals), 20),
-            "all_rows": len(deals) <= 60, "empty": not deals,
-            "metrics": {"total_pipeline": ("amount", money(sum(amounts))), "deal_count": ("count", str(len(deals))),
-                        **({"largest_deal": ("text", top["company"])} if top else {})}}
+    largest = ("text", top["company"]) if top else None
+    if suite == "v2" and top:
+        top_amount = num(top["amount"])
+        largest = ("text_any", [d["company"] for d in deals if num(d["amount"]) == top_amount])
+    result = {"items": items, "order": [d["id"] for d in order], "min_rows": min(len(deals), 20),
+              "all_rows": len(deals) <= 60, "empty": not deals,
+              "metrics": {"total_pipeline": ("amount", money(sum(amounts))), "deal_count": ("count", str(len(deals))),
+                          **({"largest_deal": largest} if largest else {})}}
+    if suite == "v2":
+        result["tie_agnostic"] = True
+        result["amounts"] = {d["id"]: num(d["amount"]) for d in deals}
+    return result
 
 
 SCREENS = {"pipeline": {"brief": PIPELINE_BRIEF, "datasets": pipeline_datasets, "expect": pipeline_expect}}

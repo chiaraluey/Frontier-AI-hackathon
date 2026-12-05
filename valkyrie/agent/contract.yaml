@@ -1,0 +1,25 @@
+name: margin-designer
+install_cmd: ""
+run_cmd: >-
+  python3 /bundle/margin-designer/run_agent.py "{problem_statement_path}" "{task_id}"
+  --model "{model}" --base-url "{base_url}" --max-tokens "{max_tokens}"
+final_output: /logs/margin-designer
+
+secrets:
+  OPENAI_API_KEY: ANTHROPIC_API_KEY
+
+defaults:
+  model:
+    type: str
+    required: true
+    description: Model identifier for the OpenAI-compatible chat endpoint.
+
+kwargs:
+  base_url:
+    type: str
+    required: false
+    default: https://api.anthropic.com/v1
+  max_tokens:
+    type: int
+    required: false
+    default: 16000

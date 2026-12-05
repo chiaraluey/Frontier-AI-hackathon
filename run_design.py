@@ -32,6 +32,9 @@ SYSTEM = ("You are the designer at Tally & Rule, a small studio that designs rev
           "pipeline dashboards, quotes, pricing pages. Clients judge your work on their own devices with their own data.")
 MEANING = {
     "page-scrolls-sideways": "the whole page is wider than the screen", "text-cut-off": "text is clipped with no way to read the rest",
+    "page-shrunk-to-fit": "the page scales down to fit instead of reflowing to the screen width",
+    "tap-target-too-small": "a visible control is smaller than 24 CSS pixels",
+    "missing-accessible-name": "a visible control has no accessible name",
     "text-spills-out-of-box": "text runs outside its card or cell", "text-off-screen": "text sits outside the visible area",
     "text-overlaps": "two pieces of text sit on top of each other", "text-too-small": "text under 11px",
     "low-contrast": "text too faint against its background", "broken-value-shown": "the screen shows undefined, NaN, null or Invalid Date",

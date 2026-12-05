@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Crash Test: a viewer for the real-data design eval.
+"""Margin Physical server, with compatibility routes for the historical design viewer.
 
   python app/server.py            # http://localhost:8765
 
-Shows every graded design on the client's sample and on their real data, at three screen sizes,
-next to what the checker measured. Paste your own HTML to crash-test it (takes about a minute).
+The physical simulation benchmark is the home page.
 """
 import json
 import os
@@ -225,7 +224,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         q = parse_qs(u.query)
-        if u.path == "/":
+        if u.path in ("/", "/index.html"):
             return self.send((Path(__file__).parent / "index.html").read_bytes(), "text/html")
         if u.path.startswith("/assets/") and SAFE.match(u.path[8:].replace(".png", "")):
             f = Path(__file__).parent / "assets" / u.path[8:]
@@ -238,8 +237,6 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/crosscheck/fea_stress.png":
             f = PHYSICAL / "crosscheck" / "fea_stress.png"
             return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)
-        if u.path == "/dashboard.html":
-            return self.send((Path(__file__).parent / "dashboard.html").read_bytes(), "text/html")
         if u.path == "/viewer.html":
             return self.send((Path(__file__).parent / "viewer.html").read_bytes(), "text/html")
         if u.path == "/bestofn.json":

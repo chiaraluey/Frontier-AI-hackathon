@@ -382,5 +382,14 @@ def test_static_export_includes_validity_page(tmp_path):
     validity = (output / "validity.html").read_text()
     assert "Does the grader actually work?" in validity
     assert json.loads((output / "validity.json").read_text())["planted"]["rows"]
-    assert 'href="validity.html"' in (output / "dashboard.html").read_text()
-    assert 'href="dashboard.html"' in (output / "index.html").read_text()
+    assert 'href="validity.html"' in (server.ROOT / "app" / "archive" / "crm.html").read_text()
+
+
+def test_static_index_is_physics_only(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = export_static(fixture, tmp_path / "site")
+    index = (output / "index.html").read_text()
+    assert 'href="#validation"' in index and 'id="validation"' in index
+    assert "Where AI designs break." in index
+    body = index.split("<body>", 1)[1]
+    assert "Tally &amp; Rule" not in body and 'href="viewer.html"' not in body

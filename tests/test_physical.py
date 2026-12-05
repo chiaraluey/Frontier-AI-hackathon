@@ -2,7 +2,7 @@ import runpy, os
 import numpy as np
 import pytest
 from physical import fem
-from physical.checker import evaluate, section_props, cut, BRIEF
+from physical.checker import evaluate, section_props, cut, BRIEF, CASES
 from bracket_eval import grade_script, run_sandboxed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -52,10 +52,32 @@ def test_fem_matches_beam_theory_and_converges():
     assert rows[-1]["elements"] > rows[0]["elements"]
 
 
+def test_simply_supported_fem_matches_uniform_load_theory():
+    rows = fem.simply_supported_validation()
+    assert len(rows) == 3
+    assert all(a["elements"] < b["elements"] for a, b in zip(rows, rows[1:]))
+    assert all(abs(row["delta_err"]) < 0.1 and abs(row["sigma_err"]) < 0.15 for row in rows)
+    assert abs(rows[-1]["sigma_err"]) < abs(rows[0]["sigma_err"])
+
+
 def test_mass_and_cost():
     r = evaluate(*design("fragile"))
     assert r["mass_g"] == pytest.approx(200 * 47 * 2.5 * 1.24e-3, rel=1e-3)
     assert r["cost_usd"] == pytest.approx(r["mass_g"] * 0.025, abs=1e-3)
+
+
+def test_fem_heatmap_colors_overloaded_elements_red(tmp_path):
+    from PIL import Image
+    from physical.render import render_fem
+
+    path = tmp_path / "overloaded.png"
+    load = next(c for c in CASES if c["id"] == "lean4x")
+    render_fem(*design("fragile"), load, path, "fragile")
+    with Image.open(path) as image:
+        assert image.size == (1600, 800)
+        pixels = np.array(image.convert("RGB"))
+    assert tuple(pixels[0, 0]) == (251, 249, 244)
+    assert np.sum(np.all(pixels == [210, 60, 44], axis=2)) > 100
 
 
 # planted defects, one per rule

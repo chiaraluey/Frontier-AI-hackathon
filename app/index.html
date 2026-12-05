@@ -86,14 +86,14 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 .bn.pick .tr i{background:var(--green)}.bn.rand .tr i{background:#b8b4a8}
 .strip{display:flex;gap:6px;margin:8px 0 2px}.strip span{flex:1;height:34px;background:#eeece5;position:relative;font:10px var(--mono);color:var(--mute);display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
 .strip span i{position:absolute;left:0;right:0;bottom:0;background:#cfcbc0}.strip span.pk i{background:var(--green)}.strip span em{position:relative;font-style:normal}.strip span.pk em{color:#fff;font-weight:500}
-@media (max-width:860px){.wrap{margin:0;border:0}.nav{padding:12px 16px}.nav nav a:not([href="#results"]):not([href="#simulator"]){display:none}.frame{border-radius:0;border-left:0;border-right:0}.tbl,.chart,.lbwrap{overflow-x:auto;max-width:100%}.panel>div{overflow-x:auto}.panel table{min-width:640px}.col table{display:block;overflow-x:auto}.col{padding:0 16px}.pair,.verdict,.cards,.steps{grid-template-columns:1fr}.shot+.shot,.verdict>div+div,.cards>div+div,.steps>div+div{border-left:0;border-top:1px solid var(--rule)}h1{font-size:44px}.nav nav{gap:14px}footer{padding:24px}}
+@media (max-width:860px){.wrap{margin:0;border:0}.nav{padding:12px 16px}.nav nav a:not([href="#results"]):not([href="#validation"]){display:none}.frame{border-radius:0;border-left:0;border-right:0}.tbl,.chart,.lbwrap{overflow-x:auto;max-width:100%}.panel>div{overflow-x:auto}.panel table{min-width:640px}.col table{display:block;overflow-x:auto}.col{padding:0 16px}.pair,.verdict,.cards,.steps{grid-template-columns:1fr}.shot+.shot,.verdict>div+div,.cards>div+div,.steps>div+div{border-left:0;border-top:1px solid var(--rule)}h1{font-size:44px}.nav nav{gap:14px}footer{padding:24px}}
 
 .femcap{font:11px var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
 .shot img.fem{aspect-ratio:auto;object-fit:contain}
 .pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
 </style></head><body>
 <div class="nav"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</a>
-<nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="#simulator">Simulator</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
+<nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="#validation">Simulator</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
 <div class="frame">
 <div class="crumbs"><span>&lt;&gt; Design × Physics</span><span>Margin Physical</span></div>
 <div class="wrap">
@@ -150,7 +150,7 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <div style="overflow-x:auto"><table class="tbl" id="rules"><thead><tr><th>Rule</th><th>Fails when</th></tr></thead><tbody></tbody></table></div>
 </section>
 
-<section class="s" id="simulator"><h2>Does the simulator work?</h2>
+<section class="s" id="validation"><h2>Does the simulator work?</h2>
 <p>The FEM solver is checked against beam theory on a uniform cantilever, where the exact answer is known, at three grid sizes.</p>
 <div style="overflow-x:auto"><table class="tbl" id="val"><thead><tr><th>Grid</th><th>Elements</th><th>Tip deflection FEM / theory</th><th>Error</th><th>Stress FEM / theory</th><th>Error</th></tr></thead><tbody></tbody></table></div>
 <p class="note" id="val-note"></p>
@@ -171,7 +171,7 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
   note   = {Frontier AI Evals Hackathon},
   url    = {https://github.com/chiaraluey/Frontier-AI-hackathon}
 }</pre>
-<p class="note"><a href="dashboard.html">Appendix: dashboard benchmark (v0.1)</a></p></section>
+<p class="note"><a href="https://github.com/chiaraluey/Frontier-AI-hackathon/tree/devin/1796498041-static-site">Appendix: dashboard benchmark (v0.1)</a></p></section>
 </div>
 </div></div>
 <footer><span>Margin Physical</span><span>Deterministic checker · Rerunnable · Open</span></footer>

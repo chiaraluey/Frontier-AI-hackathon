@@ -26,3 +26,7 @@ if __name__ == "__main__":
     json.dump(rows, open(os.path.join(OUT, "fem_validation.json"), "w"), indent=1)
     for r in rows:
         print(r)
+    rows = fem.simply_supported_validation()
+    json.dump(rows, open(os.path.join(OUT, "simply_supported_validation.json"), "w"), indent=1)
+    for r in rows:
+        print("simply supported:", r)

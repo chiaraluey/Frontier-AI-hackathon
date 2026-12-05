@@ -90,6 +90,27 @@ def _tip_contact(xy, tris, seat, shelf_depth):
     return pair, np.array([1 - fraction, fraction])
 
 
+def _linear_response(xy, tris, width, E, f, fixed_dofs):
+    D = E / (1 - NU ** 2) * np.array([[1, NU, 0], [NU, 1, 0], [0, 0, (1 - NU) / 2]])
+    B, A = _b_matrices(xy, tris)
+    Ke = width * A[:, None, None] * np.einsum("eki,kl,elj->eij", B, D, B)
+    dofs = (2 * tris[:, :, None] + np.arange(2)).reshape(-1, 6)
+    n = 2 * len(xy)
+    K = sp.coo_matrix((Ke.ravel(), (np.repeat(dofs, 6, 1).ravel(), np.tile(dofs, (1, 6)).ravel())), (n, n)).tocsr()
+    free = np.setdiff1d(np.arange(n), fixed_dofs)
+    u = np.zeros(n)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", spla.MatrixRankWarning)
+        try:
+            u[free] = spla.spsolve(K[free][:, free].tocsc(), f[free])
+        except spla.MatrixRankWarning as exc:
+            raise SimulationError("singular stiffness matrix") from exc
+    if not np.isfinite(u).all():
+        raise SimulationError("non-finite nodal displacements")
+    stress = np.einsum("kl,elj,ej->ek", D, B, u[dofs])
+    return u, stress
+
+
 def solve(profile, width, E, load="tip", a=None, F=1.0, h=1.5, *, shelf_depth=200.0, contact_z=None):
     xy, tris, (hx, hz) = mesh(profile, h)
     if not len(tris):
@@ -121,26 +142,9 @@ def solve(profile, width, E, load="tip", a=None, F=1.0, h=1.5, *, shelf_depth=20
     fixed = np.flatnonzero(np.abs(xy[:, 0] - wall) <= TOL)
     if fixed.size < 2:
         raise SimulationError("no fixed wall edge in mesh")
-    D = E / (1 - NU ** 2) * np.array([[1, NU, 0], [NU, 1, 0], [0, 0, (1 - NU) / 2]])
-    B, A = _b_matrices(xy, tris)
-    Ke = width * A[:, None, None] * np.einsum("eki,kl,elj->eij", B, D, B)
-    dofs = np.c_[2 * tris[:, 0], 2 * tris[:, 0] + 1, 2 * tris[:, 1], 2 * tris[:, 1] + 1, 2 * tris[:, 2], 2 * tris[:, 2] + 1]
-    n = 2 * len(xy)
-    K = sp.coo_matrix((Ke.ravel(), (np.repeat(dofs, 6, 1).ravel(), np.tile(dofs, (1, 6)).ravel())), (n, n)).tocsr()
-    f = np.zeros(n)
+    f = np.zeros(2 * len(xy))
     f[2 * sel + 1] = -F * w
-    fixed_dofs = np.r_[2 * fixed, 2 * fixed + 1]
-    free = np.setdiff1d(np.arange(n), fixed_dofs)
-    u = np.zeros(n)
-    with warnings.catch_warnings():
-        warnings.simplefilter("error", spla.MatrixRankWarning)
-        try:
-            u[free] = spla.spsolve(K[free][:, free].tocsc(), f[free])
-        except spla.MatrixRankWarning as exc:
-            raise SimulationError("singular stiffness matrix") from exc
-    if not np.isfinite(u).all():
-        raise SimulationError("non-finite nodal displacements")
-    s = np.einsum("kl,elj,ej->ek", D, B, u[dofs])
+    u, s = _linear_response(xy, tris, width, E, f, np.r_[2 * fixed, 2 * fixed + 1])
     vm = np.sqrt(s[:, 0] ** 2 - s[:, 0] * s[:, 1] + s[:, 1] ** 2 + 3 * s[:, 2] ** 2)
     cx, cz = xy[tris].mean(1).T
     away = cx >= wall + 2 * hx
@@ -171,4 +175,33 @@ def cantilever_validation(L=200.0, H=45.0, t=2.5, F=49.05, E=3500.0, sizes=(4.0,
         rows.append({"h_mm": h, "elements": r["n_elements"], "delta_fem": round(r["tip_deflection"], 4),
                      "delta_theory": round(d_th, 4), "delta_err": round(r["tip_deflection"] / d_th - 1, 4),
                      "sigma_fem": round(s_fem, 3), "sigma_theory": round(s_th, 3), "sigma_err": round(s_fem / s_th - 1, 4)})
+    return rows
+
+
+def simply_supported_validation(sizes=(4.0, 2.0, 1.0)):
+    """Pin/roller rectangular beam with top line load q; compare midspan to beam theory."""
+    L, H, t, q, E = 200.0, 24.0, 10.0, 0.3, 3500.0
+    I = t * H ** 3 / 12
+    delta_theory = 5 * q * L ** 4 / (384 * E * I)
+    sigma_theory = (q * L ** 2 / 8) * (H / 2) / I
+    profile = [(0, 0), (L, 0), (L, -H), (0, -H)]
+    rows = []
+    for h in sizes:
+        xy, tris, (hx, _) = mesh(profile, h)
+        seat = np.flatnonzero(np.abs(xy[:, 1]) <= TOL)
+        weights = np.full(len(seat), q * hx)
+        weights[[0, -1]] *= 0.5
+        f = np.zeros(2 * len(xy))
+        f[2 * seat + 1] = -weights
+        neutral = np.abs(xy[:, 1] + H / 2) <= TOL
+        left, middle, right = (np.flatnonzero(neutral & (np.abs(xy[:, 0] - x) <= TOL))[0]
+                               for x in (0, L / 2, L))
+        u, stress = _linear_response(xy, tris, t, E, f, [2 * left, 2 * left + 1, 2 * right + 1])
+        delta_fem = -u[2 * middle + 1]
+        midspan = np.abs(xy[tris, 0].mean(1) - L / 2) <= hx + TOL
+        sigma_fem = float(np.abs(stress[midspan, 0]).max())
+        rows.append({"h_mm": h, "elements": len(tris), "delta_fem": round(float(delta_fem), 4),
+                     "delta_theory": round(delta_theory, 4), "delta_err": round(float(delta_fem) / delta_theory - 1, 4),
+                     "sigma_fem": round(sigma_fem, 3), "sigma_theory": round(sigma_theory, 3),
+                     "sigma_err": round(sigma_fem / sigma_theory - 1, 4)})
     return rows

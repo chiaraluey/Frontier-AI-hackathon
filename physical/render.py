@@ -2,6 +2,7 @@
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.collections import PolyCollection
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 from .checker import polygon_area, cut, clean_profile, BRIEF
@@ -103,9 +104,10 @@ def render(profile, width, result, path, title=""):
 
 
 def render_fem(profile, width, case, path, title=""):
-    """Von Mises heatmap for one in-plane load case; elements above sigma_allow / 2 drawn red."""
+    """Von Mises heatmap with an explicit allowable-stress overlay and scored peak."""
     import numpy as np
-    from matplotlib.colors import ListedColormap
+    from matplotlib.colors import LinearSegmentedColormap
+    from matplotlib.patches import Rectangle
     from . import fem
     from .checker import BRIEF as B, G, PLA_E, PLA_YIELD, HOT_FACTOR, MIN_SF, FEM_H
     profile = clean_profile(profile)
@@ -115,18 +117,55 @@ def render_fem(profile, width, case, path, title=""):
     r = fem.solve(profile, width, PLA_E * k, "tip" if case["load_frac"] == 1.0 else "mid",
                   a=case["load_frac"] * L, F=F, h=FEM_H, shelf_depth=L)
     allow = PLA_YIELD * k / MIN_SF
-    vm = r["vm"]
-    fig, ax = plt.subplots(figsize=(6.4, 3.4), dpi=120)
-    tpc = ax.tripcolor(r["xy"][:, 0], r["xy"][:, 1], r["tris"], facecolors=np.minimum(vm, allow),
-                       cmap="viridis", vmin=0, vmax=allow)
+    xy, tris, vm = r["xy"], r["tris"], r["vm"]
+    peak_idx = np.argmax(np.where(r["away"], vm, -np.inf))
+    peak = vm[peak_idx]
+    sf = PLA_YIELD * k / peak
+    passed = sf >= MIN_SF and r["tip_deflection"] <= L / 100
+    cream, ink, mute, red = "#fbf9f4", "#25211d", "#655b50", "#d23c2c"
+    mono = {"fontfamily": "monospace", "color": ink}
+    palette = LinearSegmentedColormap.from_list("cream_amber", ["#eeeae2", "#f4d6a1", "#d58b25"])
+    fig, ax = plt.subplots(figsize=(10, 5), dpi=160, facecolor=cream)
+    fig.subplots_adjust(left=0.075, right=0.88, bottom=0.18, top=0.80)
+    ax.set_facecolor(cream)
+    tpc = ax.tripcolor(*xy.T, tris, facecolors=np.minimum(vm, allow), cmap=palette, vmin=0, vmax=allow,
+                       edgecolors="none")
     over = vm > allow
     if over.any():
-        ax.tripcolor(r["xy"][:, 0], r["xy"][:, 1], r["tris"][over], facecolors=np.ones(over.sum()),
-                     cmap=ListedColormap(["#d0402b"]))
-    ax.axvline(min(p[0] for p in profile), color="#6b6e75", lw=3)
-    fig.colorbar(tpc, ax=ax, fraction=0.035, label="von Mises MPa (red > allowable)")
-    ax.set_aspect("equal"); ax.set_xlabel("x mm"); ax.set_ylabel("z mm")
-    peak = r["peak_vm"]
-    ax.set_title(f"{title} | {case['label']}\npeak {peak:.1f} MPa, SF {PLA_YIELD * k / peak:.2f}, "
-                 f"tip deflection {r['tip_deflection']:.2f} mm (limit {L / 100:.0f})", fontsize=8.5)
-    fig.tight_layout(); fig.savefig(path); plt.close(fig)
+        ax.add_collection(PolyCollection(xy[tris[over]], facecolors=red, edgecolors="none", antialiased=False))
+    xmin, zmin = xy.min(axis=0)
+    xmax, zmax = xy.max(axis=0)
+    wall = xy[np.abs(xy[:, 0] - xmin) <= fem.TOL, 1]
+    ax.add_patch(Rectangle((xmin - 7, min(wall)), 7, max(wall) - min(wall),
+                           facecolor="#e5e0d7", edgecolor=mute, linewidth=0.8, hatch="////"))
+    load_x = case["load_frac"] * L
+    ax.annotate(f"{F:.1f} N", (load_x, zmax), (load_x, zmax + 27),
+                ha="center", va="bottom", fontsize=10, **mono,
+                arrowprops={"arrowstyle": "-|>", "color": ink, "lw": 1.4, "shrinkB": 0})
+    peak_x, peak_z = xy[tris[peak_idx]].mean(axis=0)
+    ax.scatter(peak_x, peak_z, s=32, facecolor=cream, edgecolor=ink, linewidth=1.2, zorder=4)
+    right = peak_x > (xmin + xmax) / 2
+    ax.annotate(f"peak {peak:.1f} MPa, SF {sf:.2f}", (peak_x, peak_z),
+                (-18 if right else 18, -21 if peak_z >= zmax - 10 else 14), textcoords="offset points",
+                ha="right" if right else "left", va="center", fontsize=8, **mono, zorder=5,
+                bbox={"boxstyle": "round,pad=.25", "fc": cream, "ec": "#c9bdac"},
+                arrowprops={"arrowstyle": "-", "color": ink, "lw": 0.7})
+    cbar = fig.colorbar(tpc, ax=ax, fraction=0.035, pad=0.025)
+    cbar.set_label("von Mises stress (MPa)", fontsize=8, **mono)
+    cbar.outline.set_edgecolor("#c9bdac")
+    for axis in (ax, cbar.ax):
+        axis.tick_params(colors=mute, labelsize=8)
+        for tick in axis.get_xticklabels() + axis.get_yticklabels():
+            tick.set_fontfamily("monospace")
+    ax.spines[["top", "right"]].set_visible(False)
+    for side in ("bottom", "left"):
+        ax.spines[side].set_color("#c9bdac")
+    ax.set(xlim=(xmin - 12, xmax + 19), ylim=(zmin - 7, zmax + 37), aspect="equal")
+    ax.set_xlabel("x (mm)", fontsize=8, **mono)
+    ax.set_ylabel("z (mm)", fontsize=8, **mono)
+    fig.text(0.075, 0.914, f"{title.upper()}  /  {case['label']}  ·  {'PASS' if passed else 'FAIL'}  ·  SF {sf:.2f}",
+             fontsize=12, fontweight="bold", **mono)
+    fig.text(0.075, 0.86, f"RED: ABOVE {allow:.1f} MPa  |  TIP DEFLECTION {r['tip_deflection']:.2f} / {L/100:.2f} mm",
+             fontsize=8, fontfamily="monospace", color=mute)
+    fig.savefig(path, facecolor=cream)
+    plt.close(fig)

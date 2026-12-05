@@ -64,8 +64,18 @@ def suite_section(out):
     return f"<div class=col id=suite><p class=q>Simulation suite</p><p class=lead>{summary}</p></div><div class=panel>{''.join(blocks)}</div>"
 
 
+def validation_table(path, probe):
+    if not os.path.exists(path):
+        return ""
+    rows = json.load(open(path))
+    return (f"<table><tr><th>Grid h mm</th><th>Elements</th><th>δ FEM / theory mm</th><th>δ error</th>"
+            f"<th>σ FEM / theory MPa ({probe})</th><th>σ error</th></tr>"
+            + "".join(f"<tr><td>{r['h_mm']}</td><td>{r['elements']}</td><td>{r['delta_fem']} / {r['delta_theory']}</td><td>{r['delta_err']:+.1%}</td>"
+                      f"<td>{r['sigma_fem']} / {r['sigma_theory']}</td><td>{r['sigma_err']:+.1%}</td></tr>" for r in rows) + "</table>")
+
+
 def main():
-    index = open(os.path.join(ROOT, "app", "index.html")).read()
+    index = open(os.path.join(ROOT, "app", "archive", "crm.html")).read()
     style = re.search(r"<style>.*?</style>", index, re.S).group(0)
     out = os.path.join(ROOT, "results", "physical")
     ref = os.path.join(out, "reference")
@@ -82,33 +92,33 @@ def main():
                 if os.path.exists(f):
                     fem_list.append("<div><img src='" + img(f) + "' alt='" + n + " " + c["id"] + "'></div>")
     fem_imgs = "".join(fem_list)
-    vpath = os.path.join(ref, "fem_validation.json")
-    vrows = json.load(open(vpath)) if os.path.exists(vpath) else []
-    vtable = ("<table><tr><th>Grid h mm</th><th>Elements</th><th>δ FEM / theory mm</th><th>δ error</th><th>σ FEM / theory MPa (x=20)</th><th>σ error</th></tr>"
-              + "".join(f"<tr><td>{r['h_mm']}</td><td>{r['elements']}</td><td>{r['delta_fem']} / {r['delta_theory']}</td><td>{r['delta_err']:+.1%}</td>"
-                        f"<td>{r['sigma_fem']} / {r['sigma_theory']}</td><td>{r['sigma_err']:+.1%}</td></tr>" for r in vrows) + "</table>") if vrows else ""
+    vtable = validation_table(os.path.join(ref, "fem_validation.json"), "x=20")
+    simple = validation_table(os.path.join(ref, "simply_supported_validation.json"), "midspan")
     mhtml = "".join(mcards) or "<p class=lead>No model runs saved yet. Run <code>python bracket_eval.py --model M --base-url URL</code>; results appear here.</p>"
     cases = "".join(f"<li>{html.escape(c['label'])}</li>" for c in CASES if not c["seen"])
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Margin Physical: why do AI CAD designs fall apart?</title>
+<title>Margin Physical | Physics simulation benchmarks</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 {style}
 <style>.card{{border-top:1px solid var(--rule)}}.pb{{padding:14px 16px}}.pb img{{width:100%;border:1px solid var(--rule);margin:10px 0}}.femgrid{{display:grid;grid-template-columns:1fr 1fr;gap:10px}}.femgrid img{{margin:0}}
 table{{width:100%;border-collapse:collapse;font-size:13.5px}}td,th{{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left}}
 th{{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}}td.ok{{color:var(--green);font-weight:600}}td.bad{{color:var(--red);font-weight:600}}
-pre{{background:var(--panel);border:1px solid var(--rule);padding:12px;font:12.5px/1.6 var(--mono);white-space:pre-wrap}}</style></head><body>
-<div class="nav"><a class="logo" href="index.html">MARGIN</a><nav><a href="index.html">Benchmark</a><a class="cur" href="#">Physical</a><a href="viewer.html">Viewer</a><a href="validity.html">Validity</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
-<div class="frame"><div class="crumbs"><span>Margin</span><span>Physical</span><span>PLA shelf bracket</span></div><div class="wrap"><div class="col">
+pre{{background:var(--panel);border:1px solid var(--rule);padding:12px;font:12.5px/1.6 var(--mono);white-space:pre-wrap}}
+.pb{{overflow-x:auto}}.nav nav a[href^="#"]{{display:inline!important}}</style></head><body>
+<div class="nav"><a class="logo" href="index.html">MARGIN</a><nav><a href="#suite">Suite</a><a href="#validation">Validation</a><a href="#method">Method</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
+<div class="frame"><div class="crumbs"><span>Margin Physical</span><span>Physics benchmark</span></div><div class="wrap"><div class="col">
 <div class="hero"><div class="mono">Margin Physical</div><div class="badge"><i></i>Deterministic physics checker</div>
-<h1>Does the AI's bracket hold when someone leans on it?</h1>
-<p class="lead">The model writes a parametric script for a 3D-printed PLA wall shelf bracket from a tidy brief. The checker measures the solid itself and loads it with conditions the brief never mentioned. Survival = share of unseen cases that pass every check.</p>
-<p class="q">The brief</p><p class="lead">{html.escape(BRIEF['text'])}</p>
-<p class="q">Unseen shelf-bracket load cases</p><ul class="lead">{cases}</ul></div></div>
+<h1>Does an AI design survive outside the brief?</h1>
+<p class="lead">A simulator can look right while a character clips through a wall. A CAD design can look right while it buckles, tips, or pulls out of its anchors. Margin Physical holds the design fixed, changes the load, and checks the physics. Survival is the share of unseen conditions that pass every check.</p></div></div>
 {suite_section(out)}
+<div class="col"><p class="q">Shelf bracket: the original test</p><p class="lead">{html.escape(BRIEF['text'])}</p>
+<h3>Unseen shelf-bracket load cases</h3><ul class="lead">{cases}</ul></div>
 <div class="col"><p class="q">Simulation: 2D plane-stress FEM</p><p class="lead">Each in-plane load case is solved with a linear-elastic finite-element model of the actual profile (constant-strain triangles, wall edge fixed, load at the shelf). Colour = von Mises stress; red = above the allowable (yield / 2). Left: robust, right: fragile.</p></div>
 <div class="pb femgrid">{fem_imgs}</div>
-<div class="col"><p class="q">Does the simulation work?</p><p class="lead">The same solver on a plain rectangular cantilever (200 × 45 × 2.5 mm, 49 N at the tip) against beam theory δ = FL³/3EI and σ = 6F(L−x)/(bh²), at three mesh sizes. The 2D model includes shear deformation and local effects at the load that the beam formula does not capture.</p></div>
+<div class="col" id="validation"><p class="q">Does the simulation work?</p><p class="lead">The same solver on a plain rectangular cantilever (200 × 45 × 2.5 mm, 49 N at the tip) against beam theory δ = FL³/3EI and σ = 6F(L−x)/(bh²), at three mesh sizes. The 2D model includes shear deformation and local effects at the load that the beam formula does not capture.</p></div>
 <div class="pb">{vtable}</div>
+<div class="col"><h3>Second validation: simply supported beam</h3><p class="lead">A 200 × 24 × 10 mm beam on a pin and roller carries 0.3 N/mm uniformly along the top. At midspan, beam theory predicts δ = 5qL⁴/(384EI) and σ = (qL²/8)c/I.</p></div>
+<div class="pb">{simple}</div>
 <div class="panel">{''.join(cards)}</div>
 <div class="col"><p class="q">Model runs</p></div><div class="panel">{mhtml}</div>
 <div class="col" id="method"><p class="q">Formulas (all in physical/checker.py)</p><pre>Geometry: extruded side profile PROFILE (x,z) mm × WIDTH mm, printed flat (layers stack along y).
@@ -129,7 +139,12 @@ FEM (verdict for in-plane loads; physical/fem.py): plane stress, CST triangles o
   Wall nodes fixed; tip load interpolated onto the shelf seat at x = 200 mm, mid load over 10 mm of the seat.
   von Mises = √(σx² − σxσz + σz² + 3τ²); peak excludes the 2 clamp columns and 2-cell neighborhood of the tip point load (singularities).
   SF = σ_yield / peak; δ = interpolated vertical displacement of the shelf seat at x = 200 mm.
-  Sideways tug stays beam theory (out of plane).</pre></div>
+  Sideways tug stays beam theory (out of plane).
+Wall hook: top anchor tension = F_out + F_down·60/d, where d = wall pad height − 10 mm. Anchor SF ≥ 2.
+Phone stand: combined COM is mass-weighted; a tap shifts the floor reaction by Fh/(mg). Both must remain in the support polygon.
+Truss bridge: K_e = (EA/L)bᵀb, σ = |N|/A; require compression reserve P_cr/|N| ≥ 2 for P_cr = π²EI/(KL)², K=1.
+Hook/truss: E and yield ×0.6 at 40 °C, ×0.25 at 60 °C; across-layer yield ×0.5. Alternating stress amplitude ≤0.3 × effective yield.
+Print screens: hook web ≥1.2 mm, hook notch opening &gt;60°, stand down-facing overhang ≤45° from vertical.</pre></div>
 </div></div></body></html>"""
     open(os.path.join(ROOT, "app", "physical.html"), "w").write(page)
     print("wrote app/physical.html", len(cards), "reference,", len(mcards), "model")

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margin Physical: Where AI designs fail under real physics</title>
+<meta name="description" content="AI models write CAD for a 3D-printed shelf bracket. A finite-element simulator loads it the way real life does and shows where it breaks.">
+<meta property="og:title" content="Margin Physical: Where AI designs fail under real physics">
+<meta property="og:description" content="Design Arena ranks how designs look. Margin Physical ranks whether they hold.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 4h24v5L9 28H4z' fill='%2317191e'/%3E%3Ccircle cx='24' cy='7' r='3' fill='%23d0402b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<div id="progress"></div>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 32 32"><path d="M4 4h24v5L9 28H4z" fill="#17191e"/><circle cx="24" cy="7" r="3" fill="#d0402b"/></svg>MARGIN</a>
+    <nav id="navlinks">
+      <span class="pill"></span>
+      <a href="#idea">Idea</a><a href="#lab">Design lab</a><a href="#leaderboard">Leaderboard</a><a href="#models">Model eval</a><a href="#physics">Physics check</a><a href="#method">Method</a>
+    </nav>
+    <a class="gh" href="https://github.com/audreyywan/margin-physical" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="wrap">
+  <div class="hero">
+    <div>
+      <div class="badge rv"><i></i>Open pilot · PLA wall shelf bracket · 2D FEM + beam theory</div>
+      <h1 class="split" data-split>Where AI designs fail under <em>real physics.</em></h1>
+      <p class="lead rv" style="--d:.5s">An AI writes CAD for a 3D-printed shelf bracket. It looks fine on the one load the brief states. A finite-element simulator then loads it the way real life does: leaning, heat, mid-shelf weight, a sideways tug. Then it shows where it breaks.</p>
+      <div class="cta rv" style="--d:.65s">
+        <a class="btn dark" href="#lab">Open the design lab <span class="arr">→</span></a>
+        <a class="btn ghost" href="#models">See the model eval <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="stage rv" style="--d:.3s" id="stage">
+      <div class="hud"><span>Design · <b id="h-name">—</b></span><span>Load · <b id="h-case">—</b></span></div>
+      <svg id="hero-svg" viewBox="0 0 600 510" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="foot"><span class="scale">SF<i></i></span><span class="verdict" id="h-verdict">—</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div class="track" id="marquee"></div></div>
+
+<section class="wrap">
+  <div class="stats" id="stats">
+    <div class="stat rv"><div class="n"><span data-count="6">0</span></div><div class="l">load cases per part. The model is told about one.</div></div>
+    <div class="stat rv" style="--d:.1s"><div class="n"><span data-count="68">0</span></div><div class="l">bracket designs put through beam theory and FEA</div></div>
+    <div class="stat rv" style="--d:.2s"><div class="n"><span data-count="41">0</span></div><div class="l">verdicts where the textbook formula passed a part FEA breaks</div></div>
+    <div class="stat rv" style="--d:.3s"><div class="n"><span data-count="0">0</span><small>voters</small></div><div class="l">Deterministic and rerunnable. No human votes needed.</div></div>
+  </div>
+</section>
+
+<!-- IDEA -->
+<section class="wrap sec" id="idea">
+  <div class="kicker rv"><i></i>01 · The idea</div>
+  <h2 class="split" data-split>A part can satisfy its brief and still be a <em>bad part.</em></h2>
+  <p class="lead rv">Real brackets get leaned on, loaded in the middle, warmed by the sun and tugged sideways. None of that is in the prompt, so none of it shows up in a demo. Margin Physical tests it.</p>
+  <div class="steps rv" id="steps">
+    <div class="step"><span class="num">01 / BRIEF</span><h3>One load, stated once</h3><p>The model gets a short brief: 200 mm shelf, 5 kg at the front edge, fits a 220 × 220 × 250 mm printer.</p><pre id="brief-pre"></pre><span class="bar"></span></div>
+    <div class="step"><span class="num">02 / CAD</span><h3>A parametric script</h3><p>It writes a standard-library Python script that defines <span class="eq">PROFILE</span> (mm) and <span class="eq">WIDTH</span>. The script runs in a sandbox with a 10 s timeout.</p><pre>PROFILE = [(0,0),(200,0),
+           (200,-20),(8,-120),(0,-120)]
+WIDTH = 14.0</pre><span class="bar"></span></div>
+    <div class="step"><span class="num">03 / PHYSICS</span><h3>Loads it never saw</h3><p>The same simulator runs on every part: 2D plane-stress FEM, beam theory and printability checks. The score is the share of unseen cases the part survives.</p><pre>lean2x · lean4x · mid2x
+hot40  · tug  → survival %</pre><span class="bar"></span></div>
+  </div>
+
+  <div class="vs">
+    <div class="card rv">
+      <div class="mono">Design Arena</div>
+      <h3 class="serif" style="font-size:34px;margin:10px 0 6px">Judges how it looks</h3>
+      <p>Human pairwise votes on renders. A bracket can look solid in a render and still snap.</p>
+      <ul><li><b>Judge</b>Human votes on looks</li><li><b>Loads</b>None. The design is only looked at.</li><li><b>Measures</b>Preference (Elo)</li><li><b>Use</b>A ranking</li></ul>
+    </div>
+    <div class="card dark rv" style="--d:.12s">
+      <div class="mono" style="color:#9a9ca1">Margin Physical</div>
+      <h3 class="serif" style="font-size:34px;margin:10px 0 6px;color:#fff">Judges whether it holds</h3>
+      <p>Simulated physics under real loads. Reproducible, with zero voters.</p>
+      <ul><li><b>Judge</b>Deterministic FEM + beam checks</li><li><b>Loads</b>Leaning, heat, mid-shelf, sideways tug</li><li><b>Measures</b>Safety factor, deflection, printability, mass, cost</li><li><b>Use</b>A ranking and a reward signal for best-of-N and training</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section class="wrap sec" id="lab">
+  <div class="kicker rv"><i></i>02 · Design lab</div>
+  <h2 class="split" data-split>Pick a bracket. Change the load. <em>Watch it fail.</em></h2>
+  <p class="lead rv">68 real designs from the cross-check: hand-made references, model samples and parametric families. Colour is the beam-theory safety factor at each cut, computed live in your browser. The FEA verdict from the full simulator is shown underneath.</p>
+  <div class="lab rv">
+    <aside>
+      <div class="hd"><input class="search" id="dsearch" placeholder="Search 68 designs…"></div>
+      <div class="dlist" id="dlist"></div>
+    </aside>
+    <main>
+      <div class="chips" id="cchips"></div>
+      <div class="viz"><svg id="lab-svg" viewBox="0 0 760 400" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="loadslider"><span>Load multiplier</span><input type="range" id="mult" min="0.5" max="6" step="0.1" value="1"><b id="multv" style="color:var(--ink);min-width:52px;text-align:right">1.0×</b></div>
+      <div class="readout">
+        <div><div class="k">Min safety factor</div><div class="v" id="r-sf">—</div></div>
+        <div><div class="k">Tip deflection</div><div class="v" id="r-def">—</div></div>
+        <div><div class="k">Mass · PLA cost</div><div class="v" id="r-mass">—</div></div>
+        <div><div class="k">Beam verdict</div><div class="v" id="r-ver">—</div></div>
+      </div>
+      <div class="fea" id="r-fea"></div>
+    </main>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="wrap sec" id="leaderboard">
+  <div class="kicker rv"><i></i>03 · Leaderboard</div>
+  <h2 class="split" data-split>Survival on <em>unseen</em> load cases.</h2>
+  <p class="lead rv">Models and hand-made references, ranked by the share of unseen loads their parts survive. Click a row to see each sample's profile and where it failed.</p>
+  <div class="tbl rv">
+    <div class="top"><span class="t">Margin Physical leaderboard</span>
+      <div class="tabs" id="lbtabs"><span class="pill"></span><button data-p="table" class="on">Table</button><button data-p="pareto">Pareto</button></div>
+    </div>
+    <div class="panes">
+      <div class="pane" data-pane="table"><div class="scroll"><table id="lb"><thead><tr><th>#</th><th>Model</th><th>Survival</th><th>Valid</th><th>Stated load</th><th>Mass</th><th>PLA / part</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="pane" data-pane="pareto" hidden><div class="chart"><svg id="pareto" viewBox="0 0 900 380"></svg></div><p class="note" style="padding:0 18px 14px">Up and to the left is better: more unseen loads survived, less plastic. Only valid parts are plotted.</p></div>
+    </div>
+  </div>
+  <div class="cmp rv" id="cmp">
+    <img id="cmp-a" alt="Fragile bracket FEM stress">
+    <img id="cmp-b" class="top" alt="Robust bracket FEM stress">
+    <span class="lab1">Fragile · 2.5 mm plate</span><span class="lab2">Robust · tapered gusset</span>
+    <div class="handle"></div>
+  </div>
+  <div class="chips" id="hchips" style="padding:14px 0 0;border:0"></div>
+  <p class="note">Drag to compare von Mises stress from the 2D FEM. Red is overstressed. Both references pass the stated load. Only one survives real life.</p>
+</section>
+
+<!-- MODELS -->
+<section class="wrap sec" id="models">
+  <div class="kicker rv"><i></i>04 · Model evaluation</div>
+  <h2 class="split" data-split>Top of Design Arena is not the same as <em>top under load.</em></h2>
+  <p class="lead rv" id="eval-lead"></p>
+  <div class="tbl rv">
+    <div class="top"><span class="t">Design Arena top models vs Margin Physical</span>
+      <div class="tabs" id="databs"><span class="pill"></span><button data-b="human-intelligence-index" class="on">Overall (HII)</button><button data-b="3d-design">3D Design</button><button data-b="blender">Blender</button></div>
+    </div>
+    <div class="scroll"><table id="evt"><thead><tr><th>#</th><th>Model</th><th id="evt-score">DA score</th><th>3D Design Elo</th><th>Blender Elo</th><th>Margin survival</th><th>Valid CAD</th><th>Mass</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="evalgrid">
+    <div class="slope rv"><div class="mono" style="margin-bottom:10px">Looks vs physics · rank in each</div><svg id="slope" viewBox="0 0 560 420"></svg></div>
+    <div class="rv" style="--d:.1s">
+      <h3 class="serif" style="font-size:30px;font-weight:400;margin:6px 0 12px">How to read this</h3>
+      <p id="eval-read"></p>
+      <div class="findings" style="grid-template-columns:1fr 1fr" id="findings"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHYSICS -->
+<section class="wrap sec" id="physics">
+  <div class="kicker g rv"><i></i>05 · Is the simulator right?</div>
+  <h2 class="split" data-split>The textbook formula <em>passes parts</em> that break.</h2>
+  <div class="two">
+    <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="card rv">
+      <div class="ring"><svg viewBox="0 0 150 150" id="ring"><circle cx="75" cy="75" r="62" fill="none" stroke="#eeece5" stroke-width="12"/><circle id="ring-a" cx="75" cy="75" r="62" fill="none" stroke="#17191e" stroke-width="12" stroke-linecap="round" transform="rotate(-90 75 75)"/><circle id="ring-b" cx="75" cy="75" r="62" fill="none" stroke="#d0402b" stroke-width="12" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" font-family="Instrument Serif" font-size="34" id="ring-t">0%</text><text x="75" y="94" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6b6e75" letter-spacing="1">AGREE</text></svg>
+      <div><p id="cc-lead" style="margin:0"></p></div></div>
+    </div>
+    <div class="tbl rv" style="margin:0"><div class="top"><span class="t">Beam theory vs FEA, by design family</span></div><div class="scroll"><table id="cc-table"><thead></thead><tbody></tbody></table></div></div>
+    </div>
+    <figure class="figure rv" style="--d:.1s;margin:0"><img src="img/fea_stress.png" alt="FEA stress for three designs" loading="lazy"><figcaption>Two arms joined only at the tip pass beam theory but bend separately in FEA.</figcaption></figure>
+  </div>
+  <div class="two">
+    <div class="tbl rv"><div class="top"><span class="t">FEM vs closed form · uniform cantilever</span></div><div class="scroll"><table id="val"><thead><tr><th>Grid</th><th>Elements</th><th>Tip δ FEM / theory</th><th>Err</th><th>σ FEM / theory</th><th>Err</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="tbl rv" style="--d:.1s"><div class="top"><span class="t">FEM vs closed form · simply supported</span></div><div class="scroll"><table id="val2"><thead><tr><th>Grid</th><th>Elements</th><th>δ FEM / theory</th><th>Err</th><th>σ FEM / theory</th><th>Err</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="wrap sec" id="method">
+  <div class="kicker rv"><i></i>06 · Method</div>
+  <h2 class="split" data-split>Six loads. One simulator. <em>Every model.</em></h2>
+  <div class="tbl rv"><div class="top"><span class="t">Load cases</span><span class="note">Survival = share of the five unseen cases passed</span></div><div class="scroll"><table id="cases"><thead><tr><th>Case</th><th>In brief?</th><th>Why it happens</th><th>Robust ref.</th><th>Fragile ref.</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="method">
+    <div class="card rv"><h3>Beam theory</h3><p>At every 1 mm cut: <span class="eq">σ = M·c / I</span>, <span class="eq">SF = σ<sub>y</sub> / σ ≥ 2</span> with σ<sub>y</sub> = 50 MPa. Tip deflection uses the unit-load method and must be ≤ L/100 = 2 mm.</p></div>
+    <div class="card rv" style="--d:.1s"><h3>2D FEA re-check</h3><p>Plane-stress Q4 elements, thickness = WIDTH, ν = 0.36, wall clamped. Von Mises peak excludes singular zones near the clamp and the load. FEA is the verdict for in-plane loads.</p></div>
+    <div class="card rv" style="--d:.2s"><h3>Printability</h3><p>Fits the build volume. Thinnest feature ≥ 1.2 mm. Reaches from the wall to the shelf tip with no gaps. Heat derates E and yield × 0.6. A sideways tug across layers gets × 0.5 strength.</p></div>
+  </div>
+  <div class="two">
+    <div class="card rv"><h3 class="serif" style="font-size:24px;font-weight:400">Limitations</h3><p>Pilot scale: one part and few model runs so far. 2D plane stress on the side profile. The sideways tug uses beam theory only. Linear elastic PLA with fixed constants, no creep, fatigue or print defects.</p></div>
+    <pre class="cite rv" style="--d:.1s;margin:0">@misc{margin2026,
+  title  = {Margin: Why Do AI Designs Fall Apart?},
+  author = {Luey, Chiara},
+  year   = {2026},
+  note   = {Frontier AI Evals Hackathon},
+  url    = {https://github.com/chiaraluey/Frontier-AI-hackathon}
+}</pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><div class="bigword" id="bigword"><span>Margin</span></div></div>
+  <div class="wrap"><span>Margin Physical · deterministic checker · rerunnable · open</span><span>Design Arena data: <a href="https://www.designarena.ai/leaderboard" target="_blank" rel="noopener">designarena.ai/leaderboard</a>, <span id="da-upd"></span></span></div>
+</footer>
+<script src="app.js?v=2"></script>
+</body>
+</html>

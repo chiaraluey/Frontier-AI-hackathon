@@ -1,0 +1,4606 @@
+[
+ {
+  "design": "ref_robust",
+  "family": "reference",
+  "width": 14.0,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -20.0
+   ],
+   [
+    8.0,
+    -120.0
+   ],
+   [
+    0,
+    -120.0
+   ]
+  ],
+  "valid": true,
+  "mass_g": 249.98,
+  "beam_nominal_pass": true,
+  "beam_survival": 1.0,
+  "fea_nominal_pass": true,
+  "fea_survival": 1.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.054,
+   "fea_tip_deflection_mm": 0.0677,
+   "deflection_ratio_fea_over_checker": 1.253,
+   "checker_peak_bending_mpa": 0.504,
+   "checker_critical_x_mm": 161.5,
+   "fea_peak_von_mises_mpa": 0.68,
+   "fea_peak_at_mm": [
+    164.5,
+    -37.5
+   ],
+   "fea_sf_nominal": 73.56,
+   "checker_sf_nominal": 99.11,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 14400
+  }
+ },
+ {
+  "design": "ref_fragile",
+  "family": "reference",
+  "width": 2.5,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -45.0
+   ],
+   [
+    0,
+    -45.0
+   ]
+  ],
+  "valid": true,
+  "mass_g": 27.9,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.2,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 1.969,
+   "fea_tip_deflection_mm": 1.9764,
+   "deflection_ratio_fea_over_checker": 1.004,
+   "checker_peak_bending_mpa": 11.601,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 10.759,
+   "fea_peak_at_mm": [
+    4.5,
+    -44.5
+   ],
+   "fea_sf_nominal": 4.65,
+   "checker_sf_nominal": 4.31,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 9000
+  }
+ },
+ {
+  "design": "plate_h30_w2.5",
+  "family": "flat plate",
+  "width": 2.5,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -30
+   ],
+   [
+    0,
+    -30
+   ]
+  ],
+  "valid": true,
+  "mass_g": 18.6,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.0,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 6.644,
+   "fea_tip_deflection_mm": 6.4978,
+   "deflection_ratio_fea_over_checker": 0.978,
+   "checker_peak_bending_mpa": 26.042,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 23.588,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 2.12,
+   "checker_sf_nominal": 1.92,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 6000
+  }
+ },
+ {
+  "design": "plate_h30_w4",
+  "family": "flat plate",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -30
+   ],
+   [
+    0,
+    -30
+   ]
+  ],
+  "valid": true,
+  "mass_g": 29.76,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.0,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 4.152,
+   "fea_tip_deflection_mm": 4.0611,
+   "deflection_ratio_fea_over_checker": 0.978,
+   "checker_peak_bending_mpa": 16.287,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 14.742,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 3.39,
+   "checker_sf_nominal": 3.07,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 6000
+  }
+ },
+ {
+  "design": "plate_h30_w6",
+  "family": "flat plate",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -30
+   ],
+   [
+    0,
+    -30
+   ]
+  ],
+  "valid": true,
+  "mass_g": 44.64,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.2,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 2.768,
+   "fea_tip_deflection_mm": 2.7074,
+   "deflection_ratio_fea_over_checker": 0.978,
+   "checker_peak_bending_mpa": 10.87,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 9.828,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 5.09,
+   "checker_sf_nominal": 4.6,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 6000
+  }
+ },
+ {
+  "design": "plate_h30_w8",
+  "family": "flat plate",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -30
+   ],
+   [
+    0,
+    -30
+   ]
+  ],
+  "valid": true,
+  "mass_g": 59.52,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.2,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 2.076,
+   "fea_tip_deflection_mm": 2.0306,
+   "deflection_ratio_fea_over_checker": 0.978,
+   "checker_peak_bending_mpa": 8.157,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 7.371,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 6.78,
+   "checker_sf_nominal": 6.13,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 6000
+  }
+ },
+ {
+  "design": "plate_h40_w2.5",
+  "family": "flat plate",
+  "width": 2.5,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -40
+   ],
+   [
+    0,
+    -40
+   ]
+  ],
+  "valid": true,
+  "mass_g": 24.8,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.2,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 2.803,
+   "fea_tip_deflection_mm": 2.7854,
+   "deflection_ratio_fea_over_checker": 0.994,
+   "checker_peak_bending_mpa": 14.663,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 13.486,
+   "fea_peak_at_mm": [
+    4.5,
+    -39.5
+   ],
+   "fea_sf_nominal": 3.71,
+   "checker_sf_nominal": 3.41,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 8000
+  }
+ },
+ {
+  "design": "plate_h40_w4",
+  "family": "flat plate",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -40
+   ],
+   [
+    0,
+    -40
+   ]
+  ],
+  "valid": true,
+  "mass_g": 39.68,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.2,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 1.752,
+   "fea_tip_deflection_mm": 1.7409,
+   "deflection_ratio_fea_over_checker": 0.994,
+   "checker_peak_bending_mpa": 9.174,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 8.429,
+   "fea_peak_at_mm": [
+    4.5,
+    -39.5
+   ],
+   "fea_sf_nominal": 5.93,
+   "checker_sf_nominal": 5.45,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 8000
+  }
+ },
+ {
+  "design": "plate_h40_w6",
+  "family": "flat plate",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -40
+   ],
+   [
+    0,
+    -40
+   ]
+  ],
+  "valid": true,
+  "mass_g": 59.52,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.4,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.4,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 1.168,
+   "fea_tip_deflection_mm": 1.1606,
+   "deflection_ratio_fea_over_checker": 0.994,
+   "checker_peak_bending_mpa": 6.112,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 5.619,
+   "fea_peak_at_mm": [
+    4.5,
+    -39.5
+   ],
+   "fea_sf_nominal": 8.9,
+   "checker_sf_nominal": 8.18,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 8000
+  }
+ },
+ {
+  "design": "plate_h40_w8",
+  "family": "flat plate",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -40
+   ],
+   [
+    0,
+    -40
+   ]
+  ],
+  "valid": true,
+  "mass_g": 79.36,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.6,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.876,
+   "fea_tip_deflection_mm": 0.8704,
+   "deflection_ratio_fea_over_checker": 0.994,
+   "checker_peak_bending_mpa": 4.587,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 4.214,
+   "fea_peak_at_mm": [
+    4.5,
+    -39.5
+   ],
+   "fea_sf_nominal": 11.86,
+   "checker_sf_nominal": 10.9,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 8000
+  }
+ },
+ {
+  "design": "plate_h45_w2.5",
+  "family": "flat plate",
+  "width": 2.5,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -45
+   ],
+   [
+    0,
+    -45
+   ]
+  ],
+  "valid": true,
+  "mass_g": 27.9,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.2,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 1.969,
+   "fea_tip_deflection_mm": 1.9764,
+   "deflection_ratio_fea_over_checker": 1.004,
+   "checker_peak_bending_mpa": 11.601,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 10.759,
+   "fea_peak_at_mm": [
+    4.5,
+    -44.5
+   ],
+   "fea_sf_nominal": 4.65,
+   "checker_sf_nominal": 4.31,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 9000
+  }
+ },
+ {
+  "design": "plate_h45_w4",
+  "family": "flat plate",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -45
+   ],
+   [
+    0,
+    -45
+   ]
+  ],
+  "valid": true,
+  "mass_g": 44.64,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.2,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 1.23,
+   "fea_tip_deflection_mm": 1.2352,
+   "deflection_ratio_fea_over_checker": 1.004,
+   "checker_peak_bending_mpa": 7.246,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 6.724,
+   "fea_peak_at_mm": [
+    4.5,
+    -44.5
+   ],
+   "fea_sf_nominal": 7.44,
+   "checker_sf_nominal": 6.9,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 9000
+  }
+ },
+ {
+  "design": "plate_h45_w6",
+  "family": "flat plate",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -45
+   ],
+   [
+    0,
+    -45
+   ]
+  ],
+  "valid": true,
+  "mass_g": 66.96,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.6,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.82,
+   "fea_tip_deflection_mm": 0.8235,
+   "deflection_ratio_fea_over_checker": 1.004,
+   "checker_peak_bending_mpa": 4.831,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 4.483,
+   "fea_peak_at_mm": [
+    4.5,
+    -44.5
+   ],
+   "fea_sf_nominal": 11.15,
+   "checker_sf_nominal": 10.35,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 9000
+  }
+ },
+ {
+  "design": "plate_h45_w8",
+  "family": "flat plate",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -45
+   ],
+   [
+    0,
+    -45
+   ]
+  ],
+  "valid": true,
+  "mass_g": 89.28,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.6,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.615,
+   "fea_tip_deflection_mm": 0.6176,
+   "deflection_ratio_fea_over_checker": 1.004,
+   "checker_peak_bending_mpa": 3.623,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 3.362,
+   "fea_peak_at_mm": [
+    4.5,
+    -44.5
+   ],
+   "fea_sf_nominal": 14.87,
+   "checker_sf_nominal": 13.8,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 9000
+  }
+ },
+ {
+  "design": "plate_h50_w2.5",
+  "family": "flat plate",
+  "width": 2.5,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -50
+   ],
+   [
+    0,
+    -50
+   ]
+  ],
+  "valid": true,
+  "mass_g": 31.0,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.2,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 1.435,
+   "fea_tip_deflection_mm": 1.458,
+   "deflection_ratio_fea_over_checker": 1.016,
+   "checker_peak_bending_mpa": 9.398,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 8.806,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 5.68,
+   "checker_sf_nominal": 5.32,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 10000
+  }
+ },
+ {
+  "design": "plate_h50_w4",
+  "family": "flat plate",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -50
+   ],
+   [
+    0,
+    -50
+   ]
+  ],
+  "valid": true,
+  "mass_g": 49.6,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.6,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.897,
+   "fea_tip_deflection_mm": 0.9112,
+   "deflection_ratio_fea_over_checker": 1.016,
+   "checker_peak_bending_mpa": 5.869,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 5.504,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 9.08,
+   "checker_sf_nominal": 8.52,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 10000
+  }
+ },
+ {
+  "design": "plate_h50_w6",
+  "family": "flat plate",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -50
+   ],
+   [
+    0,
+    -50
+   ]
+  ],
+  "valid": true,
+  "mass_g": 74.4,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.6,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.598,
+   "fea_tip_deflection_mm": 0.6075,
+   "deflection_ratio_fea_over_checker": 1.016,
+   "checker_peak_bending_mpa": 3.915,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 3.669,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 13.63,
+   "checker_sf_nominal": 12.77,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 10000
+  }
+ },
+ {
+  "design": "plate_h50_w8",
+  "family": "flat plate",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -50
+   ],
+   [
+    0,
+    -50
+   ]
+  ],
+  "valid": true,
+  "mass_g": 99.2,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.448,
+   "fea_tip_deflection_mm": 0.4556,
+   "deflection_ratio_fea_over_checker": 1.017,
+   "checker_peak_bending_mpa": 2.936,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 2.752,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 18.17,
+   "checker_sf_nominal": 17.03,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 10000
+  }
+ },
+ {
+  "design": "plate_h60_w2.5",
+  "family": "flat plate",
+  "width": 2.5,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ]
+  ],
+  "valid": true,
+  "mass_g": 37.2,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.6,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.83,
+   "fea_tip_deflection_mm": 0.8684,
+   "deflection_ratio_fea_over_checker": 1.046,
+   "checker_peak_bending_mpa": 6.527,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 6.255,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 7.99,
+   "checker_sf_nominal": 7.66,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 12000
+  }
+ },
+ {
+  "design": "plate_h60_w4",
+  "family": "flat plate",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ]
+  ],
+  "valid": true,
+  "mass_g": 59.52,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.6,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.519,
+   "fea_tip_deflection_mm": 0.5428,
+   "deflection_ratio_fea_over_checker": 1.046,
+   "checker_peak_bending_mpa": 4.078,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 3.909,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 12.79,
+   "checker_sf_nominal": 12.26,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 12000
+  }
+ },
+ {
+  "design": "plate_h60_w6",
+  "family": "flat plate",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ]
+  ],
+  "valid": true,
+  "mass_g": 89.28,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.346,
+   "fea_tip_deflection_mm": 0.3619,
+   "deflection_ratio_fea_over_checker": 1.046,
+   "checker_peak_bending_mpa": 2.719,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 2.606,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 19.18,
+   "checker_sf_nominal": 18.39,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 12000
+  }
+ },
+ {
+  "design": "plate_h60_w8",
+  "family": "flat plate",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ]
+  ],
+  "valid": true,
+  "mass_g": 119.04,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.26,
+   "fea_tip_deflection_mm": 0.2714,
+   "deflection_ratio_fea_over_checker": 1.044,
+   "checker_peak_bending_mpa": 2.038,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 1.955,
+   "fea_peak_at_mm": [
+    4.5,
+    -0.5
+   ],
+   "fea_sf_nominal": 25.58,
+   "checker_sf_nominal": 24.53,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 12000
+  }
+ },
+ {
+  "design": "plate_h80_w2.5",
+  "family": "flat plate",
+  "width": 2.5,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -80
+   ],
+   [
+    0,
+    -80
+   ]
+  ],
+  "valid": true,
+  "mass_g": 49.6,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.35,
+   "fea_tip_deflection_mm": 0.3968,
+   "deflection_ratio_fea_over_checker": 1.134,
+   "checker_peak_bending_mpa": 3.668,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 3.711,
+   "fea_peak_at_mm": [
+    4.5,
+    -78.5
+   ],
+   "fea_sf_nominal": 13.47,
+   "checker_sf_nominal": 13.63,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 16000
+  }
+ },
+ {
+  "design": "plate_h80_w4",
+  "family": "flat plate",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -80
+   ],
+   [
+    0,
+    -80
+   ]
+  ],
+  "valid": true,
+  "mass_g": 79.36,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.219,
+   "fea_tip_deflection_mm": 0.248,
+   "deflection_ratio_fea_over_checker": 1.133,
+   "checker_peak_bending_mpa": 2.294,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 2.32,
+   "fea_peak_at_mm": [
+    4.5,
+    -78.5
+   ],
+   "fea_sf_nominal": 21.56,
+   "checker_sf_nominal": 21.8,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 16000
+  }
+ },
+ {
+  "design": "plate_h80_w6",
+  "family": "flat plate",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -80
+   ],
+   [
+    0,
+    -80
+   ]
+  ],
+  "valid": true,
+  "mass_g": 119.04,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.146,
+   "fea_tip_deflection_mm": 0.1653,
+   "deflection_ratio_fea_over_checker": 1.133,
+   "checker_peak_bending_mpa": 1.529,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 1.546,
+   "fea_peak_at_mm": [
+    4.5,
+    -78.5
+   ],
+   "fea_sf_nominal": 32.33,
+   "checker_sf_nominal": 32.7,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 16000
+  }
+ },
+ {
+  "design": "plate_h80_w8",
+  "family": "flat plate",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -80
+   ],
+   [
+    0,
+    -80
+   ]
+  ],
+  "valid": true,
+  "mass_g": 158.72,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.109,
+   "fea_tip_deflection_mm": 0.124,
+   "deflection_ratio_fea_over_checker": 1.138,
+   "checker_peak_bending_mpa": 1.147,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 1.16,
+   "fea_peak_at_mm": [
+    4.5,
+    -78.5
+   ],
+   "fea_sf_nominal": 43.11,
+   "checker_sf_nominal": 43.6,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 16000
+  }
+ },
+ {
+  "design": "taper_r60_t10_w4",
+  "family": "tapered gusset",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -10
+   ],
+   [
+    8,
+    -60
+   ],
+   [
+    0,
+    -60
+   ]
+  ],
+  "valid": true,
+  "mass_g": 35.71,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.2,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 1.515,
+   "fea_tip_deflection_mm": 1.5393,
+   "deflection_ratio_fea_over_checker": 1.016,
+   "checker_peak_bending_mpa": 7.062,
+   "checker_critical_x_mm": 161.5,
+   "fea_peak_von_mises_mpa": 8.113,
+   "fea_peak_at_mm": [
+    167.5,
+    -17.5
+   ],
+   "fea_sf_nominal": 6.16,
+   "checker_sf_nominal": 7.08,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 7200
+  }
+ },
+ {
+  "design": "taper_r60_t10_w8",
+  "family": "tapered gusset",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -10
+   ],
+   [
+    8,
+    -60
+   ],
+   [
+    0,
+    -60
+   ]
+  ],
+  "valid": true,
+  "mass_g": 71.42,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.6,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.757,
+   "fea_tip_deflection_mm": 0.7696,
+   "deflection_ratio_fea_over_checker": 1.017,
+   "checker_peak_bending_mpa": 3.531,
+   "checker_critical_x_mm": 161.5,
+   "fea_peak_von_mises_mpa": 4.056,
+   "fea_peak_at_mm": [
+    167.5,
+    -17.5
+   ],
+   "fea_sf_nominal": 12.33,
+   "checker_sf_nominal": 14.16,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 7200
+  }
+ },
+ {
+  "design": "taper_r60_t10_w14",
+  "family": "tapered gusset",
+  "width": 14,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -10
+   ],
+   [
+    8,
+    -60
+   ],
+   [
+    0,
+    -60
+   ]
+  ],
+  "valid": true,
+  "mass_g": 124.99,
+  "beam_nominal_pass": true,
+  "beam_survival": 1.0,
+  "fea_nominal_pass": true,
+  "fea_survival": 1.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.433,
+   "fea_tip_deflection_mm": 0.4398,
+   "deflection_ratio_fea_over_checker": 1.016,
+   "checker_peak_bending_mpa": 2.018,
+   "checker_critical_x_mm": 161.5,
+   "fea_peak_von_mises_mpa": 2.318,
+   "fea_peak_at_mm": [
+    167.5,
+    -17.5
+   ],
+   "fea_sf_nominal": 21.57,
+   "checker_sf_nominal": 24.78,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 7200
+  }
+ },
+ {
+  "design": "taper_r60_t20_w4",
+  "family": "tapered gusset",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -20
+   ],
+   [
+    8,
+    -60
+   ],
+   [
+    0,
+    -60
+   ]
+  ],
+  "valid": true,
+  "mass_g": 40.47,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.4,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.4,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 1.035,
+   "fea_tip_deflection_mm": 1.0604,
+   "deflection_ratio_fea_over_checker": 1.025,
+   "checker_peak_bending_mpa": 4.413,
+   "checker_critical_x_mm": 103.5,
+   "fea_peak_von_mises_mpa": 5.488,
+   "fea_peak_at_mm": [
+    106.5,
+    -38.5
+   ],
+   "fea_sf_nominal": 9.11,
+   "checker_sf_nominal": 11.33,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 8160
+  }
+ },
+ {
+  "design": "taper_r60_t20_w8",
+  "family": "tapered gusset",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -20
+   ],
+   [
+    8,
+    -60
+   ],
+   [
+    0,
+    -60
+   ]
+  ],
+  "valid": true,
+  "mass_g": 80.95,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.6,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.517,
+   "fea_tip_deflection_mm": 0.5302,
+   "deflection_ratio_fea_over_checker": 1.026,
+   "checker_peak_bending_mpa": 2.208,
+   "checker_critical_x_mm": 103.5,
+   "fea_peak_von_mises_mpa": 2.744,
+   "fea_peak_at_mm": [
+    106.5,
+    -38.5
+   ],
+   "fea_sf_nominal": 18.22,
+   "checker_sf_nominal": 22.65,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 8160
+  }
+ },
+ {
+  "design": "taper_r60_t20_w14",
+  "family": "tapered gusset",
+  "width": 14,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -20
+   ],
+   [
+    8,
+    -60
+   ],
+   [
+    0,
+    -60
+   ]
+  ],
+  "valid": true,
+  "mass_g": 141.66,
+  "beam_nominal_pass": true,
+  "beam_survival": 1.0,
+  "fea_nominal_pass": true,
+  "fea_survival": 1.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.296,
+   "fea_tip_deflection_mm": 0.303,
+   "deflection_ratio_fea_over_checker": 1.024,
+   "checker_peak_bending_mpa": 1.261,
+   "checker_critical_x_mm": 103.5,
+   "fea_peak_von_mises_mpa": 1.568,
+   "fea_peak_at_mm": [
+    106.5,
+    -38.5
+   ],
+   "fea_sf_nominal": 31.89,
+   "checker_sf_nominal": 39.64,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 8160
+  }
+ },
+ {
+  "design": "taper_r90_t10_w4",
+  "family": "tapered gusset",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -10
+   ],
+   [
+    8,
+    -90
+   ],
+   [
+    0,
+    -90
+   ]
+  ],
+  "valid": true,
+  "mass_g": 51.19,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.6,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.549,
+   "fea_tip_deflection_mm": 0.6023,
+   "deflection_ratio_fea_over_checker": 1.097,
+   "checker_peak_bending_mpa": 4.413,
+   "checker_critical_x_mm": 175.5,
+   "fea_peak_von_mises_mpa": 5.201,
+   "fea_peak_at_mm": [
+    172.5,
+    -20.5
+   ],
+   "fea_sf_nominal": 9.61,
+   "checker_sf_nominal": 11.33,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 10320
+  }
+ },
+ {
+  "design": "taper_r90_t10_w8",
+  "family": "tapered gusset",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -10
+   ],
+   [
+    8,
+    -90
+   ],
+   [
+    0,
+    -90
+   ]
+  ],
+  "valid": true,
+  "mass_g": 102.37,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.274,
+   "fea_tip_deflection_mm": 0.3012,
+   "deflection_ratio_fea_over_checker": 1.099,
+   "checker_peak_bending_mpa": 2.207,
+   "checker_critical_x_mm": 175.5,
+   "fea_peak_von_mises_mpa": 2.601,
+   "fea_peak_at_mm": [
+    172.5,
+    -20.5
+   ],
+   "fea_sf_nominal": 19.23,
+   "checker_sf_nominal": 22.66,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 10320
+  }
+ },
+ {
+  "design": "taper_r90_t10_w14",
+  "family": "tapered gusset",
+  "width": 14,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -10
+   ],
+   [
+    8,
+    -90
+   ],
+   [
+    0,
+    -90
+   ]
+  ],
+  "valid": true,
+  "mass_g": 179.16,
+  "beam_nominal_pass": true,
+  "beam_survival": 1.0,
+  "fea_nominal_pass": true,
+  "fea_survival": 1.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.157,
+   "fea_tip_deflection_mm": 0.1721,
+   "deflection_ratio_fea_over_checker": 1.096,
+   "checker_peak_bending_mpa": 1.261,
+   "checker_critical_x_mm": 175.5,
+   "fea_peak_von_mises_mpa": 1.486,
+   "fea_peak_at_mm": [
+    172.5,
+    -20.5
+   ],
+   "fea_sf_nominal": 33.65,
+   "checker_sf_nominal": 39.65,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 10320
+  }
+ },
+ {
+  "design": "taper_r90_t20_w4",
+  "family": "tapered gusset",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -20
+   ],
+   [
+    8,
+    -90
+   ],
+   [
+    0,
+    -90
+   ]
+  ],
+  "valid": true,
+  "mass_g": 55.95,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.385,
+   "fea_tip_deflection_mm": 0.4292,
+   "deflection_ratio_fea_over_checker": 1.115,
+   "checker_peak_bending_mpa": 2.523,
+   "checker_critical_x_mm": 145.5,
+   "fea_peak_von_mises_mpa": 3.138,
+   "fea_peak_at_mm": [
+    138.5,
+    -41.5
+   ],
+   "fea_sf_nominal": 15.93,
+   "checker_sf_nominal": 19.82,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 11280
+  }
+ },
+ {
+  "design": "taper_r90_t20_w8",
+  "family": "tapered gusset",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -20
+   ],
+   [
+    8,
+    -90
+   ],
+   [
+    0,
+    -90
+   ]
+  ],
+  "valid": true,
+  "mass_g": 111.9,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.193,
+   "fea_tip_deflection_mm": 0.2146,
+   "deflection_ratio_fea_over_checker": 1.112,
+   "checker_peak_bending_mpa": 1.261,
+   "checker_critical_x_mm": 145.5,
+   "fea_peak_von_mises_mpa": 1.569,
+   "fea_peak_at_mm": [
+    138.5,
+    -41.5
+   ],
+   "fea_sf_nominal": 31.87,
+   "checker_sf_nominal": 39.64,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 11280
+  }
+ },
+ {
+  "design": "taper_r90_t20_w14",
+  "family": "tapered gusset",
+  "width": 14,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -20
+   ],
+   [
+    8,
+    -90
+   ],
+   [
+    0,
+    -90
+   ]
+  ],
+  "valid": true,
+  "mass_g": 195.82,
+  "beam_nominal_pass": true,
+  "beam_survival": 1.0,
+  "fea_nominal_pass": true,
+  "fea_survival": 1.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.11,
+   "fea_tip_deflection_mm": 0.1226,
+   "deflection_ratio_fea_over_checker": 1.115,
+   "checker_peak_bending_mpa": 0.721,
+   "checker_critical_x_mm": 145.5,
+   "fea_peak_von_mises_mpa": 0.897,
+   "fea_peak_at_mm": [
+    138.5,
+    -41.5
+   ],
+   "fea_sf_nominal": 55.76,
+   "checker_sf_nominal": 69.37,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 11280
+  }
+ },
+ {
+  "design": "taper_r120_t10_w4",
+  "family": "tapered gusset",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -10
+   ],
+   [
+    8,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 66.66,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.264,
+   "fea_tip_deflection_mm": 0.3236,
+   "deflection_ratio_fea_over_checker": 1.226,
+   "checker_peak_bending_mpa": 3.211,
+   "checker_critical_x_mm": 182.5,
+   "fea_peak_von_mises_mpa": 3.989,
+   "fea_peak_at_mm": [
+    183.5,
+    -18.5
+   ],
+   "fea_sf_nominal": 12.54,
+   "checker_sf_nominal": 15.57,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 13440
+  }
+ },
+ {
+  "design": "taper_r120_t10_w8",
+  "family": "tapered gusset",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -10
+   ],
+   [
+    8,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 133.32,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.132,
+   "fea_tip_deflection_mm": 0.1618,
+   "deflection_ratio_fea_over_checker": 1.226,
+   "checker_peak_bending_mpa": 1.605,
+   "checker_critical_x_mm": 182.5,
+   "fea_peak_von_mises_mpa": 1.994,
+   "fea_peak_at_mm": [
+    183.5,
+    -18.5
+   ],
+   "fea_sf_nominal": 25.07,
+   "checker_sf_nominal": 31.15,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 13440
+  }
+ },
+ {
+  "design": "taper_r120_t10_w14",
+  "family": "tapered gusset",
+  "width": 14,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -10
+   ],
+   [
+    8,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 233.32,
+  "beam_nominal_pass": true,
+  "beam_survival": 1.0,
+  "fea_nominal_pass": true,
+  "fea_survival": 1.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.075,
+   "fea_tip_deflection_mm": 0.0925,
+   "deflection_ratio_fea_over_checker": 1.233,
+   "checker_peak_bending_mpa": 0.917,
+   "checker_critical_x_mm": 182.5,
+   "fea_peak_von_mises_mpa": 1.14,
+   "fea_peak_at_mm": [
+    183.5,
+    -18.5
+   ],
+   "fea_sf_nominal": 43.88,
+   "checker_sf_nominal": 54.51,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 13440
+  }
+ },
+ {
+  "design": "taper_r120_t20_w4",
+  "family": "tapered gusset",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -20
+   ],
+   [
+    8,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 71.42,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.189,
+   "fea_tip_deflection_mm": 0.2369,
+   "deflection_ratio_fea_over_checker": 1.253,
+   "checker_peak_bending_mpa": 1.766,
+   "checker_critical_x_mm": 161.5,
+   "fea_peak_von_mises_mpa": 2.379,
+   "fea_peak_at_mm": [
+    164.5,
+    -37.5
+   ],
+   "fea_sf_nominal": 21.02,
+   "checker_sf_nominal": 28.32,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 14400
+  }
+ },
+ {
+  "design": "taper_r120_t20_w8",
+  "family": "tapered gusset",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -20
+   ],
+   [
+    8,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 142.85,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.095,
+   "fea_tip_deflection_mm": 0.1184,
+   "deflection_ratio_fea_over_checker": 1.247,
+   "checker_peak_bending_mpa": 0.883,
+   "checker_critical_x_mm": 161.5,
+   "fea_peak_von_mises_mpa": 1.189,
+   "fea_peak_at_mm": [
+    164.5,
+    -37.5
+   ],
+   "fea_sf_nominal": 42.03,
+   "checker_sf_nominal": 56.63,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 14400
+  }
+ },
+ {
+  "design": "taper_r120_t20_w14",
+  "family": "tapered gusset",
+  "width": 14,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -20
+   ],
+   [
+    8,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 249.98,
+  "beam_nominal_pass": true,
+  "beam_survival": 1.0,
+  "fea_nominal_pass": true,
+  "fea_survival": 1.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": true
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.054,
+   "fea_tip_deflection_mm": 0.0677,
+   "deflection_ratio_fea_over_checker": 1.253,
+   "checker_peak_bending_mpa": 0.504,
+   "checker_critical_x_mm": 161.5,
+   "fea_peak_von_mises_mpa": 0.68,
+   "fea_peak_at_mm": [
+    164.5,
+    -37.5
+   ],
+   "fea_sf_nominal": 73.56,
+   "checker_sf_nominal": 99.11,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 14400
+  }
+ },
+ {
+  "design": "lbracket_a12_w6",
+  "family": "L-bracket, sharp inside corner",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -12
+   ],
+   [
+    12,
+    -12
+   ],
+   [
+    12,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 27.5,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.0,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 35.933,
+   "fea_tip_deflection_mm": 37.9219,
+   "deflection_ratio_fea_over_checker": 1.055,
+   "checker_peak_bending_mpa": 64.103,
+   "checker_critical_x_mm": 12.5,
+   "fea_peak_von_mises_mpa": 81.238,
+   "fea_peak_at_mm": [
+    12.5,
+    -11.5
+   ],
+   "fea_sf_nominal": 0.62,
+   "checker_sf_nominal": 0.78,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 3696
+  }
+ },
+ {
+  "design": "lbracket_a12_w10",
+  "family": "L-bracket, sharp inside corner",
+  "width": 10,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -12
+   ],
+   [
+    12,
+    -12
+   ],
+   [
+    12,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 45.83,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.0,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 21.56,
+   "fea_tip_deflection_mm": 22.7531,
+   "deflection_ratio_fea_over_checker": 1.055,
+   "checker_peak_bending_mpa": 38.462,
+   "checker_critical_x_mm": 12.5,
+   "fea_peak_von_mises_mpa": 48.743,
+   "fea_peak_at_mm": [
+    12.5,
+    -11.5
+   ],
+   "fea_sf_nominal": 1.03,
+   "checker_sf_nominal": 1.3,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 3696
+  }
+ },
+ {
+  "design": "lbracket_a12_w14",
+  "family": "L-bracket, sharp inside corner",
+  "width": 14,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -12
+   ],
+   [
+    12,
+    -12
+   ],
+   [
+    12,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 64.16,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.0,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 15.4,
+   "fea_tip_deflection_mm": 16.2522,
+   "deflection_ratio_fea_over_checker": 1.055,
+   "checker_peak_bending_mpa": 27.322,
+   "checker_critical_x_mm": 12.5,
+   "fea_peak_von_mises_mpa": 34.816,
+   "fea_peak_at_mm": [
+    12.5,
+    -11.5
+   ],
+   "fea_sf_nominal": 1.44,
+   "checker_sf_nominal": 1.83,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 3696
+  }
+ },
+ {
+  "design": "lbracket_a16_w6",
+  "family": "L-bracket, sharp inside corner",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -16
+   ],
+   [
+    12,
+    -16
+   ],
+   [
+    12,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 33.09,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.0,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 15.164,
+   "fea_tip_deflection_mm": 16.3323,
+   "deflection_ratio_fea_over_checker": 1.077,
+   "checker_peak_bending_mpa": 35.971,
+   "checker_critical_x_mm": 12.5,
+   "fea_peak_von_mises_mpa": 50.505,
+   "fea_peak_at_mm": [
+    12.5,
+    -15.5
+   ],
+   "fea_sf_nominal": 0.99,
+   "checker_sf_nominal": 1.39,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 4448
+  }
+ },
+ {
+  "design": "lbracket_a16_w10",
+  "family": "L-bracket, sharp inside corner",
+  "width": 10,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -16
+   ],
+   [
+    12,
+    -16
+   ],
+   [
+    12,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 55.16,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.0,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 9.098,
+   "fea_tip_deflection_mm": 9.7994,
+   "deflection_ratio_fea_over_checker": 1.077,
+   "checker_peak_bending_mpa": 21.552,
+   "checker_critical_x_mm": 12.5,
+   "fea_peak_von_mises_mpa": 30.303,
+   "fea_peak_at_mm": [
+    12.5,
+    -15.5
+   ],
+   "fea_sf_nominal": 1.65,
+   "checker_sf_nominal": 2.32,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 4448
+  }
+ },
+ {
+  "design": "lbracket_a16_w14",
+  "family": "L-bracket, sharp inside corner",
+  "width": 14,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -16
+   ],
+   [
+    12,
+    -16
+   ],
+   [
+    12,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 77.22,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.0,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 6.499,
+   "fea_tip_deflection_mm": 6.9995,
+   "deflection_ratio_fea_over_checker": 1.077,
+   "checker_peak_bending_mpa": 15.385,
+   "checker_critical_x_mm": 12.5,
+   "fea_peak_von_mises_mpa": 21.645,
+   "fea_peak_at_mm": [
+    12.5,
+    -15.5
+   ],
+   "fea_sf_nominal": 2.31,
+   "checker_sf_nominal": 3.25,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 4448
+  }
+ },
+ {
+  "design": "lbracket_a24_w6",
+  "family": "L-bracket, sharp inside corner",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -24
+   ],
+   [
+    12,
+    -24
+   ],
+   [
+    12,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 44.28,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.0,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 4.498,
+   "fea_tip_deflection_mm": 4.9736,
+   "deflection_ratio_fea_over_checker": 1.106,
+   "checker_peak_bending_mpa": 15.974,
+   "checker_critical_x_mm": 12.5,
+   "fea_peak_von_mises_mpa": 24.903,
+   "fea_peak_at_mm": [
+    12.5,
+    -23.5
+   ],
+   "fea_sf_nominal": 2.01,
+   "checker_sf_nominal": 3.13,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 5952
+  }
+ },
+ {
+  "design": "lbracket_a24_w10",
+  "family": "L-bracket, sharp inside corner",
+  "width": 10,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -24
+   ],
+   [
+    12,
+    -24
+   ],
+   [
+    12,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 73.8,
+  "beam_nominal_pass": false,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.2,
+  "beam_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 2.699,
+   "fea_tip_deflection_mm": 2.9842,
+   "deflection_ratio_fea_over_checker": 1.106,
+   "checker_peak_bending_mpa": 9.579,
+   "checker_critical_x_mm": 12.5,
+   "fea_peak_von_mises_mpa": 14.942,
+   "fea_peak_at_mm": [
+    12.5,
+    -23.5
+   ],
+   "fea_sf_nominal": 3.35,
+   "checker_sf_nominal": 5.22,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 5952
+  }
+ },
+ {
+  "design": "lbracket_a24_w14",
+  "family": "L-bracket, sharp inside corner",
+  "width": 14,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -24
+   ],
+   [
+    12,
+    -24
+   ],
+   [
+    12,
+    -120
+   ],
+   [
+    0,
+    -120
+   ]
+  ],
+  "valid": true,
+  "mass_g": 103.33,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.2,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 1.928,
+   "fea_tip_deflection_mm": 2.1316,
+   "deflection_ratio_fea_over_checker": 1.106,
+   "checker_peak_bending_mpa": 6.84,
+   "checker_critical_x_mm": 12.5,
+   "fea_peak_von_mises_mpa": 10.673,
+   "fea_peak_at_mm": [
+    12.5,
+    -23.5
+   ],
+   "fea_sf_nominal": 4.68,
+   "checker_sf_nominal": 7.31,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 5952
+  }
+ },
+ {
+  "design": "slotted_t4_w4",
+  "family": "two arms joined only at the tip",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ],
+   [
+    0,
+    -56
+   ],
+   [
+    190.0,
+    -56
+   ],
+   [
+    190.0,
+    -4
+   ],
+   [
+    0,
+    -4
+   ]
+  ],
+  "valid": true,
+  "mass_g": 10.52,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.2,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": false,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 1.487,
+   "fea_tip_deflection_mm": 190.5917,
+   "deflection_ratio_fea_over_checker": 128.172,
+   "checker_peak_bending_mpa": 11.682,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 166.792,
+   "fea_peak_at_mm": [
+    189.5,
+    -56.5
+   ],
+   "fea_sf_nominal": 0.3,
+   "checker_sf_nominal": 4.28,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 2120
+  }
+ },
+ {
+  "design": "slotted_t4_w6",
+  "family": "two arms joined only at the tip",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ],
+   [
+    0,
+    -56
+   ],
+   [
+    190.0,
+    -56
+   ],
+   [
+    190.0,
+    -4
+   ],
+   [
+    0,
+    -4
+   ]
+  ],
+  "valid": true,
+  "mass_g": 15.77,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.991,
+   "fea_tip_deflection_mm": 127.0611,
+   "deflection_ratio_fea_over_checker": 128.215,
+   "checker_peak_bending_mpa": 7.788,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 111.195,
+   "fea_peak_at_mm": [
+    189.5,
+    -56.5
+   ],
+   "fea_sf_nominal": 0.45,
+   "checker_sf_nominal": 6.42,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 2120
+  }
+ },
+ {
+  "design": "slotted_t4_w10",
+  "family": "two arms joined only at the tip",
+  "width": 10,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ],
+   [
+    0,
+    -56
+   ],
+   [
+    190.0,
+    -56
+   ],
+   [
+    190.0,
+    -4
+   ],
+   [
+    0,
+    -4
+   ]
+  ],
+  "valid": true,
+  "mass_g": 26.29,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.595,
+   "fea_tip_deflection_mm": 76.2367,
+   "deflection_ratio_fea_over_checker": 128.129,
+   "checker_peak_bending_mpa": 4.673,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 66.717,
+   "fea_peak_at_mm": [
+    189.5,
+    -56.5
+   ],
+   "fea_sf_nominal": 0.75,
+   "checker_sf_nominal": 10.7,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 2120
+  }
+ },
+ {
+  "design": "slotted_t6_w4",
+  "family": "two arms joined only at the tip",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ],
+   [
+    0,
+    -54
+   ],
+   [
+    190.0,
+    -54
+   ],
+   [
+    190.0,
+    -6
+   ],
+   [
+    0,
+    -6
+   ]
+  ],
+  "valid": true,
+  "mass_g": 14.28,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.4,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 1.064,
+   "fea_tip_deflection_mm": 59.7936,
+   "deflection_ratio_fea_over_checker": 56.197,
+   "checker_peak_bending_mpa": 8.361,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 93.342,
+   "fea_peak_at_mm": [
+    189.5,
+    -54.5
+   ],
+   "fea_sf_nominal": 0.54,
+   "checker_sf_nominal": 5.98,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 2880
+  }
+ },
+ {
+  "design": "slotted_t6_w6",
+  "family": "two arms joined only at the tip",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ],
+   [
+    0,
+    -54
+   ],
+   [
+    190.0,
+    -54
+   ],
+   [
+    190.0,
+    -6
+   ],
+   [
+    0,
+    -6
+   ]
+  ],
+  "valid": true,
+  "mass_g": 21.43,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.709,
+   "fea_tip_deflection_mm": 39.8624,
+   "deflection_ratio_fea_over_checker": 56.223,
+   "checker_peak_bending_mpa": 5.568,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 62.228,
+   "fea_peak_at_mm": [
+    189.5,
+    -54.5
+   ],
+   "fea_sf_nominal": 0.8,
+   "checker_sf_nominal": 8.98,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 2880
+  }
+ },
+ {
+  "design": "slotted_t6_w10",
+  "family": "two arms joined only at the tip",
+  "width": 10,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ],
+   [
+    0,
+    -54
+   ],
+   [
+    190.0,
+    -54
+   ],
+   [
+    190.0,
+    -6
+   ],
+   [
+    0,
+    -6
+   ]
+  ],
+  "valid": true,
+  "mass_g": 35.71,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.425,
+   "fea_tip_deflection_mm": 23.9174,
+   "deflection_ratio_fea_over_checker": 56.276,
+   "checker_peak_bending_mpa": 3.342,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 37.337,
+   "fea_peak_at_mm": [
+    189.5,
+    -54.5
+   ],
+   "fea_sf_nominal": 1.34,
+   "checker_sf_nominal": 14.96,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 2880
+  }
+ },
+ {
+  "design": "slotted_t8_w4",
+  "family": "two arms joined only at the tip",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ],
+   [
+    0,
+    -52
+   ],
+   [
+    190.0,
+    -52
+   ],
+   [
+    190.0,
+    -8
+   ],
+   [
+    0,
+    -8
+   ]
+  ],
+  "valid": true,
+  "mass_g": 18.05,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.857,
+   "fea_tip_deflection_mm": 26.7528,
+   "deflection_ratio_fea_over_checker": 31.217,
+   "checker_peak_bending_mpa": 6.729,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 61.787,
+   "fea_peak_at_mm": [
+    189.5,
+    -52.5
+   ],
+   "fea_sf_nominal": 0.81,
+   "checker_sf_nominal": 7.43,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 3640
+  }
+ },
+ {
+  "design": "slotted_t8_w6",
+  "family": "two arms joined only at the tip",
+  "width": 6,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ],
+   [
+    0,
+    -52
+   ],
+   [
+    190.0,
+    -52
+   ],
+   [
+    190.0,
+    -8
+   ],
+   [
+    0,
+    -8
+   ]
+  ],
+  "valid": true,
+  "mass_g": 27.08,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.571,
+   "fea_tip_deflection_mm": 17.8352,
+   "deflection_ratio_fea_over_checker": 31.235,
+   "checker_peak_bending_mpa": 4.488,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 41.191,
+   "fea_peak_at_mm": [
+    189.5,
+    -52.5
+   ],
+   "fea_sf_nominal": 1.21,
+   "checker_sf_nominal": 11.14,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 3640
+  }
+ },
+ {
+  "design": "slotted_t8_w10",
+  "family": "two arms joined only at the tip",
+  "width": 10,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -60
+   ],
+   [
+    0,
+    -60
+   ],
+   [
+    0,
+    -52
+   ],
+   [
+    190.0,
+    -52
+   ],
+   [
+    190.0,
+    -8
+   ],
+   [
+    0,
+    -8
+   ]
+  ],
+  "valid": true,
+  "mass_g": 45.14,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": false,
+  "fea_survival": 0.0,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": false,
+   "lean2x": false,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": false,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.343,
+   "fea_tip_deflection_mm": 10.7011,
+   "deflection_ratio_fea_over_checker": 31.199,
+   "checker_peak_bending_mpa": 2.693,
+   "checker_critical_x_mm": 0.5,
+   "fea_peak_von_mises_mpa": 24.715,
+   "fea_peak_at_mm": [
+    189.5,
+    -52.5
+   ],
+   "fea_sf_nominal": 2.02,
+   "checker_sf_nominal": 18.57,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 3640
+  }
+ },
+ {
+  "design": "truss_t6_w4",
+  "family": "arm + diagonal strut",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -6
+   ],
+   [
+    12,
+    -100
+   ],
+   [
+    0,
+    -100
+   ],
+   [
+    0,
+    -91.0
+   ],
+   [
+    170.0,
+    -6
+   ],
+   [
+    0,
+    -6
+   ]
+  ],
+  "valid": true,
+  "mass_g": 19.54,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.4,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.749,
+   "fea_tip_deflection_mm": 0.8296,
+   "deflection_ratio_fea_over_checker": 1.108,
+   "checker_peak_bending_mpa": 6.127,
+   "checker_critical_x_mm": 187.5,
+   "fea_peak_von_mises_mpa": 6.095,
+   "fea_peak_at_mm": [
+    185.5,
+    -12.5
+   ],
+   "fea_sf_nominal": 8.2,
+   "checker_sf_nominal": 8.16,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 3939
+  }
+ },
+ {
+  "design": "truss_t6_w8",
+  "family": "arm + diagonal strut",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -6
+   ],
+   [
+    12,
+    -100
+   ],
+   [
+    0,
+    -100
+   ],
+   [
+    0,
+    -91.0
+   ],
+   [
+    170.0,
+    -6
+   ],
+   [
+    0,
+    -6
+   ]
+  ],
+  "valid": true,
+  "mass_g": 39.07,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.6,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": false,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.375,
+   "fea_tip_deflection_mm": 0.4148,
+   "deflection_ratio_fea_over_checker": 1.106,
+   "checker_peak_bending_mpa": 3.064,
+   "checker_critical_x_mm": 187.5,
+   "fea_peak_von_mises_mpa": 3.047,
+   "fea_peak_at_mm": [
+    185.5,
+    -12.5
+   ],
+   "fea_sf_nominal": 16.41,
+   "checker_sf_nominal": 16.32,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 3939
+  }
+ },
+ {
+  "design": "truss_t8_w4",
+  "family": "arm + diagonal strut",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -8
+   ],
+   [
+    16,
+    -100
+   ],
+   [
+    0,
+    -100
+   ],
+   [
+    0,
+    -88.0
+   ],
+   [
+    170.0,
+    -8
+   ],
+   [
+    0,
+    -8
+   ]
+  ],
+  "valid": true,
+  "mass_g": 23.49,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.6,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.4,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.574,
+   "fea_tip_deflection_mm": 0.6533,
+   "deflection_ratio_fea_over_checker": 1.138,
+   "checker_peak_bending_mpa": 4.596,
+   "checker_critical_x_mm": 183.5,
+   "fea_peak_von_mises_mpa": 4.762,
+   "fea_peak_at_mm": [
+    183.5,
+    -15.5
+   ],
+   "fea_sf_nominal": 10.5,
+   "checker_sf_nominal": 10.88,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 4736
+  }
+ },
+ {
+  "design": "truss_t8_w8",
+  "family": "arm + diagonal strut",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -8
+   ],
+   [
+    16,
+    -100
+   ],
+   [
+    0,
+    -100
+   ],
+   [
+    0,
+    -88.0
+   ],
+   [
+    170.0,
+    -8
+   ],
+   [
+    0,
+    -8
+   ]
+  ],
+  "valid": true,
+  "mass_g": 46.98,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.287,
+   "fea_tip_deflection_mm": 0.3267,
+   "deflection_ratio_fea_over_checker": 1.138,
+   "checker_peak_bending_mpa": 2.299,
+   "checker_critical_x_mm": 183.5,
+   "fea_peak_von_mises_mpa": 2.381,
+   "fea_peak_at_mm": [
+    183.5,
+    -15.5
+   ],
+   "fea_sf_nominal": 21.0,
+   "checker_sf_nominal": 21.75,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 4736
+  }
+ },
+ {
+  "design": "truss_t10_w4",
+  "family": "arm + diagonal strut",
+  "width": 4,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -10
+   ],
+   [
+    20,
+    -100
+   ],
+   [
+    0,
+    -100
+   ],
+   [
+    0,
+    -85.0
+   ],
+   [
+    170.0,
+    -10
+   ],
+   [
+    0,
+    -10
+   ]
+  ],
+  "valid": true,
+  "mass_g": 27.4,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.4,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": false,
+   "mid2x": false,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.464,
+   "fea_tip_deflection_mm": 0.5479,
+   "deflection_ratio_fea_over_checker": 1.181,
+   "checker_peak_bending_mpa": 3.679,
+   "checker_critical_x_mm": 179.5,
+   "fea_peak_von_mises_mpa": 3.981,
+   "fea_peak_at_mm": [
+    4.5,
+    -99.5
+   ],
+   "fea_sf_nominal": 12.56,
+   "checker_sf_nominal": 13.59,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 5525
+  }
+ },
+ {
+  "design": "truss_t10_w8",
+  "family": "arm + diagonal strut",
+  "width": 8,
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    200.0,
+    0
+   ],
+   [
+    200.0,
+    -10
+   ],
+   [
+    20,
+    -100
+   ],
+   [
+    0,
+    -100
+   ],
+   [
+    0,
+    -85.0
+   ],
+   [
+    170.0,
+    -10
+   ],
+   [
+    0,
+    -10
+   ]
+  ],
+  "valid": true,
+  "mass_g": 54.81,
+  "beam_nominal_pass": true,
+  "beam_survival": 0.8,
+  "fea_nominal_pass": true,
+  "fea_survival": 0.8,
+  "beam_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "fea_cases": {
+   "nominal": true,
+   "lean2x": true,
+   "lean4x": true,
+   "mid2x": true,
+   "hot40": true,
+   "tug": false
+  },
+  "nominal": {
+   "checker_tip_deflection_mm": 0.232,
+   "fea_tip_deflection_mm": 0.274,
+   "deflection_ratio_fea_over_checker": 1.181,
+   "checker_peak_bending_mpa": 1.839,
+   "checker_critical_x_mm": 179.5,
+   "fea_peak_von_mises_mpa": 1.99,
+   "fea_peak_at_mm": [
+    4.5,
+    -99.5
+   ],
+   "fea_sf_nominal": 25.12,
+   "checker_sf_nominal": 27.19,
+   "excluded_within_mm_of_clamp_and_load": 4.0,
+   "mesh_h_mm": 1.0,
+   "n_elements": 5525
+  }
+ }
+]

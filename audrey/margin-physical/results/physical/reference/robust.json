@@ -1,0 +1,184 @@
+{
+ "valid": true,
+ "errors": [],
+ "cases": [
+  {
+   "id": "nominal",
+   "label": "Nominal: 5 kg at tip",
+   "seen": true,
+   "min_sf": 99.11,
+   "critical_x_mm": 161.5,
+   "tip_deflection_mm": 0.054,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": true,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": true
+  },
+  {
+   "id": "lean2x",
+   "label": "2x load at tip (someone leans)",
+   "seen": false,
+   "min_sf": 49.55,
+   "critical_x_mm": 161.5,
+   "tip_deflection_mm": 0.108,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": true,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": true
+  },
+  {
+   "id": "lean4x",
+   "label": "4x load at tip (heavy lean)",
+   "seen": false,
+   "min_sf": 24.78,
+   "critical_x_mm": 161.5,
+   "tip_deflection_mm": 0.216,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": true,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": true
+  },
+  {
+   "id": "mid2x",
+   "label": "2x load at mid-shelf",
+   "seen": false,
+   "min_sf": 172.11,
+   "critical_x_mm": 0.5,
+   "tip_deflection_mm": 0.017,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": true,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": true
+  },
+  {
+   "id": "hot40",
+   "label": "Nominal load at 40 C ambient",
+   "seen": false,
+   "min_sf": 59.46,
+   "critical_x_mm": 161.5,
+   "tip_deflection_mm": 0.09,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": true,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": true
+  },
+  {
+   "id": "tug",
+   "label": "Sideways tug: 0.5x load across the tip",
+   "seen": false,
+   "min_sf": 20.03,
+   "critical_x_mm": 0.5,
+   "tip_deflection_mm": 0.885,
+   "deflection_limit_mm": 2.0,
+   "sf_ok": true,
+   "deflection_ok": true,
+   "geometry_ok": true,
+   "failing_x_mm": [],
+   "pass": true
+  }
+ ],
+ "bbox_mm": [
+  200.0,
+  14.0,
+  120.0
+ ],
+ "volume_mm3": 201600.0,
+ "mass_g": 249.98,
+ "cost_usd": 6.25,
+ "print_time_h": 7.0,
+ "fits_build": true,
+ "min_feature_mm": 8.48,
+ "thin_ok": true,
+ "reaches_tip": true,
+ "gap_at": [],
+ "root_section": {
+  "A": 1680.0,
+  "zbar": -60.0,
+  "I": 2016000.0,
+  "c": 60.0,
+  "Iz": 27440.0,
+  "cz": 7.0
+ },
+ "nominal_pass": true,
+ "survival": 1.0,
+ "physics": {
+  "cases": [
+   {
+    "id": "nominal",
+    "method": "fea q4 h=1.0",
+    "min_sf": 73.56,
+    "tip_deflection_mm": 0.068,
+    "pass": true
+   },
+   {
+    "id": "lean2x",
+    "method": "fea q4 h=1.0",
+    "min_sf": 36.78,
+    "tip_deflection_mm": 0.135,
+    "pass": true
+   },
+   {
+    "id": "lean4x",
+    "method": "fea q4 h=1.0",
+    "min_sf": 18.39,
+    "tip_deflection_mm": 0.271,
+    "pass": true
+   },
+   {
+    "id": "mid2x",
+    "method": "fea q4 h=1.0",
+    "min_sf": 122.6,
+    "tip_deflection_mm": 0.025,
+    "pass": true
+   },
+   {
+    "id": "hot40",
+    "method": "fea q4 h=1.0",
+    "min_sf": 44.14,
+    "tip_deflection_mm": 0.113,
+    "pass": true
+   },
+   {
+    "id": "tug",
+    "method": "beam (out-of-plane)",
+    "pass": true
+   }
+  ],
+  "nominal_pass": true,
+  "survival": 1.0
+ },
+ "design": "robust",
+ "profile": [
+  [
+   0,
+   0
+  ],
+  [
+   200.0,
+   0
+  ],
+  [
+   200.0,
+   -20.0
+  ],
+  [
+   8.0,
+   -120.0
+  ],
+  [
+   0,
+   -120.0
+  ]
+ ],
+ "width": 14.0
+}

@@ -3,6 +3,7 @@ import base64, html, json, os, re
 from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS = Path(ROOT) / "results" / "physical"
 import sys; sys.path.insert(0, ROOT)
 from physical.checker import BRIEF, CASES
 from physical.model_results import evaluated_cases, read_samples, rejection_reasons, summarize
@@ -118,10 +119,10 @@ def validation_table(path, probe):
                       f"<td>{r['sigma_fem']} / {r['sigma_theory']}</td><td>{r['sigma_err']:+.1%}</td></tr>" for r in rows) + "</table>")
 
 
-def main():
+def build_page():
     index = open(os.path.join(ROOT, "app", "archive", "crm.html")).read()
     style = re.search(r"<style>.*?</style>", index, re.S).group(0)
-    out = os.path.join(ROOT, "results", "physical")
+    out = RESULTS
     ref = os.path.join(out, "reference")
     cards = [card(f"Reference: {n}", json.load(open(os.path.join(ref, f"{n}.json"))), os.path.join(ref, f"{n}.png"))
              for n in ("robust", "fragile") if os.path.exists(os.path.join(ref, f"{n}.json"))]
@@ -138,7 +139,7 @@ def main():
     simple = validation_table(os.path.join(ref, "simply_supported_validation.json"), "midspan")
     mhtml = "".join(mcards) or "<p class=lead>No model runs saved yet. Run <code>python bracket_eval.py --model M --base-url URL</code>; results appear here.</p>"
     cases = "".join(f"<li>{html.escape(c['label'])}</li>" for c in CASES if not c["seen"])
-    page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Margin Physical | Physics simulation benchmarks</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 {style}
@@ -188,8 +189,11 @@ Truss bridge: K_e = (EA/L)bᵀb, σ = |N|/A; require compression reserve P_cr/|N
 Hook/truss: E and yield ×0.6 at 40 °C, ×0.25 at 60 °C; across-layer yield ×0.5. Alternating stress amplitude ≤0.3 × effective yield.
 Print screens: hook web ≥1.2 mm, hook notch opening &gt;60°, stand down-facing overhang ≤45° from vertical.</pre></div>
 </div></div></body></html>"""
-    open(os.path.join(ROOT, "app", "physical.html"), "w").write(page)
-    print("wrote app/physical.html", len(cards), "reference,", len(mcards), "model")
+
+
+def main():
+    (Path(ROOT) / "app" / "physical.html").write_text(build_page())
+    print("wrote app/physical.html")
 
 if __name__ == "__main__":
     main()

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from app import server  # noqa: E402
+from physical import make_page  # noqa: E402
 
 
 def asset_path(output_dir, route, params, extension):
@@ -40,8 +41,10 @@ def export_static(results_dir=None, output_dir=None):
         api_dir = output / "api"
         if api_dir.exists():
             shutil.rmtree(api_dir)
-        for name, source in (("index.html", "physical.html"), ("viewer.html", "viewer.html")):
-            page = (Path(server.__file__).parent / source).read_text()
+        physical_page = make_page.build_page()
+        (output / "physical.html").write_text(physical_page)
+        viewer = (Path(server.__file__).parent / "viewer.html").read_text()
+        for name, page in (("index.html", physical_page), ("viewer.html", viewer)):
             head = re.search(r"<head(?:\s[^>]*)?>", page, re.IGNORECASE)
             if not head:
                 raise ValueError(f"app/{name} has no head element")
@@ -51,7 +54,7 @@ def export_static(results_dir=None, output_dir=None):
         assets = Path(server.__file__).parent / "assets"
         if assets.exists():
             shutil.copytree(assets, output / "assets", dirs_exist_ok=True)
-        for name in ("validity.html", "validity.json", "physical.html"):
+        for name in ("validity.html", "validity.json"):
             source = Path(server.__file__).parent / name
             if not source.exists():
                 raise RuntimeError(f"missing app/{name}; run app/make_validity.py")

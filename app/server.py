@@ -22,6 +22,7 @@ from realdata.grader import grade_page, inject, summarize  # noqa: E402
 from realdata.screens import SCREENS, VIEWPORTS  # noqa: E402
 from run_design import MEANING, SITUATION  # noqa: E402
 from app.leaderboard import leaderboard  # noqa: E402
+from physical import make_page  # noqa: E402
 
 RESULTS = Path(os.environ.get("RESULTS_DIR", ROOT / "results" / "design")).expanduser()
 DATA = SCREENS["pipeline"]["datasets"]()
@@ -144,8 +145,8 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         q = parse_qs(u.query)
-        if u.path in ("/", "/index.html"):
-            return self.send((Path(__file__).parent / "physical.html").read_bytes(), "text/html")
+        if u.path in ("/", "/index.html", "/physical.html"):
+            return self.send(make_page.build_page(), "text/html")
         if u.path.startswith("/assets/") and SAFE.match(u.path[8:].replace(".png", "")):
             f = Path(__file__).parent / "assets" / u.path[8:]
             return self.send(f.read_bytes(), "image/png") if f.exists() else self.send("not found", "text/plain", 404)
@@ -153,7 +154,7 @@ class H(BaseHTTPRequestHandler):
             return self.send((Path(__file__).parent / "viewer.html").read_bytes(), "text/html")
         if u.path == "/bestofn.json":
             return self.send(json.dumps(bestofn_summaries()))
-        if u.path in ("/validity.html", "/validity.json", "/physical.html", "/archive/crm.html"):
+        if u.path in ("/validity.html", "/validity.json", "/archive/crm.html"):
             f = Path(__file__).parent / u.path.lstrip("/")
             if f.exists():
                 return self.send(f.read_bytes(), "text/html" if f.suffix == ".html" else "application/json")

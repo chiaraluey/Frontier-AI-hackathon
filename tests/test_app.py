@@ -20,6 +20,7 @@ import run_design
 import run_eval
 from app.leaderboard import leaderboard
 from app.server import submit_grade
+from physical import make_page
 from realdata.screens import FEEDBACK, SCREENS, VIEWPORTS
 
 
@@ -394,6 +395,47 @@ def test_static_index_is_physics_only(tmp_path):
     assert "Does an AI design survive outside the brief?" in index
     body = index.split("<body>", 1)[1]
     assert "Tally &amp; Rule" not in body and 'href="viewer.html"' not in body
+
+
+def _save_physical_sample(results):
+    sample = results / "new_model" / "sample_1"
+    sample.mkdir(parents=True)
+    (sample / "result.json").write_text(json.dumps({
+        "model": "New Physics Model", "valid": False, "nominal_pass": False,
+        "survival": 0.0, "cases": [], "errors": ["script failed: timeout"],
+    }))
+
+
+def test_static_export_includes_new_physical_model(tmp_path, monkeypatch):
+    results = tmp_path / "physical"
+    monkeypatch.setattr(make_page, "RESULTS", results)
+    _save_physical_sample(results)
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+
+    output = export_static(fixture, tmp_path / "site")
+
+    for name in ("index.html", "physical.html"):
+        page = (output / name).read_text()
+        assert "New Physics Model" in page and "Not run · script failed: timeout" in page
+
+
+def test_server_picks_up_new_physical_model_after_startup(tmp_path, monkeypatch):
+    results = tmp_path / "physical"
+    monkeypatch.setattr(make_page, "RESULTS", results)
+    with ThreadingHTTPServer(("127.0.0.1", 0), server.H) as httpd:
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        url = f"http://127.0.0.1:{httpd.server_port}"
+        try:
+            with urllib.request.urlopen(url + "/", timeout=5) as response:
+                assert "No model runs saved yet" in response.read().decode()
+            _save_physical_sample(results)
+            for path in ("/", "/index.html", "/physical.html"):
+                with urllib.request.urlopen(url + path, timeout=5) as response:
+                    assert "New Physics Model" in response.read().decode()
+        finally:
+            httpd.shutdown()
+            thread.join()
 
 
 def test_archived_dashboard_local_links_resolve():

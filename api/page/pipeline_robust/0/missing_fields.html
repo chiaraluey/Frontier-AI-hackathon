@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><script>window.__DATA__ = {"deals": [{"id": "D-0001", "company": "PREMIER HICKORY, LLC", "owner": null, "stage": "", "amount": 41000, "close_date": null}, {"id": "D-0000", "company": "PREMIER 1500 NAGEL, LLC", "owner": "Ana Reyes", "stage": "Discovery", "amount": 52000, "close_date": "2027-01-15"}, {"id": "D-0002", "company": "ANYWHERE, INC.", "owner": "Li Wei", "stage": null, "amount": null, "close_date": null}]};</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pipeline</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f5f7;color:#1c1e21;line-height:1.4}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:20px}
+.card{background:#fff;border:1px solid #d9dce1;border-radius:10px;padding:14px;min-width:0}
+.label{font-size:13px;color:#4b5563}
+.value{font-size:22px;font-weight:700;margin-top:6px;overflow-wrap:anywhere}
+.list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.deal{background:#fff;border:1px solid #d9dce1;border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+.company{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.amount{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.meta{grid-column:1/-1;font-size:13px;color:#4b5563;overflow-wrap:anywhere}
+.empty{background:#fff;border:1px dashed #9aa0a8;border-radius:10px;padding:28px;text-align:center;color:#374151}
+.note{font-size:13px;color:#4b5563;margin:12px 0}
+@media (max-width:480px){.deal{grid-template-columns:minmax(0,1fr)}.amount{text-align:left}}
+</style></head><body><div class="wrap"><h1>Pipeline</h1>
+<div class="cards">
+<div class="card"><div class="label">Total pipeline</div><div class="value" data-metric="total_pipeline"></div></div>
+<div class="card"><div class="label">Open deals</div><div class="value" data-metric="deal_count"></div></div>
+<div class="card"><div class="label">Largest deal</div><div class="value" data-metric="largest_deal" dir="auto"></div></div>
+</div>
+<div id="empty" class="empty" data-role="empty-state" hidden>No open deals yet.</div>
+<ul id="list" class="list"></ul><p id="note" class="note" hidden></p>
+</div><script>
+(function () {
+  var DASH = '\u2014', PAGE = 50;
+  var deals = (window.__DATA__ && Array.isArray(window.__DATA__.deals)) ? window.__DATA__.deals : [];
+  function num(a) { if (a === null || a === undefined || a === '' || typeof a === 'boolean') return null;
+    var n = typeof a === 'number' ? a : parseFloat(String(a).replace(/,/g, '')); return isFinite(n) ? Math.trunc(n) : null; }
+  function money(n) { return (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US'); }
+  function text(v) { return (v === null || v === undefined || String(v).trim() === '') ? DASH : String(v); }
+  function date(v) { if (!v) return DASH; var d = new Date(v + 'T00:00:00'); return isNaN(d) ? DASH :
+    d.toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'}); }
+  var rows = deals.map(function (d) { return {d: d, n: num(d.amount)}; }).sort(function (a, b) {
+    if ((a.n === null) !== (b.n === null)) return a.n === null ? 1 : -1;
+    if (a.n !== b.n) return b.n - a.n; return String(a.d.id) < String(b.d.id) ? -1 : 1; });
+  var total = rows.reduce(function (s, r) { return s + (r.n === null ? 0 : r.n); }, 0);
+  function set(name, v) { document.querySelector('[data-metric="' + name + '"]').textContent = v; }
+  set('total_pipeline', money(total)); set('deal_count', String(deals.length));
+  set('largest_deal', rows.length && rows[0].n !== null ? rows[0].d.company : DASH);
+  var list = document.getElementById('list');
+  if (!rows.length) { document.getElementById('empty').hidden = false; return; }
+  function el(tag, cls, t) { var e = document.createElement(tag); e.className = cls; e.textContent = t; e.dir = 'auto'; return e; }
+  rows.slice(0, PAGE).forEach(function (r) {
+    var li = document.createElement('li'); li.className = 'deal'; li.setAttribute('data-item-id', r.d.id);
+    li.appendChild(el('div', 'company', text(r.d.company)));
+    li.appendChild(el('div', 'amount', r.n === null ? DASH : money(r.n)));
+    li.appendChild(el('div', 'meta', text(r.d.owner) + ' \u00b7 ' + text(r.d.stage) + ' \u00b7 closes ' + date(r.d.close_date)));
+    list.appendChild(li); });
+  if (rows.length > PAGE) { var n = document.getElementById('note'); n.hidden = false;
+    n.textContent = 'Showing the ' + PAGE + ' largest of ' + rows.length.toLocaleString('en-US') + ' deals.'; }
+})();
+</script></body></html>

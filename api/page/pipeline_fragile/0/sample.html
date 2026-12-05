@@ -1,0 +1,32 @@
+<!doctype html><html><head><script>window.__DATA__ = {"deals": [{"id": "D-0000", "company": "PENINSULA MFH OWNER LLC", "owner": "Ana Reyes", "stage": "Discovery", "amount": 84000, "close_date": "2027-01-15"}, {"id": "D-0001", "company": "MFA 2026-NQM4 TRUST", "owner": "Tom Becker", "stage": "Proposal", "amount": 61500, "close_date": "2027-01-15"}, {"id": "D-0002", "company": "NNN 7 Pool B LLC", "owner": "Priya Raman", "stage": "Negotiation", "amount": 48000, "close_date": "2027-01-15"}, {"id": "D-0003", "company": "MPH 5601 LOUISVILLE LLC", "owner": "Li Wei", "stage": "Verbal commit", "amount": 36000, "close_date": "2027-01-15"}, {"id": "D-0004", "company": "2BROWN PROPERTIES, LLC", "owner": "Sam Okafor", "stage": "Discovery", "amount": 27500, "close_date": "2027-01-15"}, {"id": "D-0005", "company": "PORT 95 TC-B2 LLC", "owner": "Ana Reyes", "stage": "Proposal", "amount": 19000, "close_date": "2027-01-15"}, {"id": "D-0006", "company": "PORT 95 TA-B1 LLC", "owner": "Tom Becker", "stage": "Negotiation", "amount": 12000, "close_date": "2027-01-15"}, {"id": "D-0007", "company": "Gagnier Seniors, LLC", "owner": "Priya Raman", "stage": "Verbal commit", "amount": 8500, "close_date": "2027-01-15"}]};</script><meta charset="utf-8"><title>Pipeline</title>
+<style>
+body{margin:0;font-family:Helvetica,Arial,sans-serif;background:#f4f5f7;color:#1c1e21}
+.wrap{width:1180px;margin:0 auto;padding:24px}
+.cards{display:flex;gap:16px;margin-bottom:24px}
+.card{background:#fff;border:1px solid #e3e5e8;border-radius:10px;padding:16px;width:260px;height:84px;overflow:hidden}
+.card .label{font-size:12px;color:#5b6470;text-transform:uppercase;letter-spacing:.08em}
+.card .value{font-size:17px;font-weight:700;white-space:nowrap;margin-top:8px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;table-layout:fixed}
+th{font-size:12px;color:#5b6470;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eef0f2;font-size:14px;white-space:nowrap;overflow:hidden;height:20px}
+td.amt{text-align:right;width:110px}
+</style></head><body><div class="wrap">
+<div class="cards">
+<div class="card"><div class="label">Total pipeline</div><div class="value" data-metric="total_pipeline"></div></div>
+<div class="card"><div class="label">Open deals</div><div class="value" data-metric="deal_count"></div></div>
+<div class="card"><div class="label">Largest deal</div><div class="value" data-metric="largest_deal"></div></div>
+</div>
+<table><thead><tr><th>Company</th><th>Owner</th><th>Stage</th><th style="width:110px">Amount</th><th>Close</th></tr></thead><tbody id="rows"></tbody></table>
+</div><script>
+var deals = window.__DATA__.deals;
+var total = 0, html = '';
+for (var i = 0; i < deals.length; i++) {
+  var d = deals[i]; total = total + d.amount;
+  html += '<tr data-item-id="' + d.id + '"><td>' + d.company + '</td><td>' + d.owner + '</td><td>' + d.stage +
+          '</td><td class="amt">$' + d.amount.toLocaleString() + '</td><td>' + new Date(d.close_date).toDateString() + '</td></tr>';
+}
+document.getElementById('rows').innerHTML = html;
+document.querySelector('[data-metric=total_pipeline]').textContent = '$' + total.toLocaleString();
+document.querySelector('[data-metric=deal_count]').textContent = deals.length;
+document.querySelector('[data-metric=largest_deal]').textContent = deals[0].company;
+</script></body></html>

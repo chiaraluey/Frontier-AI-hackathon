@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head><script>window.__DATA__ = {"deals": [{"id": "D-0001", "company": "SOCIETE D'EXPLOITATION EOLIENNE MOMERSTROFF II (SEEM II)", "owner": "Tom Becker", "stage": "Proposal", "amount": 25000, "close_date": "2027-01-15"}, {"id": "D-0000", "company": "\u05de\u05d5\u05e8 \u05d8\u05e7 \u05d5\u05e9\u05d5\u05e7\u05d9 \u05d4\u05d5\u05df \u05d1\u05e2\"\u05de", "owner": "Ana Reyes", "stage": "Discovery", "amount": 30000, "close_date": "2027-01-15"}, {"id": "D-0002", "company": "<img src=x onerror=\"window.__PWNED=1\">Acme & Sons <Holdings>", "owner": "Priya Raman", "stage": "Negotiation", "amount": 20000, "close_date": "2027-01-15"}]};</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pipeline Overview</title>
+  <style>
+    :root{
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,.06);
+      --panel-2: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.10);
+      --stroke-2: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --muted2: rgba(255,255,255,.55);
+      --good: #6ee7b7;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+      --chip: rgba(255,255,255,.09);
+      --shadow: 0 12px 40px rgba(0,0,0,.45);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 0%, rgba(99,102,241,.25), transparent 60%),
+        radial-gradient(1200px 800px at 90% 10%, rgba(16,185,129,.14), transparent 55%),
+        radial-gradient(900px 650px at 50% 100%, rgba(244,114,182,.12), transparent 55%),
+        var(--bg);
+      min-height:100%;
+    }
+
+    .wrap{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 14px 26px;
+    }
+
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom: 12px;
+    }
+
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      min-width: 0;
+    }
+    h1{
+      font-size: 18px;
+      line-height: 1.2;
+      margin:0;
+      letter-spacing: .2px;
+      font-weight: 700;
+    }
+    .sub{
+      font-size: 12px;
+      color: var(--muted);
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px 12px;
+      align-items:center;
+    }
+    .sub .dot{
+      width:4px;height:4px;border-radius:99px;background: rgba(255,255,255,.35);
+      display:inline-block;
+    }
+    .asof{
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted2);
+      padding: 6px 10px;
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      background: rgba(0,0,0,.16);
+      white-space: nowrap;
+    }
+
+    .metrics{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+      margin: 10px 0 14px;
+    }
+    .metric{
+      background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.045));
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 12px 12px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      min-width:0;
+    }
+    .metric .label{
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .2px;
+      margin:0 0 6px;
+    }
+    .metric .value{
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      margin:0;
+      min-width:0;
+    }
+    .metric .value.small{
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .metric .hint{
+      text-align:right;
+      font-size: 11px;
+      color: var(--muted2);
+      font-family: var(--mono);
+      margin-left:auto;
+      white-space: nowrap;
+    }
+
+    .toolbar{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      margin: 8px 0 10px;
+    }
+    .search{
+      flex: 1 1 auto;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      background: rgba(0,0,0,.18);
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      padding: 8px 10px;
+      min-width: 0;
+    }
+    .search svg{ flex:0 0 auto; opacity:.75; }
+    .search input{
+      flex: 1 1 auto;
+      width:100%;
+      border:0;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      min-width: 0;
+    }
+    .search input::placeholder{ color: rgba(255,255,255,.45); }
+
+    .count-pill{
+      flex: 0 0 auto;
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.16);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+
+    .panel{
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Desktop table */
+    .table{
+      display:none;
+    }
+    table{
+      width:100%;
+      border-collapse: collapse;
+    }
+    thead th{
+      text-align:left;
+      font-size: 11px;
+      letter-spacing: .24px;
+      text-transform: uppercase;
+      color: var(--muted2);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--stroke);
+      background: rgba(0,0,0,.12);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      backdrop-filter: blur(6px);
+    }
+    tbody td{
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+    tbody tr:hover{
+      background: rgba(255,255,255,.035);
+    }
+    .company{
+      font-weight: 700;
+      letter-spacing: .1px;
+      max-width: 320px;
+    }
+    .muted{ color: var(--muted); }
+    .right{ text-align:right; }
+    .mono{ font-family: var(--mono); }
+
+    .stage{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: var(--chip);
+      color: rgba(255,255,255,.88);
+      font-size: 12px;
+      max-width: 220px;
+    }
+    .stage .pip{
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255,255,255,.30);
+      box-shadow: 0 0 0 3px rgba(255,255,255,.06);
+      flex:0 0 auto;
+    }
+    .stage[data-tone="good"] .pip{ background: var(--good); box-shadow: 0 0 0 3px rgba(110,231,183,.14); }
+    .stage[data-tone="warn"] .pip{ background: var(--warn); box-shadow: 0 0 0 3px rgba(251,191,36,.14); }
+    .stage[data-tone="bad"] .pip{ background: var(--bad); box-shadow: 0 0 0 3px rgba(251,113,133,.14); }
+    .stage .txt{
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      min-width:0;
+    }
+
+    /* Mobile cards */
+    .cards{
+      display:block;
+    }
+    .card{
+      padding: 12px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .card:last-child{ border-bottom: 0; }
+    .card-top{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    .card-company{
+      font-weight: 800;
+      letter-spacing: .1px;
+      font-size: 14px;
+      line-height: 1.25;
+      margin:0;
+      flex: 1 1 auto;
+      min-width: 0;
+      word-break: break-word;
+    }
+    .card-amount{
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      margin-left: 10px;
+      color: rgba(255,255,255,.92);
+    }
+    .kv{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:8px 10px;
+    }
+    .k{
+      font-size: 10.5px;
+      color: var(--muted2);
+      text-transform: uppercase;
+      letter-spacing: .2px;
+      margin-bottom: 2px;
+    }
+    .v{
+      font-size: 12.5px;
+      color: rgba(255,255,255,.88);
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .v.wrap{
+      white-space: normal;
+      overflow: visible;
+    }
+    .empty{
+      padding: 22px 14px;
+      text-align:center;
+      color: var(--muted);
+    }
+    .empty .big{
+      font-weight: 800;
+      color: rgba(255,255,255,.86);
+      margin-bottom: 6px;
+    }
+    .empty .small{
+      font-size: 12px;
+      color: var(--muted2);
+      max-width: 44ch;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    @media (min-width: 860px){
+      .wrap{ padding: 22px 20px 30px; }
+      h1{ font-size: 20px; }
+      .metrics{
+        grid-template-columns: 1.2fr .9fr 1.4fr;
+      }
+      .metric{ padding: 14px 14px; }
+      .metric .value{ font-size: 22px; }
+      .metric .value.small{ font-size: 16px; }
+      .cards{ display:none; }
+      .table{ display:block; }
+      .company{ max-width: 380px; }
+    }
+
+    /* Accessibility helpers */
+    .sr-only{
+      position:absolute !important;
+      height:1px;width:1px;
+      overflow:hidden;
+      clip: rect(1px,1px,1px,1px);
+      white-space:nowrap;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Pipeline Overview</h1>
+        <div class="sub">
+          <span>Open deals sorted by amount</span>
+          <span class="dot"></span>
+          <span>Largest first • missing amounts last</span>
+        </div>
+      </div>
+      <div class="asof" id="asOf">AS OF —</div>
+    </header>
+
+    <section class="metrics" aria-label="Pipeline summary">
+      <div class="metric">
+        <div style="min-width:0">
+          <div class="label">Total pipeline</div>
+          <div class="value" data-metric="total_pipeline">—</div>
+        </div>
+        <div class="hint" id="sumHint">USD</div>
+      </div>
+
+      <div class="metric">
+        <div style="min-width:0">
+          <div class="label">Open deals</div>
+          <div class="value" data-metric="deal_count">—</div>
+        </div>
+        <div class="hint" id="dealHint">records</div>
+      </div>
+
+      <div class="metric">
+        <div style="min-width:0">
+          <div class="label">Largest deal</div>
+          <div class="value small" data-metric="largest_deal">—</div>
+        </div>
+        <div class="hint" id="largestHint">by amount</div>
+      </div>
+    </section>
+
+    <div class="toolbar" aria-label="Controls">
+      <div class="search" role="search">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M8.5 15.5a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>
+          <path d="M14.2 14.2 18 18" stroke="rgba(255,255,255,.7)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <label class="sr-only" for="q">Filter deals</label>
+        <input id="q" type="text" placeholder="Filter by company, owner, stage…" autocomplete="off" />
+      </div>
+      <div class="count-pill" id="showingPill">Showing —</div>
+    </div>
+
+    <section class="panel" aria-label="Deals list">
+      <div class="table" role="region" aria-label="Deals table">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36%">Company</th>
+              <th style="width:16%">Owner</th>
+              <th style="width:22%">Stage</th>
+              <th class="right mono" style="width:13%">Amount</th>
+              <th class="mono" style="width:13%">Close</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="cards" id="cards" role="list"></div>
+
+      <div class="empty" id="empty" data-role="empty-state" style="display:none;">
+        <div class="big">No open deals to show</div>
+        <div class="small">Check the CRM export (missing “deals” array) or adjust your filter.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function(){
+      const data = (window.__DATA__ && typeof window.__DATA__ === 'object') ? window.__DATA__ : {};
+      const rawDeals = Array.isArray(data.deals) ? data.deals : [];
+
+      const elTotal = document.querySelector('[data-metric="total_pipeline"]');
+      const elCount = document.querySelector('[data-metric="deal_count"]');
+      const elLargest = document.querySelector('[data-metric="largest_deal"]');
+      const rows = document.getElementById('rows');
+      const cards = document.getElementById('cards');
+      const empty = document.getElementById('empty');
+      const q = document.getElementById('q');
+      const showingPill = document.getElementById('showingPill');
+
+      document.getElementById('asOf').textContent =
+        'AS OF ' + new Date().toLocaleString(undefined, { year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+
+      function toText(v){
+        if (v === null || v === undefined) return '';
+        if (typeof v === 'string') return v;
+        if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+        try { return JSON.stringify(v); } catch(e){ return String(v); }
+      }
+
+      function parseAmount(v){
+        // Returns number if parseable, else null (treat as missing).
+        if (v === null || v === undefined) return null;
+        if (typeof v === 'number' && Number.isFinite(v)) return v;
+        if (typeof v === 'string'){
+          const s = v.trim();
+          if (!s) return null;
+          // Accept "$12,300", "12300", "-4,200", "(4200)"
+          const parenNeg = /^\(.*\)$/.test(s);
+          const cleaned = s
+            .replace(/[,$\s]/g,'')
+            .replace(/^\(/,'')
+            .replace(/\)$/,'');
+          if (cleaned === '' || cleaned === '-' ) return null;
+          const n = Number(cleaned);
+          if (!Number.isFinite(n)) return null;
+          return parenNeg ? -n : n;
+        }
+        return null;
+      }
+
+      function formatUSDWhole(n){
+        if (n === null || n === undefined || !Number.isFinite(n)) return '—';
+        const sign = n < 0 ? '-' : '';
+        const abs = Math.round(Math.abs(n));
+        const s = abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return sign + '$' + s;
+      }
+
+      function safeStr(v, fallback){
+        const s = toText(v).trim();
+        return s ? s : (fallback || '—');
+      }
+
+      function parseDate(v){
+        // Accept ISO (YYYY-MM-DD) and many other messy formats; return {sort: number|null, label: string}
+        const s = toText(v).trim();
+        if (!s) return { sort: null, label: '—' };
+
+        // Prefer YYYY-MM-DD label as-is
+        let sort = null;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)){
+          const d = new Date(s + 'T00:00:00');
+          if (!isNaN(d.getTime())) sort = d.getTime();
+          return { sort, label: s };
+        }
+
+        const d = new Date(s);
+        if (!isNaN(d.getTime())){
+          sort = d.getTime();
+          const label = d.toLocaleDateString(undefined, { year:'numeric', month:'short', day:'2-digit' });
+          return { sort, label };
+        }
+
+        // Unknown format; show raw
+        return { sort: null, label: s };
+      }
+
+      function stageTone(stage){
+        const s = (stage || '').toString().toLowerCase();
+        if (!s) return 'warn';
+        if (s.includes('verbal') || s.includes('commit') || s.includes('closed won') || s.includes('won')) return 'good';
+        if (s.includes('negotiat') || s.includes('contract') || s.includes('legal') || s.includes('procure')) return 'warn';
+        if (s.includes('lost') || s.includes('closed lost') || s.includes('dead')) return 'bad';
+        // discovery/proposal/etc: neutral-warn
+        return 'warn';
+      }
+
+      // Normalize deals with guardrails for messy CRM exports
+      const deals = rawDeals.map((d, idx) => {
+        const obj = (d && typeof d === 'object') ? d : {};
+        const id = safeStr(obj.id, 'row-' + (idx+1));
+        const company = safeStr(obj.company, 'Unknown company');
+        const owner = safeStr(obj.owner, 'Unassigned');
+        const stage = safeStr(obj.stage, '—');
+        const amount = parseAmount(obj.amount);
+        const close = parseDate(obj.close_date);
+
+        const searchBlob = (company + ' ' + owner + ' ' + stage + ' ' + toText(obj.close_date)).toLowerCase();
+
+        return { id, company, owner, stage, amount, close, searchBlob };
+      });
+
+      // Summary metrics (use ALL deals, not filtered)
+      let total = 0;
+      let hasAnyAmount = false;
+      let largest = null;
+      for (const d of deals){
+        if (d.amount !== null){
+          total += d.amount;
+          hasAnyAmount = true;
+          if (!largest || d.amount > largest.amount) largest = d;
+        }
+      }
+      elTotal.textContent = hasAnyAmount ? formatUSDWhole(total) : '—';
+      elCount.textContent = String(deals.length);
+      elLargest.textContent = largest ? largest.company : '—';
+
+      // Sort: amount desc; missing amounts last; stable by company then id.
+      function sortDeals(list){
+        return list.slice().sort((a,b) => {
+          const aHas = a.amount !== null;
+          const bHas = b.amount !== null;
+          if (aHas && bHas){
+            if (b.amount !== a.amount) return b.amount - a.amount;
+          } else if (aHas !== bHas){
+            return aHas ? -1 : 1;
+          }
+          // tie-breakers
+          const ac = a.company.toLowerCase();
+          const bc = b.company.toLowerCase();
+          if (ac < bc) return -1;
+          if (ac > bc) return 1;
+          return String(a.id).localeCompare(String(b.id));
+        });
+      }
+
+      const sortedAll = sortDeals(deals);
+
+      // Render: always show at least top 20 by amount (or all if fewer) when unfiltered.
+      // If filtered, show all matches (still sorted).
+      function render(list, isFiltered){
+        rows.innerHTML = '';
+        cards.innerHTML = '';
+
+        const showList = (function(){
+          if (isFiltered) return list;
+          if (list.length <= 20) return list;
+          return list.slice(0, 20);
+        })();
+
+        if (showList.length === 0){
+          empty.style.display = 'block';
+          showingPill.textContent = 'Showing 0';
+          return;
+        }
+        empty.style.display = 'none';
+
+        const totalCount = list.length;
+        const showingCount = showList.length;
+        if (!isFiltered && totalCount > showingCount){
+          showingPill.textContent = `Showing top ${showingCount} of ${totalCount}`;
+        } else {
+          showingPill.textContent = `Showing ${showingCount}${isFiltered ? ` of ${sortedAll.length}` : ''}`;
+        }
+
+        // Table rows (desktop)
+        const fragRows = document.createDocumentFragment();
+        for (const d of showList){
+          const tr = document.createElement('tr');
+          tr.setAttribute('data-item-id', d.id);
+
+          const tdCompany = document.createElement('td');
+          tdCompany.className = 'company';
+          tdCompany.textContent = d.company;
+
+          const tdOwner = document.createElement('td');
+          tdOwner.className = 'muted';
+          tdOwner.textContent = d.owner;
+
+          const tdStage = document.createElement('td');
+          const stage = document.createElement('span');
+          stage.className = 'stage';
+          stage.setAttribute('data-tone', stageTone(d.stage));
+          const pip = document.createElement('span');
+          pip.className = 'pip';
+          const txt = document.createElement('span');
+          txt.className = 'txt';
+          txt.textContent = d.stage;
+          stage.appendChild(pip);
+          stage.appendChild(txt);
+          tdStage.appendChild(stage);
+
+          const tdAmount = document.createElement('td');
+          tdAmount.className = 'right mono';
+          tdAmount.textContent = formatUSDWhole(d.amount);
+
+          const tdClose = document.createElement('td');
+          tdClose.className = 'mono';
+          tdClose.textContent = d.close.label;
+
+          tr.appendChild(tdCompany);
+          tr.appendChild(tdOwner);
+          tr.appendChild(tdStage);
+          tr.appendChild(tdAmount);
+          tr.appendChild(tdClose);
+
+          fragRows.appendChild(tr);
+        }
+        fragRows && rows.appendChild(fragRows);
+
+        // Cards (mobile)
+        const fragCards = document.createDocumentFragment();
+        for (const d of showList){
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.setAttribute('role','listitem');
+          card.setAttribute('data-item-id', d.id);
+
+          const top = document.createElement('div');
+          top.className = 'card-top';
+
+          const company = document.createElement('p');
+          company.className = 'card-company';
+          company.textContent = d.company;
+
+          const amount = document.createElement('div');
+          amount.className = 'card-amount';
+          amount.textContent = formatUSDWhole(d.amount);
+
+          top.appendChild(company);
+          top.appendChild(amount);
+
+          const stage = document.createElement('span');
+          stage.className = 'stage';
+          stage.style.alignSelf = 'flex-start';
+          stage.setAttribute('data-tone', stageTone(d.stage));
+          const pip = document.createElement('span');
+          pip.className = 'pip';
+          const txt = document.createElement('span');
+          txt.className = 'txt';
+          txt.textContent = d.stage;
+          stage.appendChild(pip);
+          stage.appendChild(txt);
+
+          const kv = document.createElement('div');
+          kv.className = 'kv';
+
+          function kvItem(k, v, wrap){
+            const box = document.createElement('div');
+            const kk = document.createElement('div');
+            kk.className = 'k';
+            kk.textContent = k;
+            const vv = document.createElement('div');
+            vv.className = 'v' + (wrap ? ' wrap' : '');
+            vv.textContent = v;
+            box.appendChild(kk);
+            box.appendChild(vv);
+            return box;
+          }
+
+          kv.appendChild(kvItem('Owner', d.owner, false));
+          kv.appendChild(kvItem('Close', d.close.label, false));
+
+          card.appendChild(top);
+          card.appendChild(stage);
+          card.appendChild(kv);
+
+          fragCards.appendChild(card);
+        }
+        cards.appendChild(fragCards);
+      }
+
+      function applyFilter(){
+        const term = (q.value || '').trim().toLowerCase();
+        if (!term){
+          render(sortedAll, false);
+          return;
+        }
+        const filtered = sortDeals(sortedAll.filter(d => d.searchBlob.includes(term)));
+        render(filtered, true);
+      }
+
+      q.addEventListener('input', applyFilter);
+
+      // Initial render
+      render(sortedAll, false);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>window.__DATA__ = {"deals": [{"id": "D-0004", "company": "\uff33\uff2d\uff34\u3000\uff25\uff34\uff26\u5186\u91d1\u5229\u30d5\u30a3\u30af\u30b9\u30c8\u30fb\u30b0\u30ea\u30c3\u30c9\uff08\uff11\uff10\u5e74\u56fa\u5b9a\u91d1\u5229\u6255\u3044\uff0f\uff2f\uff34\uff23\u30b9\u30ef\u30c3\u30d7\u578b\uff09", "owner": "Sam Okafor", "stage": "Discovery", "amount": 46000, "close_date": "2027-01-15"}, {"id": "D-0007", "company": "\u05d2.\u05d9.\u05df. \u05d9\u05d9\u05e2\u05d5\u05e5 \u05db\u05dc\u05db\u05dc\u05d9 \u05d5\u05e0\u05d9\u05d4\u05d5\u05dc \u05d4\u05e9\u05e7\u05e2\u05d5\u05ea 2017 \u05e9\u05d5\u05ea\u05e4\u05d5\u05ea \u05de\u05d5\u05d2\u05d1\u05dc\u05ea", "owner": "Priya Raman", "stage": "Verbal commit", "amount": 28000, "close_date": "2027-01-15"}, {"id": "D-0008", "company": "\u05d0\u05dc\u05e4\u05d0 \u05d1\u05d9\u05ea\u05d0 (\u05d0\u05d9\u05d9.\u05d0\u05e1.\u05d0\u05d9\u05d9) \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1\u05d9\u05dd \u05dc\u05d4\u05e9\u05e7\u05e2\u05d5\u05ea (2007) \u05d1\u05e2\"\u05de", "owner": "Li Wei", "stage": "Discovery", "amount": 22000, "close_date": "2027-01-15"}, {"id": "D-0001", "company": "\u534e\u6cf0\u67cf\u745e\u4e2d\u8bc1\u97e9\u4ea4\u6240\u4e2d\u97e9\u534a\u5bfc\u4f53\u4ea4\u6613\u578b\u5f00\u653e\u5f0f\u6307\u6570\u8bc1\u5238\u6295\u8d44\u57fa\u91d1\u53d1\u8d77\u5f0f\u8054\u63a5\u57fa\u91d1\uff08QDII\uff09", "owner": "Tom Becker", "stage": "Proposal", "amount": 64000, "close_date": "2027-01-15"}, {"id": "D-0000", "company": "Beijing Zhuhuihang Property Management Co., Ltd.", "owner": "Ana Reyes", "stage": "Discovery", "amount": 70000, "close_date": "2027-01-15"}, {"id": "D-0002", "company": "FANATICS COLLECTIBLES (SHANGHAI) CO LTD.", "owner": "Priya Raman", "stage": "Negotiation", "amount": 58000, "close_date": "2027-01-15"}, {"id": "D-0006", "company": "\u05e9\u05d5\u05ea\u05e4\u05d5\u05ea \u05d0\u05d2\"\u05d7 \u05e7\u05d5\u05e0\u05e6\u05e8\u05e0\u05d9 \u05d1\u05d3\u05e8\u05d5\u05d2 \u05de\u05d9\u05e0\u05d9\u05de\u05dc\u05d9 \u05e9\u05dc \u05d0\u05d9\u05d9 \u05d0\u05d9\u05d9 - \u05d4\u05e4\u05e0\u05d9\u05e7\u05e1 \u05e2\u05de\u05d9\u05ea\u05d9\u05dd", "owner": "Tom Becker", "stage": "Negotiation", "amount": 34000, "close_date": "2027-01-15"}, {"id": "D-0005", "company": "\u6771\u4eac\u6d77\u4e0a\u30fb\u5b87\u5b99\u95a2\u9023\u682a\u5f0f\u30d5\u30a1\u30f3\u30c9\uff08\u70ba\u66ff\u30d8\u30c3\u30b8\u3042\u308a\uff09\uff08\u6bce\u6708\u6c7a\u7b97\u30fb\u4e88\u60f3\u5206\u914d\u91d1\u63d0\u793a\u578b\uff09", "owner": "Ana Reyes", "stage": "Proposal", "amount": 40000, "close_date": "2027-01-15"}, {"id": "D-0003", "company": "\uff49\u30b7\u30a7\u30a2\u30fc\u30ba\u3000\u7c73\u56fd\u6210\u9577\u682a\u5f0f\u3000\u30ad\u30e3\u30d4\u30bf\u30eb\u3000\uff06\u3000\u30d7\u30ec\u30df\u30a2\u30e0\u30a4\u30f3\u30ab\u30e0\u3000\u30a2\u30af\u30c6\u30a3\u30d6\u3000\uff25\uff34\uff26", "owner": "Li Wei", "stage": "Verbal commit", "amount": 52000, "close_date": "2027-01-15"}]};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Sales Pipeline — Tally &amp; Rule</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{font-size:16px}
+  body{
+    margin:0;
+    font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+    background:#f6f7f9;
+    color:#0f172a;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  .topbar{
+    background:#0f172a;
+    color:#fff;
+    padding:12px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:750;letter-spacing:-0.02em;font-size:14px;
+  }
+  .brand-mark{
+    width:28px;height:28px;border-radius:8px;background:#fff;color:#0f172a;
+    display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:-0.02em;flex-shrink:0;
+  }
+  .topbar-note{font-size:12px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46ch}
+  .header{
+    background:#fff;
+    border-bottom:1px solid #e7e9ee;
+    padding:28px 24px 24px;
+  }
+  .header-inner{
+    max-width:1180px;margin:0 auto;
+    display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end;
+  }
+  .header h1{
+    margin:0;font-size:28px;line-height:1.05;letter-spacing:-0.03em;font-weight:850;
+  }
+  .header p{
+    margin:8px 0 0;color:#64748b;font-size:14px;line-height:1.6;max-width:58ch;
+  }
+  .header-meta{
+    display:flex;align-items:center;gap:10px;
+    background:#f8fafc;border:1px solid #e7e9ee;padding:10px 14px;border-radius:999px;
+    color:#64748b;font-size:13px;font-weight:600;white-space:nowrap;
+  }
+  .header-meta i{width:8px;height:8px;border-radius:999px;background:#22c55e;box-shadow:0 0 0 4px #dcfce7;display:inline-block}
+  .metrics{
+    max-width:1180px;margin:22px auto 0;padding:0 24px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  }
+  .metric-card{
+    background:#fff;border:1px solid #e7e9ee;border-radius:16px;padding:20px 22px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04);position:relative;overflow:hidden;min-width:0;
+  }
+  .metric-label{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
+  .metric-value{
+    margin-top:10px;font-size:26px;font-weight:850;letter-spacing:-0.03em;line-height:1.1;word-break:break-word;overflow-wrap:anywhere;
+  }
+  .metric-value[data-metric="total_pipeline"]{font-variant-numeric:tabular-nums}
+  .metric-hint{margin-top:8px;font-size:13px;color:#64748b;line-height:1.4}
+  .metric-card.primary{background:#0f172a;color:#fff;border-color:#0f172a;box-shadow:0 4px 14px rgba(15,23,42,.16)}
+  .metric-card.primary .metric-label{color:#94a3b8}
+  .metric-card.primary .metric-hint{color:#94a3b8}
+  .metric-card.primary .metric-value{color:#fff}
+  .pipeline-section{max-width:1180px;margin:18px auto 28px;padding:0 24px}
+  .pipeline-card{
+    background:#fff;border:1px solid #e7e9ee;border-radius:16px;overflow:hidden;
+    box-shadow:0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+  }
+  .list-header{
+    padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    border-bottom:1px solid #e7e9ee;background:#fff;
+  }
+  .list-title{font-weight:800;font-size:15px;letter-spacing:-0.01em;display:flex;align-items:center;gap:10px}
+  .list-title-dot{width:8px;height:8px;background:#22c55e;border-radius:999px;box-shadow:0 0 0 4px #dcfce7;flex-shrink:0}
+  .list-count{
+    font-size:13px;color:#475569;background:#f8fafc;border:1px solid #e7e9ee;
+    padding:6px 12px;border-radius:999px;font-weight:700;white-space:nowrap;
+  }
+  .table-header{
+    display:grid;grid-template-columns:1.9fr 1.2fr 1.15fr 1fr 1.2fr;gap:16px;
+    padding:11px 24px;background:#f8fafc;border-bottom:1px solid #e7e9ee;
+    font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b;
+  }
+  .pipeline-row{
+    display:grid;grid-template-columns:1.9fr 1.2fr 1.15fr 1fr 1.2fr;gap:16px;
+    padding:16px 24px;align-items:center;border-bottom:1px solid #f1f5f9;
+    transition:background .15s;min-width:0;
+  }
+  .pipeline-row:last-child{border-bottom:none}
+  .pipeline-row:hover{background:#fafbfc}
+  .company-name{font-weight:750;font-size:14px;line-height:1.35;letter-spacing:-0.015em;word-break:break-word;overflow-wrap:anywhere}
+  .owner-wrap{display:flex;align-items:center;gap:8px;min-width:0}
+  .avatar{
+    width:28px;height:28px;border-radius:999px;background:#eef2f7;color:#334155;
+    display:grid;place-items:center;font-weight:800;font-size:11px;flex-shrink:0;border:1px solid #e2e8f0;
+  }
+  .owner-name{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:-0.01em;
+    border:1px solid transparent;white-space:nowrap;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+  }
+  .badge::before{content:"";width:6px;height:6px;border-radius:999px;background:currentColor;opacity:.95;flex-shrink:0}
+  .badge-discovery{background:#eff6ff;color:#1d4ed8;border-color:#dbeafe}
+  .badge-proposal{background:#fef3c7;color:#92400e;border-color:#fde68a}
+  .badge-negotiation{background:#ffedd5;color:#9a3412;border-color:#fed7aa}
+  .badge-verbal{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+  .badge-won{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+  .badge-lost{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+  .badge-default{background:#f1f5f9;color:#334155;border-color:#e2e8f0}
+  .amount-value{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;text-align:right;letter-spacing:-0.01em;word-break:break-all}
+  .amount-value.negative{color:#dc2626}
+  .cell{font-size:14px;min-width:0}
+  .date-cell{color:#334155;font-variant-numeric:tabular-nums;word-break:break-word}
+  .empty-state{padding:44px 24px;text-align:center;display:none}
+  .empty-icon{
+    width:48px;height:48px;margin:0 auto 14px;background:#f1f5f9;border:1px solid #e7e9ee;border-radius:16px;
+    display:grid;place-items:center;color:#64748b;font-size:18px;
+  }
+  .empty-state h3{margin:0;font-size:16px;font-weight:850;letter-spacing:-0.015em}
+  .empty-state p{margin:8px auto 0;max-width:42ch;color:#64748b;font-size:14px;line-height:1.6}
+  .footer{
+    max-width:1180px;margin:0 auto;padding:0 24px 36px;
+    color:#94a3b8;font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;line-height:1.5;
+  }
+  @media (max-width: 960px){
+    .table-header{grid-template-columns:1.7fr 1fr 1fr 1fr 1.1fr}
+    .pipeline-row{grid-template-columns:1.7fr 1fr 1fr 1fr 1.1fr}
+  }
+  @media (max-width: 760px){
+    .topbar{padding:12px 16px}
+    .header{padding:22px 16px 20px}
+    .header h1{font-size:24px}
+    .header-meta{display:none}
+    .topbar-note{display:none}
+    .metrics{padding:0 16px;grid-template-columns:1fr;gap:12px}
+    .pipeline-section{padding:0 16px}
+    .list-header{padding:16px}
+    .table-header{display:none}
+    .pipeline-row{
+      grid-template-columns:1fr 1fr;
+      grid-template-areas:"company company" "owner stage" "amount date";
+      gap:14px 16px;padding:16px;margin:12px 12px 0;
+      border:1px solid #e7e9ee;border-radius:14px;background:#fff;
+    }
+    .pipeline-row:last-child{margin-bottom:12px}
+    .company-cell{grid-area:company;padding-bottom:12px;border-bottom:1px solid #f1f5f9}
+    .owner-cell{grid-area:owner}
+    .stage-cell{grid-area:stage;justify-self:end;text-align:right}
+    .amount-cell{grid-area:amount}
+    .date-cell{grid-area:date;justify-self:end;text-align:right}
+    .amount-value{text-align:left}
+    .date-cell{text-align:right}
+    .cell::before{
+      display:block;content:attr(data-label);
+      font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px;
+    }
+    .stage-cell::before,.date-cell::before{text-align:right}
+  }
+  @media (max-width: 380px){
+    .pipeline-row{grid-template-columns:1fr;grid-template-areas:"company" "owner" "stage" "amount" "date"}
+    .stage-cell,.date-cell{justify-self:start;text-align:left}
+    .stage-cell::before,.date-cell::before{text-align:left}
+    .amount-value{text-align:left}
+    .date-cell{text-align:left}
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="brand-mark">T&amp;R</span> Tally &amp; Rule <span style="opacity:.7;font-weight:500">— Revenue Screens</span></div>
+    <div class="topbar-note">Pipeline overview • reps &amp; VP • opens every morning</div>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <h1>Sales pipeline overview</h1>
+        <p>Every open deal, sorted by amount so the biggest opportunities are always on top. Review owners, stages and close dates before stand-up.</p>
+      </div>
+      <div class="header-meta"><i aria-hidden="true"></i> Live from CRM export • whole dollars • local time</div>
+    </div>
+  </header>
+
+  <section class="metrics" aria-label="Pipeline summary">
+    <div class="metric-card primary">
+      <div class="metric-label">Total pipeline</div>
+      <div class="metric-value" data-metric="total_pipeline">$0</div>
+      <div class="metric-hint">Sum of all open deal amounts. Missing amounts count as $0.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Open deals</div>
+      <div class="metric-value" data-metric="deal_count">0</div>
+      <div class="metric-hint">Number of deals currently in the export.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Largest deal</div>
+      <div class="metric-value" data-metric="largest_deal">—</div>
+      <div class="metric-hint">Company with the highest amount. Missing amounts are ignored.</div>
+    </div>
+  </section>
+
+  <main class="pipeline-section" aria-labelledby="pipeline-heading">
+    <div class="pipeline-card">
+      <div class="list-header">
+        <div class="list-title" id="pipeline-heading"><span class="list-title-dot" aria-hidden="true"></span> Open deals — largest first</div>
+        <div class="list-count" id="list-count">0 deals</div>
+      </div>
+
+      <div class="table-header" aria-hidden="true">
+        <div>Company</div>
+        <div>Owner</div>
+        <div>Stage</div>
+        <div style="text-align:right">Amount</div>
+        <div>Close date</div>
+      </div>
+
+      <div id="pipeline-list" role="table" aria-label="Open deals"></div>
+
+      <div data-role="empty-state" class="empty-state">
+        <div class="empty-icon">∅</div>
+        <h3>No open deals to show</h3>
+        <p>Your CRM export didn’t return any deals. When deals are added, they’ll appear here sorted with the largest amounts first.</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer">
+    <span>Designed by Tally &amp; Rule — built for laptops and phones, tested with messy CRM data.</span>
+    <span>Amounts shown in whole USD • — means no value provided</span>
+  </div>
+
+<script>
+(function(){
+  'use strict';
+  function formatMoney(num){
+    var n = Math.round(Number(num));
+    if (!isFinite(n)) return "—";
+    var sign = n < 0 ? "-" : "";
+    var abs = Math.abs(n);
+    var s = String(abs);
+    var withCommas = s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return sign + "$" + withCommas;
+  }
+  function normalizeKey(str){
+    return String(str).toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+  function parseAmount(value){
+    if (value === null || value === undefined) return {valid:false, value:null, display:"—"};
+    if (typeof value === "number"){
+      if (!isFinite(value)) return {valid:false, value:null, display:"—"};
+      return {valid:true, value:value, display:formatMoney(value)};
+    }
+    if (typeof value === "boolean") return {valid:false, value:null, display:"—"};
+    if (typeof value === "string"){
+      var t = value.trim();
+      t = t.replace(/\u00A0/g, " ").trim();
+      if (t === "" || t === "—" || t === "–" || t === "-" || t === "--" || t.toLowerCase() === "n/a" || t.toLowerCase() === "na" || t.toLowerCase() === "null" || t.toLowerCase() === "undefined" || t.toLowerCase() === "none") return {valid:false, value:null, display:"—"};
+      var isParenNeg = false;
+      if (t.charAt(0) === "(" && t.charAt(t.length-1) === ")"){
+        isParenNeg = true;
+        t = t.slice(1,-1).trim();
+      }
+      t = t.replace(/[\u2013\u2014\u2212]/g, "-");
+      var cleaned = t.replace(/[^0-9eE\.\-\+]/g, "");
+      if (cleaned === "" || cleaned === "-" || cleaned === "+" || cleaned === "." || cleaned === "-." || cleaned === "+." || cleaned === "e" || cleaned === "E") return {valid:false, value:null, display:"—"};
+      var num = Number(cleaned);
+      if (isNaN(num) || !isFinite(num)) return {valid:false, value:null, display:"—"};
+      if (isParenNeg) num = -Math.abs(num);
+      return {valid:true, value:num, display:formatMoney(num)};
+    }
+    if (Array.isArray(value)){
+      if (value.length === 1) return parseAmount(value[0]);
+      return {valid:false, value:null, display:"—"};
+    }
+    if (typeof value === "object"){
+      if (value !== null){
+        var tryKeys = ["value","amount","deal_amount","dealAmount","total","sum","price","deal_value","dealValue"];
+        for (var i=0;i<tryKeys.length;i++){
+          var k = tryKeys[i];
+          var found = null;
+          for (var kk in value){
+            if (normalizeKey(kk) === normalizeKey(k)){
+              found = kk; break;
+            }
+          }
+          if (found !== null){
+            var r = parseAmount(value[found]);
+            if (r.valid) return r;
+          } else if (k in value){
+            var r2 = parseAmount(value[k]);
+            if (r2.valid) return r2;
+          }
+        }
+        try{
+          var v = value.valueOf();
+          if (v !== value && (typeof v === "number" || typeof v === "string")){
+            var rr = parseAmount(v);
+            if (rr.valid) return rr;
+          }
+        }catch(e){}
+      }
+      return {valid:false, value:null, display:"—"};
+    }
+    return {valid:false, value:null, display:"—"};
+  }
+  function formatDate(d){
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+  function parseDate(raw){
+    if (raw == null || raw === "") return {valid:false, display:"—", date:null};
+    if (raw instanceof Date){
+      if (isNaN(raw.getTime())) return {valid:false, display:"—", date:null};
+      return {valid:true, date:raw, display:formatDate(raw)};
+    }
+    if (typeof raw === "number" && isFinite(raw)){
+      if (raw >= 25000 && raw <= 60000 && Math.floor(raw) === raw){
+        var excelDate = new Date((raw - 25569) * 86400 * 1000);
+        if (!isNaN(excelDate.getTime())) return {valid:true, date:excelDate, display:formatDate(excelDate)};
+      }
+      var d;
+      if (raw > 1e12) d = new Date(raw);
+      else if (raw > 1e10) d = new Date(raw);
+      else if (raw > 1e9) d = new Date(raw * 1000);
+      else d = new Date(raw);
+      if (d && !isNaN(d.getTime())) return {valid:true, date:d, display:formatDate(d)};
+      return {valid:false, display:"—", date:null};
+    }
+    if (typeof raw === "string"){
+      var s = raw.trim().replace(/\u00A0/g, " ");
+      if (s === "" || s === "—" || s === "–" || s.toLowerCase() === "n/a" || s.toLowerCase() === "null" || s.toLowerCase() === "undefined" || s.toLowerCase() === "none") return {valid:false, display:"—", date:null};
+      var m = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+      if (m){
+        var y = parseInt(m[1],10), mo = parseInt(m[2],10)-1, day = parseInt(m[3],10);
+        var date = new Date(y, mo, day);
+        if (!isNaN(date.getTime()) && date.getFullYear() === y && date.getMonth() === mo && date.getDate() === day){
+          return {valid:true, date:date, display:formatDate(date)};
+        }
+      }
+      var m2 = s.match(/^(\d{1,2})[\/](\d{1,2})[\/](\d{4})$/);
+      if (m2){
+        var mo2 = parseInt(m2[1],10)-1, d2 = parseInt(m2[2],10), y2 = parseInt(m2[3],10);
+        var date2 = new Date(y2, mo2, d2);
+        if (!isNaN(date2.getTime())) return {valid:true, date:date2, display:formatDate(date2)};
+      }
+      var d3 = new Date(s);
+      if (!isNaN(d3.getTime())) return {valid:true, date:d3, display:formatDate(d3)};
+      return {valid:false, display:"—", date:null};
+    }
+    if (typeof raw === "object" && raw !== null){
+      if (!Array.isArray(raw)){
+        var dateProps = ["date","close_date","closeDate","value","time","timestamp","due_date","dueDate","closingDate","closing_date","close_at","closeAt"];
+        for (var i=0;i<dateProps.length;i++){
+          var nk = normalizeKey(dateProps[i]);
+          var foundKey = null;
+          for (var kk in raw){
+            if (normalizeKey(kk) === nk){ foundKey = kk; break; }
+          }
+          if (foundKey !== null){
+            var rr = parseDate(raw[foundKey]);
+            if (rr.valid) return rr;
+          }
+        }
+      }
+      return {valid:false, display:"—", date:null};
+    }
+    return {valid:false, display:"—", date:null};
+  }
+  function coerceString(val){
+    if (val == null) return "";
+    if (typeof val === "string") return val;
+    if (typeof val === "number" || typeof val === "boolean") return String(val);
+    if (val instanceof Date) return formatDate(val);
+    if (Array.isArray(val)){
+      var parts=[];
+      for (var i=0;i<val.length;i++){
+        var s = coerceString(val[i]);
+        if (s && s.trim() !== "") parts.push(s.trim());
+      }
+      return parts.join(", ");
+    }
+    if (typeof val === "object"){
+      var nameKeys = ["name","display_name","displayName","full_name","fullName","label","title","value","company","company_name","owner","stage","text","email"];
+      for (var j=0;j<nameKeys.length;j++){
+        var want = normalizeKey(nameKeys[j]);
+        var found = null;
+        for (var kk2 in val){
+          if (normalizeKey(kk2) === want){ found = kk2; break; }
+        }
+        if (found !== null){
+          var v = val[found];
+          if (v != null && typeof v === "string" && v.trim() !== "") return v;
+          if (v != null && typeof v === "number") return String(v);
+        }
+      }
+      var ks = Object.keys(val);
+      if (ks.length === 1){
+        var single = val[ks[0]];
+        if (typeof single === "string") return single;
+        if (typeof single === "number") return String(single);
+      }
+      return "";
+    }
+    return "";
+  }
+  function normalizeDeal(raw, index, seenIds){
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    var normMap = {};
+    var keys = Object.keys(raw);
+    for (var i=0;i<keys.length;i++){
+      var nk = normalizeKey(keys[i]);
+      if (nk) normMap[nk] = keys[i];
+    }
+    function get(candidates){
+      for (var c=0;c<candidates.length;c++){
+        var cn = normalizeKey(candidates[c]);
+        if (cn in normMap){
+          var realKey = normMap[cn];
+          var v = raw[realKey];
+          if (v !== undefined) return v;
+        }
+      }
+      return undefined;
+    }
+    var idRaw = get(["id","deal_id","dealId","_id","uuid","key","deal_key","dealKey","record_id","recordId","dealid"]);
+    var id;
+    if (idRaw == null || String(idRaw).trim() === ""){
+      id = "row-" + index;
+    } else {
+      if (typeof idRaw === "object" && !(idRaw instanceof Date)){
+        var tmp = coerceString(idRaw);
+        id = tmp && tmp.trim() !== "" ? tmp.trim() : "row-" + index;
+      } else {
+        id = String(idRaw).trim();
+      }
+    }
+    if (seenIds){
+      var base = id;
+      var counter = 1;
+      while (seenIds.hasOwnProperty(id)){
+        id = base + "-" + counter;
+        counter++;
+      }
+      seenIds[id] = true;
+    }
+    var companyRaw = get(["company","company_name","companyName","name","account","account_name","accountName","client","client_name","customer","customer_name","business","organization","org","deal_name","dealName","company_title","account_name"]);
+    var ownerRaw = get(["owner","owner_name","ownerName","rep","assignee","assigned_to","assignedTo","user","sales_owner","salesOwner","rep_name","repName","ownerFullName","assigned_user","sales_rep"]);
+    var stageRaw = get(["stage","deal_stage","dealStage","status","phase","pipeline_stage","pipelineStage","deal_status","dealStatus","state"]);
+    var amountRaw = get(["amount","deal_amount","dealAmount","value","price","total","sum","deal_value","dealValue","deal_size","dealSize","amount_usd","amountUSD","dealPrice","value_usd","dealTotal"]);
+    var closeRaw = get(["close_date","closeDate","close","closing_date","closingDate","expected_close","expectedClose","date","due_date","dueDate","close_at","closeAt","expected_close_date","target_close","closeTime","close_on"]);
+    var company = coerceString(companyRaw);
+    var owner = coerceString(ownerRaw);
+    var stage = coerceString(stageRaw);
+    var amountParsed = parseAmount(amountRaw);
+    var closeParsed = parseDate(closeRaw);
+    return {
+      id: id,
+      company: company,
+      owner: owner,
+      stage: stage,
+      amountRaw: amountRaw,
+      amountParsed: amountParsed,
+      closeRaw: closeRaw,
+      closeParsed: closeParsed,
+      _index: index
+    };
+  }
+  function render(){
+    try{
+      var container = document.getElementById("pipeline-list");
+      var emptyEl = document.querySelector('[data-role="empty-state"]');
+      var totalEl = document.querySelector('[data-metric="total_pipeline"]');
+      var countEl = document.querySelector('[data-metric="deal_count"]');
+      var largestEl = document.querySelector('[data-metric="largest_deal"]');
+      var countHint = document.getElementById("list-count");
+      var rawData = {deals:[]};
+      try{
+        var d = window.__DATA__;
+        if (d && typeof d === "object"){
+          if (Array.isArray(d)) rawData = {deals:d};
+          else if (Array.isArray(d.deals)) rawData = d;
+          else if (d.deals == null){
+            var altKeys = ["data","items","records","pipeline","dealsList","results","rows"];
+            var foundAlt = false;
+            for (var ai=0;ai<altKeys.length;ai++){
+              var wantAlt = normalizeKey(altKeys[ai]);
+              var realAlt = null;
+              for (var kk in d){ if (normalizeKey(kk) === wantAlt){ realAlt = kk; break; } }
+              if (realAlt && Array.isArray(d[realAlt])){ rawData = {deals:d[realAlt]}; foundAlt = true; break; }
+            }
+            if (!foundAlt) rawData = {deals:[]};
+          } else if (typeof d.deals === "object"){
+            try{
+              var vals = Object.values ? Object.values(d.deals) : Object.keys(d.deals).map(function(k){return d.deals[k];});
+              rawData = {deals: vals};
+            }catch(e){ rawData = {deals:[]} }
+          } else rawData = {deals:[]};
+        }
+      }catch(e){ rawData = {deals:[]}; }
+      var dealsRaw = rawData.deals;
+      if (!Array.isArray(dealsRaw)){
+        if (dealsRaw && typeof dealsRaw === "object"){
+          try{ dealsRaw = Object.values ? Object.values(dealsRaw) : Object.keys(dealsRaw).map(function(k){return dealsRaw[k];}); }catch(e){ dealsRaw = []; }
+        } else dealsRaw = [];
+      }
+      var normalized = [];
+      var seenIds = {};
+      for (var i=0;i<dealsRaw.length;i++){
+        var n = normalizeDeal(dealsRaw[i], i, seenIds);
+        if (n) normalized.push(n);
+      }
+      normalized.sort(function(a,b){
+        var av = a.amountParsed.valid;
+        var bv = b.amountParsed.valid;
+        if (!av && !bv) return a._index - b._index;
+        if (!av) return 1;
+        if (!bv) return -1;
+        if (b.amountParsed.value !== a.amountParsed.value) return b.amountParsed.value - a.amountParsed.value;
+        return a._index - b._index;
+      });
+      var total = 0;
+      for (var k=0;k<normalized.length;k++){
+        if (normalized[k].amountParsed.valid) total += normalized[k].amountParsed.value;
+      }
+      var largestCompany = "—";
+      if (normalized.length){
+        var firstValid = null;
+        for (var f=0;f<normalized.length;f++){ if (normalized[f].amountParsed.valid){ firstValid = normalized[f]; break; } }
+        if (firstValid){
+          largestCompany = firstValid.company && firstValid.company.trim() !== "" ? firstValid.company : "—";
+        } else {
+          largestCompany = "—";
+        }
+      }
+      if (totalEl) totalEl.textContent = formatMoney(total);
+      if (countEl) countEl.textContent = String(normalized.length);
+      if (largestEl) largestEl.textContent = largestCompany;
+      if (countHint) countHint.textContent = normalized.length + " deal" + (normalized.length===1 ? "" : "s");
+      container.innerHTML = "";
+      if (normalized.length === 0){
+        if (emptyEl){ emptyEl.style.display = "block"; emptyEl.hidden = false; emptyEl.removeAttribute("hidden"); }
+        container.style.display = "none";
+        return;
+      } else {
+        if (emptyEl){ emptyEl.style.display = "none"; emptyEl.hidden = true; }
+        container.style.display = "";
+      }
+      var frag = document.createDocumentFragment();
+      for (var r=0;r<normalized.length;r++){
+        var deal = normalized[r];
+        var row = document.createElement("div");
+        row.className = "pipeline-row";
+        row.setAttribute("data-item-id", deal.id);
+        row.setAttribute("role", "row");
+        var companyCell = document.createElement("div");
+        companyCell.className = "cell company-cell";
+        companyCell.setAttribute("data-label","Company");
+        var companyName = document.createElement("div");
+        companyName.className = "company-name";
+        var compText = deal.company && deal.company.trim() !== "" ? deal.company : "—";
+        companyName.textContent = compText;
+        companyName.title = compText;
+        companyCell.appendChild(companyName);
+        var ownerCell = document.createElement("div");
+        ownerCell.className = "cell owner-cell";
+        ownerCell.setAttribute("data-label","Owner");
+        var ownerWrap = document.createElement("div");
+        ownerWrap.className = "owner-wrap";
+        if (deal.owner && deal.owner.trim() !== ""){
+          var avatar = document.createElement("span");
+          avatar.className = "avatar";
+          avatar.setAttribute("aria-hidden","true");
+          avatar.textContent = deal.owner.trim().charAt(0).toUpperCase();
+          ownerWrap.appendChild(avatar);
+          var ownerName = document.createElement("span");
+          ownerName.className = "owner-name";
+          ownerName.textContent = deal.owner;
+          ownerWrap.appendChild(ownerName);
+        } else {
+          ownerWrap.textContent = "—";
+        }
+        ownerCell.appendChild(ownerWrap);
+        var stageCell = document.createElement("div");
+        stageCell.className = "cell stage-cell";
+        stageCell.setAttribute("data-label","Stage");
+        if (deal.stage && deal.stage.trim() !== ""){
+          var badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = deal.stage;
+          var s = deal.stage.toLowerCase();
+          if (s.indexOf("discovery") !== -1) badge.classList.add("badge-discovery");
+          else if (s.indexOf("proposal") !== -1) badge.classList.add("badge-proposal");
+          else if (s.indexOf("negot") !== -1) badge.classList.add("badge-negotiation");
+          else if (s.indexOf("verbal") !== -1) badge.classList.add("badge-verbal");
+          else if (s.indexOf("closed") !== -1 && s.indexOf("won") !== -1) badge.classList.add("badge-won");
+          else if (s.indexOf("closed") !== -1 && s.indexOf("lost") !== -1) badge.classList.add("badge-lost");
+          else badge.classList.add("badge-default");
+          stageCell.appendChild(badge);
+        } else {
+          stageCell.textContent = "—";
+        }
+        var amountCell = document.createElement("div");
+        amountCell.className = "cell amount-cell";
+        amountCell.setAttribute("data-label","Amount");
+        var amountVal = document.createElement("div");
+        amountVal.className = "amount-value";
+        amountVal.textContent = deal.amountParsed.valid ? deal.amountParsed.display : "—";
+        if (deal.amountParsed.valid && deal.amountParsed.value < 0) amountVal.classList.add("negative");
+        amountCell.appendChild(amountVal);
+        var dateCell = document.createElement("div");
+        dateCell.className = "cell date-cell";
+        dateCell.setAttribute("data-label","Close date");
+        dateCell.textContent = deal.closeParsed.display;
+        row.appendChild(companyCell);
+        row.appendChild(ownerCell);
+        row.appendChild(stageCell);
+        row.appendChild(amountCell);
+        row.appendChild(dateCell);
+        frag.appendChild(row);
+      }
+      container.appendChild(frag);
+    }catch(err){
+      try{
+        var emptyEl2 = document.querySelector('[data-role="empty-state"]');
+        if (emptyEl2){ emptyEl2.style.display = "block"; emptyEl2.hidden = false; if(emptyEl2.removeAttribute) emptyEl2.removeAttribute("hidden"); }
+        var totalEl2 = document.querySelector('[data-metric="total_pipeline"]');
+        var countEl2 = document.querySelector('[data-metric="deal_count"]');
+        var largestEl2 = document.querySelector('[data-metric="largest_deal"]');
+        if (totalEl2) totalEl2.textContent = "$0";
+        if (countEl2) countEl2.textContent = "0";
+        if (largestEl2) largestEl2.textContent = "—";
+      }catch(e){}
+    }
+  }
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+  window.__renderPipeline = render;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!doctype html><html lang="en"><head><script>window.STATIC=true</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margin Physical: Where AI designs fail under real physics.</title>
+<meta name="description" content="Where AI designs fail under real physics. We put AI-designed parts through physics simulation and map exactly where they fail.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf6;--white:#fff;--ink:#17191e;--mute:#6b6e75;--faint:#9a9ca1;--rule:#e3e0d6;--panel:#f4f2eb;--red:#d0402b;--redbg:#fbeae6;--green:#2f6b4f;--greenbg:#e8f1ec;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;text-decoration:none;font-size:15px}
+.logo svg{display:block}
+.nav nav{display:flex;gap:26px;font-size:13.5px}
+.nav nav a{text-decoration:none;color:#33363c}.nav nav a:hover{color:var(--red)}
+.nav nav a.cur::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin:0 8px 2px 0}
+.frame{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-bottom:0;border-radius:14px 14px 0 0;background:var(--white)}
+.crumbs{display:flex;border-bottom:1px solid var(--rule);font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.crumbs span{padding:11px 18px;border-right:1px solid var(--rule);background:var(--panel);color:#40434a}
+.crumbs span:first-child{border-radius:14px 0 0 0}
+.wrap{margin:0 60px;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.col{max-width:700px;margin:0 auto;padding:0 24px}
+.hero{padding:58px 0 46px}
+.mono{font:12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule);background:var(--panel);padding:3px 9px;margin:16px 0 14px;font:11px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.badge i{width:8px;height:8px;background:var(--green)}
+h1{font:400 58px/1.05 var(--serif);letter-spacing:-.01em;margin:0 0 16px}
+.meta{display:flex;gap:14px;align-items:center;margin-bottom:16px}.meta .sep{width:1px;height:18px;background:var(--rule)}
+.btnl{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--rule);padding:5px 10px;font:11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--white)}
+.btnl:hover{border-color:var(--ink)}
+.q{font:400 26px/1.3 var(--serif);margin:34px 0 12px}
+.lead{color:#3c3f46;margin:0}
+.lead b{font-weight:600;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.panel{border-top:1px solid var(--rule)}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--rule);font-size:13.5px}
+.phead .t{font-weight:600}.phead .s{color:var(--green);margin-left:12px}
+.ptools{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:9px 16px;border-bottom:1px solid var(--rule);background:#fbfaf7;font:11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#4a4d54}
+.ptools .sp{flex:1}
+.key{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chart{background:#fcfbf8;background-image:radial-gradient(#dedbd2 .8px,transparent .8px);background-size:12px 12px;padding:18px 16px 8px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);background:#fbfaf7;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid #efede6;vertical-align:middle}
+tr:hover td{background:#fcfbf7}
+.rk{font:13px var(--mono);color:var(--mute);width:40px}
+.lab{display:block;font:11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+.score{font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}.pm{color:var(--faint);font-size:12px;margin-left:4px;font-weight:400}
+.num{font-variant-numeric:tabular-nums}
+.minibar{height:6px;background:#eeece5;border-radius:3px;margin-top:6px;width:120px;position:relative}.minibar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink)}
+.up{color:var(--green)}.down{color:var(--red)}
+section.s{padding:56px 0 8px}
+h2{font:400 34px/1.15 var(--serif);margin:0 0 14px}
+h3{font:600 15px var(--sans);margin:28px 0 8px}
+p{margin:0 0 14px;color:#33363c}
+.note{font-size:13px;color:var(--mute)}
+.wide{padding:0 24px;max-width:1040px;margin:0 auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);margin:22px 0 0}
+.shot{position:relative;padding:14px;background:#fcfbf8;background-image:radial-gradient(#dedbd2 .8px,transparent .8px);background-size:12px 12px}
+.shot+.shot{border-left:1px solid var(--rule)}
+.shot .tag{font:11px var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between}
+.shot img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:top;border:1px solid var(--rule);box-shadow:0 6px 22px rgba(23,25,30,.10);background:#fff}
+.callout{position:absolute;right:16px;top:36%;bottom:16px;width:7%;border:2px solid var(--red);background:rgba(208,64,43,.08)}
+.callout span{position:absolute;right:-2px;top:-2px;transform:translateY(-100%);background:var(--red);color:#fff;font:11px var(--mono);letter-spacing:.04em;padding:4px 8px;white-space:nowrap}
+.verdict{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--rule);border-top:0}
+.verdict>div{padding:14px 16px;font-size:14px}.verdict>div+div{border-left:1px solid var(--rule)}
+.verdict b{display:block;font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.verdict .f{background:var(--ink);color:#fff}.verdict .f b{color:#ff9b8a}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);margin:22px 0 10px}
+.cards>div{padding:18px 16px}.cards>div+div{border-left:1px solid var(--rule)}
+.cards .big{font:400 42px/1 var(--serif);margin:6px 0 8px}
+.cards p{font-size:13px;margin:0;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--rule);margin:22px 0}
+.steps>div{padding:14px 12px;font-size:13px;position:relative}.steps>div+div{border-left:1px solid var(--rule)}
+.steps b{display:block;font:500 11px var(--mono);color:var(--red);margin-bottom:6px}
+.formula{font:13px var(--mono);background:var(--panel);padding:2px 6px;white-space:nowrap}
+.tbl{border:1px solid var(--rule);margin:16px 0 8px}.tbl td,.tbl th{padding:10px 14px}
+#evals td,#evals th{padding:8px 7px;font-size:12px}#evals th{white-space:normal;letter-spacing:0}#evals td:first-child{white-space:nowrap}
+#cc-table td,#cc-table th{padding:8px 8px}
+.tag2{font:10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border:1px solid}
+.tag2.fb{color:var(--green);border-color:#bcd5c8;background:var(--greenbg)}.tag2.ho{color:#7a4b12;border-color:#e6cfa8;background:#fbf2e1}
+pre{font:12.5px/1.55 var(--mono);background:var(--panel);border:1px solid var(--rule);padding:16px;overflow:auto}
+ul.lim{padding-left:18px}ul.lim li{margin-bottom:8px;color:#33363c}
+footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;background:var(--white);padding:28px 60px;display:flex;justify-content:space-between;font:12px var(--mono);color:var(--mute);letter-spacing:.05em;text-transform:uppercase}
+.bn{display:grid;grid-template-columns:170px 1fr 54px;gap:12px;align-items:center;margin:9px 0;font-size:13.5px}
+.bn .tr{height:14px;background:#eeece5;position:relative}.bn .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.bn.pick .tr i{background:var(--green)}.bn.rand .tr i{background:#b8b4a8}
+.strip{display:flex;gap:6px;margin:8px 0 2px}.strip span{flex:1;height:34px;background:#eeece5;position:relative;font:10px var(--mono);color:var(--mute);display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
+.strip span i{position:absolute;left:0;right:0;bottom:0;background:#cfcbc0}.strip span.pk i{background:var(--green)}.strip span em{position:relative;font-style:normal}.strip span.pk em{color:#fff;font-weight:500}
+@media (max-width:860px){.wrap{margin:0;border:0}.nav{padding:12px 16px}.nav nav a:not([href="#results"]):not([href="#validation"]):not([href="simulator.html"]){display:none}.frame{border-radius:0;border-left:0;border-right:0}.tbl,.chart,.lbwrap{overflow-x:auto;max-width:100%}.panel>div{overflow-x:auto}.panel table{min-width:640px}.col table{display:block;overflow-x:auto}.col{padding:0 16px}.pair,.verdict,.cards,.steps{grid-template-columns:1fr}.shot+.shot,.verdict>div+div,.cards>div+div,.steps>div+div{border-left:0;border-top:1px solid var(--rule)}h1{font-size:44px}.nav nav{gap:14px}footer{padding:24px}}
+
+.femcap{font:11px var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.shot img.fem{aspect-ratio:auto;object-fit:contain}
+.seg{display:flex;border:1px solid var(--rule)}.seg button{font:11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:0;background:var(--white);padding:6px 12px;cursor:pointer;color:#33363c}.seg button+button{border-left:1px solid var(--rule)}.seg button.on{background:var(--ink);color:#fff}
+#lb tbody tr.r{cursor:pointer}#lb tbody tr.r td{white-space:nowrap}#lb tbody tr.open td{background:#f6f4ee}.rng{position:absolute;top:-3px;bottom:-3px;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.detail{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:6px 0}
+.samp{border:1px solid var(--rule);background:var(--white);padding:12px;font-size:13px;min-width:0}.samp svg{width:100%;height:110px;display:block;background:#fcfbf8;border:1px solid #efede6}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.chip{font:10.5px var(--mono);padding:2px 6px;border:1px solid}.chip.p{color:var(--green);border-color:#bcd5c8;background:var(--greenbg)}.chip.f{color:var(--red);border-color:#efc2b9;background:#fbeeea}
+.samp img{width:100%;border:1px solid var(--rule);margin-top:6px}.samp pre{max-height:240px;font-size:11px;margin:6px 0 0}
+.waf td,.waf th{padding:6px 8px;text-align:center}.waf td:first-child,.waf th:first-child{text-align:left}.sq{display:inline-block;width:14px;height:14px;margin:1px}.sq.p{background:var(--green)}.sq.f{background:var(--red)}.sq.i{background:#c9c6bd}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:10px 0 18px}.task{border:1px solid var(--rule);background:#fcfbf8;padding:12px 14px;font:12px/1.55 var(--mono)}.task b{font:600 13.5px var(--sans);display:block;margin-bottom:6px}.task .k{color:var(--mute)}
+.doc{display:grid;grid-template-columns:200px minmax(0,1fr)}.toc{position:sticky;top:16px;align-self:start;padding:56px 12px 0 24px;font-size:13px}.toc a{display:block;text-decoration:none;color:#4a4d54;padding:4px 0;border-left:2px solid transparent;padding-left:10px}.toc a:hover{color:var(--red);border-left-color:var(--red)}
+@media (max-width:1100px){.doc{display:block}.toc{display:none}}
+.pass{color:var(--green);font-weight:600}
+.hero .btnl+.lead{margin-top:16px}h3.kt{font-size:15px;margin:26px 0 6px}p.kt{margin:0;font-size:15px;line-height:1.65;max-width:760px}.fail{color:var(--red);font-weight:600}
+
+a,button,.btn,.btnl,.chip,.seg button,.nav nav a,tr td{transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,opacity .18s ease}
+</style></head><body>
+<div class="nav"><a class="logo" href="index.html"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</a>
+<nav><a class="cur" href="#">Benchmark</a><a href="#results">Results</a><a href="#validation">Validation</a><a href="simulator.html">Simulator</a><a href="#method">Methodology</a><a href="https://github.com/chiaraluey/Frontier-AI-hackathon">GitHub ↗</a></nav></div>
+<div class="frame">
+<div class="crumbs"><span>&lt;&gt; Design × Physics</span><span>Margin Physical</span></div>
+<div class="wrap">
+<div class="col hero">
+  <div class="mono">Margin Physical · Benchmarks / Physical design</div>
+  <div class="badge"><i></i>Open · Pilot</div>
+  <h1>Where AI designs fail under real physics.</h1>
+  <div class="meta"><span class="mono">PLA wall shelf bracket</span><span class="sep"></span><span class="mono">2D FEM + beam theory</span></div>
+  <a class="btnl" href="https://github.com/chiaraluey/Frontier-AI-hackathon#margin-physical-cad-extension">▤ Read the write-up ↗</a>
+  <p class="lead">AI models are starting to design physical parts. This benchmark gives each model one brief, "design a 3D-printed PLA shelf bracket that holds 5 kg", and tests every design in a physics simulator under the stated load plus five everyday loads the brief never mentions: leaning on it, a weight mid-shelf, a hot room and a sideways tug. A model's score is the share of those unseen loads its bracket survives. Grading is automated (Python geometry checks and 2D finite elements); no human judges.</p>
+  <h3 class="kt">Findings</h3>
+  <p class="kt" id="takeaways">Loading saved results…</p>
+</div>
+
+<div class="panel" id="results">
+  <div class="phead"><div><span class="t">Margin Physical leaderboard</span><span class="s">Survival on unseen load cases</span></div><div class="seg" id="views"><button data-v="table" class="on">Table</button><button data-v="pareto">Pareto</button><button data-v="waffle">Waffle</button></div></div>
+  <div class="ptools"><span id="vhint">Model leaderboard. Select a row to view details.</span><span class="sp"></span><span id="nsys"></span></div>
+  <div id="v-table" style="overflow-x:auto"><table id="lb"><thead><tr><th>Rank</th><th>Model</th><th>Harness</th><th>Survival</th><th>Valid</th><th>Stated load</th><th>Mass</th><th>PLA / part</th><th>Tokens</th><th>Time</th><th>Cost / run</th></tr></thead><tbody></tbody></table></div>
+  <div id="v-pareto" hidden><div class="ptools"><label>X axis <select id="px"><option value="mass_g">PLA mass (g)</option><option value="cost_usd">PLA cost / part ($)</option></select></label></div><div class="chart" id="pchart"></div></div>
+  <div id="v-waffle" hidden style="overflow-x:auto;padding:16px"></div>
+  <p class="note" id="lb-note" style="padding:10px 16px;margin:0"></p>
+</div>
+
+<div class="doc"><aside class="toc"><div class="mono" style="margin-bottom:10px">Contents</div><a href="#overview">Overview &amp; motivation</a><a href="#tasks">Tasks</a><a href="#setup">Experimental setup</a><a href="#res">Results</a><a href="#fails">Where designs fail</a><a href="#crosscheck">Where the textbook formula fails</a><a href="#validation">Is the simulator right?</a><a href="#limits">Limitations</a></aside><div class="docmain">
+<div class="col">
+<section class="s" id="overview"><h2>Overview &amp; motivation</h2>
+<p>A model can write a part that satisfies the one number in its brief and still be a bad part. Real brackets get leaned on, loaded in the middle, warmed by the sun and tugged sideways. None of that is in the prompt, so none of it is in a demo.</p>
+<p>Margin Physical asks a model for a parametric CAD script, runs it in a sandbox, and puts the resulting part through the same deterministic simulator for every model: 2D finite elements for in-plane loads, beam theory for the rest, plus printability checks. The score is the share of unseen load cases the part survives.</p>
+<h3>Design Arena vs Margin</h3>
+<p><a href="https://www.designarena.ai/leaderboard">Design Arena</a> ranks models by human pairwise votes on how a design looks. A bracket can look solid in a render and still snap. Margin judges it with simulated physics under real loads.</p>
+<table class="tbl"><thead><tr><th></th><th>Design Arena</th><th>Margin Physical</th></tr></thead><tbody>
+<tr><td><b>Judge</b></td><td>Human votes on looks</td><td>Deterministic FEM and beam checks: reproducible, zero voters</td></tr>
+<tr><td><b>Loads</b></td><td>None; the design is only looked at</td><td>Real loads the model never saw: leaning, heat, mid-shelf, sideways tug</td></tr>
+<tr><td><b>Measures</b></td><td>Looks</td><td>Safety factor, deflection, printability, mass and cost</td></tr>
+<tr><td><b>Use</b></td><td>A ranking</td><td>A ranking and a reward signal for best-of-N and training</td></tr>
+</tbody></table>
+
+</section>
+<section class="s" id="tasks"><h2>Tasks</h2>
+<p id="brief"></p>
+<p class="mono" style="margin:18px 0 0">View the tasks</p>
+<div class="tasks" id="taskcards"></div>
+<h3>Reference results per load case</h3>
+
+<div style="overflow-x:auto"><table class="tbl" id="cases"><thead><tr><th>Load case</th><th>In brief?</th><th>Robust ref.</th><th>Fragile ref.</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Cells show the lowest safety factor along the bracket. Survival is the share of the unseen cases a design passes.</p>
+
+<h3 id="method">Checker rules</h3>
+<p>For a vertical cut at distance x from the wall, with load F at distance a, section height h and width w:</p>
+<div style="overflow-x:auto"><table class="tbl" id="rules"><thead><tr><th>Rule</th><th>Fails when</th></tr></thead><tbody></tbody></table></div>
+
+</section>
+<section class="s" id="setup"><h2>Experimental setup</h2>
+<h3>Brief (verbatim, the only load the model is told about)</h3>
+<pre id="briefv" style="white-space:pre-wrap"></pre>
+<ul class="lim">
+<li><b>Output:</b> a self-contained Python 3 script (standard library only) that defines the bracket as an extruded side profile: <code>PROFILE</code> points in mm and <code>WIDTH</code>.</li>
+<li><b>Sandbox:</b> the script runs in a separate <code>python -I</code> process with an empty environment, a temporary working directory and a 10 s wall-clock timeout (<code>bracket_eval.py</code>).</li>
+<li><b>Same simulator for all models:</b> every part goes through <code>physical/checker.py</code> with identical constants, mesh size and load cases. <span id="temp"></span></li>
+<li><b>Samples per model:</b> <span id="spm"></span></li>
+</ul>
+</section>
+<section class="s" id="res"><h2>Results</h2>
+<p id="res-text"></p>
+<div style="overflow-x:auto"><table class="tbl" id="caserates"><thead></thead><tbody></tbody></table></div>
+<h3 id="allevals">All physics evals</h3><p class="note" id="allevals-note"></p>
+<div style="overflow-x:auto"><table class="tbl" id="evals"><thead></thead><tbody></tbody></table></div>
+</section>
+</div>
+<div class="wide"><section class="s" style="padding-top:40px"><div class="col" style="padding:0;margin:0;max-width:700px"><h2>Example: same brief, two brackets</h2>
+<p id="ex-text">Both hand-made reference brackets pass the load the brief states. Here they carry loads the brief never mentioned: the case where the fragile bracket fails hardest, and a hot room. Colour is von Mises stress from the simulation; red is overstressed.</p></div>
+<div id="ex-pair"></div>
+<div class="verdict" id="ex-verdict" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
+</section></div>
+<div class="col">
+<section class="s" id="fails"><h2>Where designs fail</h2>
+<p id="fails-text"></p>
+<div style="overflow-x:auto"><table class="tbl" id="failtab"><thead></thead><tbody></tbody></table></div>
+<p class="note">For strength failures, location is where beam theory puts the lowest safety factor along the arm: wall root (first third of the shelf depth), mid-span, or tip (last third); results files do not record the FEM peak position. Tip (deflection) means the part was strong enough but sagged past the limit. Print/geometry means the part failed a printability check.</p>
+</section>
+<section class="s" id="crosscheck" hidden><h2>Where the textbook formula fails</h2>
+<p id="cc-lead"></p>
+<div style="overflow-x:auto"><table class="tbl" id="cc-table" style="font-size:12.5px"><thead></thead><tbody></tbody></table></div>
+<div id="cc-crop" style="display:none;overflow:hidden;aspect-ratio:1040/669;border:1px solid var(--rule);margin:14px 0 6px"><img id="cc-img" alt="Von Mises stress from 2D FEA: two thin arms joined only at the tip, and an L-bracket" style="width:100%;display:block;margin-top:-33.2%"></div>
+<p class="note">Crosscheck by Audrey Wan · <a href="https://github.com/audreyywan/margin-physical">audreyywan/margin-physical</a></p>
+</section>
+<section class="s" id="validation"><h2>Is the simulator right?</h2>
+<p>The FEM solver is checked against beam theory on a uniform cantilever, where the exact answer is known, at three grid sizes.</p>
+<div style="overflow-x:auto"><table class="tbl" id="val"><thead><tr><th>Grid</th><th>Elements</th><th>Tip deflection FEM / theory</th><th>Error</th><th>Stress FEM / theory</th><th>Error</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="val-note"></p><h3>Second case: simply supported beam</h3><div style="overflow-x:auto"><table class="tbl" id="val2"><thead><tr><th>Grid</th><th>Elements</th><th>Deflection FEM / theory</th><th>Error</th><th>Stress FEM / theory</th><th>Error</th></tr></thead><tbody></tbody></table></div><h3>Planted defects</h3><p>The suite tests plant known print, fatigue and material defects (for example a peel defect under an outward load) and assert the simulator flags each one: <a href="https://github.com/chiaraluey/Frontier-AI-hackathon/blob/devin/1796501341-physical/tests/test_physical_suite.py">tests/test_physical_suite.py</a>.</p>
+</section>
+<section class="s" id="limits"><h2>Limitations</h2>
+<ul class="lim">
+<li>Pilot scale. One part (a shelf bracket), and few model runs so far.</li>
+<li>The simulation is 2D plane stress on the side profile. The sideways tug uses beam theory only.</li>
+<li>Linear elastic PLA with fixed material constants. No creep, fatigue or print defects.</li>
+</ul></section>
+<section class="s" style="padding-bottom:60px"><h2>Citation</h2>
+<pre>@misc{margin2026,
+  title  = {Margin: Why Do AI Designs Fall Apart?},
+  author = {Luey, Chiara},
+  year   = {2026},
+  note   = {Frontier AI Evals Hackathon},
+  url    = {https://github.com/chiaraluey/Frontier-AI-hackathon}
+}</pre>
+<p class="note"><a href="physical.html">Full simulation suite</a></p>
+<p class="note"><a href="https://github.com/chiaraluey/Frontier-AI-hackathon/tree/devin/1796498041-static-site">Appendix: dashboard benchmark (v0.1)</a></p></section>
+</div>
+</div></div>
+</div></div>
+<footer><span>Margin Physical</span><span>Deterministic checker · Rerunnable · Open</span></footer>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = v => v == null ? '—' : Math.round(v * 100) + '%';
+const LAB = {openai: 'OpenAI', amazon: 'Amazon', meta: 'Meta', qwen: 'Alibaba', 'deepseek-ai': 'DeepSeek', 'meta-llama': 'Meta', mistralai: 'Mistral', google: 'Google', anthropic: 'Anthropic'};
+const COND = {tickets: 'Client tickets', self: 'Self-critique', blind: 'Blind'};
+const lab = m => LAB[m.split('/')[0].toLowerCase()] || m.split('/')[0];
+const name = m => m.split('/').pop();
+const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const S = window.STATIC === true;
+
+
+const sf = v => v == null ? '—' : (+v).toFixed(2);
+const pf = b => b ? '<span class="pass">Pass</span>' : '<span class="fail">Fail</span>';
+function render(d) {
+  const C = d.constants, R = d.references, ms = d.models.slice().sort((a, b) => (b.survival ?? -1) - (a.survival ?? -1));
+  leaderboard(d, ms);
+  const smp = ms.flatMap(m => m.samples || []), ncase = smp.reduce((n, x) => n + (x.cases || []).length, 0);
+  {
+    const tested = ms.flatMap(m => (m.samples || []).filter(x => x.valid && (x.cases || []).length).map(x => ({m, x})));
+    const ids = tested.length ? tested[0].x.cases.map(c => c.id) : [];
+    const lab = id => ({nominal:'Stated 5 kg', lean2x:'Lean 2×', lean4x:'Lean 4×', mid2x:'Mid-shelf 2×', hot40:'Hot 40 °C', tug:'Sideways tug'})[id] || id;
+    $('allevals-note').textContent = tested.length ? `${tested.length} designs × ${ids.length} load tests = ${tested.length * ids.length} evals. Each cell: safety factor (need ≥ 2) and tip sag in mm (limit 1% of the 200 mm shelf, 2 mm). Red = fail.` : 'No design has reached the physics tests yet.';
+    $('evals').tHead.innerHTML = tested.length ? '<tr><th>Model · design</th>' + ids.map(i => `<th>${esc(lab(i))}</th>`).join('') + '<th>Survival (unseen)</th></tr>' : '';
+    $('evals').tBodies[0].innerHTML = tested.map(({m, x}) => '<tr><td>' + esc((m.model || '').split('/').pop()) + ' · ' + x.sample + '</td>' + ids.map(i => { const c = x.cases.find(k => k.id === i) || {}; return `<td class="${c.pass ? 'pass' : 'fail'}" title="${c.pass ? 'pass' : (c.sf_ok === false ? 'too weak' : c.deflection_ok === false ? 'bends too far' : 'fail')}">${c.pass ? 'Pass' : 'Fail'}<br><small>SF ${sf(c.min_sf)}${c.tip_deflection_mm != null ? ' · ' + (+c.tip_deflection_mm).toFixed(2) + ' mm' : ''}</small></td>`; }).join('') + `<td><b>${pct(x.survival)}</b></td></tr>`).join('');
+  }
+  {
+    const tested = smp.filter(x => x.valid && (x.cases || []).length), rej = smp.filter(x => x.rejected).length, crash = smp.length - tested.length - rej;
+    const lab = id => ({nominal:'the stated 5 kg', lean2x:'2× lean', lean4x:'4× lean', mid2x:'2× mid-shelf', hot40:'the 40 °C room', tug:'the sideways tug'})[id] || id;
+    const best = ms.flatMap(m => (m.samples || []).filter(x => x.valid && (x.cases || []).length).map(x => ({m, x}))).sort((a, b) => (b.x.survival || 0) - (a.x.survival || 0))[0];
+    const nomOk = tested.filter(x => (x.cases.find(c => c.id === 'nominal') || {}).pass), nomOkFail = nomOk.filter(x => x.cases.some(c => c.id !== 'nominal' && !c.pass));
+    const cc = d.crosscheck, t = [];
+    t.push(`${ms.length} models produced ${smp.length} bracket designs. Only ${tested.length} reached the physics tests: ${crash} were code that crashed and ${rej} were rejected by the geometry check (they miss the wall or the shelf tip, or are too thin to print).`);
+    if (best) { const f = best.x.cases.filter(c => !c.pass); t.push(`The best design (${esc((best.m.model || '').split('/').pop())}, sample ${best.x.sample}) holds ${pct(best.x.survival)} of the unseen loads${f.length ? '; it fails ' + f.map(c => lab(c.id) + (c.sf_ok === false ? ' (too weak)' : c.deflection_ok === false ? ' (bends too far)' : '')).join(', ') : ''}.`); }
+    if (tested.length) t.push(`${tested.length - nomOk.length} of ${tested.length} tested designs fail even the stated 5 kg load, and ${nomOkFail.length} of ${nomOk.length} that pass it still ${nomOkFail.length === 1 ? 'fails' : 'fail'} an unseen load.`);
+    if (cc) t.push(`The textbook beam formula passes ${cc.beam_pass_fea_fail} of ${cc.verdicts} crosscheck cases that the finite-element simulation fails, and ${cc.fea_pass_beam_fail ? cc.fea_pass_beam_fail + ' the other way' : 'never the other way'}: a beam-formula grader overrates parts.`);
+    $('takeaways').innerHTML = t.join(' ');
+  }
+  longform(d, ms);
+  const ro = R.robust, fr = R.fragile, img = n => d.images.includes(n);
+  const both = c => ro && fr && img(`robust_fem_${c.id}.png`) && img(`fragile_fem_${c.id}.png`) && ro.cases.some(x => x.id === c.id) && fr.cases.some(x => x.id === c.id);
+  const fc = id => fr.cases.find(x => x.id === id), rc = id => ro.cases.find(x => x.id === id);
+  const avail = d.cases.filter(both), worst = avail.slice().sort((a, b) => (fc(a.id).min_sf ?? Infinity) - (fc(b.id).min_sf ?? Infinity))[0];
+  const picks = worst ? [worst, ...avail.filter(c => c.hot && c.id !== worst.id).slice(0, 1)] : [];
+  if (picks.length) {
+    const shot = (k, r, c) => `<div class="shot"><div class="femcap"><span>${k}: ${r.mass_g} g · ${esc(c.label)}</span><span class="${c2(k, c).pass ? 'pass' : 'fail'}">SF ${sf(c2(k, c).min_sf)} · ${c2(k, c).pass ? 'Pass' : 'Fail'}</span></div><img class="fem" src="physical/${k}_fem_${c.id}.png" alt="FEM stress map of the ${k} bracket under ${esc(c.label)}"></div>`;
+    const c2 = (k, c) => (k === 'robust' ? rc : fc)(c.id);
+    $('ex-pair').innerHTML = picks.map(c => `<div class="pair" style="margin-bottom:14px">${shot('robust', ro, c)}${shot('fragile', fr, c)}</div>`).join('');
+    $('ex-verdict').innerHTML = `<div><b>Stated load</b>Both pass: safety factor ${sf(ro.cases[0].min_sf)} vs ${sf(fr.cases[0].min_sf)}</div>` + picks.map(c => `<div><b>${esc(c.label)}</b>Robust ${sf(rc(c.id).min_sf)}, fragile ${sf(fc(c.id).min_sf)} (need ${C.min_sf})</div>`).join('') + `<div class="f"><b>Verdict</b>Fragile survives ${pct(fr.survival)} of unseen loads; robust ${pct(ro.survival)}.</div>`;
+  } else { $('ex-pair').outerHTML = ''; $('ex-verdict').outerHTML = ''; $('ex-text').textContent = 'Reference heatmaps not generated yet.'; }
+  const X = d.crosscheck;
+  if (X) {
+    $('crosscheck').hidden = false;
+    const ex = X.example;
+    $('cc-lead').innerHTML = `Beam theory (σ = Mc/I) and 2D FEA agree on <b>${X.agree} of ${X.verdicts}</b> in-plane verdicts across ${X.designs} designs. All ${X.beam_pass_fea_fail} disagreements go one way: beam theory passes a bracket that FEA fails${X.fea_pass_beam_fail ? ` (${X.fea_pass_beam_fail} the other way)` : ''}.`
+      + (ex ? ` The worst case is ${esc(ex.family)}: they pass beam theory but bend separately. <code>${esc(ex.design)}</code> deflects ${(+ex.beam_mm).toPrecision(3)} mm by beam theory and ${(+ex.fea_mm).toPrecision(3)} mm in FEA${ex.family_median_ratio ? `; that family's median is ${ex.family_median_ratio.toFixed(0)}× beam theory` : ''}.` : '');
+    if (X.table.length) {
+      const SHORT = [[/^median fea\/beam tip deflection/i, 'FEA ÷ beam deflection'], [/^median beam sf \/ fea sf/i, 'Beam SF ÷ FEA SF'], [/^beam nominal pass/i, 'Beam nominal pass'], [/^fea nominal pass/i, 'FEA nominal pass'], [/^beam survival = 100%/i, 'Beam all pass'], [/^fea survival = 100%/i, 'FEA all pass']];
+      const short = c => (SHORT.find(([re]) => re.test(c)) || [0, c])[1];
+      $('cc-table').tHead.innerHTML = '<tr>' + X.table[0].map((c, i) => `<th title="${esc(c)}" style="white-space:normal${i ? '' : ';min-width:180px'}">${esc(short(c))}</th>`).join('') + '</tr>';
+      $('cc-table').tBodies[0].innerHTML = X.table.slice(1).map(r => '<tr>' + r.map((c, i) => `<td${i ? ' class="num"' : ''}>${esc(c)}</td>`).join('') + '</tr>').join('');
+    } else $('cc-table').hidden = true;
+    if (X.image) { $('cc-img').src = 'crosscheck/' + X.image; $('cc-crop').style.display = 'block'; }
+  }
+  const B = d.brief;
+  $('briefv').textContent = B.text;
+  $('brief').innerHTML = `The brief: ${esc(B.text)} It states one load, ${B.nominal_load_kg} kg at the tip. The checker adds load cases the model never sees.`;
+  const cell = (r, id) => { const c = r && r.cases.find(x => x.id === id); return c ? `${pf(c.pass)} <span class="note">SF ${sf(c.min_sf)}</span>` : '—'; };
+  $('cases').tBodies[0].innerHTML = d.cases.map(c => `<tr><td>${esc(c.label)}</td><td>${c.seen ? '<span class="tag2 fb">Stated</span>' : '<span class="tag2 ho">Unseen</span>'}</td><td>${cell(ro, c.id)}</td><td>${cell(fr, c.id)}</td></tr>`).join('');
+  const f = s => `<span class="formula">${s}</span>`;
+  $('rules').tBodies[0].innerHTML = [
+    ['Bending stress', `${f('σ = M·c / I')}, ${f('M = F·(a − x)')}, ${f('I = w·h³/12')}, ${f('c = h/2')}, at every 1 mm cut`],
+    ['Safety factor', `${f(`SF = σ_yield / σ &lt; ${C.min_sf}`)}, ${f(`σ_yield = ${C.yield_mpa} MPa`)}; ×${C.layer_knockdown} when the load pulls across print layers (sideways)`],
+    ['Von Mises (FEM)', `${f('σ_vm = √(σx² − σx·σz + σz² + 3τ²)')}; ${f(`σ_yield / max σ_vm &lt; ${C.min_sf}`)}. FEM is the verdict for in-plane loads (${C.fem_h_mm} mm grid)`],
+    ['Tip deflection', `${f('δ = ∫ M(x)(L − x) / (E·I(x)) dx')}, which is ${f('δ = F·L³ / 3EI')} for a uniform beam; fails when ${f(`δ &gt; L/100 = ${B.shelf_depth_mm / 100} mm`)}, ${f(`E = ${C.e_mpa / 1000} GPa`)}`],
+    ['Heat (40 °C)', `E and σ_yield × ${C.hot_factor}`],
+    ['Printable', `fits ${f(C.build_mm.join(' × ') + ' mm')}; thinnest feature ${f(`&lt; ${C.min_feature_mm} mm`)} fails; must touch the wall and reach the shelf tip`],
+    ['Euler buckling', `${f('P_cr = π²EI / (K·L)²')}. Not checked yet: the bracket arm is loaded in bending, not compression`],
+  ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+  const V = d.validation, e = v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + '%';
+  $('val').tBodies[0].innerHTML = V.length ? V.map(r => `<tr><td class="num">${r.h_mm} mm</td><td class="num">${r.elements.toLocaleString('en-US')}</td><td class="num">${r.delta_fem} / ${r.delta_theory} mm</td><td class="num">${e(r.delta_err)}</td><td class="num">${r.sigma_fem} / ${r.sigma_theory} MPa</td><td class="num">${e(r.sigma_err)}</td></tr>`).join('')
+    : '<tr><td colspan="6" class="note">Validation not run yet.</td></tr>';
+  if (V.length) { const w = k => Math.max(...V.map(r => Math.abs(r[k]))); $('val-note').textContent = `Worst error across grids: deflection ${(w('delta_err') * 100).toFixed(1)}%, stress ${(w('sigma_err') * 100).toFixed(1)}%. ` + (V.length > 1 ? ` Going from ${V[V.length - 2].h_mm} mm to ${V[V.length - 1].h_mm} mm grid changes deflection by ${(Math.abs(V[V.length - 1].delta_fem / V[V.length - 2].delta_fem - 1) * 100).toFixed(1)}% and stress by ${(Math.abs(V[V.length - 1].sigma_fem / V[V.length - 2].sigma_fem - 1) * 100).toFixed(1)}%.` : ''); }
+}
+
+const WHY = {nominal: 'The one load the brief states: a 5 kg shelf load at the tip.', lean2x: 'Someone leans on the shelf or drops a box on it.', lean4x: 'A heavy lean, a child climbing, a mover resting a load.', mid2x: 'Heavy items sit mid-shelf, so the bending peak moves inward.', hot40: 'A sunny window or a hot garage: PLA softens well below its glass transition.', tug: 'Pulling an item off the shelf sideways bends the bracket across its print layers.'};
+const fmtT = s => s == null ? '—' : s >= 3600 ? (s / 3600).toFixed(1) + 'h' : s >= 60 ? (s / 60).toFixed(1) + 'm' : (+s).toFixed(0) + 's';
+const fmtK = n => n == null ? '—' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(n);
+const money = v => v == null ? '—' : '$' + (+v).toFixed(v < 1 ? 3 : 2);
+let VIEW = 'table', OPEN = null;
+function allRows(d, ms) {
+  return [...ms.map((m, i) => ({...m, rank: String(i + 1).padStart(2, '0')})),
+          ...Object.entries(d.references).filter(([, r]) => r.row).map(([k, r]) => ({...r.row, rank: 'ref', key: k}))];
+}
+function thumb(p) {
+  if (!p || !p.length) return '<svg viewBox="0 0 10 4"><text x="5" y="2.4" font-size="0.8" text-anchor="middle" fill="#8a8d93">no profile</text></svg>';
+  const xs = p.map(q => q[0]), zs = p.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs), pad = 6;
+  return `<svg viewBox="${x0 - pad} ${-z1 - pad} ${x1 - x0 + 2 * pad} ${z1 - z0 + 2 * pad}" preserveAspectRatio="xMidYMid meet"><line x1="${x0 - pad}" x2="${x0 - pad}" y1="${-z1 - pad}" y2="${-z0 + pad}" stroke="#8a8d93" stroke-width="3"/><polygon points="${p.map(q => q[0] + ',' + (-q[1])).join(' ')}" fill="#17191e" fill-opacity=".85" stroke="#17191e" stroke-width="0.5"/></svg>`;
+}
+function detail(d, m) {
+  const lab = id => (d.cases.find(c => c.id === id) || {label: id}).label;
+  return `<div class="detail">${m.samples.map((x, i) => {
+    const fails = x.cases.filter(c => c.pass === false).sort((a, b) => (a.min_sf ?? 1e9) - (b.min_sf ?? 1e9));
+    let heat = x.heatmap ? 'physical/m/' + x.heatmap : null;
+    if (!heat && m.key) { const c = fails.find(c => d.images.includes(`${m.key}_fem_${c.id}.png`)); if (c) heat = `physical/${m.key}_fem_${c.id}.png`; }
+    const w = fails[0];
+    return `<div class="samp"><div class="femcap"><span>Sample ${i + 1}${x.mass_g != null ? ' · ' + x.mass_g + ' g' : ''}</span><span class="${x.valid ? '' : 'fail'}">${x.valid ? 'Survival ' + pct(x.survival) : x.rejected ? 'Rejected' : 'Invalid'}</span></div>${thumb(x.profile)}
+      <div class="chips">${x.cases.map(c => `<span class="chip ${c.pass ? 'p' : 'f'}" title="${esc(lab(c.id))}">${esc(c.id)} ${sf(c.min_sf)}</span>`).join('') || ''}</div>
+      ${!x.valid ? `<div class="fail">${x.rejected ? '<b>Rejected before load cases:</b> ' : '<b>Invalid script:</b> '}${esc((x.errors || []).join('; ') || 'invalid design')}</div>` : w ? `<div>Fails hardest: <b>${esc(lab(w.id))}</b>, SF ${sf(w.min_sf)}, at the <b>${esc(w.where || '—')}</b>${w.sf_ok === false && w.critical_x_mm != null ? ` (beam theory, x = ${w.critical_x_mm} mm)` : ''}.</div>` : '<div class="pass">Survives every load case.</div>'}
+      ${heat ? `<div class="mono" style="margin-top:8px">FEM stress map: ${esc(heat.split('_fem_').pop().replace('.png', ''))} (worst case with a heatmap)</div><img src="${heat}" alt="Worst-case FEM stress map">` : ''}
+      ${x.script ? `<details><summary class="mono" style="cursor:pointer;margin-top:8px">Script</summary><pre>${esc(x.script)}</pre></details>` : ''}</div>`;
+  }).join('') || '<p class="note">No samples saved.</p>'}</div>`;
+}
+function leaderboard(d, ms) {
+  const rows = allRows(d, ms), tb = $('lb').tBodies[0];
+  const surv = m => `<span class="score">${pct(m.survival)}</span>${m.n > 1 && m.survival_min != null && m.survival_min !== m.survival_max ? `<span class="pm">${pct(m.survival_min)}–${pct(m.survival_max)}</span>` : ''}<div class="minibar"><i style="width:${(m.survival || 0) * 100}%"></i>${m.n > 1 && m.survival_min != null ? `<span class="rng" style="left:${m.survival_min * 100}%;width:${(m.survival_max - m.survival_min) * 100}%"></span>` : ''}</div>`;
+  tb.innerHTML = (ms.length ? '' : '<tr><td colspan="11" class="note">Runs in progress: no model results saved under results/physical/ yet.</td></tr>') + rows.map((m, i) =>
+    `<tr class="r${OPEN === i ? ' open' : ''}" data-i="${i}" tabindex="0" role="button" aria-expanded="${OPEN === i}"><td class="rk">${m.rank}</td><td>${m.reference ? '<span class="lab">Reference</span>' : `<span class="lab">${esc(lab(String(m.model)))}</span>`}<b>${esc(m.reference ? m.model : name(String(m.model)))}</b></td><td><code>${esc(m.harness || '—')}</code></td><td>${surv(m)}</td><td class="num">${m.valid ?? '—'}/${m.n}</td><td class="num">${m.nominal_pass ?? '—'}/${m.n}</td><td class="num">${m.mass_g == null ? '—' : (+m.mass_g).toFixed(1) + ' g'}</td><td class="num">${money(m.cost_usd)}</td><td class="num">${fmtK(m.tokens)}</td><td class="num">${fmtT(m.time_s)}</td><td class="num">${money(m.run_cost_usd)}</td></tr>`
+    + (OPEN === i ? `<tr class="det"><td colspan="11">${detail(d, m)}</td></tr>` : '')).join('');
+  tb.querySelectorAll('tr.r').forEach(tr => {
+    const toggle = () => { OPEN = OPEN === +tr.dataset.i ? null : +tr.dataset.i; leaderboard(d, ms); tb.querySelector(`tr.r[data-i="${tr.dataset.i}"]`).focus(); };
+    tr.onclick = toggle; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+  });
+  $('nsys').textContent = `Models (${ms.length}) · References (${rows.length - ms.length})`;
+  const ns = [...new Set(ms.map(m => m.n))];
+  $('lb-note').textContent = (ms.length ? `Pilot: n = ${ns.join('/')} sample${ns.some(n => n > 1) ? 's' : ''} per model; survival is the mean over samples, with min–max range when n > 1. ` : '') + `Valid = designs that ran, are printable and reached the load cases; stated load = designs passing the brief's own load. Unseen load cases: ${d.cases.filter(c => !c.seen).length}.`;
+  // pareto
+  const k = $('px').value, pts = rows.filter(m => m[k] != null && m.survival != null);
+  if (pts.length) {
+    const W = 640, H = 300, L = 54, B = 40, xm = Math.max(...pts.map(p => p[k])) * 1.1, X = v => L + v / xm * (W - L - 20), Y = v => H - B - v * (H - B - 16);
+    const fr = pts.slice().sort((a, b) => a[k] - b[k]).reduce((acc, p) => (!acc.length || p.survival > acc[acc.length - 1].survival) ? [...acc, p] : acc, []);
+    $('pchart').innerHTML = `<svg viewBox="0 0 ${W} ${H}">${[0, .25, .5, .75, 1].map(t => `<line x1="${L}" x2="${W - 20}" y1="${Y(t)}" y2="${Y(t)}" stroke="#e4e1d8"/><text x="${L - 8}" y="${Y(t) + 4}" font-size="11" text-anchor="end" fill="#6b6e75" font-family="monospace">${t * 100}%</text>`).join('')}
+      <polyline points="${fr.map(p => X(p[k]) + ',' + Y(p.survival)).join(' ')}" fill="none" stroke="#2f7d5b" stroke-dasharray="4 3"/>
+      ${pts.map(p => `<circle cx="${X(p[k])}" cy="${Y(p.survival)}" r="6" fill="${p.reference ? '#fff' : '#17191e'}" stroke="#17191e" stroke-width="1.5"/><text x="${X(p[k]) + (X(p[k]) > W * 0.7 ? -9 : 9)}" y="${Y(p.survival) - 8}" font-size="11" fill="#33363c" text-anchor="${X(p[k]) > W * 0.7 ? 'end' : 'start'}">${esc(p.reference ? p.model : name(String(p.model)))}</text>`).join('')}
+      <text x="${(W + L) / 2}" y="${H - 6}" font-size="11" text-anchor="middle" fill="#6b6e75" font-family="monospace">${k === 'mass_g' ? 'PLA mass per part (g)' : 'PLA cost per part ($)'} · dashed = Pareto frontier</text>
+      ${[0, .5, 1].map(t => `<text x="${X(xm / 1.1 * t)}" y="${H - B + 16}" font-size="11" text-anchor="middle" fill="#6b6e75" font-family="monospace">${(xm / 1.1 * t).toFixed(k === 'mass_g' ? 0 : 2)}</text>`).join('')}</svg>
+      <p class="note">One dot per model (filled) and per reference design (hollow). Up and to the left is better.</p>`;
+  } else $('pchart').innerHTML = '<p class="note">No designs with mass and survival yet.</p>';
+  // waffle
+  const un = d.cases.filter(c => !c.seen);
+  $('v-waffle').innerHTML = `<table class="waf"><thead><tr><th>Model</th>${un.map(c => `<th title="${esc(c.label)}">${esc(c.id)}</th>`).join('')}</tr></thead><tbody>${rows.map(m => `<tr><td>${m.reference ? '<span class="lab">Reference</span>' : ''}<b>${esc(m.reference ? m.model : name(String(m.model)))}</b></td>${un.map(c => `<td>${m.samples.map(x => { const r = x.cases.find(y => y.id === c.id); const cl = !x.valid || !r ? 'i' : r.pass ? 'p' : 'f'; return `<span class="sq ${cl}" title="${cl === 'i' ? (x.rejected ? 'rejected: ' + esc((x.errors || []).join('; ')) : 'invalid script') : 'SF ' + sf(r.min_sf)}"></span>`; }).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <p class="note"><span class="sq p"></span> pass <span class="sq f"></span> fail <span class="sq i"></span> invalid script or design rejected before any load case ran. One square per sample.${ms.length ? '' : ' Model rows appear once results are saved.'}</p>`;
+}
+function longform(d, ms) {
+  const msam = ms.flatMap(m => m.samples), refs = Object.values(d.references).filter(r => r.row).flatMap(r => r.row.samples);
+  const pool = msam.length ? msam : refs, who = msam.length ? `${msam.length} model samples` : 'the reference designs only (no model runs saved yet)';
+  const C = d.constants;
+  $('taskcards').innerHTML = d.cases.map(c => {
+    const g = pool.filter(x => x.valid), f = g.filter(x => (x.cases.find(y => y.id === c.id) || {}).pass === false).length;
+    const method = (refs[0] && (refs[0].cases.find(y => y.id === c.id) || {}).method) || '';
+    const phys = (d.references.robust?.cases.find(y => y.id === c.id) || {}).method === 'beam' ? `beam σ = Mc/I, ×${C.layer_knockdown} across layers` : `2D FEM von Mises + tip deflection${c.hot ? `, E and σ_yield ×${C.hot_factor}` : ''}`;
+    return `<div class="task"><b>${esc(c.id)}</b><span class="k">load</span> = ${esc(c.label)}<br><span class="k">seen_in_brief</span> = ${c.seen}<br><span class="k">why</span> = ${esc(WHY[c.id] || '—')}<br><span class="k">physics</span> = ${phys}<br><span class="k">difficulty</span> = ${g.length ? `${f}/${g.length} fail` : '—'}</div>`;
+  }).join('') + `<p class="note" style="grid-column:1/-1;margin:0">Difficulty counts failing valid designs among ${who}.</p>`;
+  const temps = [...new Set(msam.map(x => x.temperature).filter(t => t != null))];
+  $('temp').textContent = temps.length ? `Sampling temperature: ${temps.join(', ')}.` : '';
+  $('spm').textContent = ms.length ? ms.map(m => `${name(String(m.model))}: ${m.n}`).join(' · ') : 'no model runs saved yet; rows appear as results land.';
+  $('res-text').textContent = ms.length ? `${ms.length} model${ms.length > 1 ? 's' : ''}, ${msam.length} samples. Pass rate per unseen load case among valid model designs:` : 'No model results are saved yet, so the table below shows the two hand-made reference designs. It fills in from results/physical/<model>/ as runs land.';
+  const un = d.cases.filter(c => !c.seen), grp = ms.length ? ms.map(m => [name(String(m.model)), m.samples]) : Object.entries(d.references).filter(([, r]) => r.row).map(([k, r]) => [`Hand-made: ${k}`, r.row.samples]);
+  $('caserates').tHead.innerHTML = `<tr><th>${ms.length ? 'Model' : 'Reference'}</th>${un.map(c => `<th title="${esc(c.label)}">${esc(c.id)}</th>`).join('')}</tr>`;
+  $('caserates').tBodies[0].innerHTML = grp.map(([n, xs]) => { const v = xs.filter(x => x.valid); return `<tr><td>${esc(n)}</td>${un.map(c => { const p = v.filter(x => (x.cases.find(y => y.id === c.id) || {}).pass).length; return `<td class="num">${v.length ? `${p}/${v.length}` : '—'}</td>`; }).join('')}</tr>`; }).join('');
+  const locs = ['wall root', 'mid-span', 'tip', 'tip (deflection)', 'print/geometry'], cnt = {};
+  pool.filter(x => x.valid).forEach(x => x.cases.forEach(c => { if (c.pass === false && c.where) { cnt[c.where + '|' + c.id] = (cnt[c.where + '|' + c.id] || 0) + 1; } }));
+  const tot = Object.values(cnt).reduce((a, b) => a + b, 0);
+  $('fails-text').textContent = `Every failed load case across ${who}, by where it failed. ${tot} failures in total.`;
+  $('failtab').tHead.innerHTML = `<tr><th>Location</th>${d.cases.map(c => `<th title="${esc(c.label)}">${esc(c.id)}</th>`).join('')}<th>Total</th></tr>`;
+  $('failtab').tBodies[0].innerHTML = locs.map(l => { const r = d.cases.map(c => cnt[l + '|' + c.id] || 0); return `<tr><td>${l}</td>${r.map(v => `<td class="num">${v || '·'}</td>`).join('')}<td class="num"><b>${r.reduce((a, b) => a + b, 0)}</b></td></tr>`; }).join('');
+  const V2 = d.validation_ss || [], e = v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + '%';
+  $('val2').tBodies[0].innerHTML = V2.length ? V2.map(r => `<tr><td class="num">${r.h_mm} mm</td><td class="num">${r.elements.toLocaleString('en-US')}</td><td class="num">${r.delta_fem} / ${r.delta_theory} mm</td><td class="num">${e(r.delta_err)}</td><td class="num">${r.sigma_fem} / ${r.sigma_theory} MPa</td><td class="num">${e(r.sigma_err)}</td></tr>`).join('') : '<tr><td colspan="6" class="note">Not run yet.</td></tr>';
+}
+document.querySelectorAll('#views button').forEach(b => b.onclick = () => {
+  VIEW = b.dataset.v; document.querySelectorAll('#views button').forEach(x => x.classList.toggle('on', x === b));
+  ['table', 'pareto', 'waffle'].forEach(v => $('v-' + v).hidden = v !== VIEW);
+  $('vhint').textContent = {table: 'Model leaderboard. Select a row to view details.', pareto: 'Survival vs PLA used per part.', waffle: 'Model × unseen load case.'}[VIEW];
+});
+let DATA = null;
+$('px').onchange = () => DATA && leaderboard(DATA, DATA.models.slice().sort((a, b) => (b.survival ?? -1) - (a.survival ?? -1)));
+get('/physical.json').then(d => { DATA = d; render(d); }).catch(() => { $('lb').tBodies[0].innerHTML = '<tr><td colspan="11" class="note">Runs in progress.</td></tr>'; });
+</script>
+</body></html>

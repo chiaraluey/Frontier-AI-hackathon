@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>window.__DATA__ = {"deals": [{"id": "D-0007", "company": "VENTURE REAL ESTATE LLC", "owner": "Priya Raman", "stage": "Verbal commit", "amount": 150, "close_date": "2027-01-15"}, {"id": "D-0000", "company": "CE 1350 MEZZ LLC", "owner": "Ana Reyes", "stage": "Discovery", "amount": 12345678901, "close_date": "2027-01-15"}, {"id": "D-0006", "company": "GILLMAN REAL ESTATE, LLC", "owner": "Tom Becker", "stage": "Negotiation", "amount": null, "close_date": "2027-01-15"}, {"id": "D-0001", "company": "219 Worth Avenue LLC", "owner": "Tom Becker", "stage": "Proposal", "amount": 999999999, "close_date": "2027-01-15"}, {"id": "D-0005", "company": "WENDOVER COMMONS, LP", "owner": "Ana Reyes", "stage": "Proposal", "amount": -4200, "close_date": "2027-01-15"}, {"id": "D-0004", "company": "48 SOMERS LLC", "owner": "Sam Okafor", "stage": "Discovery", "amount": 0, "close_date": "2027-01-15"}, {"id": "D-0002", "company": "EDGE INFERENCE GA10, LLC", "owner": "Priya Raman", "stage": "Negotiation", "amount": "48000", "close_date": "2027-01-15"}, {"id": "D-0003", "company": "GOLD TREE TRINITY TRUST", "owner": "Li Wei", "stage": "Verbal commit", "amount": 36000, "close_date": "2027-01-15"}]};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Overview — Tally & Rule</title>
+<style>
+  :root{
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --border:#e2e8f0;
+    --border-strong:#cbd5e1;
+    --text:#0f172a;
+    --muted:#475569;
+    --muted2:#64748b;
+    --accent:#4f46e5;
+    --accent2:#06b6d4;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  html{overflow-x:hidden}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px;min-width:0}
+  @media(min-width:760px){.wrap{padding:28px 24px 48px}}
+  /* Header */
+  header{
+    display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start;
+    margin-bottom:20px;
+  }
+  .brand{display:flex;gap:14px;align-items:center;min-width:0}
+  .logo{
+    width:42px;height:42px;border-radius:11px;
+    background:linear-gradient(135deg,#4f46e5 0%,#06b6d4 100%);
+    display:grid;place-items:center;color:white;font-weight:800;letter-spacing:.04em;font-size:14px;
+    box-shadow:0 4px 12px rgba(79,70,229,.3);
+    flex-shrink:0;
+  }
+  .titles{min-width:0;overflow:hidden}
+  .titles h1{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.02em;font-weight:750;overflow-wrap:anywhere;word-break:break-word}
+  @media(min-width:760px){.titles h1{font-size:26px}}
+  .titles p{margin:4px 0 0;color:var(--muted);font-size:13.5px;max-width:560px;overflow-wrap:anywhere}
+  .header-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--border);border-radius:999px;
+    padding:8px 12px;font-size:13px;color:var(--muted);box-shadow:0 1px 2px rgba(0,0,0,.04);
+    max-width:100%;overflow-wrap:anywhere
+  }
+  .pill strong{color:var(--text);font-weight:650}
+  .dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px #d1fae5;flex-shrink:0}
+  /* KPIs */
+  .kpis{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0 18px}
+  @media(min-width:720px){.kpis{grid-template-columns:repeat(3,1fr)}}
+  .kpi{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    min-width:0;
+  }
+  .kpi::before{
+    content:"";position:absolute;left:0;top:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.9
+  }
+  .kpi:nth-child(2)::before{background:linear-gradient(90deg,#0ea5e9,#38bdf8)}
+  .kpi:nth-child(3)::before{background:linear-gradient(90deg,#10b981,#34d399)}
+  .kpi-label{
+    font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:8px;margin-bottom:10px
+  }
+  .kpi-label svg{width:16px;height:16px;stroke:var(--muted);opacity:1;flex-shrink:0}
+  .kpi-value{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+  .kpi-value.small{font-size:18px;line-height:1.3;word-break:break-word;overflow-wrap:anywhere;white-space:normal}
+  .kpi-sub{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere;word-break:break-word}
+  .kpi-sub b{color:var(--text);font-weight:650}
+  /* Pipeline container */
+  .panel{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;min-width:0;
+  }
+  .panel-head{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+    padding:14px 16px;border-bottom:1px solid var(--border);background:#f8fafc;
+  }
+  @media(min-width:760px){.panel-head{padding:14px 20px}}
+  .panel-head h2{margin:0;font-size:14px;font-weight:700;letter-spacing:-.01em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .panel-head h2 span.count-badge{
+    background:var(--text);color:white;font-size:12px;padding:2px 8px;border-radius:999px;font-weight:700;
+  }
+  .panel-head .hint{font-size:12.5px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+  .hint .sep{width:1px;height:14px;background:var(--border);flex-shrink:0}
+  /* Table head - improved contrast */
+  .table-head{
+    display:none;
+  }
+  @media(min-width:760px){
+    .table-head{
+      display:grid;
+      grid-template-columns:1.8fr 1.1fr 1fr 1fr 1fr;
+      gap:16px;
+      padding:10px 20px;
+      background:white;
+      border-bottom:1px solid var(--border);
+      font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+    }
+    .table-head :nth-child(4), .table-head :nth-child(5){text-align:right}
+  }
+  #list{display:block;min-width:0}
+  .row{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:10px;
+    padding:16px;
+    border-top:1px solid #f1f5f9;
+    align-items:start;
+    transition:background .15s ease;
+    min-width:0;
+  }
+  .row:hover{background:#f8fafc}
+  @media(min-width:760px){
+    .row{
+      grid-template-columns:1.8fr 1.1fr 1fr 1fr 1fr;
+      gap:16px;
+      padding:14px 20px;
+      align-items:center;
+      border-top:none;
+      border-bottom:1px solid #f1f5f9;
+    }
+    .row:last-child{border-bottom:none}
+  }
+  .cell{ min-width:0; overflow-wrap:anywhere; word-break:break-word; }
+  .company-name{
+    font-weight:650;font-size:14px;line-height:1.35;letter-spacing:-.01em;color:var(--text);
+    /* FIX text-cut-off + text-spills-out-of-box: allow natural wrapping */
+    white-space:normal;
+    overflow:visible;
+    text-overflow:clip;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+    min-width:0;
+    max-width:100%;
+  }
+  .mobile-only{
+    display:block;font-size:12.5px;color:var(--muted);margin-top:4px;
+    white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.4
+  }
+  @media(min-width:760px){.mobile-only{display:none}}
+  .owner-wrap{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%}
+  .avatar{
+    width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:#eef2ff;color:#4338ca;font-size:11px;font-weight:750;letter-spacing:.04em;flex-shrink:0;
+    border:1px solid #e0e7ff;
+  }
+  .owner-name{
+    font-size:13.5px;font-weight:500;color:var(--text);
+    white-space:normal;overflow-wrap:anywhere;word-break:break-word;min-width:0
+  }
+
+  /* FIX phone layout: prevent cut-off and spill with flex wrapping */
+  @media(max-width:759px){
+    .row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px 12px;
+      align-items:flex-start;
+      overflow:hidden;
+    }
+    .company-cell{flex:1 1 140px;min-width:0;order:1}
+    .amount-cell{flex:0 1 auto;margin-left:auto;text-align:right;align-self:flex-start;max-width:48%;order:1}
+    .owner-cell{flex:1 1 100%;order:2;min-width:0}
+    .stage-cell{flex:0 0 auto;order:3;max-width:60%}
+    .date-cell{flex:0 0 auto;margin-left:auto;order:3;text-align:right;max-width:38%}
+  }
+  @media(min-width:760px){
+    .company-cell{order:unset}
+    .owner-cell{order:unset}
+    .stage-cell{order:unset}
+    .date-cell{order:unset}
+  }
+  .badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:650;letter-spacing:.02em;
+    padding:5px 10px;border-radius:999px;line-height:1;white-space:nowrap;
+    border:1px solid transparent;
+    max-width:100%;overflow:hidden;text-overflow:ellipsis
+  }
+  @media(max-width:759px){
+    .badge{white-space:normal;overflow-wrap:anywhere;word-break:break-word;text-align:center}
+  }
+  .stage-discovery{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+  .stage-proposal{background:#fef3c7;color:#92400e;border-color:#fde68a}
+  .stage-negotiation{background:#f5f3ff;color:#5b21b6;border-color:#ddd6fe}
+  .stage-verbal-commit,.stage-verbal{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+  .stage-closed-won{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+  .stage-unknown{background:#f1f5f9;color:#334155;border-color:#e2e8f0}
+  .amount-cell{
+    font-variant-numeric:tabular-nums;
+    font-weight:750;font-size:14px;letter-spacing:-.02em;color:var(--text);
+    white-space:nowrap;
+    min-width:0;
+  }
+  @media(min-width:760px){.amount-cell{text-align:right}}
+  @media(max-width:759px){.amount-cell{font-size:15px;white-space:nowrap;overflow-wrap:anywhere}}
+  .amount-cell.is-missing{color:var(--muted2);font-weight:600}
+  .date-cell{
+    font-size:13px;color:var(--muted);white-space:nowrap;min-width:0;
+  }
+  @media(min-width:760px){.date-cell{text-align:right}}
+  @media(max-width:759px){.date-cell{white-space:normal;overflow-wrap:anywhere;word-break:break-word;font-size:12.5px}}
+  .date-cell.missing{color:var(--muted2)}
+  /* Empty state */
+  [data-role="empty-state"]{
+    display:none;
+    padding:36px 20px 40px;text-align:center;
+  }
+  .empty-icon{
+    width:56px;height:56px;border-radius:14px;background:#f1f5f9;border:1px solid var(--border);
+    display:grid;place-items:center;margin:0 auto 14px;color:var(--muted)
+  }
+  .empty-title{font-weight:750;font-size:16px;margin:0 0 6px;overflow-wrap:anywhere}
+  .empty-text{max-width:420px;margin:0 auto;color:var(--muted);font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+  /* Footer - improved contrast */
+  .foot{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+  .foot b{color:var(--text);font-weight:650}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">T&amp;R</div>
+      <div class="titles">
+        <h1>Sales Pipeline Overview</h1>
+        <p>Live view for the floor and the road — every open deal, sorted by value, always up to date.</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="pill"><span class="dot" aria-hidden="true"></span><strong>Live</strong> from CRM export</div>
+      <div class="pill" id="today-pill">—</div>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Pipeline summary">
+    <div class="kpi">
+      <div class="kpi-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 4-6"/></svg>
+        Total pipeline
+      </div>
+      <div data-metric="total_pipeline" class="kpi-value">—</div>
+      <div class="kpi-sub">Sum of all open deal amounts · whole dollars</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
+        Open deals
+      </div>
+      <div data-metric="deal_count" class="kpi-value">—</div>
+      <div class="kpi-sub">Active opportunities in this export</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.5 5.5L20 9l-4 4 1 5.5L12 16l-5 5.5 1-5.5L4 9l5.5-.5L12 3z"/></svg>
+        Largest deal
+      </div>
+      <div data-metric="largest_deal" class="kpi-value small">—</div>
+      <div class="kpi-sub" id="largest-sub">Company with the highest amount</div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Deals list">
+    <div class="panel-head">
+      <h2>All open deals <span class="count-badge" id="list-count">0</span></h2>
+      <div class="hint">
+        <span>Sorted <b>largest → smallest</b></span><span class="sep"></span><span>Without amount last</span><span class="sep"></span><span>Amounts in whole US dollars</span>
+      </div>
+    </div>
+    <div class="table-head" aria-hidden="true">
+      <div>Company</div><div>Owner</div><div>Stage</div><div>Amount</div><div>Close date</div>
+    </div>
+    <div id="list" role="table" aria-label="Pipeline deals"></div>
+    <div data-role="empty-state" role="status" aria-live="polite">
+      <div class="empty-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+      </div>
+      <p class="empty-title">No open deals to show</p>
+      <p class="empty-text">When your CRM export contains deals they will appear here — on desktop and on phones — sorted by amount with totals updated automatically.</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div>Designed by <b>Tally &amp; Rule</b> · Revenue screens that stand up to real data</div>
+    <div id="foot-note">No external requests · Renders from <code>window.__DATA__</code></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function parseAmount(v){
+    if(v===null || v===undefined) return null;
+    if(typeof v==='number'){
+      if(!isFinite(v) || isNaN(v)) return null;
+      return Math.round(v);
+    }
+    if(typeof v==='string'){
+      var s=v.trim();
+      if(s==='') return null;
+      if(s==='—' || s==='–' || s==='-') return null;
+      var low=s.toLowerCase();
+      if(low==='null' || low==='n/a' || low==='na' || low==='undefined' || low==='nil' || low==='none') return null;
+      var isParen=false;
+      if(s.charAt(0)==='(' && s.charAt(s.length-1)===')'){ isParen=true; s=s.slice(1,-1).trim(); }
+      var isNegative=false;
+      if(s.charAt(0)==='-' || s.charAt(0)==='−'){ isNegative=true; s=s.slice(1).trim(); }
+      s=s.replace(/^\$/,'').replace(/\$$/,'').trim();
+      s=s.replace(/^USD\s*/i,'').replace(/\s*USD$/i,'').trim();
+      s=s.replace(/,/g,'').replace(/\s+/g,'');
+      var mult=1;
+      if(/[kK]$/.test(s)){ mult=1000; s=s.slice(0,-1); }
+      else if(/[mM]$/.test(s)){ mult=1000000; s=s.slice(0,-1); }
+      else if(/[bB]$/.test(s)){ mult=1000000000; s=s.slice(0,-1); }
+      if(s==='') return null;
+      var num=Number(s);
+      if(isNaN(num) || !isFinite(num)) return null;
+      num=Math.round(num*mult);
+      if(isParen) isNegative=true;
+      if(isNegative) num=-num;
+      return num;
+    }
+    return null;
+  }
+  function formatMoney(val){
+    if(val===null || val===undefined) return '—';
+    var n=Math.round(val);
+    var sign=n<0?'-':'';
+    var abs=Math.abs(n);
+    var formatted=abs.toLocaleString('en-US');
+    return sign+'$'+formatted;
+  }
+  function formatDate(val){
+    if(val===null || val===undefined || val==='') return '—';
+    try{
+      var d;
+      if(typeof val==='number'){ d=new Date(val); }
+      else { d=new Date(val); }
+      if(isNaN(d.getTime())) return '—';
+      return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    }catch(e){ return '—'; }
+  }
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g,function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; });
+  }
+  try{
+    var now=new Date();
+    var todayEl=document.getElementById('today-pill');
+    if(todayEl) todayEl.textContent=now.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  }catch(e){}
+
+  var raw=window.__DATA__;
+  var deals=[];
+  try{
+    if(raw && typeof raw==='object' && Array.isArray(raw.deals)) deals=raw.deals.slice();
+    else if(Array.isArray(raw)) deals=raw.slice();
+    else deals=[];
+  }catch(e){ deals=[]; }
+  deals=deals.filter(function(d){ return d && typeof d==='object'; });
+
+  var enriched=deals.map(function(d,idx){
+    var id=(d.id!==undefined && d.id!==null && String(d.id).trim()!=='') ? String(d.id) : 'row-'+idx;
+    var amt=parseAmount(d.amount);
+    return {
+      raw:d, id:id, amount:amt, index:idx,
+      company:d.company, owner:d.owner, stage:d.stage, close_date:d.close_date
+    };
+  });
+
+  enriched.sort(function(a,b){
+    var aNull=a.amount===null, bNull=b.amount===null;
+    if(aNull && bNull) return a.index-b.index;
+    if(aNull) return 1;
+    if(bNull) return -1;
+    if(b.amount!==a.amount) return b.amount-a.amount;
+    return a.index-b.index;
+  });
+
+  var total=0;
+  enriched.forEach(function(e){ if(e.amount!==null) total+=e.amount; });
+  var dealCount=enriched.length;
+  var largest=null;
+  for(var i=0;i<enriched.length;i++){ if(enriched[i].amount!==null){ largest=enriched[i]; break; } }
+  var largestName='—';
+  if(largest && largest.company!==undefined && largest.company!==null && String(largest.company).trim()!==''){
+    largestName=String(largest.company).trim();
+  } else if(largest){
+    largestName='—';
+  }
+
+  var elTotal=document.querySelector('[data-metric="total_pipeline"]');
+  var elCount=document.querySelector('[data-metric="deal_count"]');
+  var elLargest=document.querySelector('[data-metric="largest_deal"]');
+  var largestSub=document.getElementById('largest-sub');
+  if(elTotal) elTotal.textContent=formatMoney(total);
+  if(elCount) elCount.textContent=String(dealCount);
+  if(elLargest){
+    if(dealCount===0) elLargest.textContent='—';
+    else if(largest) elLargest.textContent=largestName;
+    else elLargest.textContent='—';
+  }
+  if(largestSub){
+    if(largest) {
+      var amtTxt=largest.amount===null?'—':formatMoney(largest.amount);
+      var ownerTxt=(largest.owner && String(largest.owner).trim()!=='') ? String(largest.owner).trim() : '—';
+      largestSub.innerHTML='Owned by <b>'+escapeHtml(ownerTxt)+'</b> · '+escapeHtml(amtTxt);
+    } else if(dealCount===0){
+      largestSub.textContent='Company with the highest amount';
+    } else {
+      largestSub.textContent='No deal has a valid amount';
+    }
+  }
+
+  var listEl=document.getElementById('list');
+  var emptyEl=document.querySelector('[data-role="empty-state"]');
+  var countBadge=document.getElementById('list-count');
+
+  if(countBadge) countBadge.textContent=String(dealCount);
+
+  if(dealCount===0){
+    if(listEl) listEl.style.display='none';
+    if(emptyEl) emptyEl.style.display='block';
+  } else {
+    if(emptyEl) emptyEl.style.display='none';
+    if(listEl) listEl.style.display='block';
+    var html='';
+    for(var j=0;j<enriched.length;j++){
+      var e=enriched[j];
+      var company=(e.company!==undefined && e.company!==null && String(e.company).trim()!=='') ? String(e.company).trim() : '—';
+      var owner=(e.owner!==undefined && e.owner!==null && String(e.owner).trim()!=='') ? String(e.owner).trim() : '—';
+      var stage=(e.stage!==undefined && e.stage!==null && String(e.stage).trim()!=='') ? String(e.stage).trim() : '—';
+      var amountText=e.amount===null?'—':formatMoney(e.amount);
+      var dateText=formatDate(e.close_date);
+      var initials=owner==='—' ? '—' : owner.split(/\s+/).map(function(p){return p.charAt(0)}).join('').slice(0,2).toUpperCase();
+      var stageKey=stage.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9\-]/g,'');
+      if(['discovery','proposal','negotiation','verbal-commit','verbal','closed-won'].indexOf(stageKey)===-1){
+        if(stage==='—') stageKey='unknown';
+      }
+      var isMissing=e.amount===null;
+      html+='<div class="row" data-item-id="'+escapeHtml(e.id)+'" role="row">'
+        +'<div class="cell company-cell"><div class="company-name" title="'+escapeHtml(company)+'">'+escapeHtml(company)+'</div><div class="mobile-only">'+escapeHtml(owner)+' · '+escapeHtml(stage)+'</div></div>'
+        +'<div class="cell owner-cell"><div class="owner-wrap"><span class="avatar" aria-hidden="true">'+escapeHtml(initials)+'</span><span class="owner-name">'+escapeHtml(owner)+'</span></div></div>'
+        +'<div class="cell stage-cell"><span class="badge stage-'+escapeHtml(stageKey)+'">'+escapeHtml(stage)+'</span></div>'
+        +'<div class="cell amount-cell '+(isMissing?'is-missing':'')+'">'+escapeHtml(amountText)+'</div>'
+        +'<div class="cell date-cell '+(dateText==='—'?'missing':'')+'">'+escapeHtml(dateText)+'</div>'
+        +'</div>';
+    }
+    listEl.innerHTML=html;
+  }
+})();
+</script>
+</body>
+</html>

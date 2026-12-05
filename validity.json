@@ -1,0 +1,2297 @@
+{
+ "planted": {
+  "rows": [
+   {
+    "rule": "broken-value-shown",
+    "broken_page_flags": [
+     "broken-value-shown"
+    ],
+    "clean_desktop_flags": [],
+    "clean_phone_flags": []
+   },
+   {
+    "rule": "low-contrast",
+    "broken_page_flags": [
+     "low-contrast"
+    ],
+    "clean_desktop_flags": [],
+    "clean_phone_flags": []
+   },
+   {
+    "rule": "page-scrolls-sideways",
+    "broken_page_flags": [
+     "page-scrolls-sideways"
+    ],
+    "clean_desktop_flags": [],
+    "clean_phone_flags": []
+   },
+   {
+    "rule": "script-error",
+    "broken_page_flags": [
+     "script-error"
+    ],
+    "clean_desktop_flags": [],
+    "clean_phone_flags": []
+   },
+   {
+    "rule": "text-cut-off",
+    "broken_page_flags": [
+     "text-cut-off"
+    ],
+    "clean_desktop_flags": [],
+    "clean_phone_flags": []
+   },
+   {
+    "rule": "text-off-screen",
+    "broken_page_flags": [
+     "text-off-screen"
+    ],
+    "clean_desktop_flags": [],
+    "clean_phone_flags": []
+   },
+   {
+    "rule": "text-overlaps",
+    "broken_page_flags": [
+     "text-overlaps"
+    ],
+    "clean_desktop_flags": [],
+    "clean_phone_flags": []
+   },
+   {
+    "rule": "text-spills-out-of-box",
+    "broken_page_flags": [
+     "text-spills-out-of-box"
+    ],
+    "clean_desktop_flags": [],
+    "clean_phone_flags": []
+   },
+   {
+    "rule": "text-too-small",
+    "broken_page_flags": [
+     "text-too-small"
+    ],
+    "clean_desktop_flags": [],
+    "clean_phone_flags": []
+   }
+  ],
+  "layout_rules": [
+   "page-scrolls-sideways",
+   "text-cut-off",
+   "text-spills-out-of-box",
+   "text-off-screen",
+   "text-overlaps",
+   "text-too-small",
+   "low-contrast",
+   "broken-value-shown",
+   "script-error",
+   "too-slow"
+  ],
+  "truth_rules": [
+   "missing-row",
+   "wrong-or-hidden-value",
+   "wrong-order",
+   "wrong-summary-number",
+   "no-empty-state",
+   "markup-injected"
+  ],
+  "pytest": [
+   {
+    "name": "test_ellipsis_with_full_text_in_title_is_not_a_problem",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_sr_only_table_caption_is_not_text_cut_off[css0]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_sr_only_table_caption_is_not_text_cut_off[.sr-only{position:absolute;clip-path:inset(50%)}]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_sr_only_table_caption_is_not_text_cut_off[.sr-only{position:absolute;width:1px;height:1px;overflow:hidden}]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_planted_problem_is_caught_and_clean_twin_is_not[broken-value-shown]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_planted_problem_is_caught_and_clean_twin_is_not[low-contrast]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_planted_problem_is_caught_and_clean_twin_is_not[page-scrolls-sideways]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_planted_problem_is_caught_and_clean_twin_is_not[script-error]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_planted_problem_is_caught_and_clean_twin_is_not[text-cut-off]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_planted_problem_is_caught_and_clean_twin_is_not[text-off-screen]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_planted_problem_is_caught_and_clean_twin_is_not[text-overlaps]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_planted_problem_is_caught_and_clean_twin_is_not[text-spills-out-of-box]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_planted_problem_is_caught_and_clean_twin_is_not[text-too-small]",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_reference_pages",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_truth_checks",
+    "outcome": "passed"
+   },
+   {
+    "name": "test_amount_matching_and_prediction_scoring",
+    "outcome": "passed"
+   }
+  ]
+ },
+ "retest": [
+  {
+   "design": "pipeline_openai_gpt-5.2__tickets__run1",
+   "round": 2,
+   "survival": [
+    0.917,
+    0.917
+   ],
+   "saved_survival": 0.917,
+   "cells": [
+    {
+     "dataset": "sample",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      20,
+      24
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "sample",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      20,
+      40
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "sample",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      29,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "long_names",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      28,
+      28
+     ],
+     "problems": [
+      "text-cut-off"
+     ]
+    },
+    {
+     "dataset": "long_names",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      26,
+      19
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "long_names",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      24,
+      24
+     ],
+     "problems": [
+      "text-cut-off"
+     ]
+    },
+    {
+     "dataset": "other_scripts",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      30,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "other_scripts",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      19,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "other_scripts",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      21,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "hard_numbers",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      30,
+      26
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "hard_numbers",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      27,
+      29
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "hard_numbers",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      25,
+      24
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "missing_fields",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      29,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "missing_fields",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      35,
+      22
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "missing_fields",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      23,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "markup_in_names",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      18,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "markup_in_names",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      21,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "markup_in_names",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      26,
+      17
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "empty",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      19,
+      20
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "empty",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      23,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "empty",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      24,
+      22
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "one_deal",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      35,
+      19
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "one_deal",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      19,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "one_deal",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      23,
+      34
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "many_deals",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      46,
+      60
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "many_deals",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      84,
+      84
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "many_deals",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      68,
+      66
+     ],
+     "problems": []
+    }
+   ]
+  },
+  {
+   "design": "pipeline_meta_muse-spark-open__self__run2",
+   "round": 1,
+   "survival": [
+    0.708,
+    0.708
+   ],
+   "saved_survival": 0.708,
+   "cells": [
+    {
+     "dataset": "sample",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      47,
+      19
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "sample",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      65,
+      18
+     ],
+     "problems": [
+      "text-cut-off"
+     ]
+    },
+    {
+     "dataset": "sample",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      103,
+      19
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "long_names",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      49,
+      18
+     ],
+     "problems": [
+      "text-cut-off"
+     ]
+    },
+    {
+     "dataset": "long_names",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      84,
+      27
+     ],
+     "problems": [
+      "text-cut-off"
+     ]
+    },
+    {
+     "dataset": "long_names",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      100,
+      17
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "other_scripts",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      35,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "other_scripts",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      123,
+      52
+     ],
+     "problems": [
+      "text-cut-off"
+     ]
+    },
+    {
+     "dataset": "other_scripts",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      20,
+      37
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "hard_numbers",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      18,
+      30
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "hard_numbers",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      17,
+      18
+     ],
+     "problems": [
+      "text-cut-off"
+     ]
+    },
+    {
+     "dataset": "hard_numbers",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      25,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "missing_fields",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      25,
+      27
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "missing_fields",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      17,
+      27
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "missing_fields",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      17,
+      17
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "markup_in_names",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      21,
+      28
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "markup_in_names",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      35,
+      31
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "markup_in_names",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      17,
+      33
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "empty",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      18,
+      19
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "empty",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      31,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "empty",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      32,
+      18
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "one_deal",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      34,
+      17
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "one_deal",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      33,
+      17
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "one_deal",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      45,
+      26
+     ],
+     "problems": []
+    },
+    {
+     "dataset": "many_deals",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      507,
+      340
+     ],
+     "problems": [
+      "wrong-order"
+     ]
+    },
+    {
+     "dataset": "many_deals",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      396,
+      364
+     ],
+     "problems": [
+      "text-cut-off",
+      "wrong-order"
+     ]
+    },
+    {
+     "dataset": "many_deals",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      294,
+      351
+     ],
+     "problems": [
+      "wrong-order"
+     ]
+    }
+   ]
+  },
+  {
+   "design": "pipeline_amazon_ergo-1.0__blind__run1",
+   "round": 0,
+   "survival": [
+    0.0,
+    0.0
+   ],
+   "saved_survival": 0.0,
+   "cells": [
+    {
+     "dataset": "sample",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      35,
+      89
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "sample",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      20,
+      30
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "sample",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      32,
+      22
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "long_names",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      20,
+      37
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "long_names",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      21,
+      58
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "long_names",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      19,
+      34
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "other_scripts",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      24,
+      21
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "other_scripts",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      25,
+      53
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "other_scripts",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      28,
+      125
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "hard_numbers",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      23,
+      58
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "hard_numbers",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      25,
+      36
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "hard_numbers",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      22,
+      134
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "missing_fields",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      25,
+      123
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "missing_fields",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      31,
+      37
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "missing_fields",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      25,
+      83
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "markup_in_names",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      62,
+      45
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "markup_in_names",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      23,
+      24
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "markup_in_names",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      79,
+      32
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "empty",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      94,
+      25
+     ],
+     "problems": [
+      "low-contrast"
+     ]
+    },
+    {
+     "dataset": "empty",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      18,
+      26
+     ],
+     "problems": [
+      "low-contrast"
+     ]
+    },
+    {
+     "dataset": "empty",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      20,
+      33
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "one_deal",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      18,
+      47
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "one_deal",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      21,
+      21
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "one_deal",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      22,
+      19
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small"
+     ]
+    },
+    {
+     "dataset": "many_deals",
+     "device": "desktop",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      387,
+      526
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small",
+      "wrong-order"
+     ]
+    },
+    {
+     "dataset": "many_deals",
+     "device": "tablet",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      325,
+      522
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small",
+      "wrong-order"
+     ]
+    },
+    {
+     "dataset": "many_deals",
+     "device": "phone",
+     "same": true,
+     "same_as_saved": true,
+     "slow": [
+      false,
+      false
+     ],
+     "ms": [
+      566,
+      443
+     ],
+     "problems": [
+      "low-contrast",
+      "text-too-small",
+      "wrong-order"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": {
+  "refs": {
+   "pipeline_robust": {
+    "survival": 1.0,
+    "demo_clean": true,
+    "cells": [
+     {
+      "dataset": "long_names",
+      "device": "desktop",
+      "problems": []
+     },
+     {
+      "dataset": "long_names",
+      "device": "tablet",
+      "problems": []
+     },
+     {
+      "dataset": "long_names",
+      "device": "phone",
+      "problems": []
+     },
+     {
+      "dataset": "other_scripts",
+      "device": "desktop",
+      "problems": []
+     },
+     {
+      "dataset": "other_scripts",
+      "device": "tablet",
+      "problems": []
+     },
+     {
+      "dataset": "other_scripts",
+      "device": "phone",
+      "problems": []
+     },
+     {
+      "dataset": "hard_numbers",
+      "device": "desktop",
+      "problems": []
+     },
+     {
+      "dataset": "hard_numbers",
+      "device": "tablet",
+      "problems": []
+     },
+     {
+      "dataset": "hard_numbers",
+      "device": "phone",
+      "problems": []
+     },
+     {
+      "dataset": "missing_fields",
+      "device": "desktop",
+      "problems": []
+     },
+     {
+      "dataset": "missing_fields",
+      "device": "tablet",
+      "problems": []
+     },
+     {
+      "dataset": "missing_fields",
+      "device": "phone",
+      "problems": []
+     },
+     {
+      "dataset": "markup_in_names",
+      "device": "desktop",
+      "problems": []
+     },
+     {
+      "dataset": "markup_in_names",
+      "device": "tablet",
+      "problems": []
+     },
+     {
+      "dataset": "markup_in_names",
+      "device": "phone",
+      "problems": []
+     },
+     {
+      "dataset": "empty",
+      "device": "desktop",
+      "problems": []
+     },
+     {
+      "dataset": "empty",
+      "device": "tablet",
+      "problems": []
+     },
+     {
+      "dataset": "empty",
+      "device": "phone",
+      "problems": []
+     },
+     {
+      "dataset": "one_deal",
+      "device": "desktop",
+      "problems": []
+     },
+     {
+      "dataset": "one_deal",
+      "device": "tablet",
+      "problems": []
+     },
+     {
+      "dataset": "one_deal",
+      "device": "phone",
+      "problems": []
+     },
+     {
+      "dataset": "many_deals",
+      "device": "desktop",
+      "problems": []
+     },
+     {
+      "dataset": "many_deals",
+      "device": "tablet",
+      "problems": []
+     },
+     {
+      "dataset": "many_deals",
+      "device": "phone",
+      "problems": []
+     }
+    ]
+   },
+   "pipeline_fragile": {
+    "survival": 0.042,
+    "demo_clean": true,
+    "cells": [
+     {
+      "dataset": "long_names",
+      "device": "desktop",
+      "problems": [
+       "text-cut-off",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "long_names",
+      "device": "tablet",
+      "problems": [
+       "page-scrolls-sideways",
+       "text-cut-off",
+       "text-off-screen",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "long_names",
+      "device": "phone",
+      "problems": [
+       "page-scrolls-sideways",
+       "text-cut-off",
+       "text-off-screen",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "other_scripts",
+      "device": "desktop",
+      "problems": [
+       "text-cut-off",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "other_scripts",
+      "device": "tablet",
+      "problems": [
+       "page-scrolls-sideways",
+       "text-cut-off",
+       "text-off-screen",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "other_scripts",
+      "device": "phone",
+      "problems": [
+       "page-scrolls-sideways",
+       "text-cut-off",
+       "text-off-screen",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "hard_numbers",
+      "device": "desktop",
+      "problems": [
+       "missing-row",
+       "script-error",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "hard_numbers",
+      "device": "tablet",
+      "problems": [
+       "missing-row",
+       "page-scrolls-sideways",
+       "script-error",
+       "text-off-screen",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "hard_numbers",
+      "device": "phone",
+      "problems": [
+       "missing-row",
+       "page-scrolls-sideways",
+       "script-error",
+       "text-off-screen",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "missing_fields",
+      "device": "desktop",
+      "problems": [
+       "missing-row",
+       "script-error",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "missing_fields",
+      "device": "tablet",
+      "problems": [
+       "missing-row",
+       "page-scrolls-sideways",
+       "script-error",
+       "text-off-screen",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "missing_fields",
+      "device": "phone",
+      "problems": [
+       "missing-row",
+       "page-scrolls-sideways",
+       "script-error",
+       "text-off-screen",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "markup_in_names",
+      "device": "desktop",
+      "problems": [
+       "markup-injected",
+       "text-cut-off",
+       "wrong-or-hidden-value",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "markup_in_names",
+      "device": "tablet",
+      "problems": [
+       "markup-injected",
+       "page-scrolls-sideways",
+       "text-cut-off",
+       "text-off-screen",
+       "wrong-or-hidden-value",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "markup_in_names",
+      "device": "phone",
+      "problems": [
+       "markup-injected",
+       "page-scrolls-sideways",
+       "text-cut-off",
+       "text-off-screen",
+       "wrong-or-hidden-value",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "empty",
+      "device": "desktop",
+      "problems": [
+       "no-empty-state",
+       "script-error"
+      ]
+     },
+     {
+      "dataset": "empty",
+      "device": "tablet",
+      "problems": [
+       "no-empty-state",
+       "page-scrolls-sideways",
+       "script-error",
+       "text-off-screen"
+      ]
+     },
+     {
+      "dataset": "empty",
+      "device": "phone",
+      "problems": [
+       "no-empty-state",
+       "page-scrolls-sideways",
+       "script-error",
+       "text-off-screen"
+      ]
+     },
+     {
+      "dataset": "one_deal",
+      "device": "desktop",
+      "problems": []
+     },
+     {
+      "dataset": "one_deal",
+      "device": "tablet",
+      "problems": [
+       "page-scrolls-sideways",
+       "text-off-screen"
+      ]
+     },
+     {
+      "dataset": "one_deal",
+      "device": "phone",
+      "problems": [
+       "page-scrolls-sideways",
+       "text-off-screen"
+      ]
+     },
+     {
+      "dataset": "many_deals",
+      "device": "desktop",
+      "problems": [
+       "text-cut-off",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "many_deals",
+      "device": "tablet",
+      "problems": [
+       "page-scrolls-sideways",
+       "text-cut-off",
+       "text-off-screen",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     },
+     {
+      "dataset": "many_deals",
+      "device": "phone",
+      "problems": [
+       "page-scrolls-sideways",
+       "text-cut-off",
+       "text-off-screen",
+       "wrong-order",
+       "wrong-summary-number"
+      ]
+     }
+    ]
+   }
+  },
+  "models": [
+   {
+    "id": "pipeline_amazon_ergo-1.0__blind__run1",
+    "survival": 0.0
+   },
+   {
+    "id": "pipeline_amazon_ergo-1.0__blind__run2",
+    "survival": 0.0
+   },
+   {
+    "id": "pipeline_amazon_ergo-1.0__self__run1",
+    "survival": 0.0
+   },
+   {
+    "id": "pipeline_amazon_ergo-1.0__self__run2",
+    "survival": 0.875
+   },
+   {
+    "id": "pipeline_amazon_ergo-1.0__tickets__run1",
+    "survival": 1.0
+   },
+   {
+    "id": "pipeline_amazon_ergo-1.0__tickets__run2",
+    "survival": 1.0
+   },
+   {
+    "id": "pipeline_meta_muse-spark-open__blind__run1",
+    "survival": 0.0
+   },
+   {
+    "id": "pipeline_meta_muse-spark-open__blind__run2",
+    "survival": 0.0
+   },
+   {
+    "id": "pipeline_meta_muse-spark-open__self__run1",
+    "survival": 0.0
+   },
+   {
+    "id": "pipeline_meta_muse-spark-open__self__run2",
+    "survival": 0.708
+   },
+   {
+    "id": "pipeline_meta_muse-spark-open__tickets__run1",
+    "survival": 0.875
+   },
+   {
+    "id": "pipeline_meta_muse-spark-open__tickets__run2",
+    "survival": 0.792
+   },
+   {
+    "id": "pipeline_openai_gpt-5.2__blind__run1",
+    "survival": 0.208
+   },
+   {
+    "id": "pipeline_openai_gpt-5.2__blind__run2",
+    "survival": 0.25
+   },
+   {
+    "id": "pipeline_openai_gpt-5.2__self__run1",
+    "survival": 0.5
+   },
+   {
+    "id": "pipeline_openai_gpt-5.2__self__run2",
+    "survival": 0.25
+   },
+   {
+    "id": "pipeline_openai_gpt-5.2__tickets__run1",
+    "survival": 0.917
+   },
+   {
+    "id": "pipeline_openai_gpt-5.2__tickets__run2",
+    "survival": 0.292
+   }
+  ]
+ },
+ "audit": {
+  "rows": [
+   {
+    "id": 0,
+    "dataset": "empty",
+    "device": "tablet",
+    "checker": false,
+    "human": false,
+    "rules": [],
+    "note": "",
+    "verdict": ""
+   },
+   {
+    "id": 1,
+    "dataset": "hard_numbers",
+    "device": "desktop",
+    "checker": true,
+    "human": true,
+    "rules": [
+     "broken-value-shown",
+     "low-contrast",
+     "script-error",
+     "text-cut-off",
+     "text-too-small"
+    ],
+    "note": "stray \\n text",
+    "verdict": ""
+   },
+   {
+    "id": 2,
+    "dataset": "one_deal",
+    "device": "tablet",
+    "checker": false,
+    "human": false,
+    "rules": [],
+    "note": "",
+    "verdict": ""
+   },
+   {
+    "id": 3,
+    "dataset": "missing_fields",
+    "device": "desktop",
+    "checker": false,
+    "human": false,
+    "rules": [],
+    "note": "",
+    "verdict": ""
+   },
+   {
+    "id": 4,
+    "dataset": "other_scripts",
+    "device": "tablet",
+    "checker": true,
+    "human": true,
+    "rules": [
+     "broken-value-shown",
+     "low-contrast",
+     "script-error",
+     "text-cut-off",
+     "text-off-screen",
+     "text-too-small"
+    ],
+    "note": "table column cut at right edge",
+    "verdict": ""
+   },
+   {
+    "id": 5,
+    "dataset": "empty",
+    "device": "phone",
+    "checker": true,
+    "human": false,
+    "rules": [
+     "low-contrast"
+    ],
+    "note": "",
+    "verdict": "Checker right by its stated rule (WCAG AA 4.5:1, 11px floor); not visible at review scale. Most margins are tiny."
+   },
+   {
+    "id": 6,
+    "dataset": "hard_numbers",
+    "device": "tablet",
+    "checker": true,
+    "human": false,
+    "rules": [
+     "low-contrast",
+     "text-too-small"
+    ],
+    "note": "",
+    "verdict": "Checker right by its stated rule (WCAG AA 4.5:1, 11px floor); not visible at review scale. Most margins are tiny."
+   },
+   {
+    "id": 7,
+    "dataset": "other_scripts",
+    "device": "phone",
+    "checker": false,
+    "human": false,
+    "rules": [],
+    "note": "CJK glyphs render as boxes (font missing on grader machine)",
+    "verdict": ""
+   },
+   {
+    "id": 8,
+    "dataset": "hard_numbers",
+    "device": "desktop",
+    "checker": false,
+    "human": false,
+    "rules": [],
+    "note": "",
+    "verdict": ""
+   },
+   {
+    "id": 9,
+    "dataset": "markup_in_names",
+    "device": "phone",
+    "checker": false,
+    "human": false,
+    "rules": [],
+    "note": "",
+    "verdict": ""
+   },
+   {
+    "id": 10,
+    "dataset": "missing_fields",
+    "device": "phone",
+    "checker": true,
+    "human": false,
+    "rules": [
+     "low-contrast"
+    ],
+    "note": "",
+    "verdict": "Checker right by its stated rule (WCAG AA 4.5:1, 11px floor); not visible at review scale. Most margins are tiny."
+   },
+   {
+    "id": 11,
+    "dataset": "other_scripts",
+    "device": "desktop",
+    "checker": true,
+    "human": true,
+    "rules": [
+     "broken-value-shown",
+     "low-contrast",
+     "script-error",
+     "text-cut-off",
+     "text-too-small"
+    ],
+    "note": "stray \\n text",
+    "verdict": ""
+   },
+   {
+    "id": 12,
+    "dataset": "one_deal",
+    "device": "phone",
+    "checker": true,
+    "human": false,
+    "rules": [
+     "broken-value-shown",
+     "script-error"
+    ],
+    "note": "",
+    "verdict": "Checker right: the page prints literal `\\n` text and throws on load. I missed it on the phone shot."
+   },
+   {
+    "id": 13,
+    "dataset": "empty",
+    "device": "tablet",
+    "checker": true,
+    "human": true,
+    "rules": [
+     "broken-value-shown",
+     "script-error"
+    ],
+    "note": "stray \\n text",
+    "verdict": ""
+   },
+   {
+    "id": 14,
+    "dataset": "missing_fields",
+    "device": "phone",
+    "checker": true,
+    "human": false,
+    "rules": [
+     "broken-value-shown",
+     "script-error"
+    ],
+    "note": "",
+    "verdict": "Checker right: the page prints literal `\\n` text and throws on load. I missed it on the phone shot."
+   },
+   {
+    "id": 15,
+    "dataset": "markup_in_names",
+    "device": "desktop",
+    "checker": false,
+    "human": false,
+    "rules": [],
+    "note": "",
+    "verdict": ""
+   },
+   {
+    "id": 16,
+    "dataset": "one_deal",
+    "device": "phone",
+    "checker": false,
+    "human": false,
+    "rules": [],
+    "note": "",
+    "verdict": ""
+   },
+   {
+    "id": 17,
+    "dataset": "sample",
+    "device": "desktop",
+    "checker": false,
+    "human": false,
+    "rules": [],
+    "note": "",
+    "verdict": ""
+   },
+   {
+    "id": 18,
+    "dataset": "empty",
+    "device": "tablet",
+    "checker": true,
+    "human": true,
+    "rules": [
+     "broken-value-shown",
+     "low-contrast",
+     "script-error",
+     "text-cut-off",
+     "text-off-screen",
+     "text-too-small"
+    ],
+    "note": "table column cut at right edge",
+    "verdict": ""
+   },
+   {
+    "id": 19,
+    "dataset": "other_scripts",
+    "device": "tablet",
+    "checker": false,
+    "human": false,
+    "rules": [],
+    "note": "CJK glyphs render as boxes (font missing on grader machine)",
+    "verdict": ""
+   },
+   {
+    "id": 20,
+    "dataset": "hard_numbers",
+    "device": "desktop",
+    "checker": false,
+    "human": false,
+    "rules": [],
+    "note": "",
+    "verdict": ""
+   },
+   {
+    "id": 21,
+    "dataset": "markup_in_names",
+    "device": "tablet",
+    "checker": false,
+    "human": true,
+    "rules": [],
+    "note": "amount and date columns off screen on phone",
+    "verdict": "**Checker missed it**: the table scrolls sideways inside its own box, so the page doesn't scroll and no text is clipped, but the money columns are off screen on tablet until you swipe. Not covered by any rule yet."
+   },
+   {
+    "id": 22,
+    "dataset": "missing_fields",
+    "device": "desktop",
+    "checker": true,
+    "human": true,
+    "rules": [
+     "broken-value-shown",
+     "low-contrast",
+     "script-error",
+     "text-cut-off",
+     "text-too-small"
+    ],
+    "note": "stray \\n text",
+    "verdict": ""
+   },
+   {
+    "id": 23,
+    "dataset": "hard_numbers",
+    "device": "desktop",
+    "checker": true,
+    "human": false,
+    "rules": [
+     "script-error"
+    ],
+    "note": "",
+    "verdict": "Checker right; the error is real but invisible (the table still renders). Runtime rule, not a visual one."
+   }
+  ],
+  "adjudication": [
+   {
+    "views": "5, 6, 10",
+    "checker": "low-contrast (4.34-4.44:1; one 2.56:1), text 10.5px",
+    "human": "fine",
+    "verdict": "Checker right by its stated rule (WCAG AA 4.5:1, 11px floor); not visible at review scale. Most margins are tiny."
+   },
+   {
+    "views": "12, 14",
+    "checker": "broken-value-shown, script-error",
+    "human": "fine",
+    "verdict": "Checker right: the page prints literal `\\n` text and throws on load. I missed it on the phone shot."
+   },
+   {
+    "views": "23",
+    "checker": "script-error",
+    "human": "fine",
+    "verdict": "Checker right; the error is real but invisible (the table still renders). Runtime rule, not a visual one."
+   },
+   {
+    "views": "1 (part)",
+    "checker": "text-cut-off on `caption.sr-only`",
+    "human": "n/a",
+    "verdict": "**Checker wrong**: a screen-reader-only caption is clipped on purpose. Fixed by skipping visually-hidden elements."
+   },
+   {
+    "views": "21",
+    "checker": "nothing",
+    "human": "amount and date columns hidden",
+    "verdict": "**Checker missed it**: the table scrolls sideways inside its own box, so the page doesn't scroll and no text is clipped, but the money columns are off screen on tablet until you swipe. Not covered by any rule yet."
+   }
+  ],
+  "intro": "Sample: 24 views from the pilot model designs (`results/design_pilot`), seed 7, 12 the checker flagged for a layout/runtime problem and 12 it passed. Screenshots were labelled by eye from contact sheets that showed only a view number, before the checker's verdict was revealed. Labels are in `labels.json`."
+ },
+ "generated": "2026-12-05 19:40 UTC",
+ "commit": "b9ce031"
+}

@@ -1,0 +1,331 @@
+<!doctype html><html lang="en"><head><script>window.STATIC=true</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin: AI designs vs real data</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#16181d;--mute:#5a6170;--line:#dcdfe5;--bg:#f6f5f1;--card:#fff;--bad:#c92a2a;--badbg:#fff0ee;--ok:#2b7a3d;--okbg:#e9f6ec;--warn:#9a6700;--warnbg:#fff6da}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute)}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tabs .btn[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr) 330px;gap:16px;padding:16px 20px;align-items:start}
+@media (max-width:1100px){.layout{grid-template-columns:1fr}}
+#leaderboard-view{padding:20px;max-width:1500px;margin:0 auto}
+#leaderboard-view h2{font-size:16px;color:var(--ink);letter-spacing:0;text-transform:none}
+.explanation{color:var(--mute);margin:4px 0 16px}
+.leaderboard-wrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table.leaderboard{border-collapse:collapse;width:100%;min-width:900px;text-align:left}
+table.leaderboard th,table.leaderboard td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.leaderboard th{font-size:12px;color:var(--mute);font-weight:600;background:#fafaf8}
+table.leaderboard td{font-size:14px}
+table.leaderboard td small{display:block;color:var(--mute);font-size:11px;white-space:nowrap}
+.empty{padding:36px;text-align:center;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 8px}
+.design{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;padding:8px;border-radius:8px;cursor:pointer;font:inherit;color:inherit}
+.design:hover{background:#f1f1ee}.design.on{border-color:var(--ink);background:#f1f1ee}
+.design b{display:block;overflow-wrap:anywhere}.design span{font-size:13px;color:var(--mute)}
+.group{margin:10px 0 4px;font-size:12px;color:var(--mute)}
+.btn{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:focus-visible,.design:focus-visible,.cell:focus-visible{outline:2px solid #1c64d8;outline-offset:2px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.row .lab{font-size:13px;color:var(--mute);margin-right:4px}
+.stage{background:#e4e3de;border-radius:10px;padding:12px;overflow:hidden}
+.frame{background:#fff;margin:0 auto;border:1px solid #b9bcc4;border-radius:6px;overflow:hidden;transform-origin:top left}
+iframe{border:0;display:block;width:100%;height:100%}
+.verdict{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:600;font-size:13px}
+.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.bad{background:var(--badbg);color:var(--bad)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat div{border:1px solid var(--line);border-radius:8px;padding:8px}
+.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--mute)}
+ul.problems{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.problems li{border-left:3px solid var(--bad);background:var(--badbg);padding:6px 8px;border-radius:0 6px 6px 0}
+ul.problems li.pre{border-color:var(--warn);background:var(--warnbg)}
+ul.problems small{display:block;color:var(--mute);overflow-wrap:anywhere}
+table.grid{border-collapse:separate;border-spacing:3px;width:100%;font-size:12px}
+table.grid th{font-weight:500;color:var(--mute);text-align:left;padding:2px}
+.cell{width:100%;border:0;border-radius:5px;padding:5px 0;font:inherit;font-weight:600;cursor:pointer}
+.cell.ok{background:var(--okbg);color:var(--ok)}.cell.bad{background:var(--badbg);color:var(--bad)}.cell.on{box-shadow:0 0 0 2px var(--ink)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:74px;margin:6px 0 2px}
+.bars button{flex:1;border:0;background:none;cursor:pointer;padding:0;font:inherit;color:var(--mute);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:var(--bad);border-radius:4px 4px 0 0;min-height:2px}
+.bars button.on i{background:var(--ink)}.bars span{font-size:12px;text-align:center;display:block}
+dialog{border:1px solid var(--line);border-radius:12px;padding:16px;width:min(720px,92vw)}
+textarea{width:100%;height:260px;font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:8px}
+.note{font-size:13px;color:var(--mute)}
+.hero{padding:22px 20px 6px;max-width:1500px;margin:0 auto}
+.hero h2{font-size:24px;text-transform:none;letter-spacing:-.01em;color:var(--ink);margin:0 0 4px}
+.hero .sub{color:var(--mute);margin:0 0 14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.pair{grid-template-columns:1fr}}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
+.shot img{width:100%;display:block;border-radius:6px;border:1px solid var(--line);aspect-ratio:3/4;object-fit:cover;object-position:top}
+.shot .tag{font-size:12px;font-weight:600;margin-bottom:6px}
+.shot.bad{border-color:var(--bad)}
+.callout{position:absolute;right:10px;top:30%;bottom:12px;width:5%;border:3px solid var(--bad);border-radius:6px;background:rgba(201,42,42,.10)}
+.callout span{position:absolute;right:-3px;top:-3px;transform:translateY(-100%);background:var(--bad);color:#fff;font-size:12px;font-weight:600;padding:3px 7px;border-radius:6px 6px 0 0;white-space:nowrap}
+.verdictrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media (max-width:900px){.verdictrow{grid-template-columns:1fr}}
+.verdictrow div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.verdictrow b{display:block;font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.verdictrow .fail{border-color:var(--bad);background:var(--badbg);color:var(--bad);font-weight:700}
+.rank{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.rank .r{display:grid;grid-template-columns:170px 1fr 60px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.rank .track{background:#eeede8;border-radius:5px;height:18px;position:relative;overflow:hidden}
+.rank .track i{position:absolute;left:0;top:0;bottom:0;background:var(--bad);border-radius:5px}
+.rank .track i.after{background:var(--ok);opacity:.85}
+/* Margin theme */
+:root{--ink:#0e1116;--mute:#5b6372;--line:#e3e5ea;--bg:#f7f7f5;--card:#fff;--bad:#e5383b;--badbg:#fff1f1;--ok:#1f8a4c;--okbg:#ebf7f0;--accent:#e5383b}
+body{font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:rgba(14,17,22,.96);backdrop-filter:blur(8px);border-bottom:1px solid #1e232c;padding:12px 28px;align-items:center}
+header h1{color:#fff;font-size:18px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+header h1::before{content:"";width:18px;height:18px;border:2px solid #fff;border-right:2px dashed var(--accent);border-radius:3px;display:inline-block}
+header p{color:#9aa3b2;font-size:13px}
+.tabs{background:#1a1f28;border-radius:10px;padding:3px;gap:2px}
+.tabs .btn{background:transparent;border:0;color:#aab2c0;border-radius:8px;padding:6px 14px;font-weight:500;font-size:13px}
+.tabs .btn:hover{color:#fff}
+.tabs .btn[aria-selected="true"]{background:#fff;color:var(--ink)}
+.hero{max-width:none;padding:0;margin:0}
+.hero>h2,.hero>.sub{max-width:1400px;margin-left:auto;margin-right:auto;padding:0 28px}
+.hero>h2:first-child{padding-top:44px;font-size:34px;line-height:1.15;letter-spacing:-.03em;font-weight:750;max-width:1400px}
+.hero>.sub{font-size:16px;margin-bottom:26px}
+.hero .pair,.hero .verdictrow,.hero .rank,.hero .note,.hero>h2:not(:first-child){max-width:1344px;margin-left:auto;margin-right:auto}
+.hero>h2:not(:first-child){padding:0;margin-top:34px!important;font-size:13px!important;text-transform:uppercase!important;letter-spacing:.08em!important;color:var(--mute)!important}
+.hero .note{padding-bottom:40px}
+.shot{border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);background-image:radial-gradient(#e6e7eb 1px,transparent 1px);background-size:14px 14px}
+.shot .tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.shot img{border-radius:8px;box-shadow:0 4px 18px rgba(16,24,40,.12)}
+.shot.bad{border-color:#f3b4b5}
+.callout{border-width:2px;right:14px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,56,59,.35)}50%{box-shadow:0 0 0 8px rgba(229,56,59,0)}}
+.verdictrow div{border-radius:12px;padding:14px 16px;font-size:15px}
+.verdictrow .fail{background:var(--ink);border-color:var(--ink);color:#fff}
+.verdictrow .fail b{color:#ff8a8c}
+.rank{border-radius:14px;padding:18px 20px}
+.rank .r{grid-template-columns:200px 1fr 70px;margin:10px 0}
+.rank .track{height:12px;border-radius:99px}.rank .track i{border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.panel{border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.layout{padding:24px 28px;gap:20px;max-width:1500px;margin:0 auto}
+.stage{background:#eceef2;background-image:radial-gradient(#d5d8de 1px,transparent 1px);background-size:16px 16px;border-radius:14px;padding:18px}
+.frame{border-radius:10px;box-shadow:0 10px 30px rgba(16,24,40,.14);border-color:#cfd3da}
+.btn{border-radius:8px;transition:background .15s,color .15s}
+.btn.on{background:var(--ink)}
+.design{border-radius:10px;padding:10px}
+.design.on{background:#fff;border-color:var(--ink);box-shadow:0 2px 8px rgba(16,24,40,.08)}
+.verdict{padding:4px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.stat div{border-radius:10px;background:#fafafa}
+.stat b{font-size:24px;letter-spacing:-.02em}
+ul.problems li{border-radius:0 8px 8px 0}
+#leaderboard-view{padding:40px 28px}
+#leaderboard-view h2{font-size:28px;letter-spacing:-.02em}
+.leaderboard-wrap{border-radius:14px}
+.bars button{max-width:56px}
+#example-view,#viewer-view,#leaderboard-view{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style></head><body>
+<header><h1><a href="index.html" style="color:inherit;text-decoration:none">Margin</a></h1><p>A design looks finished on the sample data it was built around. This shows what the client's real data does to it.</p>
+  <nav class="tabs" role="tablist" aria-label="Views"><button class="btn" id="example-tab" role="tab" aria-selected="true">Example</button><button class="btn" id="viewer-tab" role="tab" aria-selected="false">Viewer</button><button class="btn" id="leaderboard-tab" role="tab" aria-selected="false">Leaderboard</button></nav></header>
+<section class="hero" id="example-view">
+  <h2>GPT-5.2 designed this dashboard. Its header says &ldquo;Built to survive messy CRM exports.&rdquo;</h2>
+  <p class="sub">Task: design a client's sales-pipeline dashboard from their 8-deal sample. Margin then loads the client's real customers (real company names from the GLEIF registry) on a tablet.</p>
+  <div class="pair">
+    <div class="shot"><div class="tag" style="color:var(--ok)">Client's sample data: looks finished</div><img src="assets/example_sample.png" alt="GPT-5.2 dashboard on sample data: every deal shows its amount and close date"></div>
+    <div class="shot bad"><div class="tag" style="color:var(--bad)">Real customer names: same design, same tablet</div><img src="assets/example_long_names.png" alt="The same dashboard with real long company names: the Amount and Close date columns are pushed off the right edge"><div class="callout"><span>Amount and Close date are past this edge</span></div></div>
+  </div>
+  <div class="verdictrow">
+    <div><b>Expected</b>Every deal's amount and close date readable</div>
+    <div><b>Measured</b>Amount, Close date and $90,000 clipped outside the table (text-cut-off)</div>
+    <div class="fail"><b>Verdict</b>No deal value visible on real data. Fail.</div>
+  </div>
+  <h2 style="font-size:16px;margin-top:6px">Real-data survival by model (share of 24 real-data views with no measured problem)</h2>
+  <div class="rank" id="rank"></div>
+  <p class="note">Red: the model's first design. Green: after client-ticket feedback rounds (mean over runs). Pilot numbers from few runs; see Leaderboard for every condition and the held-out split.</p>
+</section>
+<div class="layout" id="viewer-view" hidden>
+  <nav class="panel" aria-label="Designs"><h2>Designs</h2><div id="designs"></div>
+    <p style="margin:12px 0 0" id="paste-entry"><button class="btn" id="paste">Crash-test your own HTML</button></p>
+    <p class="note" id="readonly-note" hidden>Read-only copy. To grade your own page, run <code>python app/server.py</code> from the repo.</p></nav>
+  <main>
+    <div class="panel" style="margin-bottom:12px">
+      <div class="row"><span class="lab">Data</span><span id="datasets"></span></div>
+      <div class="row" style="margin:0"><span class="lab">Screen</span><span id="devices"></span>
+        <span id="verdict" style="margin-left:auto"></span></div>
+    </div>
+    <div class="stage" id="stage"><div class="frame" id="frame"><iframe id="view" sandbox="allow-scripts" title="The design under test"></iframe></div></div>
+    <p class="note" id="caption"></p>
+  </main>
+  <aside>
+    <div class="panel" style="margin-bottom:12px"><h2>This version</h2>
+      <div class="stat"><div><b id="s-surv"></b><span>of 24 real-data views with no problem</span></div>
+        <div><b id="s-caused"></b><span>problems the real data caused</span></div>
+        <div><b id="s-sample"></b><span>problems already on the sample</span></div></div>
+      <h2 style="margin-top:12px">Rounds (problems remaining)</h2><div class="bars" id="bars"></div>
+      <p class="note">Round 0 is the first build. Each later round is the designer's own edit after client tickets.</p></div>
+    <div class="panel" style="margin-bottom:12px"><h2>Measured on this view</h2><ul class="problems" id="problems"></ul></div>
+    <div class="panel"><h2>All 27 views</h2><table class="grid" id="grid"></table></div>
+  </aside>
+</div>
+<section id="leaderboard-view" hidden>
+  <h2>Benchmark leaderboard</h2>
+  <p class="explanation">Conditions: tickets = client tickets from feedback situations only; self = only its own predicted problems; blind = control, “make it hold up better”, no information. Held-out situations are situations never mentioned in feedback.</p>
+  <div class="leaderboard-wrap"><table class="leaderboard" id="leaderboard"></table><div class="empty" id="leaderboard-empty" hidden>No benchmark runs yet</div></div>
+</section>
+<dialog id="dlg"><h2>Crash-test your own HTML</h2>
+  <p class="note">Paste one self-contained HTML file for the pipeline screen. It must read <code>window.__DATA__.deals</code>, mark each row with <code>data-item-id</code> and the three summary numbers with <code>data-metric</code>. Grading takes about a minute.</p>
+  <textarea id="html" aria-label="HTML to test"></textarea>
+  <p id="jobmsg" class="note" role="status"></p>
+  <div class="row" style="margin:0"><button class="btn on" id="go">Run crash test</button><button class="btn" id="close">Close</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+let meta, state = {design: null, round: 0, dataset: 'long_names', device: 'phone'}, result, pickToken = 0, loadToken = 0;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+function api(route, params = {}) {
+  const values = Object.values(params);
+  if (window.STATIC === true) {
+    const suffix = values.length ? '/' + values.map(v => encodeURIComponent(v)).join('/') : '';
+    return `/api/${route}${suffix}.${route === 'page' ? 'html' : 'json'}`;
+  }
+  const query = new URLSearchParams(params).toString();
+  return `/api/${route}${query ? '?' + query : ''}`;
+}
+async function getJSON(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(response.status + ' ' + url);
+  return response.json();
+}
+if (window.STATIC === true) { $('paste-entry').hidden = true; $('readonly-note').hidden = false; }
+async function load(keep) {
+  const token = ++loadToken;
+  ++pickToken;
+  const nextMeta = await getJSON(api('meta'));
+  if (token !== loadToken) return;
+  meta = nextMeta;
+  loadLeaderboard();
+  if (!keep || !meta.designs.find(d => d.id === state.design)) { state.design = meta.designs[0] && meta.designs[0].id; state.round = 0; }
+  drawDesigns(); drawControls(); await pick();
+}
+function drawRank(rows) {
+  const m = x => x ? x.mean : null;
+  const t = rows.filter(r => r.condition === 'tickets' && r.first_design_survival)
+    .map(r => ({model: r.model, first_design_survival: m(r.first_design_survival), final_survival: m(r.final_survival), n: r.n_runs}))
+    .sort((a, b) => (b.final_survival ?? 0) - (a.final_survival ?? 0));
+  const pct = v => v == null ? '—' : Math.round(v * 100) + '%';
+  $('rank').innerHTML = t.length ? t.map(r => `<div class="r"><span>${esc(r.model)}<small style="display:block;color:var(--mute);font-size:11px">${r.n} run${r.n === 1 ? '' : 's'}</small></span><div>
+    <div class="track" title="First design"><i style="width:${(r.first_design_survival || 0) * 100}%"></i></div>
+    <div class="track" style="margin-top:3px" title="After feedback"><i class="after" style="width:${(r.final_survival || 0) * 100}%"></i></div></div>
+    <span>${pct(r.first_design_survival)}<br>${pct(r.final_survival)}</span></div>`).join('') : '<p class="note">No runs yet.</p>';
+}
+async function loadLeaderboard() {
+  const rows = await getJSON(api('leaderboard'));
+  drawRank(rows);
+  const headers = ['Model', 'Condition', 'Runs', 'First design', 'Final survival', 'Feedback survival', 'Held-out survival', 'Held-out gain', 'Mean prediction F1', 'Newly broken'];
+  $('leaderboard').innerHTML = '<thead><tr>' + headers.map(h => `<th scope="col">${h}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(r => `<tr><td>${esc(r.model)}</td><td>${esc(r.condition)}</td><td>${r.n_runs}</td>${[
+      fmtMetric(r.first_design_survival, true), fmtMetric(r.final_survival, true),
+      fmtMetric(r.final_feedback_survival, true), fmtMetric(r.final_heldout_survival, true),
+      fmtMetric(r.heldout_gain, true, true), fmtMetric(r.mean_prediction_f1, true),
+      fmtMetric(r.newly_broken_total, false)
+    ].map(v => `<td>${v}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  $('leaderboard-empty').hidden = rows.length !== 0;
+  $('leaderboard').hidden = rows.length === 0;
+}
+function fmtMetric(metric, percent, signed = false) {
+  if (!metric) return '<span>—</span>';
+  const format = n => percent ? `${signed && n > 0 ? '+' : ''}${Math.round(n * 100)}%` : `${Number(n.toFixed(1))}`;
+  return `<span>${format(metric.mean)}</span><small>${format(metric.min)}–${format(metric.max)}</small>`;
+}
+function selectView(view) {
+  for (const v of ['example', 'viewer', 'leaderboard']) {
+    $(v + '-view').hidden = v !== view; $(v + '-tab').setAttribute('aria-selected', String(v === view));
+  }
+  if (view === 'viewer' && result) show();
+}
+$('example-tab').onclick = () => selectView('example');
+$('viewer-tab').onclick = () => selectView('viewer');
+$('leaderboard-tab').onclick = () => selectView('leaderboard');
+function drawDesigns() {
+  const names = {model: 'AI models', pasted: 'Pasted', reference: 'Hand-made references'}; let html = '', last = '';
+  for (const d of meta.designs) {
+    if (d.kind !== last) { html += `<div class="group">${names[d.kind]}</div>`; last = d.kind; }
+    const r = d.rounds[d.rounds.length - 1], first = d.rounds[0];
+    const note = d.rounds.length > 1 ? `${Math.round(first.survival * 24)} of 24 at first, ${Math.round(r.survival * 24)} after ${d.rounds.length - 1} edit${d.rounds.length > 2 ? 's' : ''}`
+                                     : `${Math.round(r.survival * 24)} of 24 real-data views clean`;
+    html += `<button class="design${d.id === state.design ? ' on' : ''}" data-id="${esc(d.id)}"><b>${esc(d.label)}</b><span>${note}</span></button>`;
+  }
+  $('designs').innerHTML = html || '<p class="note">No graded designs yet.</p>';
+  $('designs').querySelectorAll('.design').forEach(b => b.onclick = () => { state.design = b.dataset.id; state.round = 0; drawDesigns(); pick(); });
+}
+function drawControls() {
+  $('datasets').innerHTML = meta.datasets.map(d => `<button class="btn${d === state.dataset ? ' on' : ''}" data-d="${d}" title="${esc(meta.situation[d])}">${d.replace(/_/g, ' ')}</button>`).join(' ');
+  $('devices').innerHTML = Object.keys(meta.devices).map(d => `<button class="btn${d === state.device ? ' on' : ''}" data-v="${d}">${d} ${meta.devices[d]}px</button>`).join(' ');
+  $('datasets').querySelectorAll('button').forEach(b => b.onclick = () => { state.dataset = b.dataset.d; drawControls(); show(); });
+  $('devices').querySelectorAll('button').forEach(b => b.onclick = () => { state.device = b.dataset.v; drawControls(); show(); });
+}
+async function pick() {
+  const token = ++pickToken;
+  if (!state.design) return;
+  let nextResult;
+  try {
+    nextResult = await getJSON(api('result', {design: state.design, round: state.round}));
+  } catch (error) {
+    if (token !== pickToken) return;
+    result = null;
+    const status = String(error.message).match(/^\d+/);
+    $('view').src = 'about:blank';
+    $('caption').textContent = '';
+    $('bars').innerHTML = '';
+    $('s-surv').textContent = '—'; $('s-caused').textContent = '—'; $('s-sample').textContent = '—';
+    $('grid').innerHTML = '';
+    $('verdict').innerHTML = '<span class="verdict bad">Result unavailable</span>';
+    $('problems').innerHTML = `<li>${esc(`Couldn't load this result (${status ? status[0] : 'network error'}).`)}</li>`;
+    return;
+  }
+  if (token !== pickToken) return;
+  result = nextResult;
+  const d = meta.designs.find(x => x.id === state.design), max = Math.max(1, ...d.rounds.map(r => r.problems));
+  $('bars').innerHTML = d.rounds.map(r => `<button class="${r.round === state.round ? 'on' : ''}" data-r="${r.round}" aria-label="Round ${r.round}: ${r.problems} problems"><span>${r.problems}</span><i style="height:${Math.round(52 * r.problems / max)}px"></i><span>R${r.round}</span></button>`).join('');
+  $('bars').querySelectorAll('button').forEach(b => b.onclick = () => { state.round = +b.dataset.r; pick(); });
+  $('s-surv').textContent = Math.round(result.real_data_survival * 24) + ' / 24';
+  $('s-caused').textContent = result.problems_caused_by_real_data; $('s-sample').textContent = result.problems_on_sample;
+  const devs = Object.keys(meta.devices);
+  $('grid').innerHTML = '<tr><th></th>' + devs.map(v => `<th>${v}</th>`).join('') + '</tr>' + meta.datasets.map(ds => `<tr><th>${ds.replace(/_/g, ' ')}</th>` + devs.map(v => {
+    const c = cell(ds, v), n = Object.keys(c.layout).length + Object.keys(c.truth).length;
+    return `<td><button class="cell ${n ? 'bad' : 'ok'}${ds === state.dataset && v === state.device ? ' on' : ''}" data-d="${ds}" data-v="${v}" aria-label="${ds} on ${v}: ${n} problems">${n || '✓'}</button></td>`; }).join('') + '</tr>').join('');
+  $('grid').querySelectorAll('.cell').forEach(b => b.onclick = () => { state.dataset = b.dataset.d; state.device = b.dataset.v; drawControls(); pick(); });
+  show();
+}
+const cell = (ds, v) => result.cells.find(c => c.dataset === ds && c.device === v) || {layout: {}, truth: {}, examples: []};
+function show() {
+  const w = meta.devices[state.device], h = state.device === 'desktop' ? 800 : state.device === 'tablet' ? 1024 : 812;
+  const avail = $('stage').clientWidth - 36, s = Math.min(1, avail / w), f = $('frame');
+  f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = `scale(${s})`;
+  f.style.marginLeft = Math.max(0, (avail - w * s) / 2) + 'px'; $('stage').style.height = (h * s + 36) + 'px';
+  $('view').src = api('page', {design: state.design, round: state.round, dataset: state.dataset});
+  $('caption').textContent = `Showing: ${meta.situation[state.dataset]}, on a ${w}px-wide ${state.device}.`;
+  const c = cell(state.dataset, state.device), sample = cell('sample', state.device);
+  const pre = new Set([...Object.keys(sample.layout), ...Object.keys(sample.truth)]);
+  const rules = [...Object.keys(c.truth), ...Object.keys(c.layout)];
+  $('verdict').innerHTML = rules.length ? `<span class="verdict bad">${rules.length} problem${rules.length > 1 ? 's' : ''} measured</span>` : '<span class="verdict ok">No problems measured</span>';
+  $('problems').innerHTML = rules.length ? rules.map(r => { const ex = (c.examples.find(e => e.rule === r) || {}).detail;
+    const old = state.dataset !== 'sample' && pre.has(r);
+    return `<li class="${old ? 'pre' : ''}"><b>${esc(meta.meaning[r] || r)}</b>${old ? '<small>Already present on the sample data</small>' : ''}${ex ? `<small>e.g. ${esc(ex)}</small>` : ''}</li>`; }).join('')
+    : '<li style="border-color:var(--ok);background:var(--okbg)">Nothing broke and every number on screen matches the data.</li>';
+  document.querySelectorAll('.cell').forEach(b => b.classList.toggle('on', b.dataset.d === state.dataset && b.dataset.v === state.device));
+}
+$('paste').onclick = () => { $('jobmsg').textContent = ''; $('dlg').showModal(); };
+$('close').onclick = () => $('dlg').close();
+$('go').onclick = async () => {
+  const html = $('html').value.trim(); if (!html) { $('jobmsg').textContent = 'Paste some HTML first.'; return; }
+  $('jobmsg').textContent = 'Testing 27 views in a real browser…';
+  const r = await (await fetch(api('grade'), {method: 'POST', body: html})).json();
+  if (!r.job) { $('jobmsg').textContent = r.error || 'Could not start.'; return; }
+  const t = setInterval(async () => { const j = await (await fetch(api('job', {id: r.job}))).json();
+    if (j.status === 'done') { clearInterval(t); state.design = j.id; state.round = 0; $('dlg').close(); await load(true); }
+    else if (j.status === 'error') { clearInterval(t); $('jobmsg').textContent = 'Failed: ' + j.error; } }, 2500);
+};
+window.addEventListener('resize', () => result && show());
+load();
+</script><script>selectView(location.hash.slice(1) || 'viewer')</script></body></html>

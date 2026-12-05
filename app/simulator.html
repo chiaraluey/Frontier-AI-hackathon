@@ -34,6 +34,19 @@ canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
 .btn{font:11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--rule);background:var(--white);padding:6px 10px;cursor:pointer;color:var(--ink)}
 .btn:hover{border-color:var(--ink)}.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.ai{border-style:dashed}
+.e18{border:1px solid var(--rule);background:var(--white);margin:0 0 18px}
+.e18h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--rule)}
+.e18h h3{font:600 15px var(--sans,inherit);margin:0}.e18h .sp{flex:1}
+#play18{background:var(--red);color:#fff;border-color:var(--red)}#play18.on{background:var(--ink);border-color:var(--ink)}
+.e18w{overflow-x:auto}.e18g{display:grid;grid-template-columns:110px repeat(6,minmax(92px,1fr));min-width:680px;font:12px var(--mono)}
+.e18g>div{padding:7px 8px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.e18g .hd{color:var(--mute);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+.e18g .c{cursor:pointer;transition:transform .15s,box-shadow .15s}.e18g .c:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.e18g .c.p{background:var(--greenbg);color:var(--green)}.e18g .c.f{background:var(--redbg);color:var(--red)}
+.e18g .c.cur{box-shadow:inset 0 0 0 3px var(--ink);transform:scale(1.03)}
+.e18g .c b{display:block;font-size:13px}#e18cap{font:12.5px var(--mono);color:var(--ink);padding:9px 14px;min-height:18px}
+.chip.hl{outline:3px solid var(--ink)}
+
 .side{padding:0;min-width:0}
 .blk{padding:14px 16px;border-bottom:1px solid var(--rule)}
 .blk h3{font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
@@ -81,6 +94,11 @@ a,button,.btn,.btnl,.chip,.seg button,.nav nav a,tr td{transition:color .18s eas
   <div class="mono">Margin Physical · Live FEM · PLA wall shelf bracket</div>
   <h1>Load it until it breaks.</h1>
   <p class="lead">Drag the corners of the bracket's side profile. Every change re-runs a 2D finite-element simulation in your browser. Red is where PLA would yield.</p>
+</div>
+<div class="e18" id="evals18">
+ <div class="e18h"><h3>The 18 evals</h3><span class="mono" style="color:var(--mute)">3 AI designs × 6 load tests · click any cell to run it live</span><span class="sp"></span><button class="btn" id="play18">▶ Play all 18</button></div>
+ <div class="e18w"><div class="e18g" id="e18"><div class="hd">Loading saved results…</div></div></div>
+ <div id="e18cap"></div>
 </div>
 <div class="app">
  <div class="stage">
@@ -521,7 +539,7 @@ function addPresetButtons(list, ai) {
   }
 }
 addPresetButtons(PRESETS, false);
-fetch("sim_designs.json").then(r => r.ok ? r.json() : []).then(ds => {
+const designsReady = fetch("sim_designs.json").then(r => r.ok ? r.json() : []).then(ds => {
   const list = (ds || []).filter(d => Array.isArray(d.profile) && d.profile.length >= 3 && d.width > 0)
     .map(d => ({name: d.name, t: d.width, P: d.profile, ai: true}));
   PRESETS.push(...list); addPresetButtons(list, true);
@@ -571,5 +589,63 @@ if (qs.get("kg")) { S.kg = +qs.get("kg"); $("kg").value = S.kg; }
 window.addEventListener("resize", resize);
 const start = Math.min(2, Math.max(0, qs.has("preset") ? +qs.get("preset") || 0 : 2));
 loadPreset(PRESETS[start], start);
+
+// ---- The 18 evals: saved benchmark grades, replayed live ----
+const E18 = [
+  {id: "nominal", label: "Stated 5 kg", kg: 5, pos: "tip", k: 1, desc: "5 kg at the tip (the brief)"},
+  {id: "lean2x", label: "Lean 2×", kg: 10, pos: "tip", k: 1, desc: "10 kg at the tip: someone leans on it"},
+  {id: "lean4x", label: "Lean 4×", kg: 20, pos: "tip", k: 1, desc: "20 kg at the tip: heavy lean"},
+  {id: "mid2x", label: "Mid-shelf 2×", kg: 10, pos: "mid", k: 1, desc: "10 kg halfway along the shelf"},
+  {id: "hot40", label: "Hot 40 °C", kg: 5, pos: "tip", k: 0.6, desc: "5 kg in a 40 °C room (PLA ×0.6)"},
+  {id: "tug", label: "Sideways tug", kg: 5, pos: "tip", k: 1, desc: "half the load pulling sideways at the tip"},
+];
+let ROWS = [], cur = null, playT = 0, rampT = 0;
+function setSeg(id, v) { $(id).querySelectorAll(".btn").forEach(b => b.classList.toggle("on", b.dataset.v === String(v))); }
+function ramp(to) {
+  cancelAnimationFrame(rampT); const t0 = performance.now(), dur = 900;
+  const step = now => { const u = Math.min(1, (now - t0) / dur), e = 1 - (1 - u) ** 3;
+    S.kg = Math.round(e * to * 2) / 2; $("kg").value = S.kg; readout(); draw();
+    if (u < 1) rampT = requestAnimationFrame(step); };
+  rampT = requestAnimationFrame(step);
+}
+function runEval(r, c) {
+  const row = ROWS[r], cs = E18[c], saved = row.cases.find(x => x.id === cs.id) || {};
+  cur = [r, c];
+  document.querySelectorAll("#e18 .c").forEach(el => el.classList.toggle("cur", +el.dataset.r === r && +el.dataset.c === c));
+  if (row.pi >= 0 && S.preset !== row.pi) loadPreset(PRESETS[row.pi], row.pi);
+  S.pos = cs.pos; S.k = cs.k; setSeg("pos", cs.pos); setSeg("temp", cs.k);
+  ramp(cs.kg); runAll();
+  document.querySelectorAll("#chips .chip").forEach((ch, i) => ch.classList.toggle("hl", cs.id !== "nominal" && FEM.CASES[i] && FEM.CASES[i].id === cs.id));
+  const v = saved.pass ? "PASS" : "FAIL", why = saved.pass ? "" : saved.sf_ok === false ? " (too weak)" : saved.deflection_ok === false ? " (bends too far)" : "";
+  $("e18cap").innerHTML = `<b>${row.label} · ${cs.label}</b>: ${cs.desc}. Saved benchmark grade: <b style="color:var(${saved.pass ? "--green" : "--red"})">${v}${why}</b>, safety factor ${fmt(saved.min_sf)}, tip sag ${fmt(saved.tip_deflection_mm, 2)} mm.` +
+    (cs.id === "tug" ? " The sideways tug is out of plane, so it's checked with beam theory; see the highlighted chip." : "") +
+    ` <span style="color:var(--mute)">The live view uses a coarser browser mesh, so its numbers can differ slightly.</span>`;
+}
+function stopPlay() { clearTimeout(playT); playT = 0; $("play18").classList.remove("on"); $("play18").textContent = "▶ Play all 18"; }
+$("play18").onclick = () => {
+  if (playT) return stopPlay();
+  $("play18").classList.add("on"); $("play18").textContent = "■ Stop";
+  let n = cur ? cur[0] * 6 + cur[1] + 1 : 0; if (n >= ROWS.length * 6) n = 0;
+  const tick = () => { if (n >= ROWS.length * 6) return stopPlay(); runEval(Math.floor(n / 6), n % 6); n++; playT = setTimeout(tick, 2400); };
+  tick();
+};
+Promise.all([fetch("physical.json").then(r => r.ok ? r.json() : {}), designsReady]).then(([d]) => {
+  for (const m of (d && d.models) || []) for (const x of m.samples || []) {
+    if (!x.valid || !(x.cases || []).length) continue;
+    const short = (m.model || "").split("/").pop(), label = `${short} · sample ${x.sample}`;
+    ROWS.push({label, cases: x.cases, survival: x.survival, pi: PRESETS.findIndex(p => p.name === label)});
+  }
+  if (!ROWS.length) { $("evals18").style.display = "none"; return; }
+  let h = `<div class="hd">Design</div>` + E18.map(c => `<div class="hd">${c.label}</div>`).join("");
+  ROWS.forEach((row, r) => {
+    h += `<div><b>${row.label.replace(" · sample ", " #")}</b><br><span style="color:var(--mute)">${Math.round(100 * (row.survival || 0))}% survival</span></div>`;
+    E18.forEach((cs, c) => { const sv = row.cases.find(x => x.id === cs.id) || {};
+      h += `<div class="c ${sv.pass ? "p" : "f"}" data-r="${r}" data-c="${c}"><b>${sv.pass ? "✓ pass" : "✕ fail"}</b>SF ${fmt(sv.min_sf)} · ${fmt(sv.tip_deflection_mm, 1)} mm</div>`; });
+  });
+  $("e18").innerHTML = h;
+  $("e18").querySelectorAll(".c").forEach(el => el.onclick = () => { stopPlay(); runEval(+el.dataset.r, +el.dataset.c); });
+  const ev = (qs.get("eval") || "").split(",").map(Number);
+  if (ev.length === 2 && ROWS[ev[0]]) runEval(ev[0], ev[1]);
+}).catch(() => { $("evals18").style.display = "none"; });
 </script>
 </body></html>

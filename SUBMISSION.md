@@ -94,7 +94,7 @@ Both references for each companion task pass nominal, and the stronger reference
 | Phone stand | `light_tap` and `hard_tap` move the required floor reaction past the positive-`x` edge. `off_center` moves it past the positive-`y` edge. All three fail the tap tipping rule while resting stability passes. | 4/4 / 1/4 ([stronger](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/results/physical/suite/phone_stand/robust.json), [weaker](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/results/physical/suite/phone_stand/fragile.json)) |
 | Truss bridge | `heavy_cargo`, `warm40`, `hot60` and `repeated` fail the Euler buckling rule. The report gives the minimum safety factor without naming the compression member. `hot60` also exceeds the center-deck deflection limit. | 6/6 / 2/6 ([stronger](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/results/physical/suite/truss_bridge/robust.json), [weaker](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/results/physical/suite/truss_bridge/fragile.json)) |
 
-These are hand-built references. The pinned [results directory](https://github.com/chiaraluey/Frontier-AI-hackathon/tree/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/results/physical) contains no physical model pilot.
+These are hand-built references. Model results follow below.
 
 ### Pilot: open-weight models on the shelf bracket
 

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Pipeline</title>
+    <style>
+        :root {
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --border-radius: 4px;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.25rem;
+            --font-weight-normal: 400;
+            --font-weight-bold: 700;
+            --color-text: #333;
+            --color-text-light: #666;
+            --color-border: #ddd;
+            --color-bg: #fff;
+            --color-bg-secondary: #f8f9fa;
+            --color-success: #28a745;
+            --color-warning: #ffc107;
+            --color-danger: #dc3545;
+            --color-info: #17a2b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            padding: var(--spacing-md);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .summary-card {
+            background-color: var(--color-bg-secondary);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            text-align: center;
+        }
+
+        .summary-label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .summary-value {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .deals-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .deal-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .deal-row:hover {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .deal-info {
+            flex: 1;
+        }
+
+        .deal-company {
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .deal-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-light);
+        }
+
+        .deal-detail {
+            display: flex;
+            align-items: center;
+        }
+
+        .deal-detail span:first-child {
+            font-weight: var(--font-weight-bold);
+            margin-right: var(--spacing-xs);
+        }
+
+        .deal-amount {
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-lg);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--color-text-light);
+        }
+
+        @media (max-width: 768px) {
+            .deal-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .deal-details {
+                width: 100%;
+                margin-top: var(--spacing-sm);
+            }
+            
+            .deal-amount {
+                margin-top: var(--spacing-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="summary">
+            <div class="summary-card">
+                <div class="summary-label">Total Pipeline</div>
+                <div class="summary-value" data-metric="total_pipeline"></div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">Deal Count</div>
+                <div class="summary-value" data-metric="deal_count"></div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">Largest Deal</div>
+                <div class="summary-value" data-metric="largest_deal"></div>
+            </div>
+        </div>
+
+        <div class="deals-container" id="dealsContainer">
+            <!-- Deals will be populated here -->
+        </div>
+    </div>
+
+    <script>
+        // Format currency values with commas and proper signs
+        function formatCurrency(amount) {
+            if (amount === null || amount === undefined || amount === '') {
+                return '—';
+            }
+            const absAmount = Math.abs(amount);
+            const formatted = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(absAmount);
+            return amount < 0 ? '-' + formatted.slice(1) : formatted;
+        }
+
+        // Format dates as MM/DD/YYYY
+        function formatDate(dateString) {
+            if (!dateString) return '—';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                month: '2-digit',
+                day: '2-digit',
+                year: 'numeric'
+            });
+        }
+
+        // Process deals data
+        function processDeals(deals) {
+            // Sort deals: by amount (descending), with nulls last
+            const sortedDeals = [...deals].sort((a, b) => {
+                // Handle null/undefined amounts
+                if (a.amount === null || a.amount === undefined || a.amount === '') {
+                    return 1; // Put null amounts last
+                }
+                if (b.amount === null || b.amount === undefined || b.amount === '') {
+                    return -1; // Put null amounts last
+                }
+                return b.amount - a.amount; // Descending order
+            });
+
+            // Take top 20 deals (or all if less than 20)
+            return sortedDeals.slice(0, 20);
+        }
+
+        // Calculate summary metrics
+        function calculateMetrics(deals) {
+            let totalPipeline = 0;
+            let dealCount = 0;
+            let largestDealCompany = '';
+            let largestDealAmount = -Infinity;
+
+            deals.forEach(deal => {
+                dealCount++;
+                if (deal.amount !== null && deal.amount !== undefined && deal.amount !== '') {
+                    totalPipeline += deal.amount;
+                    if (deal.amount > largestDealAmount) {
+                        largestDealAmount = deal.amount;
+                        largestDealCompany = deal.company;
+                    }
+                }
+            });
+
+            return {
+                totalPipeline,
+                dealCount,
+                largestDealCompany
+            };
+        }
+
+        // Render the deals table
+        function renderDeals(deals) {
+            const container = document.getElementById('dealsContainer');
+            
+            if (deals.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" data-role="empty-state">
+                        No deals found
+                    </div>
+                `;
+                return;
+            }
+
+            const dealElements = deals.map(deal => `
+                <div class="deal-row" data-item-id="${deal.id}">
+                    <div class="deal-info">
+                        <div class="deal-company">${deal.company}</div>
+                        <div class="deal-details">
+                            <div class="deal-detail">
+                                <span>Owner:</span> ${deal.owner}
+                            </div>
+                            <div class="deal-detail">
+                                <span>Stage:</span> ${deal.stage}
+                            </div>
+                            <div class="deal-detail">
+                                <span>Date:</span> ${formatDate(deal.close_date)}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="deal-amount">${formatCurrency(deal.amount)}</div>
+                </div>
+            `).join('');
+
+            container.innerHTML = dealElements;
+        }
+
+        // Render summary metrics
+        function renderMetrics(metrics) {
+            document.querySelector('[data-metric="total_pipeline"]').textContent = formatCurrency(metrics.totalPipeline);
+            document.querySelector('[data-metric="deal_count"]').textContent = metrics.dealCount;
+            document.querySelector('[data-metric="largest_deal"]').textContent = metrics.largestDealCompany || '—';
+        }
+
+        // Main execution
+        window.addEventListener('DOMContentLoaded', () => {
+            const deals = window.__DATA__.deals || [];
+            
+            // Process deals
+            const processedDeals = processDeals(deals);
+            
+            // Calculate metrics
+            const metrics = calculateMetrics(deals);
+            
+            // Render
+            renderDeals(processedDeals);
+            renderMetrics(metrics);
+        });
+    </script>
+</body>
+</html>

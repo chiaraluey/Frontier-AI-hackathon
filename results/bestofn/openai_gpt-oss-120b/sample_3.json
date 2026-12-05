@@ -1,0 +1,816 @@
+{
+ "demo_clean": false,
+ "problems_on_sample": 5,
+ "survives_real_data": 1.0,
+ "problems_caused_by_real_data": 0,
+ "real_data_survival": 0.125,
+ "layout_survival": 0.125,
+ "truth_survival": 1.0,
+ "problems_remaining": 33,
+ "problem_device_pairs": [
+  [
+   "low-contrast",
+   "desktop"
+  ],
+  [
+   "low-contrast",
+   "phone"
+  ],
+  [
+   "low-contrast",
+   "tablet"
+  ],
+  [
+   "page-scrolls-sideways",
+   "phone"
+  ],
+  [
+   "text-off-screen",
+   "phone"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 5,
+    "text-off-screen": 9
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 404px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 21
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 27,
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 556px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "M\u00fcller, Bauunternehmung, Gesellschaft mit beschr\u00e4nkter Haftung und Co., Kommanditgesellsch",
+     "el": "p"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    }
+   ],
+   "ms": 29
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 54
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 64
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 5,
+    "text-off-screen": 10
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 414px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 56
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 38
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 5,
+    "text-off-screen": 9
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 444px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 35
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 32
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 385px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 33
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 37
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 5,
+    "text-off-screen": 11
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 547px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 35
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 51
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 33
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 23
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 389px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 76
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 5
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 134
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 5,
+    "text-off-screen": 21
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 443px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Company",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Owner",
+     "el": "th"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.39:1 Stage",
+     "el": "th"
+    }
+   ],
+   "ms": 83
+  }
+ ]
+}

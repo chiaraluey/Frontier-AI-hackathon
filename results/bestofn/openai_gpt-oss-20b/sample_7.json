@@ -1,0 +1,882 @@
+{
+ "demo_clean": false,
+ "problems_on_sample": 5,
+ "survives_real_data": 0.625,
+ "problems_caused_by_real_data": 18,
+ "real_data_survival": 0.0,
+ "layout_survival": 0.0,
+ "truth_survival": 0.625,
+ "problems_remaining": 56,
+ "problem_device_pairs": [
+  [
+   "low-contrast",
+   "desktop"
+  ],
+  [
+   "low-contrast",
+   "phone"
+  ],
+  [
+   "low-contrast",
+   "tablet"
+  ],
+  [
+   "markup-injected",
+   "desktop"
+  ],
+  [
+   "markup-injected",
+   "phone"
+  ],
+  [
+   "markup-injected",
+   "tablet"
+  ],
+  [
+   "page-scrolls-sideways",
+   "phone"
+  ],
+  [
+   "text-off-screen",
+   "phone"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "desktop"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "phone"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "tablet"
+  ],
+  [
+   "wrong-order",
+   "desktop"
+  ],
+  [
+   "wrong-order",
+   "phone"
+  ],
+  [
+   "wrong-order",
+   "tablet"
+  ],
+  [
+   "wrong-summary-number",
+   "desktop"
+  ],
+  [
+   "wrong-summary-number",
+   "phone"
+  ],
+  [
+   "wrong-summary-number",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 21
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 21
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 9
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 445px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 24
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 23
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 27
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 29
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 605px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 32
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 21
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 25
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 20
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 455px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 30
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 56
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 68
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 11
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 489px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 53
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 54
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 46
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 4
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 422px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 45
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "markup-injected": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 52
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "markup-injected": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 40
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 8
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "markup-injected": 1
+   },
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 464px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 54
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 4
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.25:1 No open deals found.",
+     "el": "div"
+    }
+   ],
+   "ms": 28
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 4
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.25:1 No open deals found.",
+     "el": "div"
+    }
+   ],
+   "ms": 30
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 4
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.25:1 No open deals found.",
+     "el": "div"
+    }
+   ],
+   "ms": 41
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 30
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 37
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 427px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 308
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 3
+   },
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 319
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "low-contrast": 3,
+    "text-off-screen": 3596
+   },
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 563px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Total Pipeline",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Deal Count",
+     "el": "span.label"
+    },
+    {
+     "rule": "low-contrast",
+     "detail": "4.48:1 Largest Deal",
+     "el": "span.label"
+    }
+   ],
+   "ms": 315
+  }
+ ]
+}

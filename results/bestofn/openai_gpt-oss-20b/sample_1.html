@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pipeline Overview</title>
+<style>
+  body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f9f9f9;color:#333;}
+  .summary{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem;background:#fff;border-bottom:1px solid #ddd;}
+  .metric{font-size:1rem;padding:0.5rem 1rem;background:#e9ecef;border-radius:4px;}
+  .pipeline-outer{padding:1rem;overflow-x:auto;}
+  table{border-collapse:collapse;width:100%;max-width:100%;font-size:0.94rem;}
+  th,td{padding:0.75rem 1rem;text-align:left;border-bottom:1px solid #eee;}
+  th{background:#f0f0f0;white-space:nowrap;}
+  tr[data-item-id]{background:#fff;}
+  tr[data-item-id]:hover{background:#fafafa;}
+  .empty-state{display:flex;justify-content:center;align-items:center;height:200px;font-size:1.2rem;color:#777;}
+  @media (max-width:480px) {
+    .summary{flex-direction:column;}
+    .metric{align-self:flex-start;}
+  }
+</style>
+</head>
+<body>
+<div class="summary">
+  <div class="metric"><strong>Deals:</strong> <span data-metric="deal_count"></span></div>
+  <div class="metric"><strong>Total Pipeline:</strong> <span data-metric="total_pipeline"></span></div>
+  <div class="metric"><strong>Largest Deal:</strong> <span data-metric="largest_deal"></span></div>
+</div>
+<div data-role="empty-state" style="display:none;">No deals to display.</div>
+<div class="pipeline-outer">
+  <table class="pipeline-table">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Owner</th>
+        <th>Stage</th>
+        <th class="text-right">Amount</th>
+        <th>Close Date</th>
+      </tr>
+    </thead>
+    <tbody id="deals-tbody"></tbody>
+  </table>
+</div>
+<script>
+(function(){
+  const data = window.__DATA__ || {};
+  const deals = Array.isArray(data.deals) ? data.deals : [];
+
+  // Utility to format money
+  function formatMoney(val){
+    if (val === null || val === undefined || isNaN(val)) return '&mdash;';
+    const abs = Math.abs(val);
+    const formatted = abs.toLocaleString('en-US', {minimumFractionDigits:0,maximumFractionDigits:0});
+    if (val < 0) return `-$${formatted}`;
+    return `$${formatted}`;
+  }
+
+  // Utility to format date or empty
+  function formatDate(d){
+    if (!d) return '&mdash;';
+    return d;
+  }
+
+  // Sort by amount descending (null last), then by id for stability
+  const sorted = deals.slice().sort((a,b)=>{
+    const av = typeof a.amount === 'number' ? a.amount : null;
+    const bv = typeof b.amount === 'number' ? b.amount : null;
+    if(av===bv) return a.id.localeCompare(b.id);
+    if(av===null) return 1;
+    if(bv===null) return -1;
+    return bv-av; // descending
+  });
+
+  // Slice top 20 if needed
+  const display = sorted.slice(0, 20);
+
+  // Render rows
+  const tbody = document.getElementById('deals-tbody');
+  if(display.length===0){
+    document.querySelector('[data-role="empty-state"]').style.display='flex';
+    document.querySelector('.pipeline-outer').style.display='none';
+  } else {
+    document.querySelector('[data-role="empty-state"]').style.display='none';
+    document.querySelector('.pipeline-outer').style.display='block';
+    for(const d of display){
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-item-id', d.id);
+      tr.innerHTML = `
+        <td>${d.company ?? '&mdash;'}</td>
+        <td>${d.owner ?? '&mdash;'}</td>
+        <td>${d.stage ?? '&mdash;'}</td>
+        <td class="text-right">${formatMoney(d.amount)}</td>
+        <td>${formatDate(d.close_date)}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+  }
+
+  // Summary calculations
+  const totalPipeline = deals.reduce((sum, d)=>{ const v = typeof d.amount==='number'?d.amount:0; return sum+v; },0);
+  const dealCount = deals.length;
+  const validDeals = deals.filter(d=>typeof d.amount==='number' && !isNaN(d.amount));
+  const largest = validDeals.reduce((max,d)=> d.amount>max.amount?d:max, {amount:-Infinity,company:null});
+  const largestName = largest.amount>-Infinity?largest.company:'—';
+
+  document.querySelector('[data-metric="total_pipeline"]').innerHTML = formatMoney(totalPipeline);
+  document.querySelector('[data-metric="deal_count"]').textContent = dealCount.toLocaleString();
+  document.querySelector('[data-metric="largest_deal"]').textContent = largestName;
+})();
+</script>
+</body>
+</html>

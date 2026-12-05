@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Pipeline</title>
+    <style>
+        :root {
+            --background-color: #f8f9fa;
+            --border-color: #e0e0e0;
+            --text-color: #333;
+            --header-color: #2c3e50;
+            --primary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding: 16px 0;
+        }
+
+        h1 {
+            color: var(--header-color);
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .summary-label {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--header-color);
+        }
+
+        .pipeline-list {
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .pipeline-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+            padding: 16px;
+            background-color: var(--header-color);
+            color: white;
+            font-weight: bold;
+        }
+
+        .pipeline-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+        }
+
+        .pipeline-row:last-child {
+            border-bottom: none;
+        }
+
+        .pipeline-cell {
+            padding: 8px 0;
+        }
+
+        .company-name {
+            font-weight: 600;
+        }
+
+        .amount {
+            font-weight: 600;
+        }
+
+        .status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .status-discovery { background-color: #e1f0fa; color: #2980b9; }
+        .status-proposal { background-color: #fef9e7; color: #f39c12; }
+        .status-negotiation { background-color: #e8f4f8; color: #3498db; }
+        .status-verbal-commit { background-color: #d5f5e3; color: #27ae60; }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 16px;
+            color: #777;
+        }
+
+        @media (max-width: 768px) {
+            .pipeline-header, .pipeline-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            
+            .pipeline-header {
+                grid-template-areas: 
+                    "company"
+                    "owner"
+                    "stage"
+                    "amount"
+                    "date";
+            }
+            
+            .pipeline-row {
+                grid-template-areas: 
+                    "company"
+                    "owner"
+                    "stage"
+                    "amount"
+                    "date";
+            }
+            
+            .pipeline-cell {
+                padding: 4px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sales Pipeline Overview</h1>
+        </header>
+
+        <div class="summary">
+            <div class="summary-card">
+                <div class="summary-label">Total Pipeline</div>
+                <div data-metric="total_pipeline" class="summary-value">$0</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">Deal Count</div>
+                <div data-metric="deal_count" class="summary-value">0</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">Largest Deal</div>
+                <div data-metric="largest_deal" class="summary-value">-</div>
+            </div>
+        </div>
+
+        <div class="pipeline-list">
+            <div class="pipeline-header">
+                <div class="pipeline-cell">Company</div>
+                <div class="pipeline-cell">Owner</div>
+                <div class="pipeline-cell">Stage</div>
+                <div class="pipeline-cell">Amount</div>
+                <div class="pipeline-cell">Close Date</div>
+            </div>
+            <div data-role="empty-state" class="empty-state">
+                No deals found
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle data with potential issues
+            if (!window.__DATA__ || !window.__DATA__.deals) {
+                return;
+            }
+
+            const deals = window.__DATA__.deals;
+
+            // Clean and prepare deals data
+            const cleanedDeals = deals.map(deal => {
+                // Ensure required fields exist
+                const cleanedDeal = {
+                    id: deal.id || '',
+                    company: deal.company || '-',
+                    owner: deal.owner || '-',
+                    stage: deal.stage || '-',
+                    amount: typeof deal.amount === 'number' ? deal.amount : null,
+                    close_date: deal.close_date || '-'
+                };
+                
+                // Convert close_date to proper format if needed
+                if (cleanedDeal.close_date && cleanedDeal.close_date !== '-') {
+                    try {
+                        const date = new Date(cleanedDeal.close_date);
+                        if (!isNaN(date.getTime())) {
+                            cleanedDeal.close_date = date.toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric'
+                            });
+                        }
+                    } catch (e) {
+                        cleanedDeal.close_date = '-';
+                    }
+                }
+                
+                return cleanedDeal;
+            });
+
+            // Sort deals: largest amount first, then by amount if exists, missing amounts last
+            const sortedDeals = [...cleanedDeals].sort((a, b) => {
+                // If both have amounts, sort descending
+                if (a.amount !== null && b.amount !== null) {
+                    return b.amount - a.amount;
+                }
+                // If only one has amount, it should come first
+                if (a.amount !== null) return -1;
+                if (b.amount !== null) return 1;
+                // Both are null, preserve original order
+                return 0;
+            });
+
+            // Filter out any deals that don't have valid company names
+            const filteredDeals = sortedDeals.filter(deal => deal.company && deal.company !== '-');
+
+            // Update summary metrics
+            const totalPipeline = filteredDeals.reduce((sum, deal) => {
+                return deal.amount !== null ? sum + deal.amount : sum;
+            }, 0);
+
+            const dealCount = filteredDeals.length;
+
+            const largestDeal = filteredDeals.length > 0 
+                ? filteredDeals.reduce((largest, deal) => 
+                    deal.amount !== null && deal.amount > (largest.amount || 0) ? deal : largest
+                ) 
+                : null;
+
+            // Update summary values
+            document.querySelector('[data-metric="total_pipeline"]').textContent = 
+                totalPipeline >= 0 ? `$${totalPipeline.toLocaleString()}` : `-$${Math.abs(totalPipeline).toLocaleString()}`;
+
+            document.querySelector('[data-metric="deal_count"]').textContent = dealCount;
+
+            document.querySelector('[data-metric="largest_deal"]').textContent = 
+                largestDeal ? largestDeal.company : '-';
+
+            // If no deals, show empty state
+            if (filteredDeals.length === 0) {
+                return;
+            }
+
+            // Remove empty state message
+            const emptyState = document.querySelector('[data-role="empty-state"]');
+            if (emptyState) {
+                emptyState.remove();
+            }
+
+            // Get the pipeline list container
+            const pipelineList = document.querySelector('.pipeline-list');
+            
+            // Limit to at least 20 deals or all deals if fewer
+            const displayDeals = filteredDeals.slice(0, Math.max(20, filteredDeals.length));
+
+            // Generate deal rows
+            displayDeals.forEach(deal => {
+                const row = document.createElement('div');
+                row.className = 'pipeline-row';
+                row.setAttribute('data-item-id', deal.id);
+
+                // Stage to class mapping for status styling
+                const stageClassMap = {
+                    'Discovery': 'status-discovery',
+                    'Proposal': 'status-proposal',
+                    'Negotiation': 'status-negotiation',
+                    'Verbal commit': 'status-verbal-commit'
+                };
+
+                const stageClass = stageClassMap[deal.stage] || 'status';
+
+                // Format amount
+                const formattedAmount = deal.amount !== null ? 
+                    (deal.amount >= 0 ? `$${deal.amount.toLocaleString()}` : `-$${Math.abs(deal.amount).toLocaleString()}`) : 
+                    '—';
+
+                row.innerHTML = `
+                    <div class="pipeline-cell company-name">${deal.company}</div>
+                    <div class="pipeline-cell">${deal.owner}</div>
+                    <div class="pipeline-cell"><span class="status ${stageClass}">${deal.stage}</span></div>
+                    <div class="pipeline-cell amount">${formattedAmount}</div>
+                    <div class="pipeline-cell">${deal.close_date}</div>
+                `;
+
+                pipelineList.appendChild(row);
+            });
+        });
+    </script>
+</body>
+</html>

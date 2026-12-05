@@ -1,11 +1,13 @@
 """Checks the checker: every layout rule gets a page with that one problem planted and a clean twin."""
+import json
+import unicodedata
 from pathlib import Path
 
 import pytest
 from playwright.sync_api import sync_playwright
 
-from realdata.grader import audit_cell, grade_page, score_predictions, truth_problems
-from realdata.screens import SCREENS, has_amount
+from realdata.grader import _summary_defects, audit_cell, grade_page, score_predictions, summarize, truth_problems
+from realdata.screens import RENDER_OPTIONS, SCREENS, SUITES, V2_NEW_HELDOUT, has_amount, norm
 from realdata.stress import measure_axis
 
 PAGE = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{{margin:20px;font:16px Arial;color:#111;background:#fff}}{css}</style></head><body>{body}</body></html>'
@@ -26,6 +28,14 @@ TWINS = {
     "low-contrast": ((".g{color:#bbbbbb}", '<p class="g">Owner</p>'), (".g{color:#444444}", '<p class="g">Owner</p>')),
     "broken-value-shown": (("", "<p>Total: $NaN</p><p>Owner: undefined</p>"), ("", "<p>Total: $5</p><p>Owner: Ana</p>")),
     "script-error": (("", "<p>ok</p><script>window.__DATA__.deals.nope.length</script>"), ("", "<p>ok</p><script>window.__DATA__.deals.length</script>")),
+    "tap-target-too-small": (
+        (".t{width:20px;height:20px;padding:0;border:0;box-sizing:border-box}", '<button class="t" aria-label="Open">+</button>'),
+        (".t{width:24px;height:24px;padding:0;border:0;box-sizing:border-box}", '<button class="t" aria-label="Open">+</button>'),
+    ),
+    "missing-accessible-name": (
+        (".c{width:30px;height:30px}", '<button class="c"></button>'),
+        (".c{width:30px;height:30px}", '<button class="c" aria-label="Close"></button>'),
+    ),
 }
 
 
@@ -61,9 +71,54 @@ def rules(browser, css, body, size=(1280, 800)):
 @pytest.mark.parametrize("rule", sorted(TWINS))
 def test_planted_problem_is_caught_and_clean_twin_is_not(browser, rule):
     bad, good = TWINS[rule]
-    assert rule in rules(browser, *bad)
-    assert rules(browser, *good) == set()
+    size = (375, 812) if rule == "tap-target-too-small" else (1280, 800)
+    assert rule in rules(browser, *bad, size=size)
+    assert rules(browser, *good, size=size) == set()
     assert rules(browser, *good, size=(375, 812)) == set()
+
+
+def test_tap_target_rule_exempts_inline_text_links(browser):
+    body = '<p>Read the <span><a href="#">guide</a></span> for details.</p>'
+    assert "tap-target-too-small" not in rules(browser, "", body, size=(375, 812))
+
+
+def test_accessible_name_rule_accepts_supported_name_sources(browser):
+    body = ('<button>Save</button><button aria-label="Close"></button>'
+            '<button aria-labelledby="name"></button><span id="name">More</span>'
+            '<button title="Help"></button><label for="field">Field</label><input id="field">'
+            '<input placeholder="Search"><label><select><option>One</option></select></label>')
+    assert "missing-accessible-name" not in rules(browser, "", body)
+
+
+def test_v1_grade_filters_v2_only_rules_but_v2_grade_counts_them(browser, monkeypatch):
+    def datasets(suite):
+        return {"sample": {"deals": []}, "long_names": {"deals": []}}
+
+    def expect(data):
+        return {"items": {}, "order": [], "min_rows": 0, "all_rows": True, "empty": False, "metrics": {}}
+
+    monkeypatch.setitem(SCREENS, "tiny", {"datasets": datasets, "expect": expect})
+    html = PAGE.format(css=".c{width:20px;height:20px}", body='<button class="c"></button>')
+    v1 = grade_page(html, screen="tiny", browser=browser, suite="v1")
+    v2 = grade_page(html, screen="tiny", browser=browser, suite="v2")
+    new_rules = {"tap-target-too-small", "missing-accessible-name"}
+    assert all(not (new_rules & set(cell["layout"])) for cell in v1["cells"])
+    assert any("tap-target-too-small" in cell["layout"] for cell in v2["cells"] if cell["device"] == "phone")
+    assert not {"suite_survival", "heldout_survival_v2"} & set(v1)
+    assert {"suite_survival", "heldout_survival_v2"} <= set(v2)
+
+
+def test_v2_survival_ignores_too_slow_only():
+    cells = [
+        {"dataset": "sample", "device": "desktop", "layout": {}, "truth": {}},
+        {"dataset": "missing_fields", "device": "desktop", "layout": {"too-slow": 1}, "truth": {}},
+    ]
+    v1 = summarize(cells)
+    v2 = summarize(cells, suite="v2")
+    assert "suite_survival" not in v1
+    assert v1["real_data_survival"] == 0.0
+    assert v2["suite_survival"] == 1.0
+    assert v2["heldout_survival_v2"] == 1.0
 
 
 def test_reference_pages(browser):
@@ -131,6 +186,102 @@ def test_page_without_viewport_meta_shrinks_on_phones(browser):
     assert "page-shrunk-to-fit" in rules_of(bare, (375, 812))
     assert "page-shrunk-to-fit" not in rules_of(ok, (375, 812))
     assert "page-shrunk-to-fit" not in rules_of(bare, (1280, 800))
+
+
+def _expected_view(data):
+    expected = SCREENS["pipeline"]["expect"](data)
+    items = []
+    for item_id in expected["order"]:
+        item = expected["items"][item_id]
+        text = " ".join(norm(part) for part in item["text"])
+        text += " " + (item["amount"] if item["amount"] is not None else "—")
+        items.append({"id": item_id, "text": text})
+    return {
+        "items": items,
+        "metrics": {name: value for name, (_, value) in expected["metrics"].items()},
+        "empty": expected["empty"],
+        "pwned": False,
+    }
+
+
+def test_v2_data_expectations_for_ties_emoji_and_whitespace():
+    datasets = SCREENS["pipeline"]["datasets"](suite="v2")
+
+    tied = datasets["duplicates_ties"]
+    tied_expected = SCREENS["pipeline"]["expect"](tied)
+    assert tied_expected["order"] == [f"D-{i:04d}" for i in range(6)]
+    assert len(tied_expected["items"]) == len(tied) == 6
+    assert tied_expected["items"]["D-0000"]["text"][0] == tied_expected["items"]["D-0001"]["text"][0]
+    assert tied_expected["items"]["D-0000"]["amount"] == tied_expected["items"]["D-0001"]["amount"]
+    assert truth_problems(_expected_view(tied), tied_expected) == {}
+
+    emoji = datasets["emoji_names"]
+    emoji_names = [deal["company"] for deal in emoji]
+    assert len(emoji) == 6
+    assert any("\u200d" in name for name in emoji_names)
+    assert any("\U0001f1ef\U0001f1f5" in name for name in emoji_names)
+    assert all(not unicodedata.combining(char) for name in emoji_names for char in name)
+    emoji_expected = SCREENS["pipeline"]["expect"](datasets["emoji_names"])
+    assert all(emoji_expected["items"][deal["id"]]["text"][0] == deal["company"] for deal in emoji)
+    assert truth_problems(_expected_view(emoji), emoji_expected) == {}
+
+    messy = datasets["messy_whitespace"]
+    names = [deal["company"] for deal in messy]
+    assert any(name.startswith(" ") and name.endswith(" ") for name in names)
+    assert any("\t" in name for name in names)
+    assert any("\n" in name for name in names)
+    messy_expected = SCREENS["pipeline"]["expect"](messy)
+    assert all(norm(messy_expected["items"][deal["id"]]["text"][0]) == norm(deal["company"]) for deal in messy)
+    assert truth_problems(_expected_view(messy), messy_expected) == {}
+
+
+def test_v2_unbroken_strings_and_huge_list_are_deterministic():
+    first = SCREENS["pipeline"]["datasets"](suite="v2")
+    second = SCREENS["pipeline"]["datasets"](suite="v2")
+    unbroken = first["unbroken_strings"]
+    assert len(unbroken) == 8
+    assert all(max(len(word) for word in deal["company"].split()) >= 25 for deal in unbroken)
+    assert len(first["huge_list"]) == 5000
+    assert first["huge_list"] == second["huge_list"]
+    assert all(1000 <= deal["amount"] <= 2_000_000 for deal in first["huge_list"])
+
+
+def test_zoom_200_uses_640_css_pixels_at_dpr_2(browser):
+    viewport = SUITES["v2"]["viewports"]["zoom_200"]
+    data = SCREENS["pipeline"]["datasets"]()["sample"]
+    seen = audit_cell(
+        browser,
+        PAGE.format(css="", body="<p>Zoom test</p>"),
+        data,
+        viewport,
+        **RENDER_OPTIONS["zoom_200"],
+    )
+    assert seen["devicePixelRatio"] == 2
+    assert seen["innerWidth"] == 640
+
+
+def test_v1_robust_grade_matches_saved_result(browser):
+    root = Path(__file__).resolve().parents[1]
+    baseline = json.loads((root / "results/design/pipeline_robust/round_0.json").read_text())
+    actual = grade_page((root / "realdata/refs/pipeline_robust.html").read_text(), browser=browser, suite="v1")
+
+    def without_timing(result):
+        stable = {key: value for key, value in result.items()}
+        stable["cells"] = [{key: value for key, value in cell.items() if key != "ms"} for cell in result["cells"]]
+        return stable
+
+    assert without_timing(actual) == without_timing(baseline)
+
+
+def test_v2_reference_survival(browser):
+    root = Path(__file__).resolve().parents[1]
+    robust = grade_page((root / "realdata/refs/pipeline_robust.html").read_text(), browser=browser, suite="v2")
+    fragile = grade_page((root / "realdata/refs/pipeline_fragile.html").read_text(), browser=browser, suite="v2")
+    assert robust["suite_survival"] == 1.0
+    assert fragile["suite_survival"] < 0.5
+    assert fragile["heldout_survival_v2"] < 0.5
+    assert V2_NEW_HELDOUT <= {cell["dataset"] for cell in robust["cells"]}
+    assert set(SUITES["v2"]["viewports"]) == {cell["device"] for cell in robust["cells"]}
 
 
 def test_name_length_stress_yield_on_reference_pages(browser):

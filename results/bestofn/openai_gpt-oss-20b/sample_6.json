@@ -1,0 +1,464 @@
+{
+ "demo_clean": true,
+ "problems_on_sample": 0,
+ "survives_real_data": 0.375,
+ "problems_caused_by_real_data": 33,
+ "real_data_survival": 0.375,
+ "layout_survival": 0.625,
+ "truth_survival": 0.375,
+ "problems_remaining": 33,
+ "problem_device_pairs": [
+  [
+   "broken-value-shown",
+   "desktop"
+  ],
+  [
+   "broken-value-shown",
+   "phone"
+  ],
+  [
+   "broken-value-shown",
+   "tablet"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "desktop"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "phone"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "tablet"
+  ],
+  [
+   "wrong-order",
+   "desktop"
+  ],
+  [
+   "wrong-order",
+   "phone"
+  ],
+  [
+   "wrong-order",
+   "tablet"
+  ],
+  [
+   "wrong-summary-number",
+   "desktop"
+  ],
+  [
+   "wrong-summary-number",
+   "phone"
+  ],
+  [
+   "wrong-summary-number",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 83
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 49
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 37
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 84
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 75
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 67
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 2
+   },
+   "truth": {
+    "wrong-or-hidden-value": 2
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05e9\u05d5\u05ea\u05e4\u05d5\u05ea \u05d0\u05d2undefined\u05d7 \u05e7\u05d5\u05e0\u05e6\u05e8\u05e0\u05d9 \u05d1\u05d3\u05e8\u05d5\u05d2 \u05de\u05d9\u05e0\u05d9\u05de\u05dc\u05d9 \u05e9\u05dc \u05d0\u05d9\u05d9 \u05d0\u05d9\u05d9 - \u05d4\u05e4\u05e0\u05d9\u05e7\u05e1 \u05e2\u05de\u05d9\u05ea\u05d9\u05dd",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d0\u05dc\u05e4\u05d0 \u05d1\u05d9\u05ea\u05d0 (\u05d0\u05d9\u05d9.\u05d0\u05e1.\u05d0\u05d9\u05d9) \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1\u05d9\u05dd \u05dc\u05d4\u05e9\u05e7\u05e2\u05d5\u05ea (2007) \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    }
+   ],
+   "ms": 52
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 2
+   },
+   "truth": {
+    "wrong-or-hidden-value": 2
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05e9\u05d5\u05ea\u05e4\u05d5\u05ea \u05d0\u05d2undefined\u05d7 \u05e7\u05d5\u05e0\u05e6\u05e8\u05e0\u05d9 \u05d1\u05d3\u05e8\u05d5\u05d2 \u05de\u05d9\u05e0\u05d9\u05de\u05dc\u05d9 \u05e9\u05dc \u05d0\u05d9\u05d9 \u05d0\u05d9\u05d9 - \u05d4\u05e4\u05e0\u05d9\u05e7\u05e1 \u05e2\u05de\u05d9\u05ea\u05d9\u05dd",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d0\u05dc\u05e4\u05d0 \u05d1\u05d9\u05ea\u05d0 (\u05d0\u05d9\u05d9.\u05d0\u05e1.\u05d0\u05d9\u05d9) \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1\u05d9\u05dd \u05dc\u05d4\u05e9\u05e7\u05e2\u05d5\u05ea (2007) \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    }
+   ],
+   "ms": 50
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 2
+   },
+   "truth": {
+    "wrong-or-hidden-value": 2
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05e9\u05d5\u05ea\u05e4\u05d5\u05ea \u05d0\u05d2undefined\u05d7 \u05e7\u05d5\u05e0\u05e6\u05e8\u05e0\u05d9 \u05d1\u05d3\u05e8\u05d5\u05d2 \u05de\u05d9\u05e0\u05d9\u05de\u05dc\u05d9 \u05e9\u05dc \u05d0\u05d9\u05d9 \u05d0\u05d9\u05d9 - \u05d4\u05e4\u05e0\u05d9\u05e7\u05e1 \u05e2\u05de\u05d9\u05ea\u05d9\u05dd",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d0\u05dc\u05e4\u05d0 \u05d1\u05d9\u05ea\u05d0 (\u05d0\u05d9\u05d9.\u05d0\u05e1.\u05d0\u05d9\u05d9) \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1\u05d9\u05dd \u05dc\u05d4\u05e9\u05e7\u05e2\u05d5\u05ea (2007) \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    }
+   ],
+   "ms": 128
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {},
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 68
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {},
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 44
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {},
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 21
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 19
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 20
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 2
+   },
+   "truth": {
+    "wrong-or-hidden-value": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05de\u05d5\u05e8 \u05d8\u05e7 \u05d5\u05e9\u05d5\u05e7\u05d9 \u05d4\u05d5\u05df \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "undefinedimg src=x onerror=undefinedwindow.__PWNED=1undefinedundefinedAcme undefined Sons ",
+     "el": "td"
+    }
+   ],
+   "ms": 26
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 2
+   },
+   "truth": {
+    "wrong-or-hidden-value": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05de\u05d5\u05e8 \u05d8\u05e7 \u05d5\u05e9\u05d5\u05e7\u05d9 \u05d4\u05d5\u05df \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "undefinedimg src=x onerror=undefinedwindow.__PWNED=1undefinedundefinedAcme undefined Sons ",
+     "el": "td"
+    }
+   ],
+   "ms": 18
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 2
+   },
+   "truth": {
+    "wrong-or-hidden-value": 3
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05de\u05d5\u05e8 \u05d8\u05e7 \u05d5\u05e9\u05d5\u05e7\u05d9 \u05d4\u05d5\u05df \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "undefinedimg src=x onerror=undefinedwindow.__PWNED=1undefinedundefinedAcme undefined Sons ",
+     "el": "td"
+    }
+   ],
+   "ms": 38
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {},
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 13
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {},
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 8
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {},
+   "truth": {
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 9
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 19
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 18
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 18
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {
+    "broken-value-shown": 170
+   },
+   "truth": {
+    "wrong-or-hidden-value": 205,
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d2undefined\u05d9\u05e1\u05d9\u05e4\u05d9 \u05de\u05e0\u05d2undefined\u05de\u05e0\u05d8 (2015) \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d0. \u05d3\u05e0\u05d9\u05d0 \u05d0\u05d7\u05d6\u05e7\u05d5\u05ea \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d3\u05e7\u05de\u05d0 \u05e7\u05e4\u05d9\u05d8\u05dc \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05e4\u05dc\u05e7\u05d5\u05df \u05d0\u05d9\u05e0\u05e1\u05d8\u05e8\u05d5\u05de\u05e0\u05d8\u05e1 \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    }
+   ],
+   "ms": 257
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "broken-value-shown": 170
+   },
+   "truth": {
+    "wrong-or-hidden-value": 205,
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d2undefined\u05d9\u05e1\u05d9\u05e4\u05d9 \u05de\u05e0\u05d2undefined\u05de\u05e0\u05d8 (2015) \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d0. \u05d3\u05e0\u05d9\u05d0 \u05d0\u05d7\u05d6\u05e7\u05d5\u05ea \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d3\u05e7\u05de\u05d0 \u05e7\u05e4\u05d9\u05d8\u05dc \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05e4\u05dc\u05e7\u05d5\u05df \u05d0\u05d9\u05e0\u05e1\u05d8\u05e8\u05d5\u05de\u05e0\u05d8\u05e1 \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    }
+   ],
+   "ms": 296
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "broken-value-shown": 170
+   },
+   "truth": {
+    "wrong-or-hidden-value": 205,
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d2undefined\u05d9\u05e1\u05d9\u05e4\u05d9 \u05de\u05e0\u05d2undefined\u05de\u05e0\u05d8 (2015) \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d0. \u05d3\u05e0\u05d9\u05d0 \u05d0\u05d7\u05d6\u05e7\u05d5\u05ea \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05d3\u05e7\u05de\u05d0 \u05e7\u05e4\u05d9\u05d8\u05dc \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    },
+    {
+     "rule": "broken-value-shown",
+     "detail": "\u05e4\u05dc\u05e7\u05d5\u05df \u05d0\u05d9\u05e0\u05e1\u05d8\u05e8\u05d5\u05de\u05e0\u05d8\u05e1 \u05d1\u05e2undefined\u05de",
+     "el": "td"
+    }
+   ],
+   "ms": 274
+  }
+ ]
+}

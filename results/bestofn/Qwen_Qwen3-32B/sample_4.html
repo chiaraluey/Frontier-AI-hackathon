@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sales Pipeline</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 1rem;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .metrics {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric {
+      flex: 1;
+      padding: 1rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background: #e0e0e0;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    tr:hover {
+      background: #f0f0f0;
+    }
+
+    .amount {
+      font-weight: bold;
+    }
+
+    .negative {
+      color: #c00;
+    }
+
+    .empty-state {
+      padding: 2rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sales Pipeline</h1>
+
+  <div class="metrics">
+    <div class="metric" data-metric="total_pipeline">-</div>
+    <div class="metric" data-metric="deal_count">-</div>
+    <div class="metric" data-metric="largest_deal">-</div>
+  </div>
+
+  <div>
+    <table>
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Owner</th>
+          <th>Stage</th>
+          <th class="amount">Amount</th>
+          <th>Close Date</th>
+        </tr>
+      </thead>
+      <tbody id="deals-list">
+        <!-- Deals will be inserted here -->
+      </tbody>
+    </table>
+    <div class="empty-state" data-role="empty-state"></div>
+  </div>
+
+  <script>
+    // Format money with commas and proper currency symbol
+    function formatCurrency(value) {
+      if (value === null || value === undefined || isNaN(value)) return '—';
+      let formatted = Number(value).toLocaleString('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      });
+      if (formatted.startsWith('-$0')) return '-$0';
+      return formatted;
+    }
+
+    // Format amount with negative color
+    function formatAmount(value) {
+      const formatted = formatCurrency(value);
+      return value < 0 ? `<span class="negative">${formatted}</span>` : formatted;
+    }
+
+    // Format date
+    function formatDate(dateStr) {
+      if (!dateStr) return '—';
+      try {
+        const date = new Date(dateStr);
+        if (isNaN(date.getTime())) return '—';
+        return date.toLocaleDateString();
+      } catch {
+        return '—';
+      }
+    }
+
+    // Process and display data
+    function renderPipeline() {
+      const dealsList = document.getElementById('deals-list');
+      const emptyState = document.querySelector('[data-role="empty-state"]');
+      const totalPipeline = document.querySelector('[data-metric="total_pipeline"]');
+      const dealCount = document.querySelector('[data-metric="deal_count"]');
+      const largestDeal = document.querySelector('[data-metric="largest_deal"]');
+
+      // Get deals from data
+      const rawDeals = window.__DATA__?.deals || [];
+      
+      // Clean and sort data
+      let deals = rawDeals.map(deal => {
+        // Convert amount to number if possible
+        const amount = parseFloat(deal.amount);
+        return {
+          ...deal,
+          amount: isNaN(amount) ? null : amount
+        };
+      });
+
+      // Sort by amount (largest first), then by company name
+      deals.sort((a, b) => {
+        // If both have valid amounts, sort by them
+        if (a.amount !== null && b.amount !== null) {
+          return b.amount - a.amount;
+        }
+        
+        // If one has null amount, place it after
+        if (a.amount === null) return 1;
+        if (b.amount === null) return -1;
+        
+        return 0; // They should never be equal at this point
+      });
+
+      // Calculate metrics
+      const validDeals = deals.filter(d => d.amount !== null);
+      const total = validDeals.reduce((sum, deal) => sum + deal.amount, 0);
+      
+      const largestDealInfo = deals.find(d => d.amount !== null) || { company: '—' };
+
+      // Update metrics
+      totalPipeline.textContent = formatCurrency(total);
+      dealCount.textContent = deals.length;
+      largestDeal.textContent = largestDealInfo.company;
+
+      // Clear existing rows
+      dealsList.innerHTML = '';
+      emptyState.style.display = 'none';
+      
+      // If no deals at all
+      if (deals.length === 0) {
+        emptyState.textContent = 'No deals in the pipeline.';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      // Render at least 20 deals (top by amount)
+      const dealsToDisplay = deals.slice(0, 20);
+      
+      // If less than 20 deals, show all of them
+      if (dealsToDisplay.length < 20) {
+        const remaining = 20 - dealsToDisplay.length;
+        for (let i = 0; i < remaining; i++) {
+          dealsToDisplay.push({ id: 'empty', company: '—', owner: '—', stage: '—', amount: null, close_date: null });
+        }
+      }
+
+      // Add rows to the table
+      dealsToDisplay.forEach(deal => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${deal.id === 'empty' ? '—' : deal.company}</td>
+          <td>${deal.id === 'empty' ? '—' : deal.owner}</td>
+          <td>${deal.id === 'empty' ? '—' : deal.stage}</td>
+          <td class="amount">${deal.id === 'empty' ? '—' : formatAmount(deal.amount)}</td>
+          <td>${deal.id === 'empty' ? '—' : formatDate(deal.close_date)}</td>
+        `;
+        if (deal.id && deal.id !== 'empty') {
+          row.setAttribute('data-item-id', deal.id);
+        }
+        dealsList.appendChild(row);
+      });
+    }
+
+    // Run when window loads
+    window.onload = renderPipeline;
+  </script>
+</body>
+</html>

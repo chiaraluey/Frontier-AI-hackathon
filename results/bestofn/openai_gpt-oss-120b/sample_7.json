@@ -1,0 +1,611 @@
+{
+ "demo_clean": true,
+ "problems_on_sample": 0,
+ "survives_real_data": 0.292,
+ "problems_caused_by_real_data": 38,
+ "real_data_survival": 0.292,
+ "layout_survival": 0.375,
+ "truth_survival": 0.75,
+ "problems_remaining": 38,
+ "problem_device_pairs": [
+  [
+   "low-contrast",
+   "desktop"
+  ],
+  [
+   "low-contrast",
+   "phone"
+  ],
+  [
+   "low-contrast",
+   "tablet"
+  ],
+  [
+   "page-scrolls-sideways",
+   "desktop"
+  ],
+  [
+   "page-scrolls-sideways",
+   "phone"
+  ],
+  [
+   "page-scrolls-sideways",
+   "tablet"
+  ],
+  [
+   "text-off-screen",
+   "desktop"
+  ],
+  [
+   "text-off-screen",
+   "phone"
+  ],
+  [
+   "text-off-screen",
+   "tablet"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "desktop"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "phone"
+  ],
+  [
+   "wrong-or-hidden-value",
+   "tablet"
+  ],
+  [
+   "wrong-order",
+   "desktop"
+  ],
+  [
+   "wrong-order",
+   "phone"
+  ],
+  [
+   "wrong-order",
+   "tablet"
+  ],
+  [
+   "wrong-summary-number",
+   "desktop"
+  ],
+  [
+   "wrong-summary-number",
+   "phone"
+  ],
+  [
+   "wrong-summary-number",
+   "tablet"
+  ]
+ ],
+ "cells": [
+  {
+   "dataset": "sample",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 30
+  },
+  {
+   "dataset": "sample",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 26
+  },
+  {
+   "dataset": "sample",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 29
+  },
+  {
+   "dataset": "long_names",
+   "device": "desktop",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 28
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 1926px wide in a 1280px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Amount",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Close Date",
+     "el": "th"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "long_names",
+   "device": "tablet",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 39
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 1782px wide in a 768px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 28
+  },
+  {
+   "dataset": "long_names",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 9
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 802px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "M\u00fcller, Bauunternehmung, Gesellschaft mit beschr\u00e4nkter Haftung und Co., Kommanditgesellsch",
+     "el": "td"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "BBS Brandschutzb\u00fcro Sch\u00e4fer Sachverst\u00e4ndigengesellschaft f\u00fcr vorbeugenden Brandschutz mbH",
+     "el": "td"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Maximilian-Alexander von Hohenlohe-Schillingsf\u00fcrst",
+     "el": "td"
+    }
+   ],
+   "ms": 20
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "desktop",
+   "layout": {
+    "page-scrolls-sideways": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 1297px wide in a 1280px window",
+     "el": "html"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "tablet",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 32
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 1153px wide in a 768px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Amount",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Close Date",
+     "el": "th"
+    }
+   ],
+   "ms": 22
+  },
+  {
+   "dataset": "other_scripts",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 9
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 660px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Beijing Zhuhuihang Property Management Co., Ltd.",
+     "el": "td"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "\u534e\u6cf0\u67cf\u745e\u4e2d\u8bc1\u97e9\u4ea4\u6240\u4e2d\u97e9\u534a\u5bfc\u4f53\u4ea4\u6613\u578b\u5f00\u653e\u5f0f\u6307\u6570\u8bc1\u5238\u6295\u8d44\u57fa\u91d1\u53d1\u8d77\u5f0f\u8054\u63a5\u57fa\u91d1\uff08QDII\uff09",
+     "el": "td"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "FANATICS COLLECTIBLES (SHANGHAI) CO LTD.",
+     "el": "td"
+    }
+   ],
+   "ms": 29
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "desktop",
+   "layout": {},
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 45
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "tablet",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 9
+   },
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 823px wide in a 768px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Close Date",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "2027-01-15",
+     "el": "td"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "2027-01-15",
+     "el": "td"
+    }
+   ],
+   "ms": 21
+  },
+  {
+   "dataset": "hard_numbers",
+   "device": "phone",
+   "layout": {},
+   "truth": {
+    "wrong-or-hidden-value": 1,
+    "wrong-order": 1,
+    "wrong-summary-number": 1
+   },
+   "examples": [],
+   "ms": 20
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 20
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 24
+  },
+  {
+   "dataset": "missing_fields",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 23
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 18
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "tablet",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 12
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 1063px wide in a 768px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Amount",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Close Date",
+     "el": "th"
+    }
+   ],
+   "ms": 66
+  },
+  {
+   "dataset": "markup_in_names",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 2
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 592px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "SOCIETE D'EXPLOITATION EOLIENNE MOMERSTROFF II (SEEM II)",
+     "el": "td"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "<img src=x onerror=\"window.__PWNED=1\">Acme & Sons <Holdings>",
+     "el": "td"
+    }
+   ],
+   "ms": 98
+  },
+  {
+   "dataset": "empty",
+   "device": "desktop",
+   "layout": {
+    "low-contrast": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.29:1 No open deals to display.",
+     "el": "div.empty-state"
+    }
+   ],
+   "ms": 93
+  },
+  {
+   "dataset": "empty",
+   "device": "tablet",
+   "layout": {
+    "low-contrast": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.29:1 No open deals to display.",
+     "el": "div.empty-state"
+    }
+   ],
+   "ms": 59
+  },
+  {
+   "dataset": "empty",
+   "device": "phone",
+   "layout": {
+    "low-contrast": 1
+   },
+   "truth": {},
+   "examples": [
+    {
+     "rule": "low-contrast",
+     "detail": "4.29:1 No open deals to display.",
+     "el": "div.empty-state"
+    }
+   ],
+   "ms": 72
+  },
+  {
+   "dataset": "one_deal",
+   "device": "desktop",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 111
+  },
+  {
+   "dataset": "one_deal",
+   "device": "tablet",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 91
+  },
+  {
+   "dataset": "one_deal",
+   "device": "phone",
+   "layout": {},
+   "truth": {},
+   "examples": [],
+   "ms": 92
+  },
+  {
+   "dataset": "many_deals",
+   "device": "desktop",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 2397
+   },
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 1444px wide in a 1280px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Amount",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Close Date",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "$399,064",
+     "el": "td"
+    }
+   ],
+   "ms": 817
+  },
+  {
+   "dataset": "many_deals",
+   "device": "tablet",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 4797
+   },
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 1300px wide in a 768px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Owner",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Stage",
+     "el": "th"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "Amount",
+     "el": "th"
+    }
+   ],
+   "ms": 274
+  },
+  {
+   "dataset": "many_deals",
+   "device": "phone",
+   "layout": {
+    "page-scrolls-sideways": 1,
+    "text-off-screen": 164
+   },
+   "truth": {
+    "wrong-order": 1
+   },
+   "examples": [
+    {
+     "rule": "page-scrolls-sideways",
+     "detail": "page is 802px wide in a 375px window",
+     "el": "html"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "\u65e5\u672c\u30de\u30b9\u30bf\u30fc\u30c8\u30e9\u30b9\u30c8\u4fe1\u8a17\u9280\u884c\u682a\u5f0f\u4f1a\u793e/400080572",
+     "el": "td"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "\u682a\u5f0f\u4f1a\u793e\u65e5\u672c\u30ab\u30b9\u30c8\u30c7\u30a3\u9280\u884c/010233363/300363",
+     "el": "td"
+    },
+    {
+     "rule": "text-off-screen",
+     "detail": "\u682a\u5f0f\u4f1a\u793e\u65e5\u672c\u30ab\u30b9\u30c8\u30c7\u30a3\u9280\u884c/015026565/319671",
+     "el": "td"
+    }
+   ],
+   "ms": 339
+  }
+ ]
+}

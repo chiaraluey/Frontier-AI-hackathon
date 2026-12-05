@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pipeline Overview</title>
+<style>
+    body{ margin:0; font-family:system-ui,sans-serif; background:#f4f6fa; color:#333; }
+    #app{ max-width:960px; margin:auto; padding:20px; }
+    .summary{ display:flex; flex-wrap:wrap; gap:16px; margin-bottom:20px; }
+    .card{ background:white; padding:16px; border-radius:6px; flex:1 1 calc(33.333% - 32px); box-sizing:border-box; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+    .card h2{ margin:0 0 8px; font-size:1.1rem; }
+    .card p{ margin:4px 0; font-size:.9rem; color:#555; }
+    table{ width:100%; border-collapse:collapse; background:white; }
+    th,td{ padding:12px 8px; border-bottom:1px solid #e0e0e0; text-align:left; }
+    th{ background:#fafafa; font-weight:600; }
+    @media(max-width:600px){
+        .card{ flex:1 1 100%; }
+    }
+    [data-role="empty-state"]{ text-align:center; padding:50px 0; color:#777; font-size:1.2rem; }
+</style>
+</head>
+<body>
+<div id="app">
+    <div class="summary">
+        <div class="card">
+            <h2 data-metric="total_pipeline">$0</h2>
+            <p>Total Pipeline</p>
+        </div>
+        <div class="card">
+            <h2 data-metric="deal_count">0</h2>
+            <p>Deal Count</p>
+        </div>
+        <div class="card">
+            <h2 data-metric="largest_deal" title="Largest Deal">-</h2>
+            <p>Largest Deal</p>
+        </div>
+    </div>
+    <div data-role="empty-state" style="display:none;">No open deals to display.</div>
+    <table id="deals-table" style="display:none;">
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Owner</th>
+                <th>Stage</th>
+                <th>Amount</th>
+                <th>Close Date</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script>
+(function(){
+    const data = window.__DATA__||{deals:[]};
+    const deals = Array.isArray(data.deals) ? data.deals : [];
+    
+    // Helper: format money
+    function formatCurrency(val){
+        if(val===null||val===undefined||val===''){ return '—'; }
+        const num = Number(val);
+        if(isNaN(num)){ return '—'; }
+        const sign = num<0?'-':'';
+        const abs = Math.abs(num);
+        return sign+'$'+abs.toLocaleString('en-US',{maximumFractionDigits:0});
+    }
+    
+    // Sort deals
+    const compare = (a,b)=>{
+        const aval = Number(a.amount);
+        const bval = Number(b.amount);
+        const aNaN = isNaN(aval) || a.amount===null || a.amount===undefined || a.amount==='';
+        const bNaN = isNaN(bval) || b.amount===null || b.amount===undefined || b.amount==='';
+        if(aNaN && bNaN) return 0;
+        if(aNaN) return 1;
+        if(bNaN) return -1;
+        return bval-aval; // descending
+    };
+    const sorted = deals.slice().sort(compare);
+    
+    // Render metrics
+    const total = deals.reduce((sum, d)=>{ const n=Number(d.amount); return sum + (isNaN(n)?0:n); },0);
+    const dealCount = deals.length;
+    const largestCompany = deals.reduce((acc,d)=>{
+        const n=Number(d.amount);
+        if(isNaN(n)){ return acc; }
+        if(acc===null || n>acc.value){ return {value:n,company:d.company}; }
+        return acc;
+    },null);
+    document.querySelector('[data-metric="total_pipeline"]').textContent = formatCurrency(total);
+    document.querySelector('[data-metric="deal_count"]').textContent = dealCount;
+    document.querySelector('[data-metric="largest_deal"]').textContent = largestCompany ? largestCompany.company : '—';
+    
+    // Render table or empty state
+    const table = document.getElementById('deals-table');
+    const empty = document.querySelector('[data-role="empty-state"]');
+    if(dealCount===0){
+        empty.style.display='block';
+        return;
+    }
+    const tbody = table.querySelector('tbody');
+    for(let d of sorted){
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-item-id', d.id);
+        tr.innerHTML = `
+            <td>${d.company || '—'}</td>
+            <td>${d.owner || '—'}</td>
+            <td>${d.stage || '—'}</td>
+            <td>${formatCurrency(d.amount)}</td>
+            <td>${d.close_date || '—'}</td>
+        `;
+        tbody.appendChild(tr);
+    }
+    table.style.display='table';
+})();
+</script>
+</body>
+</html>

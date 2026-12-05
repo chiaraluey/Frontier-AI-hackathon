@@ -47,6 +47,7 @@ def main():
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--screen", default="pipeline")
     ap.add_argument("--out", default="results/bestofn")
+    ap.add_argument("--generate-only", action="store_true")
     a = ap.parse_args()
     base, var = PROVIDERS[a.provider]
     if not os.environ.get(var):
@@ -57,7 +58,7 @@ def main():
 
     def generate(i):
         path = out / f"sample_{i}.html"
-        if path.exists():
+        if path.is_file() and path.stat().st_size:
             return path.read_text()
         reply = chat(base, os.environ[var], {"model": a.model, "temperature": a.temperature, "messages": [
             {"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]})
@@ -68,6 +69,9 @@ def main():
 
     with ThreadPoolExecutor(a.n) as pool:
         pages = list(pool.map(generate, range(1, a.n + 1)))
+
+    if a.generate_only:
+        return
 
     rows = []
     with sync_playwright() as p:  # grading strictly one page at a time

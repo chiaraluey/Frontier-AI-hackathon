@@ -510,7 +510,7 @@ function runAll() {
 
 function loadPreset(p, i) {
   S.P = p.P.map(q => [+q[0], +q[1]]); S.t = +p.t; S.preset = i;
-  $("t").value = S.t;
+  $("t").max = Math.max(30, Math.ceil(S.t)); $("t").value = S.t;
   document.querySelectorAll("#presets .btn").forEach((b, k) => b.classList.toggle("on", k === i));
   fitView(); resize(); solve();
 }

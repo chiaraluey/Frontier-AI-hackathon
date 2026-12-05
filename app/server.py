@@ -251,7 +251,10 @@ class H(BaseHTTPRequestHandler):
             return self.send((Path(__file__).parent / "viewer.html").read_bytes(), "text/html")
         if u.path == "/bestofn.json":
             return self.send(json.dumps(bestofn_summaries()))
-        if u.path in ("/validity.html", "/validity.json", "/physical.html"):
+        if u.path == "/sim_designs.json":
+            from app.make_sim_manifest import sim_designs
+            return self.send(json.dumps(sim_designs(PHYSICAL)))
+        if u.path in ("/validity.html", "/validity.json", "/physical.html", "/simulator.html"):
             f = Path(__file__).parent / u.path.lstrip("/")
             if f.exists():
                 return self.send(f.read_bytes(), "text/html" if f.suffix == ".html" else "application/json")

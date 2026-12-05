@@ -95,7 +95,7 @@ textarea{width:100%;height:260px;font:12px ui-monospace,Menlo,monospace;border:1
   <div class="row" style="margin:0"><button class="btn on" id="go">Run crash test</button><button class="btn" id="close">Close</button></div></dialog>
 <script>
 const $ = id => document.getElementById(id);
-let meta, state = {design: null, round: 0, dataset: 'long_names', device: 'phone'}, result;
+let meta, state = {design: null, round: 0, dataset: 'long_names', device: 'phone'}, result, pickToken = 0, loadToken = 0;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 function api(route, params = {}) {
   const values = Object.values(params);
@@ -108,7 +108,11 @@ function api(route, params = {}) {
 }
 if (window.STATIC === true) { $('paste-entry').hidden = true; $('readonly-note').hidden = false; }
 async function load(keep) {
-  meta = await (await fetch(api('meta'))).json();
+  const token = ++loadToken;
+  ++pickToken;
+  const nextMeta = await (await fetch(api('meta'))).json();
+  if (token !== loadToken) return;
+  meta = nextMeta;
   loadLeaderboard();
   if (!keep || !meta.designs.find(d => d.id === state.design)) { state.design = meta.designs[0] && meta.designs[0].id; state.round = 0; }
   drawDesigns(); drawControls(); await pick();
@@ -159,7 +163,10 @@ function drawControls() {
 }
 async function pick() {
   if (!state.design) return;
-  result = await (await fetch(api('result', {design: state.design, round: state.round}))).json();
+  const token = ++pickToken;
+  const nextResult = await (await fetch(api('result', {design: state.design, round: state.round}))).json();
+  if (token !== pickToken) return;
+  result = nextResult;
   const d = meta.designs.find(x => x.id === state.design), max = Math.max(1, ...d.rounds.map(r => r.problems));
   $('bars').innerHTML = d.rounds.map(r => `<button class="${r.round === state.round ? 'on' : ''}" data-r="${r.round}" aria-label="Round ${r.round}: ${r.problems} problems"><span>${r.problems}</span><i style="height:${Math.round(52 * r.problems / max)}px"></i><span>R${r.round}</span></button>`).join('');
   $('bars').querySelectorAll('button').forEach(b => b.onclick = () => { state.round = +b.dataset.r; pick(); });

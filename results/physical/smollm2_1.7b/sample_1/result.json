@@ -1,0 +1,12 @@
+{
+ "valid": false,
+ "errors": [
+  "script failed: Traceback (most recent call last):\n  File \"/tmp/tmpywiadhd0/runner.py\", line 4, in <module>\n    print(\"@@RESULT@@\" + json.dumps({\"PROFILE\": [list(map(float, p)) for p in d[\"PROFILE\"]], \"WIDTH\": float(d[\"WIDTH\"])}))\nKeyError: 'PROFILE'\n"
+ ],
+ "survival": 0.0,
+ "nominal_pass": false,
+ "cases": [],
+ "model": "smollm2:1.7b",
+ "sample": 1,
+ "temperature": 1.0
+}

@@ -1,9 +1,12 @@
 """Checks the checker: every layout rule gets a page with that one problem planted and a clean twin."""
+from pathlib import Path
+
 import pytest
 from playwright.sync_api import sync_playwright
 
 from realdata.grader import audit_cell, grade_page, score_predictions, truth_problems
 from realdata.screens import SCREENS, has_amount
+from realdata.stress import measure_axis
 
 PAGE = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{{margin:20px;font:16px Arial;color:#111;background:#fff}}{css}</style></head><body>{body}</body></html>'
 LONG = "Müller, Bauunternehmung, Gesellschaft mit beschränkter Haftung und Co., Kommanditgesellschaft"
@@ -128,3 +131,19 @@ def test_page_without_viewport_meta_shrinks_on_phones(browser):
     assert "page-shrunk-to-fit" in rules_of(bare, (375, 812))
     assert "page-shrunk-to-fit" not in rules_of(ok, (375, 812))
     assert "page-shrunk-to-fit" not in rules_of(bare, (1280, 800))
+
+
+def test_name_length_stress_yield_on_reference_pages(browser):
+    root = Path(__file__).resolve().parents[1]
+    fragile = (root / "realdata" / "refs" / "pipeline_fragile.html").read_text()
+    robust = (root / "realdata" / "refs" / "pipeline_robust.html").read_text()
+
+    fragile_curve = measure_axis(browser, fragile, "name_length", "phone")
+    robust_curve = measure_axis(browser, robust, "name_length", "phone")
+
+    first_fragile_break = next(
+        level for level, breaks in zip(fragile_curve["levels"], fragile_curve["breaks"]) if breaks
+    )
+    assert first_fragile_break <= 100
+    assert robust_curve["yield"] is not None
+    assert robust_curve["yield"] >= fragile_curve["yield"]

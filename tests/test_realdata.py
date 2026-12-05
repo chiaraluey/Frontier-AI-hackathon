@@ -96,3 +96,25 @@ def test_amount_matching_and_prediction_scoring():
     res = {"problem_device_pairs": [["text-cut-off", "phone"], ["wrong-order", "desktop"]]}
     s = score_predictions([{"problem": "text-cut-off", "device": "phone"}, {"problem": "low-contrast", "device": "phone"}], res)
     assert s["correct"] == 1 and s["precision"] == 0.5 and s["recall"] == 0.5
+
+
+def item_text(browser, css, body, size):
+    from realdata.grader import AUDIT_JS
+    ctx = browser.new_context(viewport={"width": size[0], "height": size[1]})
+    page = ctx.new_page()
+    page.set_content(PAGE.format(css=css, body=body))
+    items = page.evaluate(AUDIT_JS)["items"]
+    ctx.close()
+    return items[0]["text"]
+
+
+def test_value_behind_inner_sideways_scroll_is_not_readable(browser):
+    """Found in the checker audit: a money column hidden behind a table's inner scroll on phones was not reported."""
+    row = '<div class="w"><table style="width:900px"><tr data-item-id="d1"><td class="n">{name}</td><td style="padding-left:600px">$84,000</td></tr></table></div>'
+    body = row.format(name=LONG)
+    narrow = item_text(browser, ".w{width:300px;overflow-x:auto}.n{max-width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}", body, (375, 812))
+    assert "$84,000" not in narrow and LONG in narrow, "a cut-off name still counts as shown; a scrolled-away amount does not"
+    wide = item_text(browser, ".w{width:1000px;overflow-x:auto}", body, (1280, 800))
+    assert "$84,000" in wide and LONG in wide
+    plain = item_text(browser, "", '<ul><li data-item-id="d1">Acme <b>$84,000</b></li></ul>', (375, 812))
+    assert plain == "Acme $84,000"

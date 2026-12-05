@@ -48,6 +48,8 @@ def export_static(results_dir=None, output_dir=None):
             page = page[:head.end()] + "<script>window.STATIC=true</script>" + page[head.end():]
             (output / name).write_text(page)
         _write_json(output / "bestofn.json", server.bestofn_summaries())
+        _write_json(output / "v2.json", server.v2_summary())
+        _write_json(output / "valkyrie.json", server.valkyrie_runs())
         assets = Path(server.__file__).parent / "assets"
         if assets.exists():
             shutil.copytree(assets, output / "assets", dirs_exist_ok=True)

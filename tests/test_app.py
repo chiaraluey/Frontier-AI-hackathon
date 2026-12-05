@@ -383,3 +383,26 @@ def test_static_export_includes_validity_page(tmp_path):
     assert "Does the grader actually work?" in validity
     assert json.loads((output / "validity.json").read_text())["planted"]["rows"]
     assert 'href="validity.html"' in (output / "index.html").read_text()
+
+
+def test_static_export_writes_v2_and_valkyrie_json(tmp_path, monkeypatch):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    root = tmp_path / "root"
+    (root / "results" / "v2").mkdir(parents=True)
+    monkeypatch.setattr(server, "ROOT", root)
+    output = tmp_path / "site"
+
+    export_static(fixture, output)
+    assert json.loads((output / "v2.json").read_text()) is None
+    assert json.loads((output / "valkyrie.json").read_text()) == json.loads(
+        (Path(server.__file__).parent / "valkyrie.json").read_text())
+
+    row = lambda run, rnd, s: {"path": f"results/design/pipeline_m__tickets__run{run}/round_{rnd}.html", "model": "o/m",
+                               "condition": "tickets", "run": run, "round": rnd, "v1_real_data_survival": s,
+                               "v2_suite_survival": s, "v2_heldout_survival": s}
+    (root / "results" / "v2" / "summary.json").write_text(json.dumps({
+        "suite": "v2", "complete": False, "count": 3, "rows": [row(1, 0, .2), row(1, 1, .6), row(2, 0, .4)]}))
+    export_static(fixture, output)
+    models = json.loads((output / "v2.json").read_text())["models"]
+    assert models == [{"model": "o/m", "condition": "tickets", "n_runs": 2, "v1_final_survival": .5,
+                       "v2_first_survival": .3, "v2_final_survival": .5, "v2_final_heldout": .5}]

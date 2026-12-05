@@ -65,6 +65,39 @@ def bestofn_summaries():
     return rows
 
 
+def v2_summary():
+    """Per-model v2 survival from results/v2/summary.json (written by realdata/regrade_v2.py); None until it exists."""
+    path = ROOT / "results" / "v2" / "summary.json"
+    try:
+        summary = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+    runs = {}
+    for row in summary.get("rows", []):
+        if not row.get("path", "").startswith("results/design/") or row.get("condition") == "reference":
+            continue
+        runs.setdefault((row["model"], row["condition"], row.get("run")), []).append(row)
+    groups = {}
+    for (model, condition, _), rows in runs.items():
+        rows = sorted(rows, key=lambda r: r.get("round") or 0)
+        groups.setdefault((model, condition), []).append((rows[0], rows[-1]))
+    mean = lambda xs: round(sum(xs) / len(xs), 3) if xs else None
+    models = []
+    for (model, condition), pairs in sorted(groups.items()):
+        finals = [last for _, last in pairs]
+        models.append({"model": model, "condition": condition, "n_runs": len(pairs),
+                       "v1_final_survival": mean([r["v1_real_data_survival"] for r in finals if r.get("v1_real_data_survival") is not None]),
+                       "v2_first_survival": mean([first["v2_suite_survival"] for first, _ in pairs]),
+                       "v2_final_survival": mean([r["v2_suite_survival"] for r in finals]),
+                       "v2_final_heldout": mean([r["v2_heldout_survival"] for r in finals if r.get("v2_heldout_survival") is not None])})
+    return {"complete": summary.get("complete", False), "count": summary.get("count", 0), "models": models}
+
+
+def valkyrie_runs():
+    path = Path(__file__).parent / "valkyrie.json"
+    return json.loads(path.read_text()) if path.exists() else []
+
+
 def metadata():
     return {"designs": designs(), "meaning": MEANING,
             "situation": {"sample": "the client's tidy sample", **SITUATION},
@@ -154,6 +187,10 @@ class H(BaseHTTPRequestHandler):
             return self.send((Path(__file__).parent / "viewer.html").read_bytes(), "text/html")
         if u.path == "/bestofn.json":
             return self.send(json.dumps(bestofn_summaries()))
+        if u.path == "/v2.json":
+            return self.send(json.dumps(v2_summary()))
+        if u.path == "/valkyrie.json":
+            return self.send(json.dumps(valkyrie_runs()))
         if u.path in ("/validity.html", "/validity.json"):
             f = Path(__file__).parent / u.path.lstrip("/")
             if f.exists():

@@ -1,8 +1,8 @@
 # Margin Physical — Design × Revenue
 
-*Margin tests whether AI-designed parts survive real-world physics.*
+*Margin runs AI designs through physics simulations to see which ones survive.*
 
-**Pitch:** Margin tests whether AI-designed parts survive real-world physics.
+**Pitch:** Margin runs AI designs through physics simulations to see which ones survive.
 
 ## Abstract
 

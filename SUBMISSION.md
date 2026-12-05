@@ -1,6 +1,8 @@
 # Margin Physical — Design × Revenue
 
-**Pitch:** Margin Physical crash-tests AI-designed printable parts under off-brief loads and shows what it costs to build in more margin.
+*Margin tests whether AI-designed parts survive real-world physics.*
+
+**Pitch:** Margin tests whether AI-designed parts survive real-world physics.
 
 ## Abstract
 

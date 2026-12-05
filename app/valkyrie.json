@@ -12,5 +12,12 @@
     "score": null,
     "tasks_finished": 0,
     "tasks_total": 1
+  },
+  {
+    "model": "claude-opus-5-5",
+    "run_id": "bf9e0140-8817-443d-aaa8-9775cdb3b353",
+    "score": null,
+    "tasks_finished": 0,
+    "tasks_total": 1
   }
 ]

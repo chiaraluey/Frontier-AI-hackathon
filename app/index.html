@@ -180,7 +180,7 @@ footer{max-width:1240px;margin:0 auto;border:1px solid var(--rule);border-top:0;
 <section class="s" id="fails"><h2>Where designs fail</h2>
 <p id="fails-text"></p>
 <div style="overflow-x:auto"><table class="tbl" id="failtab"><thead></thead><tbody></tbody></table></div>
-<p class="note">Location is where the lowest safety factor sits along the arm: wall root (first third of the shelf depth), mid-span, or tip (last third). Print/geometry means the part failed a printability check.</p>
+<p class="note">For strength failures, location is where beam theory puts the lowest safety factor along the arm: wall root (first third of the shelf depth), mid-span, or tip (last third); results files do not record the FEM peak position. Tip (deflection) means the part was strong enough but sagged past the limit. Print/geometry means the part failed a printability check.</p>
 </section>
 <section class="s" id="crosscheck" hidden><h2>Where the textbook formula fails</h2>
 <p id="cc-lead"></p>
@@ -300,7 +300,7 @@ function detail(d, m) {
     const w = fails[0];
     return `<div class="samp"><div class="femcap"><span>Sample ${i + 1}${x.mass_g != null ? ' · ' + x.mass_g + ' g' : ''}</span><span class="${x.valid ? '' : 'fail'}">${x.valid ? 'Survival ' + pct(x.survival) : 'Invalid'}</span></div>${thumb(x.profile)}
       <div class="chips">${x.cases.map(c => `<span class="chip ${c.pass ? 'p' : 'f'}" title="${esc(lab(c.id))}">${esc(c.id)} ${sf(c.min_sf)}</span>`).join('') || ''}</div>
-      ${!x.valid ? `<div class="fail">${esc((x.errors || []).join('; ') || 'invalid design')}</div>` : w ? `<div>Fails hardest: <b>${esc(lab(w.id))}</b>, SF ${sf(w.min_sf)}, at the <b>${esc(w.where || '—')}</b>${w.critical_x_mm != null ? ` (x = ${w.critical_x_mm} mm)` : ''}.</div>` : '<div class="pass">Survives every load case.</div>'}
+      ${!x.valid ? `<div class="fail">${esc((x.errors || []).join('; ') || 'invalid design')}</div>` : w ? `<div>Fails hardest: <b>${esc(lab(w.id))}</b>, SF ${sf(w.min_sf)}, at the <b>${esc(w.where || '—')}</b>${w.sf_ok === false && w.critical_x_mm != null ? ` (beam theory, x = ${w.critical_x_mm} mm)` : ''}.</div>` : '<div class="pass">Survives every load case.</div>'}
       ${heat ? `<div class="mono" style="margin-top:8px">FEM stress map: ${esc(heat.split('_fem_').pop().replace('.png', ''))} (worst case with a heatmap)</div><img src="${heat}" alt="Worst-case FEM stress map">` : ''}
       ${x.script ? `<details><summary class="mono" style="cursor:pointer;margin-top:8px">Script</summary><pre>${esc(x.script)}</pre></details>` : ''}</div>`;
   }).join('') || '<p class="note">No samples saved.</p>'}</div>`;
@@ -349,7 +349,7 @@ function longform(d, ms) {
   const un = d.cases.filter(c => !c.seen), grp = ms.length ? ms.map(m => [name(String(m.model)), m.samples]) : Object.entries(d.references).filter(([, r]) => r.row).map(([k, r]) => [`Hand-made: ${k}`, r.row.samples]);
   $('caserates').tHead.innerHTML = `<tr><th>${ms.length ? 'Model' : 'Reference'}</th>${un.map(c => `<th title="${esc(c.label)}">${esc(c.id)}</th>`).join('')}</tr>`;
   $('caserates').tBodies[0].innerHTML = grp.map(([n, xs]) => { const v = xs.filter(x => x.valid); return `<tr><td>${esc(n)}</td>${un.map(c => { const p = v.filter(x => (x.cases.find(y => y.id === c.id) || {}).pass).length; return `<td class="num">${v.length ? `${p}/${v.length}` : '—'}</td>`; }).join('')}</tr>`; }).join('');
-  const locs = ['wall root', 'mid-span', 'tip', 'print/geometry'], cnt = {};
+  const locs = ['wall root', 'mid-span', 'tip', 'tip (deflection)', 'print/geometry'], cnt = {};
   pool.filter(x => x.valid).forEach(x => x.cases.forEach(c => { if (c.pass === false && c.where) { cnt[c.where + '|' + c.id] = (cnt[c.where + '|' + c.id] || 0) + 1; } }));
   const tot = Object.values(cnt).reduce((a, b) => a + b, 0);
   $('fails-text').textContent = `Every failed load case across ${who}, by where it failed. ${tot} failures in total.`;

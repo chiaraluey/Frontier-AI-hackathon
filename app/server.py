@@ -145,7 +145,8 @@ def physical_data():
         cases = [{k: c.get(k) for k in ("id", "pass", "min_sf", "critical_x_mm", "sf_ok", "deflection_ok", "geometry_ok")}
                  for c in r.get("cases") or []]
         for c in cases:
-            c["where"] = None if c["pass"] else ("print/geometry" if c["geometry_ok"] is False else where(c["critical_x_mm"]))
+            c["where"] = (None if c["pass"] else "print/geometry" if c["geometry_ok"] is False
+                          else where(c["critical_x_mm"]) if c["sf_ok"] is False else "tip (deflection)")
         fails = [c for c in cases if c["pass"] is False]
         worst = min(fails, key=lambda c: c["min_sf"] if c["min_sf"] is not None else 1e9) if fails else None
         heat = None

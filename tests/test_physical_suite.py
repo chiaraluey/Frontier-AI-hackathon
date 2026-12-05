@@ -148,6 +148,15 @@ def test_wide_lip_cap_on_narrow_upright_retains_load():
     assert result["checks"]["retaining_lip"]
 
 
+@pytest.mark.parametrize("right_shoulder", [[(76, 0)], []])
+def test_sloped_lip_accepts_vertex_at_exact_minimum_height(right_shoulder):
+    for height, expected in ((2.0, True), (1.99, False)):
+        profile = [(0, 0), (68, 0), (76 if not right_shoulder else 72, height),
+                   *right_shoulder, (76, -20), (8, -52), (0, -52)]
+        result, _ = hook(profile, 16, load("nominal", 25))
+        assert result["checks"]["retaining_lip"] is expected
+
+
 def test_collinear_saddle_vertex_does_not_change_contact_or_result():
     profile, width = REFERENCES["wall_hook"]["robust"]
     split = [profile[0], (54.3, 0), (61.2, 0), *profile[1:]]

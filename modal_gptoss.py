@@ -1,0 +1,32 @@
+"""Serve OpenAI's open-weight gpt-oss on a Modal GPU with an OpenAI-compatible API (after modal.com/docs/examples/gpt_oss_inference).
+
+  VLLM_API_KEY=<random> modal deploy modal_gptoss.py
+  MODAL_LLM_URL=https://<workspace>--crash-test-gpt-oss-serve.modal.run MODAL_LLM_KEY=<same random> \
+      python run_design.py --provider modal --model openai/gpt-oss-120b
+"""
+import os
+import subprocess
+
+import modal
+
+MODEL = os.environ.get("GPT_OSS_MODEL", "openai/gpt-oss-120b")
+PORT = 8000
+
+image = (modal.Image.from_registry("nvidia/cuda:12.8.1-devel-ubuntu22.04", add_python="3.12")
+         .entrypoint([]).uv_pip_install("vllm==0.18.1", "huggingface_hub[hf_transfer]==0.36.0")
+         .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "GPT_OSS_MODEL": MODEL}))
+hf_cache = modal.Volume.from_name("huggingface-cache", create_if_missing=True)
+vllm_cache = modal.Volume.from_name("vllm-cache", create_if_missing=True)
+app = modal.App("crash-test-gpt-oss")
+
+
+@app.function(image=image, gpu="H100", scaledown_window=10 * 60, timeout=30 * 60,
+              volumes={"/root/.cache/huggingface": hf_cache, "/root/.cache/vllm": vllm_cache},
+              secrets=[modal.Secret.from_dict({"VLLM_API_KEY": os.environ.get("VLLM_API_KEY", "")})])
+@modal.concurrent(max_inputs=16)
+@modal.web_server(port=PORT, startup_timeout=30 * 60)
+def serve():
+    if not os.environ.get("VLLM_API_KEY"):
+        raise RuntimeError("deploy with VLLM_API_KEY set, so the endpoint is not open to anyone")
+    subprocess.Popen(["vllm", "serve", MODEL, "--served-model-name", MODEL, "--host", "0.0.0.0", "--port", str(PORT),
+                      "--api-key", os.environ["VLLM_API_KEY"], "--max-model-len", "65536", "--enforce-eager"])

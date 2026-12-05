@@ -1,0 +1,85 @@
+{
+ "model": "Qwen/Qwen3-32B",
+ "n": 8,
+ "temperature": 1.0,
+ "samples": [
+  {
+   "sample": 1,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.0,
+   "heldout": 0.0,
+   "problems": 69,
+   "selection_problems": 45
+  },
+  {
+   "sample": 2,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.0,
+   "heldout": 0.167,
+   "problems": 62,
+   "selection_problems": 46
+  },
+  {
+   "sample": 3,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.167,
+   "heldout": 0.25,
+   "problems": 34,
+   "selection_problems": 22
+  },
+  {
+   "sample": 4,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.333,
+   "heldout": 0.167,
+   "problems": 25,
+   "selection_problems": 10
+  },
+  {
+   "sample": 5,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.167,
+   "heldout": 0.167,
+   "problems": 34,
+   "selection_problems": 19
+  },
+  {
+   "sample": 6,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.167,
+   "heldout": 0.25,
+   "problems": 36,
+   "selection_problems": 22
+  },
+  {
+   "sample": 7,
+   "valid_html": true,
+   "sample_clean": false,
+   "feedback": 0.25,
+   "heldout": 0.0,
+   "problems": 38,
+   "selection_problems": 23
+  },
+  {
+   "sample": 8,
+   "valid_html": true,
+   "sample_clean": true,
+   "feedback": 0.417,
+   "heldout": 0.5,
+   "problems": 20,
+   "selection_problems": 11
+  }
+ ],
+ "single_try_heldout": 0.0,
+ "mean_heldout": 0.188,
+ "checker_pick": 8,
+ "checker_pick_heldout": 0.5,
+ "best_possible_heldout": 0.5,
+ "valid_html": 8
+}

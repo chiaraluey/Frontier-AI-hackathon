@@ -348,7 +348,7 @@ function valkyrie(list) {
   const has = v => typeof v === 'number' && isFinite(v);
   const fmt = (v, f) => has(v) ? f(v) : '—';
   const rows = list.slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
-  $('valk').tBodies[0].innerHTML = rows.length ? rows.map((r, i) => `<tr><td class="rk">${i + 1}</td><td><span class="lab">${esc(lab(r.model).toUpperCase())}${r.run_id ? ' · ' + esc(r.run_id) : ''}</span><b>${esc(name(r.model))}</b></td><td><span class="score">${pct(r.score)}</span><span class="pm">${has(r.tasks_finished) && has(r.tasks_total) ? `${r.tasks_finished}/${r.tasks_total} tasks` : ''}</span></td>
+  $('valk').tBodies[0].innerHTML = rows.length ? rows.map((r, i) => `<tr><td class="rk">${i + 1}</td><td><span class="lab">${esc([r.model.includes('/') ? lab(r.model) : '', r.run_id ? 'RUN ' + String(r.run_id).slice(0, 8) : ''].filter(Boolean).join(' · ').toUpperCase())}</span><b>${esc(name(r.model))}</b></td><td><span class="score">${pct(r.score)}</span><span class="pm">${has(r.tasks_finished) && has(r.tasks_total) ? `${r.tasks_finished}/${r.tasks_total} tasks` : ''}</span></td>
     <td class="num">${fmt(r.cost_per_test_usd, v => '$' + (v < 1 ? v.toFixed(3) : v.toFixed(2)))}</td><td class="num">${fmt(r.tokens_per_test, v => Math.round(v).toLocaleString('en-US'))}</td><td class="num">${fmt(r.duration_per_test_s, v => v.toFixed(1) + ' s')}</td></tr>`).join('')
     : '<tr><td colspan="6" class="note">No runs recorded yet.</td></tr>';
   const pts = rows.filter(r => has(r.cost_per_test_usd) && r.cost_per_test_usd > 0 && has(r.score));

@@ -4,13 +4,15 @@
 
 **Pitch:** We put AI-designed parts through physics simulation and map exactly where they fail.
 
+Frontier AI Evals Hackathon · Design track
+
 ## Abstract
 
-We put AI-designed parts through physics simulation and map exactly where they fail. A model draws the side profile of a shelf bracket and sets its width. The checker keeps that shape fixed and changes what happens to it: someone leans on the shelf, an object sits closer to the wall, the room heats up, or something pulls sideways. For downward forces, a finite-element solver clamps the wall edge and measures stress in the bracket and movement at the tip. A beam calculation handles the sideways pull. The thin reference plate passes the original brief. It bends too far under a heavier tip load and misses both the strength and deflection limits under a sideways tug. Other tasks check hook anchors, phone stand tipping, and truss buckling. We compare the solver against beam theory on three meshes. The benchmark shows which checks a design fails before anyone prints a part.
+We put AI-designed parts through physics simulation and map exactly where they fail. A model draws the side profile of a shelf bracket and sets its width. The checker keeps that shape fixed and changes what happens to it: someone leans on the shelf, an object sits closer to the wall, the room heats up, or something pulls sideways. For downward forces, a finite-element solver clamps the wall edge and measures stress in the bracket and movement at the tip. A beam calculation handles the sideways pull. The thin reference plate passes the original brief. It bends too far under a heavier tip load and misses both the strength and deflection limits under a sideways tug. Other tasks check hook anchors, phone stand tipping, and truss buckling. We compare the solver against beam theory on three meshes. The benchmark tests how well a design handles loads outside the original brief.
 
 ## 1.0 Introduction
 
-A shelf bracket can look fine and bend too far when someone leans on it. Margin Physical, by the fictional design studio Tally & Rule, starts with the CAD geometry and asks what fails under load: does the tip move too far, does the part run out of strength, or does it fail a different check?
+A shelf bracket can look fine and bend too far when someone leans on it. For the Design track, Margin Physical tests the CAD geometry an AI model produces. It shows what goes wrong under load: a bracket tip moves too far, a hook puts too much force on its anchor, or a stand tips.
 
 Physical code, reference data and figures are on [PR #8](https://github.com/chiaraluey/Frontier-AI-hackathon/pull/8). Physical source links below are pinned to the evaluated revision, `7a7a549`.
 
@@ -40,6 +42,8 @@ The model writes a Python script with `PROFILE`, a polygon in the `x,z` plane in
 **Beam check.** At a section `x` under force `F` applied at `a`, bending moment is `M = F × max(a−x,0)`. The beam check computes stress as `Mc/I` and sums `M(L−x)/(EI) × Δx` for tip displacement. For material intervals of depth `hᵢ`, vertical bending uses `I = Σ WIDTH × hᵢ³/12` and `c = max(hᵢ)/2`. Sideways bending uses `I = Σ hᵢ × WIDTH³/12` and `c = WIDTH/2`. The sideways case uses half the baseline yield to account for loading across layers. The beam result grades the sideways tug; the finite-element result grades downward loads ([`physical/checker.py`](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/physical/checker.py), `section_props`, `_case`).
 
 **Pass rule.** Once geometry and simulation setup pass, the ratio of effective yield to stress must be at least 2 and tip displacement must be at most `L/100` (2 mm for this shelf). Survival is the share of held-out cases passed. The nominal verdict is separate. The bracket report's `critical_x_mm` and `failing_x_mm` always come from the beam calculation, even when FEM decides the case. They do not locate the peak FEM element ([`physical/checker.py`](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/physical/checker.py), `evaluate`, `_case`).
+
+The [checker](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/physical/checker.py) also estimates material cost at $0.025/g, separately from the design grade.
 
 ### Companion physics checks
 
@@ -108,9 +112,7 @@ A grid can miss fine features. The validation compares idealized calculations, w
 
 ## 5.0 Implications
 
-[Design Arena's Office/PDF leaderboard](https://www.designarena.ai/leaderboard?tab=office&section=pdf) uses human votes on how outputs look. Here the evidence is a load, a measured quantity and a rule the design missed. A designer can change the geometry and rerun the same force to see what improved.
-
-Material cost is separate from the physics verdict. Extruded volume is `abs(profile area) × WIDTH`, mass is `volume × 0.00124 g/mm³` and material costs $0.025/g. Estimated print time is `volume / (8 mm³/s)` ([checker](https://github.com/chiaraluey/Frontier-AI-hackathon/blob/7a7a549e3cb086105c97865f7c39bf73b9cfa5b8/physical/checker.py)). The thin plate uses 29.14 g ($0.729); the gusset uses 249.98 g ($6.25), as recorded in their reference files above. A part that breaks can cost a return; we do not price that here.
+[Design Arena's Office/PDF leaderboard](https://www.designarena.ai/leaderboard?tab=office&section=pdf) uses human votes on how outputs look. Here the evidence is a load, a measured quantity and a rule the design missed. A designer can change the geometry and rerun the same load to see whether the part bends less or holds a wider safety margin.
 
 ## 6.0 Future research
 
@@ -120,7 +122,7 @@ Load printed parts and measure where they bend, tip or buckle. Compare those rea
 
 **Independence.** Tally & Rule is fictional and has no model-vendor funding; reported benchmark numbers are traceable to saved artifacts or source code.
 
-**Cite as:** Tally & Rule. *Margin: Where AI designs break*. Frontier AI Evals Hackathon, Design × Revenue. [GitHub repository](https://github.com/chiaraluey/Frontier-AI-hackathon).
+**Cite as:** Tally & Rule. *Margin: Where AI designs break*. Frontier AI Evals Hackathon, Design track. [GitHub repository](https://github.com/chiaraluey/Frontier-AI-hackathon).
 
 ## Valkyrie packaging — pending
 

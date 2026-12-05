@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Margin — The real-data test</title>
+  <title>Margin — Why do AI designs fall apart?</title>
   <link rel="stylesheet" href="style.css">
   <script src="film.js" defer></script>
 </head>
 <body>
   <main id="film" aria-label="Margin product demo">
-    <canvas id="optics" width="1920" height="1080" aria-hidden="true"></canvas>
-    <header id="mast">
-      <span class="brand"><i class="logo"></i> MARGIN</span>
-      <span class="mast-center">FIELD NOTES <i></i> NO. 001</span>
-      <span id="chapter"></span>
+    <header class="nav">
+      <span class="logo"><svg width="30" height="30" viewBox="0 0 22 22" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="19" fill="none" stroke="#17191e" stroke-width="2"/><path d="M15 1.5v19" stroke="#d0402b" stroke-width="2" stroke-dasharray="3 2"/></svg>MARGIN</span>
+      <nav aria-label="Sections"><span data-nav="Benchmark">Benchmark</span><span data-nav="Results">Results</span><span data-nav="Viewer">Viewer</span><span data-nav="Validity">Validity</span></nav>
     </header>
-    <div id="scenes"></div>
-    <div id="captions" aria-live="off"></div>
-    <footer id="footer"><span>FRONTIER AI EVALS <b>/</b> DESIGN + REVENUE</span><div id="progress"><i></i></div><span id="clock">00:00 / 01:26</span></footer>
+    <article class="page">
+      <header class="crumbs mono"><span>&lt;&gt; Design × Revenue</span><span>Margin v0.1</span><span id="chapter"></span></header>
+      <div id="scenes"></div>
+    </article>
+    <div id="captions"></div>
+    <footer class="mono"><span>Frontier AI Evals Hackathon</span><div class="progress"><i id="progress"></i></div><span id="clock"></span></footer>
   </main>
 </body>
 </html>

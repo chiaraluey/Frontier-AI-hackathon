@@ -1,77 +1,47 @@
 {
-  "title": "Margin — The real-data test",
+  "title": "Margin — Why do AI designs fall apart?",
   "url": "crash-test-ten.vercel.app",
   "scenes": [
-    {"id":"hook","seconds":8,"cues":[
-      [0.7,2.9,"AI design looks done."],
-      [3.7,7.1,"Until real data arrives."]
+    {"id":"hook","seconds":7,"cues":[[0.9,5.4,"Why do AI designs fall apart? The data changes."]]},
+    {"id":"demo","seconds":22,"cues":[
+      [0.5,5.8,"GPT-5.2 built this sales dashboard. On the sample, it looks ready."],
+      [6.8,11.1,"Now load real company names. Same design. Same tablet."],
+      [12.3,16.8,"Long company names hide the amount and the close date."],
+      [17.8,21.7,"The deal is there. You just can’t see its value."]
     ]},
-    {"id":"reveal","seconds":16,"cues":[
-      [0.5,4.1,"GPT-5.2 built this dashboard from eight tidy deals."],
-      [4.3,7.4,"It says it can survive messy CRM exports."],
-      [8.0,11.4,"Now swap in real company names. Same design, same tablet."],
-      [11.7,15.7,"Amount and Close date disappear. No row-level deal value is visible."]
+    {"id":"rounds","seconds":13,"cues":[
+      [0.7,5.7,"We send a client ticket. The model edits. We run the same test."],
+      [6.1,11.9,"The table now scrolls. We can reach the amount. The pilot improves, then slips."]
     ]},
-    {"id":"devices","seconds":10,"cues":[
-      [0.4,3.2,"One design. Desktop, tablet, phone."],
-      [3.6,6.7,"Change the export: huge, negative, or missing amounts."],
-      [7.0,9.7,"Different scripts. No deals. Or fourteen hundred."]
-    ]},
-    {"id":"measure","seconds":12,"cues":[
-      [0.5,4.2,"Margin reads the browser's geometry: what's clipped, what overlaps,"],
-      [4.2,7.0,"and whether the text has enough contrast."],
-      [7.4,11.7,"Then it checks the data: are the total, amounts, and sort order right?"]
-    ]},
-    {"id":"rounds","seconds":15,"cues":[
-      [0.6,4.3,"We send client tickets back to the model. It edits its own design, and we retest."],
-      [4.5,8.2,"GPT-5.2 goes from sixteen to twenty-three passes."],
-      [8.4,11.5,"But by round three, it's back down to 20."],
-      [11.8,14.8,"Muse Spark Open goes from zero to all 24 after two rounds."]
-    ]},
-    {"id":"curve","seconds":10,"cues":[
-      [0.5,4.2,"A stress curve could ask: how long can a name get before the design breaks?"],
-      [4.6,9.4,"This curve is illustrative, not measured. The tablet failure you saw was real."]
-    ]},
-    {"id":"proof","seconds":9,"cues":[
-      [0.5,3.5,"Does the checker work? We planted nine known layout defects."],
-      [3.7,8.6,"It caught all nine, with zero false alarms on their clean twins, on desktop and phone."]
-    ]},
-    {"id":"end","seconds":6,"cues":[
-      [0.8,4.7,"Margin. See what breaks before your client does."]
-    ]}
+    {"id":"board","seconds":9,"cues":[[1.0,5.8,"The leaderboard compares what survives across different exports and screens."]]},
+    {"id":"pick","seconds":10,"cues":[[1.0,5.7,"The checker can pick a stronger design, too. Here’s one pilot run."]]},
+    {"id":"validity","seconds":10,"cues":[[1.0,7.5,"We planted nine defects. The grader caught all nine and left the clean twins alone."]]},
+    {"id":"end","seconds":5,"cues":[[0.7,4.6,"Margin. See what breaks before your client does."]]}
   ],
-  "tablet": {
-    "viewport": 768,
-    "tableLeft": 15,
-    "tableTop": 324,
-    "clientWidth": 738,
-    "scrollWidth": 1063,
-    "sampleHeaders": [[576,334,59,14],[659,334,82,14]],
-    "sampleValues": [[580,379,55,15],[659,379,82,15]],
-    "overflowColumns": [
-      {"label":"Amount","value":"$90,000","left":889,"width":83},
-      {"label":"Close date","value":"Jan 15, 2027","left":972,"width":106}
-    ]
+  "sources": {
+    "datasets": "realdata/screens.py",
+    "viewport": "realdata/screens.py:VIEWPORTS.tablet",
+    "dashboardGeometry": "Computed in Chromium from the injected GPT-5.2 round_0.html and round_1.html",
+    "rule": "results/design_pilot/pipeline_openai_gpt-5.2/round_0.json:cells[long_names,tablet]",
+    "gptRounds": [
+      "results/design_pilot/pipeline_openai_gpt-5.2/round_0.json",
+      "results/design_pilot/pipeline_openai_gpt-5.2/round_1.json",
+      "results/design_pilot/pipeline_openai_gpt-5.2/round_2.json",
+      "results/design_pilot/pipeline_openai_gpt-5.2/round_3.json"
+    ],
+    "museRounds": [
+      "results/design_pilot/pipeline_meta_muse-spark-open/round_0.json",
+      "results/design_pilot/pipeline_meta_muse-spark-open/round_1.json",
+      "results/design_pilot/pipeline_meta_muse-spark-open/round_2.json"
+    ],
+    "leaderboard": {"api":"app/server.py:/api/leaderboard","aggregator":"app/leaderboard.py:leaderboard","input":"results/design"},
+    "bestOfN": "results/bestofn/openai_gpt-oss-20b/summary.json",
+    "validity": "app/validity.json"
   },
-  "pilot": {
-    "views": 24,
-    "series": [
-      {"name":"GPT-5.2","passes":[16,23,23,20]},
-      {"name":"Muse Spark Open","passes":[0,21,24]}
-    ]
-  },
-  "stressCurve": {
-    "illustrative":true,
-    "status":"TODO placeholder — illustrative only, not measured",
-    "xLabel":"Company-name length (characters)",
-    "yLabel":"Problems",
-    "breakAt":132,
-    "points":[[10,0],[45,0],[90,0],[132,2],[165,5],[205,6],[250,9],[300,12]]
-  },
-  "proof": {
-    "planted":9,
-    "caught":9,
-    "falseAlarms":0,
-    "cleanTwins":9
+  "footage": {
+    "sample": {"page":"results/design_pilot/pipeline_openai_gpt-5.2/round_0.html","dataset":"sample"},
+    "real": {"page":"results/design_pilot/pipeline_openai_gpt-5.2/round_0.html","dataset":"long_names"},
+    "repaired": {"page":"results/design_pilot/pipeline_openai_gpt-5.2/round_1.html","dataset":"long_names"},
+    "muse": {"page":"results/design_pilot/pipeline_meta_muse-spark-open/round_2.html","dataset":"long_names"}
   }
 }

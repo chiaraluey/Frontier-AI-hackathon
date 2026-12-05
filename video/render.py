@@ -11,11 +11,11 @@ import json
 import math
 import os
 from pathlib import Path
-import random
-import shutil
 import subprocess
+import sys
 import tempfile
 from threading import Thread
+from urllib.parse import urlsplit
 from urllib.request import urlretrieve
 import wave
 from array import array
@@ -24,34 +24,57 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent))
+from video.evidence import load_evidence, load_footage  # noqa: E402
+
 FPS = 30
 SAMPLE_RATE = 24000
 WIDTH, HEIGHT = 1920, 1080
-VOICE = "en_US-lessac-medium.onnx"
-VOICE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/"
+VOICE_FILES = ("kokoro-v1.0.int8.onnx", "voices-v1.0.bin")
+VOICE_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 KEYFRAMES = {
-    "01-tablet-break.png": ("reveal", 13.4),
-    "02-pilot-survival.png": ("rounds", 13.5),
-    "03-checker-validity.png": ("proof", 6.7),
+    "01-tablet-break.png": ("demo", 17.2),
+    "02-pilot-survival.png": ("rounds", 11.1),
+    "03-checker-validity.png": ("validity", 7.8),
 }
 PREVIEWS = {**KEYFRAMES, **{
     "hook.png": ("hook", 5.5),
-    "sample.png": ("reveal", 5.8),
-    "devices.png": ("devices", 8.3),
-    "measure.png": ("measure", 9.5),
-    "curve.png": ("curve", 7.2),
+    "sample.png": ("demo", 5.8),
+    "swap.png": ("demo", 8.3),
+    "leaderboard.png": ("board", 6.2),
+    "best-of-n.png": ("pick", 6.7),
     "end.png": ("end", 3.7),
 }}
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, routes, **kwargs):
+        self.routes = routes
+        super().__init__(*args, **kwargs)
+
+    def do_GET(self):
+        response = self.routes.get(urlsplit(self.path).path)
+        if response is None:
+            return super().do_GET()
+        content_type, content = response
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(content)))
+        self.end_headers()
+        self.wfile.write(content)
+
     def log_message(self, fmt, *args):
         pass
 
 
 @contextmanager
 def local_server():
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=ROOT)) as server:
+    config = json.loads((ROOT / "data.json").read_text())
+    routes = {"/evidence.json": ("application/json", json.dumps(load_evidence(config)).encode())}
+    routes.update({f"/model/{name}.html": ("text/html; charset=utf-8", html.encode())
+                   for name, html in load_footage(config).items()})
+    handler = partial(QuietHandler, directory=ROOT, routes=routes)
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         worker = Thread(target=server.serve_forever, daemon=True)
         worker.start()
         try:
@@ -69,64 +92,46 @@ def ffmpeg(*args, **kwargs):
     return run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args, **kwargs)
 
 
-def piper_synthesizer():
+def kokoro_synthesizer():
     try:
-        from piper_tts import PiperVoice, SynthesisConfig
-    except ImportError:
-        return None
+        from kokoro_onnx import Kokoro
+    except ImportError as exc:
+        raise SystemExit("Install kokoro-onnx for the demo narration. See video/README.md.") from exc
     cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "margin-demo"
-    model = Path(os.environ.get("PIPER_MODEL", cache / VOICE))
-    if "PIPER_MODEL" not in os.environ:
-        cache.mkdir(parents=True, exist_ok=True)
-        for name in (VOICE, VOICE + ".json"):
-            target = cache / name
-            if not target.exists():
-                print(f"Downloading Piper voice asset: {name}", flush=True)
-                partial_file = target.with_suffix(target.suffix + ".partial")
-                urlretrieve(VOICE_URL + name, partial_file)
-                partial_file.replace(target)
-    voice = PiperVoice.load(model)
-    config = SynthesisConfig(length_scale=0.96, sentence_silence=0.13)
+    cache.mkdir(parents=True, exist_ok=True)
+    for name in VOICE_FILES:
+        target = cache / name
+        if not target.exists():
+            print(f"Downloading Kokoro voice asset: {name}", flush=True)
+            partial_file = target.with_suffix(target.suffix + ".partial")
+            urlretrieve(VOICE_URL + name, partial_file)
+            partial_file.replace(target)
+    voice = Kokoro(*(str(cache / name) for name in VOICE_FILES))
 
     def synthesize(line):
+        samples, rate = voice.create(line, voice="af_heart", speed=.94, sentence_pause=.19)
         out = io.BytesIO()
         with wave.open(out, "wb") as wav:
-            voice.synthesize_wav(line, wav, config)
+            wav.setparams((1, 2, rate, 0, "NONE", "not compressed"))
+            wav.writeframes((samples.clip(-1, 1) * 32767).astype("<i2").tobytes())
         return out.getvalue()
 
     return synthesize
 
 
 def narration(scenes, seconds, output):
-    try:
-        synthesize = piper_synthesizer()
-    except OSError as exc:
-        print(f"Piper voice unavailable: {exc}", flush=True)
-        synthesize = None
-    espeak = shutil.which("espeak-ng") or shutil.which("espeak")
-    engine = "Piper (Lessac)"
-    if not synthesize and espeak:
-        engine = "eSpeak"
-        temporary_wav = output.with_name("espeak-cue.wav")
-
-        def synthesize(line):
-            run(espeak, "-w", str(temporary_wav), "-v", "en-us", "-s", "163", line)
-            return temporary_wav.read_bytes()
-    if not synthesize:
-        raise SystemExit("Narration requires piper-tts or eSpeak NG. See video/README.md.")
-    print(f"Narration: {engine}", flush=True)
+    synthesize = kokoro_synthesizer()
+    print("Narration: Kokoro 82M v1.0 (Heart)", flush=True)
     track = bytearray(round(seconds * SAMPLE_RATE) * 2)
     for scene in scenes:
         for start, end, line in scene["cues"]:
-            spoken = (line.replace("GPT-5.2", "G P T five point two")
-                          .replace("CRM", "C R M")
-                          .replace("Close date", "close date"))
+            spoken = line.replace("GPT-5.2", "G P T five point two").replace("Close date", "close date")
             wav = synthesize(spoken)
             with wave.open(io.BytesIO(wav), "rb") as source:
                 spoken_seconds = source.getnframes() / source.getframerate()
             window = end - start
             tempo = max(1, spoken_seconds / (window - 0.1))
-            if tempo > 1.4:
+            if tempo > 1.05:
                 print(f"Compressed narration {tempo:.2f}× ({scene['id']}): {line}", flush=True)
             pcm = ffmpeg(
                 "-i", "pipe:0", "-af", f"highpass=f=80,atempo={tempo:.5f},alimiter=limit=0.84:level=0",
@@ -142,9 +147,8 @@ def narration(scenes, seconds, output):
 
 
 def soundtrack(scenes, seconds, output):
-    """Original low-volume synth bed: sub pulse, moving partials and cut accents."""
-    notes = [55, 55, 65.406, 49, 55, 58.27, 65.406, 55]
-    rng = random.Random(520)
+    """A quiet original piano-like bed, with short cues at editorial cuts."""
+    notes = [261.626, 329.628, 293.665, 261.626, 329.628, 293.665, 261.626]
     pcm = array("h")
     scene = 0
     cuts = [s["start"] for s in scenes] + [seconds]
@@ -153,23 +157,12 @@ def soundtrack(scenes, seconds, output):
         if t >= cuts[scene + 1]:
             scene += 1
         local = t - cuts[scene]
-        freq = notes[scene % len(notes)]
-        phase = math.tau * freq * local
-        pulse = (local * 1.51) % 1
-        pad = (math.sin(phase) + 0.42 * math.sin(phase * 2) + 0.34 * math.sin(phase * 2.994))
-        pad *= 0.018 + 0.013 * (1 - pulse)**3
-        kick = 0.043 * math.sin(math.tau * (42 * pulse + 9 * (1 - math.exp(-pulse * 37)))) * math.exp(-pulse * 22)
-        near = min(local, cuts[scene + 1] - t)
-        pad *= min(1, max(0, near * 9))
-        accent = 0
-        if local < 0.42 and scene:
-            accent = (0.021 * rng.uniform(-1, 1) + 0.033 * math.sin(math.tau * 104 * local)) * math.exp(-local * 10)
-        if scene == 1 and 7.74 < local < 8.74:
-            scan = local - 7.74
-            accent += .055 * math.sin(math.tau * (134 * scan + 510 * scan * scan)) * math.sin(math.pi * scan)**2
-        fade = min(1, t * 1.4, max(0, (seconds - t) * .9))
-        mid = (pad + kick + accent) * fade
-        side = .0065 * math.sin(phase * 4.019) * math.sin(t * 1.3) * fade * min(1, max(0, near * 9))
+        phase = math.tau * notes[scene % len(notes)] * local
+        soft = .012 * (math.sin(phase/2) + .23*math.sin(phase*.75))
+        pluck = .029 * (math.sin(phase) + .32*math.sin(phase*1.502)) * (1-math.exp(-90*local))*math.exp(-2.25*local)
+        fade = min(1, 2.1*local, 2.1*(cuts[scene+1]-t))
+        mid = (soft + pluck) * fade
+        side = .004 * math.sin(phase*1.002) * math.exp(-1.7*local) * fade
         pcm.extend((int((mid + side) * 32767), int((mid - side) * 32767)))
     if os.sys.byteorder != "little":
         pcm.byteswap()
@@ -233,6 +226,8 @@ def main():
         with local_server() as url, sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
+            local_host = urlsplit(url).netloc
+            page.route("**/*", lambda route: route.continue_() if urlsplit(route.request.url).netloc == local_host else route.abort())
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(url)

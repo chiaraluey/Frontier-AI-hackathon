@@ -1,0 +1,44 @@
+{
+ "valid": false,
+ "errors": [
+  "zero area",
+  "self-intersecting edges 1 and 6"
+ ],
+ "cases": [],
+ "survival": 0.0,
+ "nominal_pass": false,
+ "profile": [
+  [
+   150.0,
+   0.0
+  ],
+  [
+   150.0,
+   20.0
+  ],
+  [
+   190.0,
+   20.0
+  ],
+  [
+   190.0,
+   30.0
+  ],
+  [
+   130.0,
+   30.0
+  ],
+  [
+   130.0,
+   40.0
+  ],
+  [
+   160.0,
+   40.0
+  ]
+ ],
+ "width": 3.0,
+ "model": "hermes3:3b",
+ "sample": 1,
+ "temperature": 1.0
+}

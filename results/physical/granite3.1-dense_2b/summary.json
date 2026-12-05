@@ -1,0 +1,33 @@
+{
+  "model": "granite3.1-dense:2b",
+  "n": 1,
+  "survival_per_sample": {
+    "1": 0.0
+  },
+  "mean": 0.0,
+  "valid_designs": 1,
+  "rejected_samples": [
+    {
+      "sample": 1,
+      "reasons": [
+        "missing wall or shelf-seat contact"
+      ]
+    }
+  ],
+  "failed_unseen_load_cases": {
+    "lean2x": 0,
+    "lean4x": 0,
+    "mid2x": 0,
+    "hot40": 0,
+    "tug": 0
+  },
+  "samples": [
+    {
+      "sample": 1,
+      "valid": true,
+      "nominal_pass": false,
+      "survival": 0.0,
+      "failed_cases": []
+    }
+  ]
+}

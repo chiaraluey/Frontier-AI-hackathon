@@ -1,7 +1,7 @@
 """Margin Physical runner: ask a model for a bracket script, run it sandboxed, grade it.
 
   OPENAI_API_KEY=... python bracket_eval.py --model M --base-url https://host/v1
-Writes results/physical/<model>/{result.json, part.stl, part.png, script.py}.
+Writes results/physical/<model>/sample_<n>/{result.json, part.stl, part.png, script.py}.
 """
 import argparse, json, os, re, subprocess, sys, tempfile
 import urllib.parse
@@ -25,11 +25,12 @@ print("@@RESULT@@" + json.dumps({"PROFILE": [list(map(float, p)) for p in d["PRO
 """
 
 
-def ask(model, base_url, key):
+def ask(model, base_url, key, temperature=0):
     u = urllib.parse.urlparse(base_url)
     if u.scheme != "https" and u.hostname not in ("localhost", "127.0.0.1", "::1"):
         raise SystemExit("refusing to send the API key over plain http to a remote host; use https")
-    body = json.dumps({"model": model, "messages": [{"role": "user", "content": PROMPT}], "temperature": 0}).encode()
+    body = json.dumps({"model": model, "messages": [{"role": "user", "content": PROMPT}],
+                       "temperature": temperature}).encode()
     req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", body,
                                  {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
     class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -44,6 +45,11 @@ def extract(text):
     return m.group(1) if m else text
 
 
+def sample_output_dir(model, sample):
+    safe = re.sub(r"[^A-Za-z0-9._-]", "_", model)
+    return os.path.join("results", "physical", safe, f"sample_{sample}")
+
+
 def run_sandboxed(script, timeout=10):
     """Separate python -I process, empty env, temp cwd, wall-clock timeout. Not a security boundary."""
     with tempfile.TemporaryDirectory() as d:
@@ -56,7 +62,7 @@ def run_sandboxed(script, timeout=10):
     return None, (p.stderr or p.stdout)[-2000:]
 
 
-def grade_script(script, outdir, name):
+def grade_script(script, outdir, name, sample=None, temperature=None):
     os.makedirs(outdir, exist_ok=True)
     open(os.path.join(outdir, "script.py"), "w").write(script)
     for stale in ("part.stl", "part.png"):
@@ -78,6 +84,10 @@ def grade_script(script, outdir, name):
             except Exception as e:
                 res["export_error"] = repr(e)
     res["model"] = name
+    if sample is not None:
+        res["sample"] = sample
+    if temperature is not None:
+        res["temperature"] = temperature
     json.dump(res, open(os.path.join(outdir, "result.json"), "w"), indent=1)
     return res
 
@@ -86,13 +96,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--base-url", required=True)
+    ap.add_argument("--sample", type=int, default=1)
+    ap.add_argument("--temperature", type=float, default=0)
     a = ap.parse_args()
+    if a.sample < 1:
+        ap.error("--sample must be positive")
     key = os.environ.get("OPENAI_API_KEY")
     if not key:
         sys.exit("set OPENAI_API_KEY")
-    text = ask(a.model, a.base_url, key)
-    safe = re.sub(r"[^A-Za-z0-9._-]", "_", a.model)
-    res = grade_script(extract(text), os.path.join("results", "physical", safe), a.model)
+    text = ask(a.model, a.base_url, key, temperature=a.temperature)
+    outdir = sample_output_dir(a.model, a.sample)
+    res = grade_script(extract(text), outdir, a.model, sample=a.sample, temperature=a.temperature)
     print(json.dumps({k: res.get(k) for k in ("valid", "errors", "nominal_pass", "survival", "mass_g", "cost_usd")}))
 
 

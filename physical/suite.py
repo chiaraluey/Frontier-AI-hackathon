@@ -13,6 +13,7 @@ from .quality import sharp_notches, unsupported_overhangs, web_thickness
 
 THERMAL = {20: 1.0, 40: 0.6, 60: 0.25}
 ENDURANCE = 0.3
+ANCHOR_CAPACITY_N = 400
 
 
 def load(name, force, **conditions):
@@ -79,6 +80,15 @@ def anchor_tension(downward, outward, arm, spacing):
     return outward + downward * arm / spacing
 
 
+def retaining_lip(profile, saddle_x=60, height=2):
+    """Check for a material column from the saddle plane to the lip height."""
+    edges = [x for z in (0, height) for interval in cut(profile, 1, z) for x in interval]
+    breaks = sorted({saddle_x, *(x for x in edges if x > saddle_x),
+                     *(x for x, _ in profile if x > saddle_x)})
+    return any(lo <= 0 and hi >= height for a, b in zip(breaks, breaks[1:])
+               for lo, hi in cut(profile, 0, (a + b) / 2))
+
+
 def hook(profile, width, case):
     profile = clean_profile(profile)
     if validate(profile, width):
@@ -94,16 +104,11 @@ def hook(profile, width, case):
     pull = anchor_tension(F, case.get("outward_n", 0), 60, spacing)
     stress, delta = r["peak_vm"], r["tip_deflection"]
     checks = strength_checks(stress, delta, 1.5, sy, case)
-    checks["anchor_pullout"] = pull <= 400 / MIN_SF
+    checks["anchor_pullout"] = pull <= ANCHOR_CAPACITY_N / MIN_SF
     web, notches = web_thickness(profile, width), sharp_notches(profile)
     checks["minimum_feature"] = web >= MIN_FEATURE
     checks["sharp_notch"] = not notches
-    # A raised lip must stand at least 2 mm above the saddle, beyond the load.
-    # Its material must also cross the saddle plane, rather than floating above it.
-    checks["retaining_lip"] = any(
-        hi > max(60, lo) and any(bottom <= 0 < 2 <= top for bottom, top in cut(profile, 0, (max(60, lo) + hi) / 2))
-        for lo, hi in cut(profile, 1, 2 - fem.TOL)
-    )
+    checks["retaining_lip"] = retaining_lip(profile)
     return {"peak_mpa": stress, "allowable_mpa": sy / MIN_SF, "deflection_mm": delta,
             "anchor_tension_n": pull, "min_feature_mm": web, "sharp_notches": notches, "checks": checks}, r
 

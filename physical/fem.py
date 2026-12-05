@@ -102,10 +102,17 @@ def _contact_span(profile, x, z):
     p = np.asarray(profile, float)
     q = np.roll(p, -1, axis=0)
     winding = np.sign(np.sum(p[:, 0] * q[:, 1] - p[:, 1] * q[:, 0]))
-    for (x0, z0), (x1, z1) in zip(p, q):
-        if (abs(z0 - z) <= TOL and abs(z1 - z) <= TOL and winding * (x1 - x0) < 0
-                and min(x0, x1) - TOL <= x <= max(x0, x1) + TOL):
-            return x0, x1
+    edges = sorted((min(x0, x1), max(x0, x1)) for (x0, z0), (x1, z1) in zip(p, q)
+                   if abs(z0 - z) <= TOL and abs(z1 - z) <= TOL and winding * (x1 - x0) < 0)
+    spans = []
+    for lo, hi in edges:
+        if spans and lo <= spans[-1][1] + TOL:
+            spans[-1] = (spans[-1][0], max(spans[-1][1], hi))
+        else:
+            spans.append((lo, hi))
+    for lo, hi in spans:
+        if lo - TOL <= x <= hi + TOL:
+            return lo, hi
     raise SimulationError("no physical upward contact surface at the specified saddle")
 
 

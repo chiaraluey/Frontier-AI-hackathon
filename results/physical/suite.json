@@ -209,13 +209,21 @@
         "robust": {
           "result": "suite/phone_stand/robust.json",
           "artifacts": {
-            "support": "suite/phone_stand/robust_support.png"
+            "nominal": "suite/phone_stand/robust_support.png",
+            "light_tap": "suite/phone_stand/robust_light_tap.png",
+            "hard_tap": "suite/phone_stand/robust_hard_tap.png",
+            "off_center": "suite/phone_stand/robust_off_center.png",
+            "reverse_tap": "suite/phone_stand/robust_reverse_tap.png"
           }
         },
         "fragile": {
           "result": "suite/phone_stand/fragile.json",
           "artifacts": {
-            "support": "suite/phone_stand/fragile_support.png"
+            "nominal": "suite/phone_stand/fragile_support.png",
+            "light_tap": "suite/phone_stand/fragile_light_tap.png",
+            "hard_tap": "suite/phone_stand/fragile_hard_tap.png",
+            "off_center": "suite/phone_stand/fragile_off_center.png",
+            "reverse_tap": "suite/phone_stand/fragile_reverse_tap.png"
           }
         }
       }

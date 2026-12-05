@@ -141,8 +141,47 @@ def test_hook_requires_raised_retaining_lip_past_saddle():
     assert without_lip["checks"]["strength"] and not without_lip["checks"]["retaining_lip"]
 
 
+def test_wide_lip_cap_on_narrow_upright_retains_load():
+    profile = [(0, 0), (68, 0), (68, 1), (64, 1), (64, 8), (82, 8), (82, 1),
+               (70, 1), (70, 0), (78, 0), (78, -20), (8, -52), (0, -52)]
+    result, _ = hook(profile, 16, load("nominal", 25))
+    assert result["checks"]["retaining_lip"]
+
+
+def test_collinear_saddle_vertex_does_not_change_contact_or_result():
+    profile, width = REFERENCES["wall_hook"]["robust"]
+    split = [profile[0], (54.3, 0), (61.2, 0), *profile[1:]]
+    assert fem._contact_span(split, 60, 0) == (0, 68)
+    clean, a = hook(profile, width, load("nominal", 25))
+    redundant, b = hook(split, width, load("nominal", 25))
+    assert clean == redundant and a["n_elements"] == b["n_elements"]
+
+
 def test_shelf_bracket_is_registered_with_unified_suite():
     assert "shelf_bracket" in TASKS
     result, fields = evaluate("shelf_bracket", ([(0, 0), (200, 0), (200, -60), (0, -60)], 14))
     assert result["nominal_pass"] and result["survival"] == 1
     assert len(fields) == len(TASKS["shelf_bracket"]["cases"])
+
+
+@pytest.mark.parametrize(("task", "cid"), [("wall_hook", "heavy_bag"), ("truss_bridge", "heavy_cargo"),
+                                             ("phone_stand", "hard_tap")])
+def test_suite_plot_for_failure_is_cream_and_full_size(task, cid, tmp_path):
+    from PIL import Image
+    from physical.make_suite import case_status, plot_stand, plot_stress, stress_captions
+
+    result, fields = evaluate(task, REFERENCES[task]["fragile"])
+    case, field = next((case, field) for case, field in zip(result["cases"], fields) if case["id"] == cid)
+    path = tmp_path / "failure.png"
+    assert not case["pass"]
+    if task == "phone_stand":
+        assert "tap tipping" in case_status(case)
+        plot_stand(case, path, "Fragile")
+    else:
+        title, subtitle = stress_captions(task, case, "Fragile")
+        assert "FAIL" in title
+        assert ("anchor pullout" if task == "wall_hook" else "euler buckling") in subtitle
+        plot_stress(task, field, case, path, "Fragile")
+    with Image.open(path) as image:
+        assert image.size == (1600, 800)
+        assert image.convert("RGB").getpixel((0, 0)) == (251, 249, 244)

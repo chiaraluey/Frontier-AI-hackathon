@@ -51,6 +51,18 @@ def test_static_export_matches_server_api_outputs(tmp_path, monkeypatch):
     assert "window.STATIC=true" in (output / "index.html").read_text()
 
 
+def test_static_export_removes_stale_api_assets(tmp_path):
+    fixture = Path(__file__).parent / "fixtures" / "leaderboard"
+    output = tmp_path / "site"
+    stale = output / "api" / "old" / "asset.json"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("{}")
+
+    export_static(fixture, output)
+
+    assert not stale.exists()
+
+
 def _write_summary(root, directory, model, condition, rounds, complete=None):
     path = root / directory
     path.mkdir(parents=True)

@@ -4,6 +4,7 @@
 import argparse
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -35,6 +36,7 @@ def export_static(results_dir=None, output_dir=None):
     if not output.is_absolute():
         output = ROOT / output
     output.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(output / "api", ignore_errors=True)
     try:
         index = (Path(server.__file__).parent / "index.html").read_text()
         head = re.search(r"<head(?:\s[^>]*)?>", index, re.IGNORECASE)

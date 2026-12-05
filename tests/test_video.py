@@ -6,7 +6,7 @@ from urllib.request import urlopen
 
 from playwright.sync_api import sync_playwright
 
-from video.render import local_server
+from video.render import local_server, new_capture_page
 
 
 def test_demo_evidence_comes_from_recorded_runs():
@@ -55,3 +55,14 @@ def test_demo_shows_real_data_swapping_and_the_model_revision():
         page.evaluate("window.seek(38)")
         assert amount_visible(page.locator("#fixed-model"))
         assert page.frame_locator("#fixed-model").locator(".cell-amount").first.inner_text() == "$90,000"
+
+
+def test_capture_uses_utc_dates_on_west_coast_host(monkeypatch):
+    monkeypatch.setenv("TZ", "America/Los_Angeles")
+    with local_server() as url, sync_playwright() as playwright:
+        page = new_capture_page(playwright.chromium.launch())
+        page.goto(url)
+        page.wait_for_function("window.filmReady || window.filmError")
+        assert page.evaluate("window.filmReady"), page.evaluate("window.filmError")
+        assert page.evaluate("navigator.language") == "en-US"
+        assert page.frame_locator("#fixed-model").locator(".cell-close").first.inner_text() == "Jan 15, 2027"

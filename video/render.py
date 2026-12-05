@@ -92,6 +92,15 @@ def ffmpeg(*args, **kwargs):
     return run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args, **kwargs)
 
 
+def new_capture_page(browser):
+    return browser.new_page(
+        viewport={"width": WIDTH, "height": HEIGHT},
+        device_scale_factor=1,
+        timezone_id="UTC",
+        locale="en-US",
+    )
+
+
 def kokoro_synthesizer():
     try:
         from kokoro_onnx import Kokoro
@@ -225,7 +234,7 @@ def main():
             soundtrack(data["scenes"], seconds, build / "music.wav")
         with local_server() as url, sync_playwright() as playwright:
             browser = playwright.chromium.launch()
-            page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
+            page = new_capture_page(browser)
             local_host = urlsplit(url).netloc
             page.route("**/*", lambda route: route.continue_() if urlsplit(route.request.url).netloc == local_host else route.abort())
             errors = []

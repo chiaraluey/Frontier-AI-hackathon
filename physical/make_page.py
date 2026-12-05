@@ -64,6 +64,16 @@ def suite_section(out):
     return f"<div class=col id=suite><p class=q>Simulation suite</p><p class=lead>{summary}</p></div><div class=panel>{''.join(blocks)}</div>"
 
 
+def validation_table(path, probe):
+    if not os.path.exists(path):
+        return ""
+    rows = json.load(open(path))
+    return (f"<table><tr><th>Grid h mm</th><th>Elements</th><th>δ FEM / theory mm</th><th>δ error</th>"
+            f"<th>σ FEM / theory MPa ({probe})</th><th>σ error</th></tr>"
+            + "".join(f"<tr><td>{r['h_mm']}</td><td>{r['elements']}</td><td>{r['delta_fem']} / {r['delta_theory']}</td><td>{r['delta_err']:+.1%}</td>"
+                      f"<td>{r['sigma_fem']} / {r['sigma_theory']}</td><td>{r['sigma_err']:+.1%}</td></tr>" for r in rows) + "</table>")
+
+
 def main():
     index = open(os.path.join(ROOT, "app", "index.html")).read()
     style = re.search(r"<style>.*?</style>", index, re.S).group(0)
@@ -82,11 +92,8 @@ def main():
                 if os.path.exists(f):
                     fem_list.append("<div><img src='" + img(f) + "' alt='" + n + " " + c["id"] + "'></div>")
     fem_imgs = "".join(fem_list)
-    vpath = os.path.join(ref, "fem_validation.json")
-    vrows = json.load(open(vpath)) if os.path.exists(vpath) else []
-    vtable = ("<table><tr><th>Grid h mm</th><th>Elements</th><th>δ FEM / theory mm</th><th>δ error</th><th>σ FEM / theory MPa (x=20)</th><th>σ error</th></tr>"
-              + "".join(f"<tr><td>{r['h_mm']}</td><td>{r['elements']}</td><td>{r['delta_fem']} / {r['delta_theory']}</td><td>{r['delta_err']:+.1%}</td>"
-                        f"<td>{r['sigma_fem']} / {r['sigma_theory']}</td><td>{r['sigma_err']:+.1%}</td></tr>" for r in vrows) + "</table>") if vrows else ""
+    vtable = validation_table(os.path.join(ref, "fem_validation.json"), "x=20")
+    simple = validation_table(os.path.join(ref, "simply_supported_validation.json"), "midspan")
     mhtml = "".join(mcards) or "<p class=lead>No model runs saved yet. Run <code>python bracket_eval.py --model M --base-url URL</code>; results appear here.</p>"
     cases = "".join(f"<li>{html.escape(c['label'])}</li>" for c in CASES if not c["seen"])
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -109,6 +116,8 @@ pre{{background:var(--panel);border:1px solid var(--rule);padding:12px;font:12.5
 <div class="pb femgrid">{fem_imgs}</div>
 <div class="col"><p class="q">Does the simulation work?</p><p class="lead">The same solver on a plain rectangular cantilever (200 × 45 × 2.5 mm, 49 N at the tip) against beam theory δ = FL³/3EI and σ = 6F(L−x)/(bh²), at three mesh sizes. The 2D model includes shear deformation and local effects at the load that the beam formula does not capture.</p></div>
 <div class="pb">{vtable}</div>
+<div class="col"><h3>Second validation: simply supported beam</h3><p class="lead">A 200 × 24 × 10 mm beam on a pin and roller carries 0.3 N/mm uniformly along the top. At midspan, beam theory predicts δ = 5qL⁴/(384EI) and σ = (qL²/8)c/I.</p></div>
+<div class="pb">{simple}</div>
 <div class="panel">{''.join(cards)}</div>
 <div class="col"><p class="q">Model runs</p></div><div class="panel">{mhtml}</div>
 <div class="col" id="method"><p class="q">Formulas (all in physical/checker.py)</p><pre>Geometry: extruded side profile PROFILE (x,z) mm × WIDTH mm, printed flat (layers stack along y).

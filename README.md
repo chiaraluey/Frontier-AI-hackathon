@@ -101,6 +101,14 @@ Same idea, physical design: a model writes a parametric script for a 3D-printed 
 | 2.0 | 4400 | 2.059 / 1.9685 | +4.6% | 9.471 / 10.464 | -9.5% |
 | 1.0 | 18000 | 2.0764 / 1.9685 | +5.5% | 10.354 / 10.464 | -1.1% |
 
+Second analytic validation: a 200 × 24 × 10 mm beam with a pin and roller at the ends and a uniform top line load `q = 0.3 N/mm`. The same CST solver predicts midspan deflection and bending stress; beam theory gives `δ = 5qL⁴/(384EI)` and `σ = (qL²/8)c/I`. See [recorded measurements](results/physical/reference/simply_supported_validation.json).
+
+| Grid h (mm) | Elements | δ FEM / theory (mm) | δ err | σ FEM / theory at midspan (MPa) | σ err |
+|---|---|---|---|---|---|
+| 4.0 | 600 | 0.1510 / 0.1550 | −2.6% | 1.454 / 1.562 | −6.9% |
+| 2.0 | 2400 | 0.1585 / 0.1550 | +2.2% | 1.534 / 1.562 | −1.8% |
+| 1.0 | 9600 | 0.1607 / 0.1550 | +3.7% | 1.558 / 1.562 | −0.3% |
+
 ### Physics simulation suite
 
 Run `python -m physical.make_suite && python physical/make_page.py` to regenerate the manifest, paired reference measurements, plots and benchmark page. Solve an input locally via `physical.suite.evaluate(task, design)`. The OpenAI runner's original shelf-bracket CLI is unchanged. The reference results are not model scores.

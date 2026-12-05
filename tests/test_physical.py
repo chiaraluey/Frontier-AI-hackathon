@@ -52,6 +52,14 @@ def test_fem_matches_beam_theory_and_converges():
     assert rows[-1]["elements"] > rows[0]["elements"]
 
 
+def test_simply_supported_fem_matches_uniform_load_theory():
+    rows = fem.simply_supported_validation()
+    assert len(rows) == 3
+    assert all(a["elements"] < b["elements"] for a, b in zip(rows, rows[1:]))
+    assert all(abs(row["delta_err"]) < 0.1 and abs(row["sigma_err"]) < 0.15 for row in rows)
+    assert abs(rows[-1]["sigma_err"]) < abs(rows[0]["sigma_err"])
+
+
 def test_mass_and_cost():
     r = evaluate(*design("fragile"))
     assert r["mass_g"] == pytest.approx(200 * 47 * 2.5 * 1.24e-3, rel=1e-3)

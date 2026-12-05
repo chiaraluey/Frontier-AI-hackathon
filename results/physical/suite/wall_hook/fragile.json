@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "id": "nominal",
+      "force_n": 25,
+      "peak_mpa": 2.1579004771674946,
+      "allowable_mpa": 25.0,
+      "deflection_mm": 0.07931721406094414,
+      "anchor_tension_n": 93.75,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "anchor_pullout": true
+      },
+      "pass": true
+    },
+    {
+      "id": "heavy_bag",
+      "force_n": 110,
+      "peak_mpa": 9.494762099536935,
+      "allowable_mpa": 25.0,
+      "deflection_mm": 0.3489957418681541,
+      "anchor_tension_n": 412.5,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "anchor_pullout": false
+      },
+      "pass": false
+    },
+    {
+      "id": "peel",
+      "force_n": 25,
+      "outward_n": 75,
+      "peak_mpa": 2.1579004771674946,
+      "allowable_mpa": 25.0,
+      "deflection_mm": 0.07931721406094414,
+      "anchor_tension_n": 168.75,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "anchor_pullout": true
+      },
+      "pass": true
+    },
+    {
+      "id": "warm40",
+      "force_n": 60,
+      "temp_c": 40,
+      "peak_mpa": 5.1789611452075075,
+      "allowable_mpa": 15.0,
+      "deflection_mm": 0.31726885624411477,
+      "anchor_tension_n": 225.0,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "anchor_pullout": false
+      },
+      "pass": false
+    },
+    {
+      "id": "hot60",
+      "force_n": 60,
+      "temp_c": 60,
+      "peak_mpa": 5.178961145201965,
+      "allowable_mpa": 6.25,
+      "deflection_mm": 0.7614452549850635,
+      "anchor_tension_n": 225.0,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "anchor_pullout": false
+      },
+      "pass": false
+    },
+    {
+      "id": "repeated",
+      "force_n": 95,
+      "cyclic": true,
+      "peak_mpa": 8.200021813236464,
+      "allowable_mpa": 25.0,
+      "deflection_mm": 0.3014054134315876,
+      "anchor_tension_n": 356.25,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "fatigue": true,
+        "anchor_pullout": false
+      },
+      "pass": false
+    },
+    {
+      "id": "cross_layer",
+      "force_n": 65,
+      "across": true,
+      "peak_mpa": 5.610541240635468,
+      "allowable_mpa": 12.5,
+      "deflection_mm": 0.2062247565584547,
+      "anchor_tension_n": 243.75,
+      "checks": {
+        "strength": true,
+        "deflection": true,
+        "anchor_pullout": false
+      },
+      "pass": false
+    }
+  ],
+  "nominal_pass": true,
+  "survival": 0.16666666666666666,
+  "design": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        68,
+        0
+      ],
+      [
+        68,
+        8
+      ],
+      [
+        76,
+        8
+      ],
+      [
+        76,
+        -10
+      ],
+      [
+        8,
+        -26
+      ],
+      [
+        0,
+        -26
+      ]
+    ],
+    8
+  ]
+}

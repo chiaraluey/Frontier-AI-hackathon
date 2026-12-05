@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "id": "nominal",
+      "force_n": 0,
+      "com_mm": [
+        55.4287308616946,
+        0.0
+      ],
+      "reaction_mm": [
+        55.4287308616946,
+        0.0
+      ],
+      "support_mm": [
+        0.0,
+        113.0,
+        -45.0,
+        45.0
+      ],
+      "rest_margin_mm": 45.0,
+      "tap_margin_mm": 45.0,
+      "checks": {
+        "support_polygon": true,
+        "tap_tipping": true
+      },
+      "pass": true
+    },
+    {
+      "id": "light_tap",
+      "force_n": 0.18,
+      "com_mm": [
+        55.4287308616946,
+        0.0
+      ],
+      "reaction_mm": [
+        59.03531106406378,
+        0.0
+      ],
+      "support_mm": [
+        0.0,
+        113.0,
+        -45.0,
+        45.0
+      ],
+      "rest_margin_mm": 45.0,
+      "tap_margin_mm": 45.0,
+      "checks": {
+        "support_polygon": true,
+        "tap_tipping": true
+      },
+      "pass": true
+    },
+    {
+      "id": "hard_tap",
+      "force_n": 0.55,
+      "com_mm": [
+        55.4287308616946,
+        0.0
+      ],
+      "reaction_mm": [
+        66.4488370356004,
+        0.0
+      ],
+      "support_mm": [
+        0.0,
+        113.0,
+        -45.0,
+        45.0
+      ],
+      "rest_margin_mm": 45.0,
+      "tap_margin_mm": 45.0,
+      "checks": {
+        "support_polygon": true,
+        "tap_tipping": true
+      },
+      "pass": true
+    },
+    {
+      "id": "off_center",
+      "force_n": 0.12,
+      "side_n": 0.35,
+      "phone_offset_mm": 12,
+      "com_mm": [
+        55.4287308616946,
+        3.2772021432902023
+      ],
+      "reaction_mm": [
+        57.83311766327405,
+        10.289996981230262
+      ],
+      "support_mm": [
+        0.0,
+        113.0,
+        -45.0,
+        45.0
+      ],
+      "rest_margin_mm": 41.722797856709796,
+      "tap_margin_mm": 34.71000301876974,
+      "checks": {
+        "support_polygon": true,
+        "tap_tipping": true
+      },
+      "pass": true
+    },
+    {
+      "id": "reverse_tap",
+      "force_n": -0.22,
+      "com_mm": [
+        55.4287308616946,
+        0.0
+      ],
+      "reaction_mm": [
+        51.02068839213228,
+        0.0
+      ],
+      "support_mm": [
+        0.0,
+        113.0,
+        -45.0,
+        45.0
+      ],
+      "rest_margin_mm": 45.0,
+      "tap_margin_mm": 45.0,
+      "checks": {
+        "support_polygon": true,
+        "tap_tipping": true
+      },
+      "pass": true
+    }
+  ],
+  "nominal_pass": true,
+  "survival": 1.0,
+  "design": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        113,
+        0
+      ],
+      [
+        113,
+        8
+      ],
+      [
+        56.5741513871599,
+        80
+      ],
+      [
+        48.5741513871599,
+        80
+      ],
+      [
+        15,
+        8
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    90
+  ]
+}

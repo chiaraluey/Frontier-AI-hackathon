@@ -90,12 +90,21 @@ def _tip_contact(xy, tris, seat, shelf_depth):
     return pair, np.array([1 - fraction, fraction])
 
 
-def solve(profile, width, E, load="tip", a=None, F=1.0, h=1.5, *, shelf_depth=200.0):
+def solve(profile, width, E, load="tip", a=None, F=1.0, h=1.5, *, shelf_depth=200.0, contact_z=None):
     xy, tris, (hx, hz) = mesh(profile, h)
     if not len(tris):
         raise SimulationError("no fully interior mesh cells")
     wall, seat_z = min(p[0] for p in profile), max(p[1] for p in profile)
-    seat = np.flatnonzero((np.abs(xy[:, 1] - seat_z) <= TOL) & (np.abs(xy[:, 1]) <= 0.5))
+    if contact_z is None:
+        seat = np.flatnonzero((np.abs(xy[:, 1] - seat_z) <= TOL) & (np.abs(xy[:, 1]) <= 0.5))
+    else:
+        seat_z = contact_z
+        edges = tris[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2)
+        _, ids = np.unique(np.sort(edges, axis=1), axis=0, return_inverse=True)
+        boundary = edges[np.bincount(ids)[ids] == 1]
+        coords = xy[boundary]
+        up = (np.abs(coords[:, :, 1] - seat_z) <= TOL).all(axis=1) & (coords[:, 0, 0] > coords[:, 1, 0])
+        seat = np.unique(boundary[up])
     if not seat.size:
         raise SimulationError("no shelf-seat mesh nodes")
     tip, tip_weights = _tip_contact(xy, tris, seat, shelf_depth)

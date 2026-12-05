@@ -100,3 +100,16 @@ Same idea, physical design: a model writes a parametric script for a 3D-printed 
 | 4.0 | 1100 | 2.0206 / 1.9685 | +2.6% | 10.161 / 10.464 | -2.9% |
 | 2.0 | 4400 | 2.059 / 1.9685 | +4.6% | 9.471 / 10.464 | -9.5% |
 | 1.0 | 18000 | 2.0764 / 1.9685 | +5.5% | 10.354 / 10.464 | -1.1% |
+
+### Physics simulation suite
+
+Run `python -m physical.make_suite && python physical/make_page.py` to regenerate the manifest, paired reference measurements, plots and benchmark page. Solve an input locally via `physical.suite.evaluate(task, design)`. The OpenAI runner's original shelf-bracket CLI is unchanged. The reference results are not model scores.
+
+| Task | Nominal fixture | Unseen conditions and verdict |
+|---|---|---|
+| Shelf bracket | 5 kg, 200 mm shelf | Existing cantilever cases above. |
+| Wall hook | 25 N downward at the saddle (60 mm), retaining lip beyond it | Heavy bag, outward peel, 40/60 °C, alternating load, and unfavorable print direction. Plane-stress FEM measures vertical stress and deflection (limit 1.5 mm); separate top-anchor reaction is `Fout + Fdown·60/d`, with anchor spacing `d = wall pad height − 10 mm`; SF ≥ 2 against a fixture-rated 400 N anchor. Direct outward force goes entirely to the top anchor as a conservative approximation. |
+| Phone stand | 200 g, 150 mm phone at 65°, seat at (15, 8) mm | Taps of both signs and a laterally displaced phone. The floor-contact vertices span an extruded support rectangle. The stand centroid uses the polygon shoelace centroid; combine it with the phone midpoint by mass. A horizontal force at height `h` shifts the floor reaction from the combined COM by `Fh/(mg)`. Both COM projection and tapped reaction must remain inside the support polygon. This is quasi-static tipping, not impact or friction/sliding simulation. |
+| Truss bridge | 200 mm deck with a pin at x=0 and roller at x=200; 30 N at the center deck node | Cargo, 40/60 °C, alternating load, and unfavorable print direction. Axial truss FEM has `K_e = (EA/L) bᵀb`, `N_e = (EA/L) b u_e`, `σ = |N_e|/A` and a 0.8 mm deck deflection limit. Compression members require `P_cr/|N_e| ≥ 2`, where `P_cr = π²EI/(KL)²`, `K = 1` (pin-ended) and `I = A·min(width, depth)²/12` (weak axis). Bridges with rigid-body mechanisms are rejected. |
+
+For the hook and truss, `E(T) = kE₀` and `σ_yield(T) = kσ_yield,0`, with illustrative factors `k = 1.00, 0.60, 0.25` at 20, 40, and 60 °C. The unfavorable layer direction halves effective yield, not stiffness. For fully reversed cyclic loads, require stress amplitude `σ_a = (σ_max − σ_min)/2 ≤ 0.3σ_yield(T)` with the orientation correction applied to yield if relevant. These are deterministic screening assumptions, not measured properties of a specific PLA filament, joint, or finished print.

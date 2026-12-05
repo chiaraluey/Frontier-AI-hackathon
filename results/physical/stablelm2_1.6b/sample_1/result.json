@@ -1,0 +1,12 @@
+{
+ "valid": false,
+ "errors": [
+  "script failed: Traceback (most recent call last):\n  File \"/tmp/tmpwoir38zp/runner.py\", line 3, in <module>\n    d = runpy.run_path(sys.argv[1])\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/tmp/tmpwoir38zp/design.py\", line 19, in <module>\n    mm_length = profile_to_mm(profile)\n  File \"/tmp/tmpwoir38zp/design.py\", line 8, in profile_to_mm\n    width = z - 0  # Wall height, assuming the back face is flat\nTypeError: unsupported operand type(s) for -: 'tuple' and 'int'\n"
+ ],
+ "survival": 0.0,
+ "nominal_pass": false,
+ "cases": [],
+ "model": "stablelm2:1.6b",
+ "sample": 1,
+ "temperature": 1.0
+}
